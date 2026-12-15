@@ -130,15 +130,15 @@ namespace CultivationGame.Editor
             foreach (var save in Object.FindObjectsByType<SaveService>(FindObjectsSortMode.None))
             {
                 var so = new SerializedObject(save);
-                ApplyObject(so, "playerStats", playerStats, ref fixedCount, ref issueCount, fix);
-                ApplyObject(so, "playerInventory", playerInventory, ref fixedCount, ref issueCount, fix);
+                ApplyObject(so, "_playerStats", playerStats, ref fixedCount, ref issueCount, fix);
+                ApplyObject(so, "_playerInventory", playerInventory, ref fixedCount, ref issueCount, fix);
                 if (playerStats != null)
                 {
-                    ApplyObject(so, "playerTransform", playerStats.transform, ref fixedCount, ref issueCount, fix);
-                    ApplyObject(so, "playerRigidbody", rb, ref fixedCount, ref issueCount, fix);
+                    ApplyObject(so, "_playerTransform", playerStats.transform, ref fixedCount, ref issueCount, fix);
+                    ApplyObject(so, "_playerRigidbody", rb, ref fixedCount, ref issueCount, fix);
                 }
-                ApplyObjectList(so, "allRealms", allRealms.Cast<Object>().ToList(), ref fixedCount, ref issueCount, fix);
-                ApplyObjectList(so, "allItems", allItems.Cast<Object>().ToList(), ref fixedCount, ref issueCount, fix);
+                ApplyObjectList(so, "_allRealms", allRealms.Cast<Object>().ToList(), ref fixedCount, ref issueCount, fix);
+                ApplyObjectList(so, "_allItems", allItems.Cast<Object>().ToList(), ref fixedCount, ref issueCount, fix);
                 Commit(so, fix, save);
             }
 

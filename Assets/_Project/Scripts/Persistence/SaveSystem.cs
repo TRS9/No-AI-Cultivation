@@ -74,7 +74,11 @@ namespace CultivationGame.Systems
 
         public static void SaveGame(SaveData data)
         {
-            if (_writeBlocked) { Debug.LogWarning("Save was not overwritten because it could not be loaded. Start New Game to replace it."); return; }
+            if (_writeBlocked)
+            {
+                Debug.LogWarning("Save was not overwritten because it could not be loaded. Start New Game to replace it.");
+                return;
+            }
             try
             {
                 string json = SaveArchive.Write(data);

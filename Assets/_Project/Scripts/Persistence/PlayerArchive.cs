@@ -65,8 +65,10 @@ namespace CultivationGame.UI
             if (realm != null) owner.playerStats.currentRealm = realm;
             owner.playerStats.currentQi = data.currentQi;
             owner.playerStats.cultivationProgress = data.cultivationProgress;
-            if (double.IsNaN(owner.playerStats.cultivationProgress) || double.IsInfinity(owner.playerStats.cultivationProgress)) owner.playerStats.cultivationProgress = 0;
-            owner.playerStats.cultivationProgress = System.Math.Clamp(owner.playerStats.cultivationProgress, 0, owner.playerStats.CultivationRequired * 2);
+            if (double.IsNaN(owner.playerStats.cultivationProgress) || double.IsInfinity(owner.playerStats.cultivationProgress))
+                owner.playerStats.cultivationProgress = 0;
+            owner.playerStats.cultivationProgress = System.Math.Clamp(owner.playerStats.cultivationProgress, 0,
+                owner.playerStats.CultivationRequired * 2);
             owner.playerStats.BroadcastCultivation();
             QiChangedEvent.Publish(owner.playerStats.currentQi, owner.playerStats.MaxQi);
             RealmChangedEvent.Publish(owner.playerStats.RealmName, owner.playerStats.SubStage);

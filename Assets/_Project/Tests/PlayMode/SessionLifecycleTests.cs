@@ -1019,6 +1019,46 @@ namespace CultivationGame.Tests
         }
 
         [UnityTest]
+        public IEnumerator SaveCycleRestoresInactiveEssencesAndTimedSpawners()
+        {
+            var save = Services.Get<SaveService>();
+            var permanent = GameObject.CreatePrimitive(PrimitiveType.Cube).AddComponent<SpiritEssence>();
+            var timed = GameObject.CreatePrimitive(PrimitiveType.Cube).AddComponent<EssenceSpawner>();
+            var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+            string key = System.Guid.NewGuid().ToString("N");
+            typeof(SpiritEssence).GetField("uniqueId", flags).SetValue(permanent, key);
+            typeof(EssenceSpawner).GetField("uniqueId", flags).SetValue(timed, key + "-timed");
+            try
+            {
+                save.Save();
+                long now = System.DateTime.UtcNow.Ticks;
+                permanent.Restore(true);
+                timed.Restore(now);
+                Assert.IsFalse(permanent.gameObject.activeSelf);
+                Assert.IsFalse(timed.GetComponent<Collider>().enabled);
+                save.Load();
+                Assert.IsTrue(permanent.gameObject.activeSelf);
+                Assert.IsTrue(timed.GetComponent<Collider>().enabled);
+
+                permanent.Restore(true);
+                timed.Restore(now);
+                save.Save();
+                permanent.Restore(false);
+                timed.Restore(0L);
+                save.Load();
+                Assert.IsFalse(permanent.gameObject.activeSelf);
+                Assert.IsFalse(timed.GetComponent<Collider>().enabled);
+                Assert.AreEqual(now, timed.Capture());
+            }
+            finally
+            {
+                Object.Destroy(permanent.gameObject);
+                Object.Destroy(timed.gameObject);
+            }
+            yield return null;
+        }
+
+        [UnityTest]
         public IEnumerator Load_RestoresGatheredPickupAndClosesPreviouslyOpenedGate()
         {
             var player = PlayerPersistence.Current;

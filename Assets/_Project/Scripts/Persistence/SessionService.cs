@@ -82,6 +82,17 @@ namespace CultivationGame.UI
             SceneLoader.EndSession();
             SceneLoader.Load(titleSceneName);
         }
+        public static string PrepareDestination(SaveData data, string mainScene, bool startup)
+        {
+            string target = string.IsNullOrEmpty(data.currentScene) ? mainScene : data.currentScene;
+            bool rebuild = !string.IsNullOrEmpty(data.realmBiome) &&
+                (!SceneTransitionData.IsMinorRealm || SceneTransitionData.RealmSeed != data.realmSeed ||
+                 SceneTransitionData.RealmBiome.ToString() != data.realmBiome);
+            PrepareSceneTransition(data);
+            if (startup) return target != mainScene ? target : null;
+            return rebuild || target != SceneManager.GetActiveScene().name ? target : null;
+        }
+
         /// <summary>Restores return point and realm seed before redirecting scenes.</summary>
         public static void PrepareSceneTransition(SaveData data)
         {

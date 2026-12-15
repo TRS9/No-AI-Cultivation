@@ -7,7 +7,7 @@ using CultivationGame.Systems;
 
 namespace CultivationGame.UI
 {
-    public partial class SaveService
+    internal static class SessionArchive
     {
         private interface IGlobal : ISaveable
         {
@@ -61,12 +61,12 @@ namespace CultivationGame.UI
             })
         };
 
-        private static void CaptureSession(SaveData data)
+        internal static void Capture(SaveData data)
         {
             foreach (IGlobal participant in WorkshopArchive.Ordered(Session)) participant.Write(data);
         }
 
-        private static void RestoreSession(SaveData data)
+        internal static void Restore(SaveData data)
         {
             foreach (IGlobal participant in WorkshopArchive.Ordered(Session)) participant.Read(data);
         }

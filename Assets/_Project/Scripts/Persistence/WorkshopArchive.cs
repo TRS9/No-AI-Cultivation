@@ -139,7 +139,8 @@ namespace CultivationGame.UI
         {
             // Same scene: clear existing machines, then restore from the file.
             foreach (var identity in MachineGuid.Active.ToArray())
-                if (identity && identity.gameObject.scene == SceneManager.GetActiveScene()) UnityEngine.Object.DestroyImmediate(identity.gameObject);
+                if (identity && identity.gameObject.scene == SceneManager.GetActiveScene())
+                    UnityEngine.Object.DestroyImmediate(identity.gameObject);
             if (owner.buildGrid != null) owner.buildGrid.ClearAllCells();
         }
 
@@ -148,7 +149,8 @@ namespace CultivationGame.UI
             if (data.buildingEntries == null || data.buildingEntries.Count == 0) return;
             if (owner.allMachines == null || owner.allMachines.Count == 0)
             {
-                Debug.LogWarning("[SaveService] owner.allMachines list is empty — cannot load machines. Assign MachineData assets in the inspector.");
+                Debug.LogWarning(
+                    "[SaveService] owner.allMachines list is empty — cannot load machines. Assign MachineData assets in the inspector.");
                 return;
             }
 
@@ -249,7 +251,8 @@ namespace CultivationGame.UI
 
                     if (source == null || (dest == null && !conn.openEnd))
                     {
-                        Debug.LogWarning($"[SaveService] Pipe connection missing source or dest — pipe:{conn.pipeGuid} src:{conn.sourceGuid} dst:{conn.destGuid}");
+                        Debug.LogWarning($"[SaveService] Pipe connection missing source or dest — " +
+                            $"pipe:{conn.pipeGuid} src:{conn.sourceGuid} dst:{conn.destGuid}");
                         pending.RemoveAt(i);
                         continue;
                     }

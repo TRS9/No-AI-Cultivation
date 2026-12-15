@@ -11,27 +11,9 @@ using CultivationGame.Systems;
 namespace CultivationGame.UI
 {
     [DefaultExecutionOrder(-100)]
-    public partial class SaveService : MonoBehaviour, ISaveCommands
+    public sealed class SaveService : SaveBindings
     {
-        RecipeDatabase ISaveCommands.Recipes => recipeDatabase;
-        IReadOnlyList<ItemData> ISaveCommands.Items => allItems;
-        [Header("Player References")]
-        public PlayerStats playerStats;
-        public PlayerInventory playerInventory;
-        public Transform playerTransform;
-        public Rigidbody playerRigidbody;
-
-        [Header("Data References")]
-        public List<RealmDefinition> allRealms;
-        public List<ItemData> allItems;
-
-        [Header("Machine References")]
-        [Tooltip("All MachineData assets in the project. Used to look up machines by name when loading.")]
-        public List<MachineData> allMachines;
-        [Tooltip("The build grid used to track occupied cells. Re-resolved per scene.")]
-        public BuildGrid buildGrid;
-        [Tooltip("Recipe database for restoring machine recipes on load.")]
-        public RecipeDatabase recipeDatabase;
+        private ProgressArchive progress;
         [Tooltip("Layer mask that placed machines should be assigned to (must match PlayerInteractor's interactableLayer).")]
         [SerializeField] private LayerMask machineLayer;
 
@@ -74,11 +56,9 @@ namespace CultivationGame.UI
             Services.Register<ISaveCommands>(this);
             _production = new BackgroundProduction(this);
             Services.Register<IBackgroundProduction>(_production);
-            EventBus<PlayerSpawnedEvent>.Subscribe(BindPlayer);
+            AttachBindings();
             SceneLoader.Keep(gameObject);
-            ValleyJourney.Reset();
-            gameObject.AddComponent<JourneyTracker>();
-            gameObject.AddComponent<ValleyScore>();
+            progress = new ProgressArchive(transform);
             DeferAutosave(); // never autosave on the very first frame, before the world exists
 
             _interactableLayerIndex = LayerMask.NameToLayer("Interactable");
@@ -103,15 +83,9 @@ namespace CultivationGame.UI
             _data = SaveSystem.LoadGame();
             if (_data == null) return;
 
-            RestoreSession(_data);
+            SessionArchive.Restore(_data);
             _pendingPlayerRestore = true;
-            string savedScene = string.IsNullOrEmpty(_data.currentScene)
-                ? mainSceneName : _data.currentScene;
-            SessionService.PrepareSceneTransition(_data);
-            if (savedScene != mainSceneName)
-            {
-                _startupRedirect = savedScene;
-            }
+            _startupRedirect = SessionService.PrepareDestination(_data, mainSceneName, true);
         }
 
         private System.Collections.IEnumerator Start()
@@ -119,8 +93,7 @@ namespace CultivationGame.UI
             if (string.IsNullOrEmpty(_startupRedirect)) yield break;
             while (UniverseLayers.Loading) yield return null;
             yield return null;
-            if (Services.Get<ObjectiveSystem>() != null)
-                Services.Get<ObjectiveSystem>().RestoreProgress(_data.objectiveProgress);
+            progress.RestoreObjectives(_data);
             string destination = _startupRedirect;
             _startupRedirect = null;
             SceneLoader.Load(destination);
@@ -131,7 +104,7 @@ namespace CultivationGame.UI
             if (session != null) session.End();
             if (CurrentService == this)
             {
-                EventBus<PlayerSpawnedEvent>.Unsubscribe(BindPlayer);
+                DetachBindings();
                 Services.Unregister<IBackgroundProduction>(_production);
                 Services.Unregister(this);
                 Services.Unregister<ISaveCommands>(this);
@@ -162,7 +135,7 @@ namespace CultivationGame.UI
             if (CultivationGame.Core.UniverseLayers.IsLayer(scene)) return;
             WorkshopArchive.RegisterAuthoredMachines(scene);
             RefreshSceneRefs();
-            PillBuffSystem.EnsureInstance(transform);
+            progress.Prepare();
             if (!string.IsNullOrEmpty(_startupRedirect)) return;
             if (_data == null) return;
             if (UniverseLayers.Loading)
@@ -172,30 +145,7 @@ namespace CultivationGame.UI
             }
             RestoreCurrentScene();
         }
-        private void BindPlayer(PlayerSpawnedEvent spawn)
-        {
-            var player = spawn.Player;
-            if (player == null) return;
-            playerStats = player.GetComponent<PlayerStats>();
-            playerInventory = player.GetComponent<PlayerInventory>();
-            playerTransform = player.transform;
-            playerRigidbody = player.GetComponent<Rigidbody>();
-        }
-
-        private void RefreshSceneRefs()
-        {
-            if (buildGrid == null) buildGrid = Services.Get<BuildGrid>();
-            if (playerStats == null && PlayerPersistence.Current != null) playerStats = PlayerPersistence.Current.GetComponent<PlayerStats>();
-            if (playerStats == null) playerStats = Services.Get<PlayerStats>();
-            if (playerStats != null)
-            {
-                if (playerInventory == null) playerInventory = playerStats.GetComponent<PlayerInventory>();
-                if (playerTransform == null) playerTransform = playerStats.transform;
-                if (playerRigidbody == null) playerRigidbody = playerStats.GetComponent<Rigidbody>();
-            }
-        }
-
-        public void Save()
+        public override void Save()
         {
             if (UniverseLayers.Loading || session == null || !session.Active) return;
             var scene = SceneManager.GetActiveScene();
@@ -204,18 +154,10 @@ namespace CultivationGame.UI
             DeferAutosave();
             if (_data == null) _data = new SaveData();
             _production.Flush();
-            CaptureSession(_data);
+            SessionArchive.Capture(_data);
 
             playerBlock.Write(_data);
-            if (Services.Get<ObjectiveSystem>() != null)
-                _data.objectiveProgress = Services.Get<ObjectiveSystem>().CaptureProgress();
-            if (Services.Get<PillBuffSystem>() != null)
-            {
-                _data.pillBuffs = Services.Get<PillBuffSystem>().CaptureBuffs();
-                _data.pillTolerance = Services.Get<PillBuffSystem>().CaptureTolerance();
-            }
-            if (Services.Get<BreakthroughSystem>() != null)
-                _data.breakthroughFailures = Services.Get<BreakthroughSystem>().FailedAttempts;
+            progress.Write(_data);
             _data.schemaVersion = SaveData.CurrentVersion;
             _data.savedAtUtcTicks = System.DateTime.UtcNow.Ticks;
             _data.playTimeSeconds += Mathf.Max(0f, Time.unscaledTime - _playtimeMark);
@@ -226,37 +168,31 @@ namespace CultivationGame.UI
             hotbar.Write(_data);
             SaveSystem.SaveGame(_data);
         }
-        public void Load()
+        public override void Load()
         {
             if (UniverseLayers.Loading || session == null || !session.Active) return;
             var fresh = SaveSystem.LoadGame();
             if (fresh == null) return;
-            if (Services.Get<CraftingSystem>() != null) Services.Get<CraftingSystem>().CancelCrafting();
+            ProgressArchive.CancelCraft();
 
             _production.Clear();
             _data = fresh;
             _playtimeMark = Time.unscaledTime;
-            RestoreSession(_data);
+            SessionArchive.Restore(_data);
             _pendingPlayerRestore = true;
 
-            string savedScene = string.IsNullOrEmpty(_data.currentScene)
-                ? mainSceneName : _data.currentScene;
-            bool savedMinorRealm = !string.IsNullOrEmpty(_data.realmBiome);
-            bool regenerateRealm = savedMinorRealm &&
-                (!SceneTransitionData.IsMinorRealm || SceneTransitionData.RealmSeed != _data.realmSeed ||
-                 SceneTransitionData.RealmBiome.ToString() != _data.realmBiome);
-            SessionService.PrepareSceneTransition(_data);
-            if (savedScene != SceneManager.GetActiveScene().name || regenerateRealm)
+            string destination = SessionService.PrepareDestination(_data, mainSceneName, false);
+            if (destination != null)
             {
-                SceneLoader.Load(savedScene);
-                return; // OnSceneLoaded restores the target scene
+                SceneLoader.Load(destination);
+                return;
             }
 
             workshop.ClearScene();
             RestoreCurrentScene();
         }
 
-        public void NewGame()
+        public override void NewGame()
         {
             if (UniverseLayers.Loading || session == null || !session.Active) return;
             _startupRedirect = null;
@@ -267,7 +203,7 @@ namespace CultivationGame.UI
             session.Restart(mainSceneName);
         }
 
-        public void ReturnToTitle() => session.Exit(titleSceneName);
+        public override void ReturnToTitle() => session.Exit(titleSceneName);
 
         private void RestoreCurrentScene()
         {
@@ -280,11 +216,7 @@ namespace CultivationGame.UI
                 playerBlock.Restore(_data);
                 _pendingPlayerRestore = false;
             }
-            if (Services.Get<ObjectiveSystem>() != null)
-                Services.Get<ObjectiveSystem>().RestoreProgress(_data.objectiveProgress);
-            if (Services.Get<BreakthroughSystem>() != null)
-                Services.Get<BreakthroughSystem>().RestoreFailedAttempts(_data.breakthroughFailures);
-            PillBuffSystem.EnsureInstance(transform).RestoreState(_data.pillBuffs, _data.pillTolerance);
+            progress.Restore(_data);
             SaveRegistry.RestoreWorld();
         }
     }
