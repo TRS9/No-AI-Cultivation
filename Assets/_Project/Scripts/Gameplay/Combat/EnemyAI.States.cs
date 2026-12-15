@@ -11,11 +11,84 @@ namespace CultivationGame.Systems
     {
         // --- Idle ---
 
+        private abstract class State
+        {
+            public virtual void Enter(EnemyAI ai) { }
+            public abstract void Tick(EnemyAI ai);
+        }
+
+        private sealed class Idle : State
+        {
+            public override void Enter(EnemyAI ai)
+            {
+                ai._idleTimer = UnityEngine.Random.Range(IdleDurationMin, IdleDurationMax);
+                ai.motor.Stop();
+            }
+
+            public override void Tick(EnemyAI ai) => ai.UpdateIdle();
+        }
+
+        private sealed class Patrol : State
+        {
+            public override void Enter(EnemyAI ai)
+            {
+                ai.PickPatrolTarget();
+                ai.motor.NavigateTo(ai._patrolTarget);
+            }
+
+            public override void Tick(EnemyAI ai) => ai.UpdatePatrol();
+        }
+
+        private sealed class Chase : State
+        {
+            public override void Tick(EnemyAI ai) => ai.UpdateChase();
+        }
+
+        private sealed class Attack : State
+        {
+            public override void Enter(EnemyAI ai)
+            {
+                ai.motor.Stop();
+                ai.BeginAttack();
+            }
+
+            public override void Tick(EnemyAI ai) => ai.UpdateAttack();
+        }
+
+        private sealed class ReturnHome : State
+        {
+            public override void Enter(EnemyAI ai) => ai.motor.NavigateTo(ai._spawnPoint);
+            public override void Tick(EnemyAI ai) => ai.UpdateReturn();
+        }
+
+        private sealed class Inactive : State
+        {
+            public override void Tick(EnemyAI ai) { }
+        }
+
+        // All per-enemy state lives on the owner. The behaviours are shared and allocation free.
+        private static readonly State IdleState = new Idle();
+        private static readonly State PatrolState = new Patrol();
+        private static readonly State ChaseState = new Chase();
+        private static readonly State AttackState = new Attack();
+        private static readonly State ReturnState = new ReturnHome();
+        private static readonly State InactiveState = new Inactive();
+
+        private static State StateFor(EnemyState state) => state switch
+        {
+            EnemyState.Idle => IdleState,
+            EnemyState.Patrol => PatrolState,
+            EnemyState.Chase => ChaseState,
+            EnemyState.Attack => AttackState,
+            EnemyState.Return => ReturnState,
+            _ => InactiveState
+        };
+
         private void UpdateIdle()
         {
             _idleTimer -= Time.deltaTime;
 
-            if (CanDetectTarget())
+            if (perception.Detect(transform.position, enemyData.detectionRange))
             {
                 SetState(EnemyState.Chase);
                 AlertNearbyAllies();
@@ -32,19 +105,19 @@ namespace CultivationGame.Systems
 
         private void UpdatePatrol()
         {
-            if (CanDetectTarget())
+            if (perception.Detect(transform.position, enemyData.detectionRange))
             {
                 SetState(EnemyState.Chase);
                 AlertNearbyAllies();
                 return;
             }
 
-            if (HasArrivedAtDestination())
+            if (motor.HasArrivedAtDestination())
             {
                 SetState(EnemyState.Idle);
             }
 
-            RotateAlongPath();
+            motor.RotateAlongPath();
         }
 
         private void PickPatrolTarget()
@@ -53,7 +126,7 @@ namespace CultivationGame.Systems
             Vector3 candidate = _spawnPoint + new Vector3(randomOffset.x, 0f, randomOffset.y);
 
             // Snap patrol target to a valid NavMesh position
-            if (_useAgent && NavMesh.SamplePosition(candidate, out NavMeshHit hit, enemyData.patrolRadius, NavMesh.AllAreas))
+            if (motor.UsesAgent && NavMesh.SamplePosition(candidate, out NavMeshHit hit, enemyData.patrolRadius, NavMesh.AllAreas))
                 _patrolTarget = hit.position;
             else
                 _patrolTarget = candidate;
@@ -63,7 +136,7 @@ namespace CultivationGame.Systems
 
         private void UpdateChase()
         {
-            if (_target == null || !CanDetectTarget())
+            if (_target == null || !perception.Detect(transform.position, enemyData.detectionRange))
             {
                 // Lost target — check if too far from spawn
                 float sqrDistFromSpawn = (transform.position - _spawnPoint).sqrMagnitude;
@@ -98,20 +171,20 @@ namespace CultivationGame.Systems
                 {
                     Vector3 away = transform.position - _target.position; away.y = 0f;
                     if (away.sqrMagnitude > 0.01f)
-                        NavigateTo(transform.position + away.normalized * engageRange);
+                        motor.NavigateTo(transform.position + away.normalized * engageRange);
                 }
-                else if (sqrDistToTarget > engageRange * engageRange) NavigateTo(_target.position);
-                else StopMoving();
-                LookAt(_target.position);
+                else if (sqrDistToTarget > engageRange * engageRange) motor.NavigateTo(_target.position);
+                else motor.Stop();
+                motor.LookAt(_target.position);
                 return;
             }
 
             // Update destination each frame since the player is moving
             if (sqrDistToTarget > enemyData.attackRange * enemyData.attackRange * 0.6f)
-                NavigateTo(_target.position);
+                motor.NavigateTo(_target.position);
             else
-                StopMoving();
-            LookAt(_target.position);
+                motor.Stop();
+            motor.LookAt(_target.position);
         }
 
         // --- Attack (telegraphed) ---
@@ -137,7 +210,7 @@ namespace CultivationGame.Systems
             {
                 case AttackPhase.Windup:
                     // Track the player during the wind-up so the tell stays readable, then commit.
-                    LookAt(_target.position, 6f);
+                    motor.LookAt(_target.position, 6f);
                     if (_phaseTimer <= 0f)
                     {
                         CurrentAttackPhase = AttackPhase.Strike;
@@ -207,13 +280,13 @@ namespace CultivationGame.Systems
 
         private void UpdateReturn()
         {
-            if (HasArrivedAtDestination())
+            if (motor.HasArrivedAtDestination())
             {
                 SetState(EnemyState.Idle);
                 return;
             }
 
-            RotateAlongPath();
+            motor.RotateAlongPath();
         }
     }
 }

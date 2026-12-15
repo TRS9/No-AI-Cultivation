@@ -1,38 +1,30 @@
-using System;
 using UnityEngine;
-using UnityEngine.AI;
 using CultivationGame.Core;
-using CultivationGame.Data;
-using CultivationGame.Player;
 
 namespace CultivationGame.Systems
 {
-    public partial class EnemyAI
+    internal sealed class EnemyPerception
     {
-        // --- Helpers ---
+        public Transform Target { get; private set; }
+        public IDamageable Damageable { get; private set; }
 
-        private void FindTarget()
+        public void Focus(Transform target)
         {
-            if (_target != null) return;
-
-            _target = FindPlayerTransform();
-            _targetDamageable = _target != null ? _target.GetComponent<IDamageable>() : null;
+            Target = target;
+            Damageable = target ? target.GetComponent<IDamageable>() : null;
         }
 
-        private static Transform FindPlayerTransform()
+        public void AcquirePlayer()
         {
+            if (Target) return;
             var player = Services.PlayerObject;
-            return player ? player.transform : null;
+            Focus(player ? player.transform : null);
         }
 
-        private bool CanDetectTarget()
+        public bool Detect(Vector3 origin, float range)
         {
-            if (_target == null) return false;
-            // A dead player is no longer a target — enemies disengage instead of
-            // standing at the corpse attacking forever.
-            if (_targetDamageable != null && _targetDamageable.IsDead) return false;
-            float sqrDist = (transform.position - _target.position).sqrMagnitude;
-            return sqrDist <= enemyData.detectionRange * enemyData.detectionRange;
+            if (!Target || (Damageable != null && Damageable.IsDead)) return false;
+            return (origin - Target.position).sqrMagnitude <= range * range;
         }
     }
 }

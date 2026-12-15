@@ -19,15 +19,21 @@ namespace CultivationGame.Systems
         public enum AttackPhase { None, Windup, Strike, Recover }
 
         [Header("Configuration")]
-        public EnemyData enemyData;
+        [UnityEngine.Serialization.FormerlySerializedAs("enemyData")]
+        [SerializeField] private EnemyData _enemyData;
+        public EnemyData enemyData { get => _enemyData; set => _enemyData = value; }
 
         [Header("References")]
-        public HealthSystem healthSystem;
+        [UnityEngine.Serialization.FormerlySerializedAs("healthSystem")]
+        [SerializeField] private HealthSystem _healthSystem;
+        public HealthSystem healthSystem { get => _healthSystem; set => _healthSystem = value; }
 
         [Header("Pack Behaviour")]
         [Tooltip("Distance at which this enemy calls nearby allies onto the player when it first " +
                  "spots them. 0 disables alerting — the enemy fights alone.")]
-        public float alertRadius = 12f;
+        [UnityEngine.Serialization.FormerlySerializedAs("alertRadius")]
+        [SerializeField] private float _alertRadius = 12f;
+        public float alertRadius { get => _alertRadius; set => _alertRadius = value; }
 
         public EnemyState CurrentState { get; private set; } = EnemyState.Idle;
         public AttackPhase CurrentAttackPhase { get; private set; } = AttackPhase.None;
@@ -43,8 +49,11 @@ namespace CultivationGame.Systems
         public event Action<float> OnHurt;
         public event Action OnDeath;
 
-        private Transform _target;
-        private IDamageable _targetDamageable;
+        private readonly EnemyPerception perception = new();
+        private EnemyMotor motor;
+        private Transform _target => perception.Target;
+        private IDamageable _targetDamageable => perception.Damageable;
+
         private Vector3 _spawnPoint;
         private Vector3 _patrolTarget;
         private float _attackTimer;
@@ -52,12 +61,6 @@ namespace CultivationGame.Systems
         private float _phaseTimer;
         private float _staggerUntil;
         private bool _strikeResolved;
-        private NavMeshAgent _agent;
-        private bool _useAgent;
-        private Vector3 _directDestination;
-        private bool _hasDirectDestination;
-        private LayerMask _groundMask;
-
         private const float IdleDurationMin = 1f;
         private const float IdleDurationMax = 3f;
         private const float AttackRangeHysteresis = 1.2f;
@@ -74,23 +77,14 @@ namespace CultivationGame.Systems
 
         private void Awake()
         {
-            _agent = GetComponent<NavMeshAgent>();
-            int terrain = LayerMask.NameToLayer("Terrain");
-            _groundMask = terrain >= 0 ? (1 << terrain) | 1 : 1;
+            motor = new EnemyMotor(transform, GetComponent<NavMeshAgent>());
         }
 
         private void Start()
         {
             _spawnPoint = transform.position;
 
-            _useAgent = _agent != null && _agent.enabled && _agent.isOnNavMesh;
-            if (_agent != null && enemyData != null)
-            {
-                _agent.speed = enemyData.moveSpeed;
-                _agent.updateRotation = false; // We handle rotation with smooth slerp
-                _agent.stoppingDistance = Mathf.Max(0.2f, enemyData.attackRange * 0.7f);
-            }
-            if (_agent != null && !_useAgent) _agent.enabled = false;
+            motor.Initialize(enemyData);
 
             if (healthSystem == null) healthSystem = GetComponent<HealthSystem>();
             if (healthSystem != null && enemyData != null)
@@ -114,65 +108,24 @@ namespace CultivationGame.Systems
             if (IsDead) return;
             if (enemyData == null) return;
 
-            FindTarget();
+            perception.AcquirePlayer();
             _attackTimer -= Time.deltaTime;
 
             if (IsStaggered && CurrentState != EnemyState.Attack)
             {
-                StopMoving();
+                motor.Stop();
                 return;
             }
 
-            switch (CurrentState)
-            {
-                case EnemyState.Idle:
-                    UpdateIdle();
-                    break;
-                case EnemyState.Patrol:
-                    UpdatePatrol();
-                    break;
-                case EnemyState.Chase:
-                    UpdateChase();
-                    break;
-                case EnemyState.Attack:
-                    UpdateAttack();
-                    break;
-                case EnemyState.Return:
-                    UpdateReturn();
-                    break;
-            }
-
-            if (!_useAgent) UpdateDirectMovement();
+            StateFor(CurrentState).Tick(this);
+            if (!motor.UsesAgent) motor.Step(enemyData.moveSpeed, !IsStaggered && CurrentState != EnemyState.Attack);
         }
 
-        // --- State Machine ---
-
-        private void SetState(EnemyState newState)
+        private void SetState(EnemyState next)
         {
-            CurrentState = newState;
+            CurrentState = next;
             CurrentAttackPhase = AttackPhase.None;
-
-            switch (newState)
-            {
-                case EnemyState.Idle:
-                    _idleTimer = UnityEngine.Random.Range(IdleDurationMin, IdleDurationMax);
-                    StopMoving();
-                    break;
-                case EnemyState.Patrol:
-                    PickPatrolTarget();
-                    NavigateTo(_patrolTarget);
-                    break;
-                case EnemyState.Chase:
-                    // Destination is updated each frame in UpdateChase
-                    break;
-                case EnemyState.Attack:
-                    StopMoving();
-                    BeginAttack();
-                    break;
-                case EnemyState.Return:
-                    NavigateTo(_spawnPoint);
-                    break;
-            }
+            StateFor(next).Enter(this);
         }
 
         // --- Alerting ---
@@ -204,8 +157,7 @@ namespace CultivationGame.Systems
         private void ReceiveAlert(Transform alertTarget)
         {
             if (IsDead || alertTarget == null) return;
-            _target = alertTarget;
-            _targetDamageable = alertTarget.GetComponent<IDamageable>();
+            perception.Focus(alertTarget);
             SetState(EnemyState.Chase);
         }
     }

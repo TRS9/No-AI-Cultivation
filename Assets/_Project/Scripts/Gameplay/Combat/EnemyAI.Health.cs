@@ -25,7 +25,9 @@ namespace CultivationGame.Systems
                      attackerStats.currentRealm.realmIndex < enemyData.minimumRealm.realmIndex))
                 {
                     damage = 0f;
-                    NotificationEvent.Publish($"{enemyData.enemyName} shrugs off your blow — reach {enemyData.minimumRealm.realmName} first.", NotificationKind.Warning);
+                    NotificationEvent.Publish(
+                        $"{enemyData.enemyName} shrugs off your blow — reach {enemyData.minimumRealm.realmName} first.",
+                        NotificationKind.Warning);
                 }
             }
 
@@ -47,7 +49,7 @@ namespace CultivationGame.Systems
                     {
                         CurrentAttackPhase = AttackPhase.None;
                         _attackTimer = enemyData.attackCooldown * 0.5f;
-                        CurrentState = EnemyState.Chase;
+                        SetState(EnemyState.Chase);
                     }
                 }
             }
@@ -55,8 +57,7 @@ namespace CultivationGame.Systems
             // Aggro: switch target to attacker
             if (attacker != null && CurrentState != EnemyState.Dead)
             {
-                _target = attacker.transform;
-                _targetDamageable = attacker.GetComponent<IDamageable>();
+                perception.Focus(attacker.transform);
                 if (CurrentState != EnemyState.Attack)
                 {
                     SetState(EnemyState.Chase);
@@ -70,7 +71,7 @@ namespace CultivationGame.Systems
         {
             CurrentState = EnemyState.Dead;
             CurrentAttackPhase = AttackPhase.None;
-            StopMoving();
+            motor.Stop();
             EnemyDiedEvent.Publish(this);
             OnDeath?.Invoke();
 
@@ -78,7 +79,7 @@ namespace CultivationGame.Systems
             foreach (var col in GetComponentsInChildren<Collider>()) col.enabled = false;
 
             // Disable agent so it doesn't interfere with death effects
-            if (_agent != null) _agent.enabled = false;
+            motor.Disable();
 
             // Destroy after short delay to allow death effects
             Destroy(gameObject, 2.5f);
