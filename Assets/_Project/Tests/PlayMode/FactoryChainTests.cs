@@ -599,6 +599,26 @@ namespace CultivationGame.Tests
         }
 
         [UnityTest]
+        public IEnumerator TwoActiveMachinesCannotBothSpendTheLastFractionOfQi()
+        {
+            _crusherData.qiConsumptionRate = 2f;
+            _crush.craftingDuration = 1;
+            var a = Place(_crusherData, new Vector3(6, 0, 0)).GetComponent<BaseMachine>();
+            var b = Place(_crusherData, new Vector3(10, 0, 0)).GetComponent<BaseMachine>();
+            Place(_conduitData, new Vector3(8, 0, -4));
+            _stats.currentQi = .25;
+            QiChangedEvent.Publish(.25, 100);
+            foreach (var machine in new[] { a, b })
+            {
+                machine.SetRecipe(_crush);
+                machine.AddInput(_ore, 2);
+            }
+            yield return new WaitForSeconds(.45f);
+            Assert.AreEqual(0, _stats.currentQi, .00001);
+            Assert.AreEqual(.125, a.ProcessingTimer + b.ProcessingTimer, .00001);
+        }
+
+        [UnityTest]
         public IEnumerator ShortBatch_IsChargedExactlyOnceEvenWhenItEndsWithinOneTick()
         {
             _crush.craftingDuration = .05f;

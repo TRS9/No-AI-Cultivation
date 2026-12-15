@@ -70,11 +70,23 @@ namespace CultivationGame.UI
                     profile.interval = extractor.Interval;
                     profile.amount = extractor.ExtractionCount;
                     profile.elapsed = extractor.Elapsed;
-                    if (extractor.HasTarget && extractor.TargetVein.VeinData && extractor.TargetVein.VeinData.resource)
+                    var point = extractor.transform.position;
+                    var vein = extractor.TargetVein;
+                    // Depleted veins have no active collider. Keep their timer when leaving the site.
+                    if (!vein || !OreVeinMount.IsCentered(point, vein))
+                        vein = OreVein.Active.FirstOrDefault(v => v && v.gameObject.scene == extractor.gameObject.scene &&
+                            Mathf.Abs(v.transform.position.y - point.y) <= 4 && OreVeinMount.IsCentered(point, v));
+                    if (vein && vein.VeinData && vein.VeinData.resource)
                     {
-                        profile.resource = extractor.TargetVein.VeinData.resource.ItemId;
-                        profile.deposit = extractor.TargetVein.UniqueId;
-                        profile.unlimited = extractor.TargetVein.IsUnlimited;
+                        var definition = vein.VeinData;
+                        profile.resource = definition.resource.ItemId;
+                        profile.deposit = vein.UniqueId;
+                        profile.unlimited = vein.IsUnlimited;
+                        if (!vein.IsUnlimited && definition.canRespawn)
+                        {
+                            profile.renewableYield = definition.totalYield;
+                            profile.respawnSeconds = definition.respawnTimeSeconds;
+                        }
                     }
                     break;
             }
@@ -102,6 +114,7 @@ namespace CultivationGame.UI
             {
                 // Older saves have no profile for unseen sites. Preserve every record until the next visit.
                 var site = new FactorySite();
+                site.DepositExhausted += WorldState.RecordSpawnerCollection;
                 bool valid = true;
                 var ids = new HashSet<string>();
                 foreach (var b in group)
@@ -148,7 +161,9 @@ namespace CultivationGame.UI
                     !processor.Restore(Recipe(state.processingRecipeId), state.processingTimer, state.processingDuration))
                     return false;
             }
-            site.Add(b, data, input, output, processor, Item(p.resource), ore);
+            double remaining = p.renewableYield > 0 && ore != null && ore.remainingYield <= 0
+                ? WorldState.GetRemainingRespawn(ore.veinId, p.respawnSeconds) : 0;
+            site.Add(b, data, input, output, processor, Item(p.resource), ore, remaining);
             return true;
         }
     }

@@ -43,6 +43,15 @@ namespace CultivationGame.Systems
             return true;
         }
 
+        public double WorkWithinBudget(double dt, bool powered, double available)
+        {
+            if (!Definition) return 0;
+            double rate = Math.Max(0, Definition.qiConsumptionRate);
+            if (rate == 0) { Work(dt, powered); return 0; }
+            double seconds = Math.Min(dt, Math.Max(0, available) / rate);
+            return Work(seconds, powered && seconds > 0) * rate;
+        }
+
         public double Work(double dt, bool powered)
         {
             double before = Batch.Progress;

@@ -148,8 +148,11 @@ namespace CultivationGame.Systems
         public void FactoryTick(float delta)
         {
             if (IsStandby) { _model.Advance(0, true, IsPowered, false); return; }
+            var network = Services.Get<QiNetwork>();
+            double budget = network ? network.RemainingQi : 0;
             if (!_model.Running && _recheckRecipe)
             {
+                if (machineData && machineData.qiConsumptionRate > 0 && budget <= 0) return;
                 _recheckRecipe = false;
                 TryStartProcessing();
             }
@@ -174,9 +177,8 @@ namespace CultivationGame.Systems
                 }
 
                 _isStalled = false;
-                double worked = _processor.Work(delta, true);
-                var network = Services.Get<QiNetwork>();
-                if (network && machineData) network.RecordWork(machineData.qiConsumptionRate, worked);
+                double cost = _processor.WorkWithinBudget(delta, true, budget);
+                if (network) network.RecordWork(cost);
                 if (_model.Ready) CompleteProcessing();
             }
         }

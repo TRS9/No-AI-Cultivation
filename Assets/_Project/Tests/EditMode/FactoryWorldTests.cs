@@ -70,6 +70,30 @@ namespace CultivationGame.Tests
         }
 
         [Test]
+        public void UnloadedDepositRespectsRegrowthAndReportsExhaustionOnce()
+        {
+            var site = new FactorySite();
+            var ore = Keep(RecipeTestHelper.CreateItem("Ore"));
+            var output = new MachineInventory(10);
+            var deposit = new OreVeinSaveEntry { veinId = "limited", remainingYield = 1 };
+            var drill = new BuildingSaveEntry
+            {
+                guid = "drill",
+                factory = new FactoryProfile { interval = .1f, amount = 1, renewableYield = 3, respawnSeconds = .5f }
+            };
+            var events = new List<string>();
+            site.DepositExhausted += events.Add;
+            site.Add(drill, Machine(MachineType.ResourceExtractor), null, output, resource: ore, deposit: deposit);
+            site.Advance(.5, 0, null);
+            Assert.AreEqual(0, deposit.remainingYield);
+            Assert.AreEqual(1, output.TotalCount());
+            site.Advance(.1, 0, null);
+            Assert.AreEqual(2, deposit.remainingYield);
+            Assert.AreEqual(2, output.TotalCount());
+            CollectionAssert.AreEqual(new[] { "limited" }, events);
+        }
+
+        [Test]
         public void RemoteSiteSavesPaidBatchAndNeverSpendsMoreThanItsBudget()
         {
             var item = Keep(RecipeTestHelper.CreateItem("Raw"));

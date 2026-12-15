@@ -44,6 +44,8 @@ namespace CultivationGame.Systems
         private float _totalDemand;
         private float _powerUpdateTimer;
         private double _charge;
+        private double _budget;
+        internal double RemainingQi => System.Math.Max(0, _budget - _charge);
         private bool _sourceIsMobile;
         private bool _playerHasQi = true;
 
@@ -178,6 +180,9 @@ namespace CultivationGame.Systems
         internal void BeginStep(float delta)
         {
             _charge = 0;
+            var vitals = Services.Get<CultivationGame.Gameplay.IPlayerVitals>();
+            _budget = vitals == null ? 0 : vitals.currentQi;
+            if (vitals != null) HandleQiChanged(_budget, vitals.MaxQi);
             RefreshPower(delta);
         }
 
@@ -333,9 +338,9 @@ namespace CultivationGame.Systems
 
         // A complete batch may fit inside one step. Charge only the time it worked,
         // including a partial last step, independently of the connectivity refresh.
-        internal void RecordWork(float rate, double seconds)
+        internal void RecordWork(double cost)
         {
-            if (rate > 0 && seconds > 0) _charge += rate * seconds;
+            if (cost > 0) _charge += cost;
         }
 
         internal void EndStep(float delta)

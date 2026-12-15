@@ -14,6 +14,8 @@ namespace CultivationGame.Data
         public float interval;
         public int amount;
         public string deposit, resource, lastOutput;
+        public int renewableYield;
+        public float respawnSeconds;
         public string[] allowed;
     }
 }
@@ -62,6 +64,7 @@ namespace CultivationGame.Systems
             public readonly TransportModel Timer = new();
             public ItemData Resource, Filter;
             public OreVeinSaveEntry Deposit;
+            public double Regrowth;
             public Station Source, Destination;
             public bool Blocked;
             public readonly List<Station> Outlets = new();
@@ -122,15 +125,27 @@ namespace CultivationGame.Systems
                 }
             }
 
-            public void Extract()
+            public void Extract(Action<string> onDepleted)
             {
-                if (!Resource || Deposit == null || !Timer.Due(FactorySimulation.Step, Profile.interval)) return;
+                if (!Resource || Deposit == null) return;
+                if (!Profile.unlimited && Deposit.remainingYield <= 0 && Profile.renewableYield > 0)
+                {
+                    Regrowth -= FactorySimulation.Step;
+                    if (Regrowth <= 1e-7) Deposit.remainingYield = Profile.renewableYield;
+                }
+                if (!Timer.Due(FactorySimulation.Step, Profile.interval)) return;
                 if (!Output.HasSpace(Profile.amount)) return;
                 int count = Profile.unlimited ? Profile.amount : Math.Min(Profile.amount, Deposit.remainingYield);
                 if (count > 0)
                 {
                     int added = Output.TryAdd(Resource, count);
-                    if (!Profile.unlimited) Deposit.remainingYield -= added;
+                    if (Profile.unlimited) return;
+                    Deposit.remainingYield -= added;
+                    if (Deposit.remainingYield == 0 && Profile.renewableYield > 0)
+                    {
+                        Regrowth = Profile.respawnSeconds;
+                        onDepleted?.Invoke(Deposit.veinId);
+                    }
                 }
             }
 
@@ -141,8 +156,7 @@ namespace CultivationGame.Systems
                 if (!Processor.Batch.Running)
                     Processor.TryStart(powered, Processor.Recipe && Processor.Recipe.IsUnlockedAt(realm));
                 if (!Processor.Batch.Running || Processor.Standby) return 0;
-                double dt = rate == 0 ? FactorySimulation.Step : Math.Min(FactorySimulation.Step, budget / rate);
-                double charge = Processor.Work(dt, powered) * rate;
+                double charge = Processor.WorkWithinBudget(FactorySimulation.Step, powered, budget);
                 if (Processor.Batch.Ready) Processor.Complete();
                 return charge;
             }
@@ -151,15 +165,18 @@ namespace CultivationGame.Systems
         private readonly Dictionary<string, Station> nodes = new(StringComparer.Ordinal);
         private readonly List<Station> order = new();
         private readonly FactorySimulation clock = new();
+        public event Action<string> DepositExhausted;
 
         public void Add(BuildingSaveEntry placement, MachineData data, IItemBuffer input, IItemBuffer output,
-            Processor processor = null, ItemData resource = null, OreVeinSaveEntry deposit = null)
+            Processor processor = null, ItemData resource = null, OreVeinSaveEntry deposit = null,
+            double regrowthSeconds = 0)
         {
             var node = new Station
             {
                 Placement = placement, Data = data, Input = input, Output = output,
                 Processor = processor, Resource = resource, Deposit = deposit
             };
+            node.Regrowth = regrowthSeconds;
             node.Timer.Elapsed = node.Profile.elapsed;
             nodes.Add(node.Id, node);
             order.Add(node);
@@ -183,7 +200,7 @@ namespace CultivationGame.Systems
             foreach (var node in order)
             {
                 if (node.Processor != null) cost += node.Process(Math.Max(0, available - cost), realm);
-                else if (node.Kind == MachineType.ResourceExtractor) node.Extract();
+                else if (node.Kind == MachineType.ResourceExtractor) node.Extract(DepositExhausted);
                 else if (node.Kind == MachineType.SpiritPipe) node.Transfer();
                 else if (node.Kind == MachineType.ItemBarrel && node.Input.TotalCount() > 0 && node.Output.HasSpace())
                     foreach (var entry in node.Input.GetSnapshot())
