@@ -20,7 +20,22 @@ namespace CultivationGame.Core
             SceneManager.sceneLoaded += ActivateContent;
         }
 
-        private void Start() => Load(_firstScene);
+        private void Start()
+        {
+#if UNITY_EDITOR
+            if (UnityEditor.SessionState.GetBool(ValleyStartKey, false))
+            {
+                UnityEditor.SessionState.EraseBool(ValleyStartKey);
+                Load("Universe");
+                return;
+            }
+#endif
+            Load(_firstScene);
+        }
+
+#if UNITY_EDITOR
+        public const string ValleyStartKey = "CultivationGame.StartValleyThroughBoot";
+#endif
 
         private void OnDestroy()
         {

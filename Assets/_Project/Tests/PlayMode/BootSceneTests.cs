@@ -81,6 +81,27 @@ namespace CultivationGame.Tests
             Assert.IsNotNull(Services.Get<SaveService>());
         }
 
+#if UNITY_EDITOR
+        [UnityTest]
+        public IEnumerator EditorValleyShortcutUsesTheSameBootOwnership()
+        {
+            UnityEditor.SessionState.SetBool(SceneLoader.ValleyStartKey, true);
+            try
+            {
+                yield return SceneManager.LoadSceneAsync("Boot");
+                yield return WaitFor("Universe");
+                AssertRig();
+                Assert.AreEqual("Boot", PlayerPersistence.Current.gameObject.scene.name);
+                Assert.AreEqual("Boot", Camera.main.gameObject.scene.name);
+                Assert.AreEqual("Boot", Services.Get<UIManager>().gameObject.scene.name);
+            }
+            finally
+            {
+                UnityEditor.SessionState.EraseBool(SceneLoader.ValleyStartKey);
+            }
+        }
+#endif
+
         [UnityTest]
         public IEnumerator TitleHubBothRealmsAndBackKeepOneRig()
         {
