@@ -18,7 +18,12 @@ namespace CultivationGame.Systems
         readonly List<Vector3> pickingPoints=new();
         readonly List<Vector3> vertices=new(),normals=new();
         readonly List<Vector2> uv=new();
-        readonly List<int>[] triangles={new(),new(),new()};
+        readonly List<int> triangles = new();
+        readonly List<Color> colors = new();
+        readonly List<Vector3> finish = new();
+        int ringMaterial;
+        readonly Color[] tints = new Color[3];
+        readonly Vector3[] finishes = new Vector3[3];
         List<Vector3> route;
         Material previewValid,previewInvalid;
         bool preview,stripped,valid=true;
@@ -87,9 +92,15 @@ namespace CultivationGame.Systems
             route=new List<Vector3>(points);Length=SpiritPipeRoute.Length(route);
             if(!preview)SpiritPipe.InvalidateLayout();
             transform.SetPositionAndRotation((PointA+PointB)*.5f,Quaternion.identity);transform.localScale=Vector3.one;
-            vertices.Clear();normals.Clear();uv.Clear();foreach(var t in triangles)t.Clear();
+            vertices.Clear();
+            normals.Clear();
+            uv.Clear();
+            triangles.Clear();
+            colors.Clear();
+            finish.Clear();
+            ringMaterial = 0;
             var local=new List<Vector3>();foreach(var p in route)local.Add(p-transform.position);
-            Tube(local,Radius,0);
+            Tube(local, Radius);
             fittingMask=FittingMask();
             fittingVersion=SpiritPipe.LayoutVersion;
             if((fittingMask&1)!=0)Union(local[0],(local[1]-local[0]).normalized);
@@ -105,9 +116,20 @@ namespace CultivationGame.Systems
                 }
                 distance+=span;
             }
-            mesh.Clear();mesh.SetVertices(vertices);mesh.SetNormals(normals);mesh.SetUVs(0,uv);mesh.subMeshCount=3;
-            for(int i=0;i<3;i++)mesh.SetTriangles(triangles[i],i);mesh.RecalculateBounds();
-            block??=new MaterialPropertyBlock();surface.GetPropertyBlock(block);block.SetFloat(LengthId,Length);block.SetFloat(FlowId,pulse);surface.SetPropertyBlock(block);
+            mesh.Clear();
+            mesh.indexFormat = vertices.Count > ushort.MaxValue
+                ? UnityEngine.Rendering.IndexFormat.UInt32 : UnityEngine.Rendering.IndexFormat.UInt16;
+            mesh.SetVertices(vertices);
+            mesh.SetNormals(normals);
+            mesh.SetUVs(0, uv);
+            mesh.SetColors(colors);
+            mesh.SetUVs(3, finish);
+            mesh.SetTriangles(triangles, 0);
+            block ??= new MaterialPropertyBlock();
+            surface.GetPropertyBlock(block);
+            block.SetFloat(LengthId, Length);
+            block.SetFloat(FlowId, pulse);
+            surface.SetPropertyBlock(block);
             if(!preview)FitColliders(local);
         }
         public void Pulse()=>pulse=1;
@@ -155,7 +177,7 @@ namespace CultivationGame.Systems
         void ApplyMaterials()
         {
             if(!surface)return;
-            if(preview){var mat=valid?previewValid:previewInvalid;surface.sharedMaterials=new[]{mat,mat,mat};}
+            if (preview) surface.sharedMaterial = valid ? previewValid : previewInvalid;
             else
             {
                 tubeMaterial=tubeMaterial?tubeMaterial:VisualLibrary.Current.QiFlow;
@@ -164,9 +186,20 @@ namespace CultivationGame.Systems
                 if(!tubeMaterial)tubeMaterial=Fallback("Pipe jade",new Color(.06f,.25f,.18f),.3f);
                 if(!bronzeMaterial)bronzeMaterial=Fallback("Pipe bronze",new Color(.5f,.28f,.1f),.7f);
                 if(!ironMaterial)ironMaterial=Fallback("Pipe gasket",new Color(.025f,.04f,.038f),.3f);
-                surface.sharedMaterials=new[]{tubeMaterial,bronzeMaterial,ironMaterial};
+                surface.sharedMaterial = tubeMaterial;
+                // UV3.z masks flow on the two non-emissive metal fittings.
+                tints[0] = Color.white;
+                finishes[0] = Vector3.forward;
+                CacheFitting(1, bronzeMaterial);
+                CacheFitting(2, ironMaterial);
             }
         }
+        private void CacheFitting(int index, Material material)
+        {
+            tints[index] = material.GetColor(ShaderIds.BaseColor).linear;
+            finishes[index] = new Vector3(material.GetFloat(ShaderIds.Metallic), material.GetFloat(ShaderIds.Smoothness), 0);
+        }
+
         static Material Fallback(string name,Color color,float metal)
         {
             var material=new Material(Shader.Find("Universal Render Pipeline/Lit")){name=name};
@@ -200,7 +233,7 @@ namespace CultivationGame.Systems
         {
             x=Vector3.Cross(Mathf.Abs(tangent.y)>.95f?Vector3.forward:Vector3.up,tangent).normalized;z=Vector3.Cross(tangent,x).normalized;
         }
-        void Tube(List<Vector3> points,float radius,int material)
+        void Tube(List<Vector3> points,float radius)
         {
             int begin=vertices.Count;float distance=0;Vector3 previousX=Vector3.zero;
             for(int i=0;i<points.Count;i++)
@@ -210,7 +243,7 @@ namespace CultivationGame.Systems
                 Frame(tangent,out var x,out var z);
                 if(i>0){var projected=Vector3.ProjectOnPlane(previousX,tangent);if(projected.sqrMagnitude>.001f){x=projected.normalized;z=Vector3.Cross(tangent,x).normalized;}}
                 previousX=x;Ring(points[i],x,z,radius,distance/Mathf.Max(.001f,Length));
-                if(i>0)Join(begin+(i-1)*(Sides+1),begin+i*(Sides+1),material);
+                if(i>0)Join(begin+(i-1)*(Sides+1),begin+i*(Sides+1));
             }
         }
         void Ring(Vector3 point,Vector3 x,Vector3 z,float radius,float v)
@@ -218,19 +251,22 @@ namespace CultivationGame.Systems
             for(int i=0;i<=Sides;i++)
             {
                 float angle=i*Mathf.PI*2/Sides;var normal=x*Mathf.Cos(angle)+z*Mathf.Sin(angle);
+                colors.Add(tints[ringMaterial]);
+                finish.Add(finishes[ringMaterial]);
                 vertices.Add(point+normal*radius);normals.Add(normal);uv.Add(new Vector2(i/(float)Sides,v));
             }
         }
-        void Join(int a,int b,int material)
+        void Join(int a,int b)
         {
-            for(int i=0;i<Sides;i++){var t=triangles[material];t.Add(a+i);t.Add(a+i+1);t.Add(b+i);t.Add(a+i+1);t.Add(b+i+1);t.Add(b+i);}
+            for(int i=0;i<Sides;i++){var t=triangles;t.Add(a+i);t.Add(a+i+1);t.Add(b+i);t.Add(a+i+1);t.Add(b+i+1);t.Add(b+i);}
         }
         void Collar(Vector3 point,Vector3 axis,float radius,float half,int material)
         {
+            ringMaterial = material;
             Frame(axis,out var x,out var z);int start=vertices.Count;
             Ring(point-axis*half,x,z,radius*.88f,0);Ring(point-axis*(half*.6f),x,z,radius,0);
             Ring(point+axis*(half*.6f),x,z,radius,0);Ring(point+axis*half,x,z,radius*.88f,0);
-            for(int i=0;i<3;i++)Join(start+i*(Sides+1),start+(i+1)*(Sides+1),material);
+            for(int i=0;i<3;i++)Join(start+i*(Sides+1),start+(i+1)*(Sides+1));
         }
         void Union(Vector3 point,Vector3 axis)
         {

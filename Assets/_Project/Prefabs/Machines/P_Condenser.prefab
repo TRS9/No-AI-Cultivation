@@ -1469,6 +1469,14 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 4300000, guid: 1693c4f1780d85d4298db708a1223412, type: 2}
+    - target: {fileID: 5365307253626782232, guid: 342ddfd2d4cf74f419d555baa9068b61, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5365307253626782232, guid: 342ddfd2d4cf74f419d555baa9068b61, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 71b03019d6ddc7341b7c650cae26fb1e, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -1550,7 +1558,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4848139822078327926, guid: 1eddf0e3ecd5389469c4bf6edc87738a, type: 3}
       propertyPath: m_Name
-      value: Condenser
+      value: P_Condenser
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

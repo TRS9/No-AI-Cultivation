@@ -1388,7 +1388,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4848139822078327926, guid: 1eddf0e3ecd5389469c4bf6edc87738a, type: 3}
       propertyPath: m_Name
-      value: ResourceExtractor
+      value: P_ResourceExtractor
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1558,6 +1558,14 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 4300000, guid: 467ca4be98e1b1a4692ca976edad61a2, type: 2}
+    - target: {fileID: 8100455241340645780, guid: bfec0ca89b4091844aa7bf5f742d953e, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8100455241340645780, guid: bfec0ca89b4091844aa7bf5f742d953e, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 71b03019d6ddc7341b7c650cae26fb1e, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:

@@ -977,6 +977,11 @@ namespace CultivationGame.Tests
             Assert.That(Vector3.Dot((route[route.Count-2]-route[route.Count-1]).normalized,b.transform.forward),Is.GreaterThan(.99f));
             Assert.That(route.Count,Is.GreaterThan(4),"An away-facing socket must route around the housing");
             var mesh=visual.GetComponentsInChildren<MeshFilter>().First(f=>f.name=="Pipe_Run").sharedMesh;
+            Assert.AreEqual(1, mesh.subMeshCount);
+            var finish = new System.Collections.Generic.List<Vector3>();
+            mesh.GetUVs(3, finish);
+            Assert.AreEqual(mesh.vertexCount, finish.Count);
+            Assert.IsTrue(finish.Any(value => value.z == 1) && finish.Any(value => value.z == 0));
             Assert.That(mesh.vertices.All(v=>float.IsFinite(v.x)&&float.IsFinite(v.y)&&float.IsFinite(v.z)),Is.True);
             var uv=mesh.uv;
             Assert.That(uv[(route.Count-1)*17].y,Is.EqualTo(1).Within(.001f),"Flow UV covers the full curved arc");

@@ -71,7 +71,9 @@ namespace CultivationGame.Editor
             }
 
             var sources = new List<CombineInstance>();
-            var slots = new List<Material>();
+            var packed = AssetDatabase.LoadAssetAtPath<Material>(
+                "Assets/_Project/Art/Materials/JadeWorkshop/M_WorkshopPacked.mat");
+            if (!packed) throw new InvalidOperationException("Missing packed workshop surface");
             try
             {
                 foreach (var entry in byMaterial)
@@ -79,17 +81,19 @@ namespace CultivationGame.Editor
                     var partial = new Mesh { indexFormat = IndexFormat.UInt32 };
                     sources.Add(new CombineInstance { mesh = partial });
                     partial.CombineMeshes(entry.Value.ToArray(), true, true);
-                    slots.Add(entry.Key);
+                    PackSurface(partial, entry.Key);
                 }
                 var path = Destination + "/" + id + ".asset";
                 var baked = AssetDatabase.LoadAssetAtPath<Mesh>(path);
                 if (!baked) baked = new Mesh { name = id };
                 baked.indexFormat = sources.Sum(p => p.mesh.vertexCount) > 65535 ? IndexFormat.UInt32 : IndexFormat.UInt16;
-                baked.CombineMeshes(sources.ToArray(), false, false);
+                baked.Clear(false);
+                baked.CombineMeshes(sources.ToArray(), true, false);
+                baked.RecalculateBounds();
                 if (!AssetDatabase.Contains(baked)) AssetDatabase.CreateAsset(baked, path);
                 else EditorUtility.SetDirty(baked);
                 filter.sharedMesh = baked;
-                body.sharedMaterials = slots.ToArray();
+                body.sharedMaterials = new[] { packed };
                 PrefabUtility.RecordPrefabInstancePropertyModifications(filter);
                 PrefabUtility.RecordPrefabInstancePropertyModifications(body);
             }
@@ -109,6 +113,32 @@ namespace CultivationGame.Editor
             group.SetLODs(lods);
             group.RecalculateBounds();
             return true;
+        }
+
+        // WorkshopPacked reads per-surface values instead of using a draw per material.
+        // UV1 stays free for the lightmapper. Keep the imported detail UVs in UV0.xy.
+        private static void PackSurface(Mesh mesh, Material material)
+        {
+            if (!material.HasProperty("_AccentColor") || !material.HasProperty("_NoiseScale"))
+                throw new InvalidOperationException("Unsupported workshop material " + material.name);
+            var tint = material.GetColor("_BaseColor").linear;
+            var accent = material.GetColor("_AccentColor").linear;
+            var glow = material.GetColor("_EmissionColor");
+            accent.a = material.GetFloat("_Metallic");
+            glow.a = material.GetFloat("_Smoothness");
+            float scale = material.GetFloat("_NoiseScale");
+            float dormant = material.GetFloat("_DormantGlow");
+            var uv = mesh.uv;
+            var coordinates = new Vector4[mesh.vertexCount];
+            for (int i = 0; i < coordinates.Length; ++i)
+            {
+                var point = i < uv.Length ? uv[i] : Vector2.zero;
+                coordinates[i] = new Vector4(point.x, point.y, scale, dormant);
+            }
+            mesh.SetUVs(0, coordinates);
+            mesh.SetUVs(2, Enumerable.Repeat((Vector4)accent, mesh.vertexCount).ToArray());
+            mesh.SetUVs(3, Enumerable.Repeat((Vector4)glow, mesh.vertexCount).ToArray());
+            mesh.SetColors(Enumerable.Repeat(tint, mesh.vertexCount).ToArray());
         }
 
         private static Material[] OriginalMaterials(MeshRenderer renderer)

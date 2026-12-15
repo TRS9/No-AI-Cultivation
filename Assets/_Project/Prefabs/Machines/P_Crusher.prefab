@@ -1452,8 +1452,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8742851414130625238, guid: 0d0a0c26b8a66ec47bae5c25a3b6ef69, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 5
+      value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8742851414130625238, guid: 0d0a0c26b8a66ec47bae5c25a3b6ef69, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 71b03019d6ddc7341b7c650cae26fb1e, type: 2}
     - target: {fileID: 8742851414130625238, guid: 0d0a0c26b8a66ec47bae5c25a3b6ef69, type: 3}
       propertyPath: 'm_Materials.Array.data[4]'
       value: 
@@ -1554,7 +1558,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4848139822078327926, guid: 1eddf0e3ecd5389469c4bf6edc87738a, type: 3}
       propertyPath: m_Name
-      value: Crusher
+      value: P_Crusher
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

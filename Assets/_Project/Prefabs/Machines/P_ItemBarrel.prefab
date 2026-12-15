@@ -1054,7 +1054,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4848139822078327926, guid: 1eddf0e3ecd5389469c4bf6edc87738a, type: 3}
       propertyPath: m_Name
-      value: ItemBarrel
+      value: P_ItemBarrel
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1210,8 +1210,12 @@ PrefabInstance:
       objectReference: {fileID: 4300000, guid: f14b8803db467444ea67cb1b6204ef90, type: 2}
     - target: {fileID: -208425399746945654, guid: 001ab3764d6b69c4cba093a0006f7ce0, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 5
+      value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -208425399746945654, guid: 001ab3764d6b69c4cba093a0006f7ce0, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 71b03019d6ddc7341b7c650cae26fb1e, type: 2}
     - target: {fileID: -208425399746945654, guid: 001ab3764d6b69c4cba093a0006f7ce0, type: 3}
       propertyPath: 'm_Materials.Array.data[3]'
       value: 

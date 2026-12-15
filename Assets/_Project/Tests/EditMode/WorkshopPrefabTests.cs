@@ -33,6 +33,14 @@ namespace CultivationGame.Tests
                     Assert.IsNotNull(mesh);
                     Assert.Greater(mesh.vertexCount, 0);
                     Assert.AreEqual(mesh.subMeshCount, renderer.sharedMaterials.Length, data.name);
+                    if (AssetDatabase.GetAssetPath(mesh).StartsWith("Assets/_Project/Art/WorkshopBakes/"))
+                    {
+                        Assert.AreEqual(1, mesh.subMeshCount, data.name);
+                        Assert.AreEqual(4, mesh.GetVertexAttributeDimension(UnityEngine.Rendering.VertexAttribute.TexCoord0));
+                        Assert.AreEqual(4, mesh.GetVertexAttributeDimension(UnityEngine.Rendering.VertexAttribute.TexCoord2));
+                        Assert.AreEqual(4, mesh.GetVertexAttributeDimension(UnityEngine.Rendering.VertexAttribute.TexCoord3));
+                        Assert.AreEqual(mesh.vertexCount, mesh.colors.Length);
+                    }
                     Assert.IsFalse(System.Array.Exists(renderer.sharedMaterials, m => !m), data.name);
                 }
                 Assert.Greater(lods[2].renderers.Length, 0);
