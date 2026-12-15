@@ -1,6 +1,8 @@
 using UnityEngine;
+using CultivationGame.Gameplay.Factory;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Building
 {
     /// <summary>
     /// Small utility for layer operations shared by BuildModeController and SaveService.

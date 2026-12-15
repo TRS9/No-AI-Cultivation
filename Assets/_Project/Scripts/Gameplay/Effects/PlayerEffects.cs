@@ -2,8 +2,9 @@ using UnityEngine;
 using System.Collections;
 using CultivationGame.Core;
 using CultivationGame.Data;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Effects
 {
     /// <summary>
     /// Player-centred visual feedback: meditation motes, Qi Leap ring, landing and

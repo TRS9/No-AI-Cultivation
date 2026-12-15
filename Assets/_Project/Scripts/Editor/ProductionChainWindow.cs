@@ -5,6 +5,7 @@ using CultivationGame.Data;
 using CultivationGame.Systems;
 using UnityEditor;
 using UnityEngine;
+using CultivationGame.Simulation.Factory;
 
 namespace CultivationGame.Editor
 {

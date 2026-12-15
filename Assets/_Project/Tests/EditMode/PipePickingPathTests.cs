@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using CultivationGame.Systems;
 using NUnit.Framework;
 using UnityEngine;
+using CultivationGame.Gameplay.Factory;
 
 namespace CultivationGame.Tests
 {

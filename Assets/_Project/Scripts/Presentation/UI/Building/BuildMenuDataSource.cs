@@ -4,8 +4,9 @@ using System.ComponentModel;
 using UnityEngine;
 using Unity.Properties;
 using CultivationGame.Data;
+using CultivationGame.UI;
 
-namespace CultivationGame.UI
+namespace CultivationGame.Presentation.UI.Building
 {
     [Serializable]
     public struct MachineSlotData

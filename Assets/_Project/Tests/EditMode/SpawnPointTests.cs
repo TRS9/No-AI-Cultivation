@@ -1,6 +1,8 @@
 using CultivationGame.Systems;
 using NUnit.Framework;
 using UnityEngine;
+using CultivationGame.Gameplay.Interaction;
+using CultivationGame.Gameplay.Save;
 
 namespace CultivationGame.Tests
 {

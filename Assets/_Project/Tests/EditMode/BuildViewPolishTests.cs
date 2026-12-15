@@ -8,6 +8,8 @@ using CultivationGame.Systems;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.Rendering;
+using CultivationGame.Gameplay.Building;
+using CultivationGame.Gameplay.Factory;
 
 namespace CultivationGame.Tests
 {

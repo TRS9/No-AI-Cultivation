@@ -7,8 +7,11 @@ using CultivationGame.Core;
 using CultivationGame.Data;
 using CultivationGame.Player;
 using CultivationGame.Systems;
+using CultivationGame.Gameplay.Building;
+using CultivationGame.Gameplay.Save;
+using CultivationGame.Simulation.Factory;
 
-namespace CultivationGame.UI
+namespace CultivationGame.Persistence
 {
     [DefaultExecutionOrder(-100)]
     public sealed class SaveService : SaveBindings

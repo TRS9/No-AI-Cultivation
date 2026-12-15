@@ -1,7 +1,9 @@
 using UnityEngine;
 using CultivationGame.Core;
+using CultivationGame.Gameplay.Audio;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.World
 {
     [RequireComponent(typeof(AudioSource))]
     public sealed class WaterAmbience : MonoBehaviour

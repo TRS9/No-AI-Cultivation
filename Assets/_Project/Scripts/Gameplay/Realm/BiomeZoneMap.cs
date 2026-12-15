@@ -2,8 +2,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using CultivationGame.Core;
 using CultivationGame.Data;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Realm
 {
     /// <summary>
     /// Stores Voronoi zone data for multi-biome realms.

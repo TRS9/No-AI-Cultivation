@@ -6,8 +6,9 @@ using CultivationGame.Core;
 using CultivationGame.Data;
 using CultivationGame.Player;
 using CultivationGame.Systems;
+using CultivationGame.UI;
 
-namespace CultivationGame.UI
+namespace CultivationGame.Presentation.UI.Building
 {
     /// <summary>
     /// Grid-based machine catalogue that opens inside Build Mode (Tab key).

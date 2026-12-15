@@ -1,8 +1,10 @@
 using CultivationGame.Core;
 using CultivationGame.Data;
 using UnityEngine;
+using CultivationGame.Gameplay.Factory;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Building
 {
     public static class PlacementGhost
     {

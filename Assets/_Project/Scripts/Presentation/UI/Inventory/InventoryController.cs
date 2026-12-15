@@ -6,9 +6,12 @@ using UnityEngine.UIElements;
 using CultivationGame.Core;
 using CultivationGame.Data;
 using CultivationGame.Player;
-using CultivationGame.Systems;
+using CultivationGame.Gameplay.Factory;
+using CultivationGame.Presentation.UI.DataSources;
+using CultivationGame.Presentation.UI.RecipeBook;
+using CultivationGame.UI;
 
-namespace CultivationGame.UI
+namespace CultivationGame.Presentation.UI.Inventory
 {
     public class InventoryController : MonoBehaviour
     {
@@ -20,7 +23,6 @@ namespace CultivationGame.UI
             set => playerInventory = value as MonoBehaviour;
         }
         private bool _ownsDataSubscription;
-
         private VisualElement _panel;
         private ScrollView _grid;
         private VisualElement _detailPanel;
@@ -32,7 +34,6 @@ namespace CultivationGame.UI
         private Label _detailDesc;
         private Button _detailUseBtn;
         private Button _detailRecipesBtn;
-
         private int _selectedIndex = -1;
         private InventorySlotData _selectedItem;
         private ItemType? _activeFilter;
@@ -265,14 +266,14 @@ namespace CultivationGame.UI
             // Ask the system rather than recomputing: it owns the bottleneck penalty and
             // accumulated insight, and a stats page that disagreed with the confirm
             // dialog would be worse than showing nothing.
-            var breakthrough = Services.Get<CultivationGame.Systems.BreakthroughSystem>();
+            var breakthrough = Services.Get<CultivationGame.Gameplay.Progression.BreakthroughSystem>();
             if (realm == null || realm.nextRealm == null)
                 Value("Breakthrough", "Final realm");
             else if (breakthrough == null)
                 Value("Breakthrough", $"{Mathf.Clamp01(realm.breakthroughSuccessRate + CultivationBuffs.BreakthroughBonus):P0}");
             else
             {
-                bool bottleneck = CultivationGame.Systems.BreakthroughSystem.IsMajorBoundary(realm);
+                bool bottleneck = CultivationGame.Gameplay.Progression.BreakthroughSystem.IsMajorBoundary(realm);
                 string insight = breakthrough.CurrentInsight > 0f ? $"  ·  insight +{breakthrough.CurrentInsight:P0}" : "";
                 Value("Breakthrough", $"{breakthrough.SuccessChance(realm):P0}{(bottleneck ? "  ·  BOTTLENECK" : "")}{insight}");
                 Value("OnFailure", $"Lose {breakthrough.PendingQiLoss(realm):P0} of your Qi");

@@ -9,6 +9,9 @@ using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.TestTools;
+using CultivationGame.Gameplay.Building;
+using CultivationGame.Gameplay.Factory;
+using CultivationGame.Simulation.Factory;
 
 namespace CultivationGame.Tests
 {

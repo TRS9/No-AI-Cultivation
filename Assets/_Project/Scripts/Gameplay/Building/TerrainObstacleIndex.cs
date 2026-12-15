@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Building
 {
     /// <summary>
     /// Spatial hash of terrain tree instances. Tree colliders live inside the

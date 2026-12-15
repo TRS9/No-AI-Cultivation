@@ -2,8 +2,10 @@ using System.Collections;
 using UnityEngine;
 using CultivationGame.Core;
 using CultivationGame.Data;
+using CultivationGame.Gameplay.Save;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Interaction
 {
     /// <summary>
     /// A hand-gathered resource node (spirit herbs, loose ore). Gives 'amount' of

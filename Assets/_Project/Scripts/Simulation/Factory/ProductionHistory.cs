@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using CultivationGame.Data;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Simulation.Factory
 {
     /// <summary>Completed production only. Simulation time excludes time spent paused.</summary>
     public sealed class ProductionHistory

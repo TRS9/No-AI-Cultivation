@@ -1,8 +1,9 @@
 using UnityEngine;
 using UnityEngine.Audio;
 using CultivationGame.Core;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Audio
 {
     [CreateAssetMenu(menuName = "Cultivation/Soundscape")]
     public sealed class Soundscape : ScriptableObject

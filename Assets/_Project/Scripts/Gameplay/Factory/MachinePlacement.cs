@@ -1,8 +1,10 @@
 using UnityEngine;
 using CultivationGame.Data;
 using CultivationGame.Core;
+using CultivationGame.Gameplay.Building;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Factory
 {
     public static class MachinePlacement
     {

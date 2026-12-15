@@ -2,8 +2,12 @@ using System.Collections;
 using UnityEngine;
 using CultivationGame.Core;
 using CultivationGame.Data;
+using CultivationGame.Gameplay.Save;
+using CultivationGame.Simulation;
+using CultivationGame.Simulation.Factory;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Factory
 {
     /// <summary>
     /// A resource deposit in the overworld. Can be manually interacted with

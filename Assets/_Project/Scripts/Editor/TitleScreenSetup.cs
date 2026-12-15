@@ -11,6 +11,8 @@ using UnityEngine.InputSystem.UI;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
+using CultivationGame.Gameplay.Audio;
+using CultivationGame.Presentation.UI.Title;
 
 namespace CultivationGame.Editor
 {

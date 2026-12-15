@@ -2,8 +2,9 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 using CultivationGame.Core;
+using CultivationGame.UI;
 
-namespace CultivationGame.UI
+namespace CultivationGame.Presentation.UI.Feedback
 {
     /// <summary>
     /// Onboarding card shown on a fresh start: controls and the first objective.

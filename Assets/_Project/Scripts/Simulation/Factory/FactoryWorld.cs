@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using CultivationGame.Core;
 using CultivationGame.Data;
 
-namespace CultivationGame.Data
+namespace CultivationGame.Simulation.Factory
 {
     [Serializable]
     public sealed class FactoryProfile
@@ -20,10 +20,7 @@ namespace CultivationGame.Data
         public float respawnSeconds;
         public string[] allowed;
     }
-}
 
-namespace CultivationGame.Systems
-{
     /// <summary>Unloaded sites run on the same game clock. Only asset definitions survive scene teardown.</summary>
     public interface IBackgroundProduction
     {

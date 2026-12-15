@@ -2,8 +2,10 @@ using CultivationGame.Core;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
+using CultivationGame.Gameplay.Effects;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Building
 {
     /// <summary>Terrain-following grid and footprint using two reusable meshes.
     /// Geometry updates only when the placement area or footprint changes.</summary>

@@ -1,7 +1,8 @@
 using UnityEngine;
 using CultivationGame.Core;
+using CultivationGame.UI;
 
-namespace CultivationGame.UI
+namespace CultivationGame.Presentation.UI.Combat
 {
     /// <summary>
     /// A small world-space health bar that floats above an enemy and billboards to the

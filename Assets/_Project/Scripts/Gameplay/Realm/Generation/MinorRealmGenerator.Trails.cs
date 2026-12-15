@@ -5,8 +5,11 @@ using CultivationGame.Data;
 using Unity.AI.Navigation;
 using UnityEngine.AI;
 using UnityEngine.Rendering;
+using CultivationGame.Gameplay.Effects;
+using CultivationGame.Gameplay.Interaction;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Realm
 {
     public partial class MinorRealmGenerator
     {

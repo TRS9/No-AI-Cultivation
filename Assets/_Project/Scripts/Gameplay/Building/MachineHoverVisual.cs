@@ -2,8 +2,10 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Rendering;
+using CultivationGame.Gameplay.Effects;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Building
 {
     /// <summary>Temporary Shader Graph overlay. Original materials/property blocks
     /// remain untouched, and child overlays follow each animated machine part.</summary>

@@ -1,6 +1,7 @@
 using UnityEngine;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Factory
 {
     /// <summary>Directional attachment. Assign exactly one role; local forward points out of its face.</summary>
     public sealed class MachinePipeSocket : MonoBehaviour

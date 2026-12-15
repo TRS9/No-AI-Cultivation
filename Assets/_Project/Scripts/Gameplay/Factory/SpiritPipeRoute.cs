@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Factory
 {
     /// <summary>How a freely laid Spirit Pipe shapes its centerline.</summary>
     public enum PipeRoutingMode

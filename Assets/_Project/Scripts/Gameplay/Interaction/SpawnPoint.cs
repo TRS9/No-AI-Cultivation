@@ -1,6 +1,8 @@
 using UnityEngine;
+using CultivationGame.Gameplay.Save;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Interaction
 {
     public readonly struct SpawnPoint
     {

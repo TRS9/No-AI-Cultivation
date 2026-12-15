@@ -6,8 +6,11 @@ using CultivationGame.Core;
 using CultivationGame.Data;
 using CultivationGame.Player;
 using CultivationGame.Systems;
+using CultivationGame.Gameplay.Factory;
+using CultivationGame.Simulation.Factory;
+using CultivationGame.UI;
 
-namespace CultivationGame.UI
+namespace CultivationGame.Presentation.UI.Factory
 {
     /// <summary>Current processing capacity, actionable bottlenecks and Qi balance in Spirit Sense.</summary>
     public class FactoryDashboardUI : MonoBehaviour

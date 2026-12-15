@@ -1,8 +1,10 @@
 using UnityEngine;
 using CultivationGame.Core;
 using CultivationGame.Data;
+using CultivationGame.Simulation.Factory;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Factory
 {
     /// <summary>
     /// A bulk barrel for one kind of item: a deep, flat buffer between production

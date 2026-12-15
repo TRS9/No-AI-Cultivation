@@ -2,8 +2,9 @@ using UnityEngine;
 using CultivationGame.Core;
 using CultivationGame.Data;
 using CultivationGame.Player;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Progression
 {
     public sealed class JourneyTracker : MonoBehaviour
     {

@@ -1,7 +1,8 @@
 using CultivationGame.Core;
 using UnityEngine;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Interaction
 {
     public class CraftingStation : MonoBehaviour, IInteractable, IInteractPrompt
     {

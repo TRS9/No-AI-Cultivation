@@ -8,6 +8,12 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using CultivationGame.Core;
+using CultivationGame.Gameplay.Building;
+using CultivationGame.Gameplay.Progression;
+using CultivationGame.Persistence;
+using CultivationGame.Presentation.UI.Building;
+using CultivationGame.Presentation.UI.Factory;
 
 namespace CultivationGame.Editor
 {

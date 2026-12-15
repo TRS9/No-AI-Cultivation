@@ -11,6 +11,16 @@ using CultivationGame.Data;
 using CultivationGame.Player;
 using CultivationGame.Systems;
 using CultivationGame.UI;
+using CultivationGame.Gameplay.Combat;
+using CultivationGame.Gameplay.Effects;
+using CultivationGame.Gameplay.Factory;
+using CultivationGame.Gameplay.Interaction;
+using CultivationGame.Gameplay.Progression;
+using CultivationGame.Persistence;
+using CultivationGame.Presentation.UI;
+using CultivationGame.Presentation.UI.Building;
+using CultivationGame.Presentation.UI.Combat;
+using CultivationGame.Presentation.UI.Feedback;
 
 namespace CultivationGame.Editor
 {

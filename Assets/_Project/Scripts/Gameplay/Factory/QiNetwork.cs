@@ -3,8 +3,11 @@ using System.Collections.ObjectModel;
 using UnityEngine;
 using CultivationGame.Core;
 using CultivationGame.Data;
+using CultivationGame.Gameplay.Interaction;
+using CultivationGame.Simulation.Factory;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Factory
 {
     /// <summary>
     /// Manages the Qi power grid. Tracks all QiConduits and machines,

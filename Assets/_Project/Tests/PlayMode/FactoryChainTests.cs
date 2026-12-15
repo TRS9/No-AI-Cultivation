@@ -12,6 +12,11 @@ using CultivationGame.Data;
 using CultivationGame.Player;
 using CultivationGame.Systems;
 using CultivationGame.UI;
+using CultivationGame.Gameplay.Building;
+using CultivationGame.Gameplay.Factory;
+using CultivationGame.Gameplay.Save;
+using CultivationGame.Persistence;
+using CultivationGame.Presentation.UI.Factory;
 
 namespace CultivationGame.Tests
 {

@@ -1,6 +1,8 @@
 using UnityEngine;
+using CultivationGame.Gameplay.Effects;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Factory
 {
     /// <summary>
     /// Runtime line helpers for world-space feedback: ground rings (conduit power

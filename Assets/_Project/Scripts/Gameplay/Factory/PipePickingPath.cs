@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Factory
 {
     /// <summary>Reduces picking segments with bounded deviation from the rendered centerline.</summary>
     public static class PipePickingPath

@@ -2,8 +2,10 @@ using CultivationGame.Core;
 using CultivationGame.Data;
 using CultivationGame.Systems;
 using UnityEngine;
+using CultivationGame.Gameplay.Crafting;
+using CultivationGame.Gameplay.Progression;
 
-namespace CultivationGame.UI
+namespace CultivationGame.Persistence
 {
     internal sealed class ProgressArchive : ISaveable
     {

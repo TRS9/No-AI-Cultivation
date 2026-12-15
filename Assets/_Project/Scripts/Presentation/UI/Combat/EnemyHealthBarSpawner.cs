@@ -1,8 +1,9 @@
 using UnityEngine;
 using CultivationGame.Core;
 using CultivationGame.Data;
+using CultivationGame.UI;
 
-namespace CultivationGame.UI
+namespace CultivationGame.Presentation.UI.Combat
 {
     /// <summary>
     /// Gives every enemy a floating health bar as it spawns.

@@ -5,8 +5,9 @@ using UnityEngine;
 using CultivationGame.Core;
 using CultivationGame.Data;
 using CultivationGame.Player;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Crafting
 {
     public class CraftingSystem : MonoBehaviour, ICraftingQuery
     {

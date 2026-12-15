@@ -2,8 +2,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using CultivationGame.Core;
 using CultivationGame.Player;
+using CultivationGame.Gameplay.Factory;
+using CultivationGame.Gameplay.Interaction;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Effects
 {
     /// <summary>
     /// What Spirit Sense actually senses.

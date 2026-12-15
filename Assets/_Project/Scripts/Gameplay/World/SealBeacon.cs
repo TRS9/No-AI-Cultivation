@@ -1,7 +1,9 @@
 using CultivationGame.Data;
 using UnityEngine;
+using CultivationGame.Gameplay.Interaction;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.World
 {
     /// <summary>Two counter-rotating calligraphic diamonds and a stream of rising light.</summary>
     public sealed class SealBeacon : MonoBehaviour

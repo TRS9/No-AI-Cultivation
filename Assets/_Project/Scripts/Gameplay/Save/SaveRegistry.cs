@@ -2,8 +2,9 @@ using System.Collections.Generic;
 using System.Linq;
 using CultivationGame.Core;
 using UnityEngine;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Save
 {
     /// <summary>The world ledger is authoritative. Reapply it to scene participants after restoring the player.</summary>
     public static class SaveRegistry

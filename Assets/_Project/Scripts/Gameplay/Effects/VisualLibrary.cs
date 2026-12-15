@@ -1,6 +1,7 @@
 using UnityEngine;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Effects
 {
     /// <summary>Preloaded once for Boot and direct scene entry. Asset references keep shader variants in builds.</summary>
     public sealed class VisualLibrary : ScriptableObject

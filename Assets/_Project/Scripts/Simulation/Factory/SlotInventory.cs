@@ -5,7 +5,7 @@ using System.Linq;
 using UnityEngine;
 using CultivationGame.Data;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Simulation.Factory
 {
     /// <summary>One slot of a <see cref="SlotInventory"/>: an item and how many of it.</summary>
     public struct ItemSlot

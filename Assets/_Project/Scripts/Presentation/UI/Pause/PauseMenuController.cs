@@ -4,8 +4,12 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 using CultivationGame.Core;
 using CultivationGame.Systems;
+using CultivationGame.Gameplay.Audio;
+using CultivationGame.Gameplay.Save;
+using CultivationGame.Presentation.UI.Feedback;
+using CultivationGame.UI;
 
-namespace CultivationGame.UI
+namespace CultivationGame.Presentation.UI.Pause
 {
     public class PauseMenuController : MonoBehaviour
     {

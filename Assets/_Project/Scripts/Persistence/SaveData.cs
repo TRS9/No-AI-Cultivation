@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using CultivationGame.Data;
+using CultivationGame.Simulation;
 
-namespace CultivationGame.Data
+namespace CultivationGame.Persistence
 {
     [Serializable]
     public class SaveData

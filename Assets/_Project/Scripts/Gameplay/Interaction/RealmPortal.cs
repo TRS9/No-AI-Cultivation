@@ -3,8 +3,9 @@ using UnityEngine;
 using CultivationGame.Core;
 using CultivationGame.Data;
 using CultivationGame.Player;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Interaction
 {
     /// <summary>
     /// Place in the main world. On interact, sends the player to a freshly generated

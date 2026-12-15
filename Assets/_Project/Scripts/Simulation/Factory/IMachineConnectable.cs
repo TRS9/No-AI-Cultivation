@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using CultivationGame.Data;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Simulation.Factory
 {
     /// <summary>
     /// An item buffer a pipe can move items through. Implemented by the flat

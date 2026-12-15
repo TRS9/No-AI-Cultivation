@@ -1,8 +1,9 @@
 using CultivationGame.Core;
 using UnityEngine;
 using CultivationGame.Player;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.World
 {
     /// <summary>Local interaction rings without instantiating materials or a particle every frame.</summary>
     [RequireComponent(typeof(Renderer))]

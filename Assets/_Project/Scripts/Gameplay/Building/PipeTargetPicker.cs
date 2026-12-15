@@ -1,7 +1,10 @@
 using System;
 using UnityEngine;
+using CultivationGame.Gameplay.Factory;
+using CultivationGame.Simulation.Factory;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Building
 {
     /// <summary>Includes pipe picking triggers, while solid scenery still occludes machines.</summary>
     public static class PipeTargetPicker

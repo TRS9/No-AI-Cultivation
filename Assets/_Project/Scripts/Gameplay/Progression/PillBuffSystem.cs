@@ -2,8 +2,10 @@ using System.Collections.Generic;
 using UnityEngine;
 using CultivationGame.Core;
 using CultivationGame.Data;
+using CultivationGame.Simulation;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Progression
 {
     /// <summary>
     /// Applies temporary pill buffs to the shared CultivationBuffs state.

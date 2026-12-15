@@ -1,7 +1,9 @@
 using CultivationGame.Core;
 using UnityEngine;
+using CultivationGame.Gameplay.World;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Factory
 {
     /// <summary>Metre-scale deposit art around the existing persistent mining anchor.</summary>
     public sealed class OreDepositVisual : MonoBehaviour

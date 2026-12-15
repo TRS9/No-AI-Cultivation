@@ -1,6 +1,8 @@
 using UnityEngine;
+using CultivationGame.Gameplay.Building;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Factory
 {
     /// <summary>Shared vein anchor for build previews, placement, saves and extraction.</summary>
     public static class OreVeinMount

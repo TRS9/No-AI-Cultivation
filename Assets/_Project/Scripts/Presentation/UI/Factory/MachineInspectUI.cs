@@ -6,8 +6,11 @@ using CultivationGame.Core;
 using CultivationGame.Data;
 using CultivationGame.Systems;
 using CultivationGame.Player;
+using CultivationGame.Gameplay.Factory;
+using CultivationGame.Simulation.Factory;
+using CultivationGame.UI;
 
-namespace CultivationGame.UI
+namespace CultivationGame.Presentation.UI.Factory
 {
     /// <summary>
     /// Inspect panel that opens when a player presses E on a placed machine.

@@ -5,8 +5,10 @@ using CultivationGame.Data;
 using Unity.AI.Navigation;
 using UnityEngine.AI;
 using UnityEngine.Rendering;
+using CultivationGame.Gameplay.Save;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Realm
 {
     /// <summary>
     /// Procedurally generates the Minor Realm scene using a Unity Terrain.

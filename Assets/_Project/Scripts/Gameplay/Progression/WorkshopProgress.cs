@@ -1,7 +1,9 @@
 using UnityEngine;
 using CultivationGame.Data;
+using CultivationGame.Simulation;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Progression
 {
     public static class WorkshopProgress
     {

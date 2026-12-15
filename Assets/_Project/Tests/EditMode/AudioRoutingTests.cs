@@ -4,6 +4,7 @@ using CultivationGame.Systems;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
+using CultivationGame.Gameplay.Audio;
 
 namespace CultivationGame.Tests
 {

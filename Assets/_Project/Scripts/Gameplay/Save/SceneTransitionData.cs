@@ -1,7 +1,8 @@
 using UnityEngine;
 using CultivationGame.Core;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Save
 {
     public static class SceneTransitionData
     {

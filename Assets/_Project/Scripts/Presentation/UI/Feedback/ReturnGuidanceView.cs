@@ -6,8 +6,10 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 using CultivationGame.Player;
 using CultivationGame.Systems;
+using CultivationGame.Gameplay.Interaction;
+using CultivationGame.UI;
 
-namespace CultivationGame.UI
+namespace CultivationGame.Presentation.UI.Feedback
 {
     /// <summary>Camera-relative guidance to the actual exit, including generated realm exits.</summary>
     public sealed class ReturnGuidanceView : IDisposable

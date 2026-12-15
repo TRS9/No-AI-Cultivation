@@ -1,6 +1,6 @@
 using System;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Simulation.Factory
 {
     /// <summary>A final partial load needs only the space it actually consumes.</summary>
     public static class ExtractionModel

@@ -1,6 +1,7 @@
 using UnityEngine;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Factory
 {
     /// <summary>
     /// Persistent unique identifier for a placed machine instance.

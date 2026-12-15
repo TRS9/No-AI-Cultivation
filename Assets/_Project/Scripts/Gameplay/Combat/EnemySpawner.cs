@@ -2,8 +2,9 @@ using CultivationGame.Core;
 using System.Collections;
 using UnityEngine;
 using CultivationGame.Data;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Combat
 {
     /// <summary>
     /// Keeps one enemy alive at a spawn point. When it dies, a replacement appears

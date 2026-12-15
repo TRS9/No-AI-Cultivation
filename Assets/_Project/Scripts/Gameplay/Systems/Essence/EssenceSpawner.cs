@@ -2,8 +2,10 @@ using System.Collections;
 using UnityEngine;
 using CultivationGame.Core;
 using CultivationGame.Data;
+using CultivationGame.Gameplay.Save;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Systems.Essence
 {
     [RequireComponent(typeof(MeshRenderer), typeof(Collider))]
     public class EssenceSpawner : MonoBehaviour, IInteractable, ISaveable

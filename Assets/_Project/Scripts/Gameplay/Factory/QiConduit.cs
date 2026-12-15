@@ -1,9 +1,10 @@
 using UnityEngine;
 using CultivationGame.Core;
-using CultivationGame.UI;
 using CultivationGame.Data;
+using CultivationGame.Simulation.Factory;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Factory
 {
     /// <summary>
     /// A Qi power conduit (like a power pole in Satisfactory).

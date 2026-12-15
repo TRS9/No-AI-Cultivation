@@ -8,8 +8,9 @@ using UnityEngine.UIElements;
 using CultivationGame.Core;
 using CultivationGame.Data;
 using CultivationGame.Systems;
+using CultivationGame.UI;
 
-namespace CultivationGame.UI
+namespace CultivationGame.Presentation.UI.Title
 {
     internal static class TitleElementExtensions
     {

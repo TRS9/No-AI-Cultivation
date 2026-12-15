@@ -4,7 +4,7 @@ using System.Collections.ObjectModel;
 using UnityEngine;
 using CultivationGame.Data;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Simulation.Factory
 {
     /// <summary>
     /// A simple item buffer used by machines, storage containers, and pipes.

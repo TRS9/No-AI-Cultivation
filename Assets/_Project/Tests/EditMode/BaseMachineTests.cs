@@ -6,6 +6,9 @@ using CultivationGame.Systems;
 using CultivationGame.UI;
 using NUnit.Framework;
 using UnityEngine;
+using CultivationGame.Gameplay.Factory;
+using CultivationGame.Persistence;
+using CultivationGame.Simulation;
 
 namespace CultivationGame.Tests
 {

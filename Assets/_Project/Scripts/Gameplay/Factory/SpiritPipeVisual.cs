@@ -1,8 +1,10 @@
 using CultivationGame.Core;
 using System.Collections.Generic;
 using UnityEngine;
+using CultivationGame.Gameplay.Effects;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Factory
 {
     /// <summary>Rounded jade transport tube with fitted bronze unions and length-correct flow UVs.</summary>
     public class SpiritPipeVisual : MonoBehaviour

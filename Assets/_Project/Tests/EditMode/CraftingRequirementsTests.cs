@@ -3,6 +3,7 @@ using CultivationGame.Player;
 using CultivationGame.Systems;
 using NUnit.Framework;
 using UnityEngine;
+using CultivationGame.Gameplay.Crafting;
 
 namespace CultivationGame.Tests
 {

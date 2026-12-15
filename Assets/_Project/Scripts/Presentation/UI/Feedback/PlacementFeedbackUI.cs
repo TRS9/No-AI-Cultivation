@@ -3,8 +3,9 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using CultivationGame.Core;
 using CultivationGame.Data;
+using CultivationGame.UI;
 
-namespace CultivationGame.UI
+namespace CultivationGame.Presentation.UI.Feedback
 {
     /// <summary>
     /// Compact placement status above the centered hotbar. Hidden when no ghost

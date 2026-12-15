@@ -2,8 +2,10 @@ using System;
 using System.Collections.Generic;
 using CultivationGame.Core;
 using UnityEngine;
+using CultivationGame.Simulation.Factory;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Factory
 {
     public interface IFactoryNode
     {

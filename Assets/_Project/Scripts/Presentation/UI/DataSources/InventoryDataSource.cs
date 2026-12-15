@@ -7,8 +7,9 @@ using Unity.Properties;
 using CultivationGame.Core;
 using CultivationGame.Data;
 using CultivationGame.Player;
+using CultivationGame.UI;
 
-namespace CultivationGame.UI
+namespace CultivationGame.Presentation.UI.DataSources
 {
     [Serializable]
     public struct InventorySlotData

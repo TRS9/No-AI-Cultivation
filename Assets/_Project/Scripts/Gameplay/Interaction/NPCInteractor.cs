@@ -1,8 +1,9 @@
 using UnityEngine;
 using CultivationGame.Core;
 using CultivationGame.Data;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Interaction
 {
     /// <summary>
     /// Makes an NPC interactable: pressing E starts its dialogue tree.

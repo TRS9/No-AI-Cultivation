@@ -3,8 +3,9 @@ using UnityEngine;
 using CultivationGame.Core;
 using CultivationGame.Data;
 using CultivationGame.Player;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Progression
 {
     /// <summary>
     /// Advancing a realm. Sub-stages inside a realm are routine; crossing into a new

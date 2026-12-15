@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 using CultivationGame.Core;
 
-namespace CultivationGame.UI
+namespace CultivationGame.Core
 {
     public enum GamePhase { Boot, Title, Playing, Building, SpiritSense, InMenu, Dialogue, Paused, Loading, Dead }
 

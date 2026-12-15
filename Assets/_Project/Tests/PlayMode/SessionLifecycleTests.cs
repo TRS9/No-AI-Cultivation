@@ -15,6 +15,24 @@ using CultivationGame.Data;
 using CultivationGame.Player;
 using CultivationGame.Systems;
 using CultivationGame.UI;
+using CultivationGame.Gameplay.Building;
+using CultivationGame.Gameplay.Crafting;
+using CultivationGame.Gameplay.Factory;
+using CultivationGame.Gameplay.Interaction;
+using CultivationGame.Gameplay.Progression;
+using CultivationGame.Gameplay.Realm;
+using CultivationGame.Gameplay.Save;
+using CultivationGame.Gameplay.Systems.Essence;
+using CultivationGame.Persistence;
+using CultivationGame.Presentation.UI;
+using CultivationGame.Presentation.UI.Crafting;
+using CultivationGame.Presentation.UI.DataSources;
+using CultivationGame.Presentation.UI.Dialogue;
+using CultivationGame.Presentation.UI.Feedback;
+using CultivationGame.Presentation.UI.Inventory;
+using CultivationGame.Presentation.UI.Qi;
+using CultivationGame.Presentation.UI.RecipeBook;
+using CultivationGame.Presentation.UI.Storage;
 
 namespace CultivationGame.Tests
 {

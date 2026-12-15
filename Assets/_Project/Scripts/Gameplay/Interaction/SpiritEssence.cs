@@ -1,8 +1,10 @@
 using UnityEngine;
 using CultivationGame.Core;
 using CultivationGame.Data;
+using CultivationGame.Gameplay.Save;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Interaction
 {
     [RequireComponent(typeof(MeshRenderer))]
     public class SpiritEssence : MonoBehaviour, IAutoCollectable, ISaveable

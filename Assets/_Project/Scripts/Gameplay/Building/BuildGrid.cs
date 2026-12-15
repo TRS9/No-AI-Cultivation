@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Building
 {
     /// <summary>
     /// Cell grid for machine placement. A machine's world position is the CENTRE of

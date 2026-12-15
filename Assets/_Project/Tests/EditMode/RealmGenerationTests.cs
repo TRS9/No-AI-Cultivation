@@ -3,6 +3,7 @@ using UnityEngine;
 using CultivationGame.Systems;
 using CultivationGame.Data;
 using CultivationGame.Core;
+using CultivationGame.Gameplay.Realm;
 
 namespace CultivationGame.Tests
 {

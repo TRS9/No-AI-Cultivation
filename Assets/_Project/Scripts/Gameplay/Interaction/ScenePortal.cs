@@ -1,8 +1,10 @@
 using CultivationGame.Core;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using CultivationGame.Gameplay.Save;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Interaction
 {
     /// <summary>One transition path for authored gates, procedurally chosen realms and exits.</summary>
     public abstract class ScenePortal : MonoBehaviour, IInteractable, IInteractPrompt

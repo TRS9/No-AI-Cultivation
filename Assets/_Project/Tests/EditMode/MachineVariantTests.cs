@@ -4,6 +4,9 @@ using CultivationGame.Data;
 using CultivationGame.Systems;
 using NUnit.Framework;
 using UnityEngine;
+using CultivationGame.Gameplay.Building;
+using CultivationGame.Gameplay.Factory;
+using CultivationGame.Simulation.Factory;
 
 namespace CultivationGame.Tests
 {

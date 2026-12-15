@@ -1,8 +1,11 @@
 using CultivationGame.Core;
 using System.Collections.Generic;
 using CultivationGame.Data;
+using CultivationGame.Simulation;
+using CultivationGame.Simulation.Factory;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Factory
 {
     /// <summary>One persistence participant per placed machine, including storage and pipes.</summary>
     public partial class MachineGuid : ISaveable

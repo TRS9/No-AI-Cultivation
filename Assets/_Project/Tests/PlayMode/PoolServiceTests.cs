@@ -19,13 +19,13 @@ namespace CultivationGame.Tests
             try
             {
                 owner.AddComponent<PoolService>();
-                static GameObject Template() => new GameObject("Preview", typeof(CultivationGame.Systems.SpiritPipeVisual));
-                var pipe = PoolService.Rent<CultivationGame.Systems.SpiritPipeVisual>(Template, Vector3.zero);
+                static GameObject Template() => new GameObject("Preview", typeof(CultivationGame.Gameplay.Factory.SpiritPipeVisual));
+                var pipe = PoolService.Rent<CultivationGame.Gameplay.Factory.SpiritPipeVisual>(Template, Vector3.zero);
                 pipe.SetPreviewMaterials(old, old);
                 pipe.Layout(Vector3.right * 5, Vector3.right * 9);
                 var center = pipe.transform.position;
                 PoolService.Return(pipe.gameObject);
-                var reused = PoolService.Rent<CultivationGame.Systems.SpiritPipeVisual>(Template, Vector3.zero);
+                var reused = PoolService.Rent<CultivationGame.Gameplay.Factory.SpiritPipeVisual>(Template, Vector3.zero);
                 Assert.AreSame(pipe, reused);
                 reused.SetPreviewMaterials(fresh, fresh);
                 reused.Layout(Vector3.right * 5, Vector3.right * 9);

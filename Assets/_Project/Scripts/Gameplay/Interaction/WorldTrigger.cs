@@ -1,7 +1,8 @@
 using UnityEngine;
 using CultivationGame.Core;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Interaction
 {
     /// <summary>
     /// Invisible trigger volume that reports when the player enters it (objective

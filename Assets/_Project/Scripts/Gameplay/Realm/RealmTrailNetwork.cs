@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Realm
 {
     /// <summary>A seeded walking circuit, graded before props and encounters are placed.</summary>
     public sealed class RealmTrailNetwork

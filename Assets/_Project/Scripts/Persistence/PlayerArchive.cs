@@ -6,8 +6,10 @@ using CultivationGame.Core;
 using CultivationGame.Data;
 using CultivationGame.Player;
 using CultivationGame.Systems;
+using CultivationGame.Gameplay.Save;
+using CultivationGame.Simulation;
 
-namespace CultivationGame.UI
+namespace CultivationGame.Persistence
 {
     internal sealed class PlayerArchive : ISaveable
     {

@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEditor;
 using CultivationGame.Data;
 using CultivationGame.Systems;
+using CultivationGame.Gameplay.Interaction;
 
 namespace CultivationGame.Editor
 {

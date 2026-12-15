@@ -4,8 +4,10 @@ using UnityEngine.UIElements;
 using CultivationGame.Core;
 using CultivationGame.Player;
 using CultivationGame.Systems;
+using CultivationGame.Gameplay.Progression;
+using CultivationGame.UI;
 
-namespace CultivationGame.UI
+namespace CultivationGame.Presentation.UI.Breakthrough
 {
     public class BreakthroughController : MonoBehaviour
     {

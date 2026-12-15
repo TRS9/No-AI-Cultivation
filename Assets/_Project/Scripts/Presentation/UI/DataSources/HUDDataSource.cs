@@ -5,8 +5,9 @@ using System.ComponentModel; // <-- DAS ist der neue Standard
 using UnityEngine;
 using Unity.Properties;
 using CultivationGame.Core;
+using CultivationGame.UI;
 
-namespace CultivationGame.UI
+namespace CultivationGame.Presentation.UI.DataSources
 {
     /// <summary>
     /// Represents an active buff displayed on the HUD.

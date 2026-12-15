@@ -1,8 +1,10 @@
 using CultivationGame.Core;
 using CultivationGame.Data;
 using UnityEngine;
+using CultivationGame.Simulation.Factory;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Factory
 {
     /// <summary>
     /// Shared storage for pipe routing nodes. Pipes own transport and its cadence;

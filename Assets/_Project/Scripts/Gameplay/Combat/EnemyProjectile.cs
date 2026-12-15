@@ -1,7 +1,9 @@
 using UnityEngine;
 using CultivationGame.Core;
+using CultivationGame.Gameplay.Effects;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Combat
 {
     /// <summary>
     /// A bolt of Qi thrown by a ranged enemy. Built at runtime from a primitive and the

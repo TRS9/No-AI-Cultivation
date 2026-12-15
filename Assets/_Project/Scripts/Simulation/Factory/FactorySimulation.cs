@@ -1,7 +1,7 @@
 using System;
 using CultivationGame.Data;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Simulation.Factory
 {
     /// <summary>One integral clock for processing, extraction and transport. One second is ten ticks.</summary>
     public sealed class FactorySimulation

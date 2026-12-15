@@ -4,8 +4,12 @@ using CultivationGame.Core;
 using CultivationGame.Data;
 using CultivationGame.Systems;
 using UnityEngine;
+using CultivationGame.Gameplay.Factory;
+using CultivationGame.Gameplay.Save;
+using CultivationGame.Simulation;
+using CultivationGame.Simulation.Factory;
 
-namespace CultivationGame.UI
+namespace CultivationGame.Persistence
 {
     internal sealed class BackgroundProduction : IBackgroundProduction
     {

@@ -2,8 +2,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using CultivationGame.Data;
 using CultivationGame.Core;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Audio
 {
     public sealed partial class AudioService : MonoBehaviour
     {

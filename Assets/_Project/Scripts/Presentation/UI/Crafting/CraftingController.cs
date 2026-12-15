@@ -6,8 +6,11 @@ using UnityEngine.UIElements;
 using Unity.Properties;
 using CultivationGame.Core;
 using CultivationGame.Data;
+using CultivationGame.Presentation.UI.DataSources;
+using CultivationGame.Presentation.UI.RecipeBook;
+using CultivationGame.UI;
 
-namespace CultivationGame.UI
+namespace CultivationGame.Presentation.UI.Crafting
 {
     public class CraftingController : MonoBehaviour
     {

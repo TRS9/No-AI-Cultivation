@@ -1,7 +1,7 @@
 using System;
 using CultivationGame.Data;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Simulation.Factory
 {
     /// <summary>Owns paid batches and both buffers, with no scene or clock dependencies.</summary>
     public sealed class Processor

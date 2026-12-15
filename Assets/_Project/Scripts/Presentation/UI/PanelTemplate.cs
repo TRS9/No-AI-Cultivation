@@ -1,7 +1,8 @@
 using System;
 using UnityEngine.UIElements;
+using CultivationGame.UI;
 
-namespace CultivationGame.UI
+namespace CultivationGame.Presentation.UI
 {
     internal static class PanelTemplate
     {

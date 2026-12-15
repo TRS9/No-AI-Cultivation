@@ -39,6 +39,47 @@ namespace CultivationGame.Tests
             }
         }
 
+        // Files shared with the authored rigs, the UXML controls or the test runner keep their public names.
+        [Test]
+        public void NamespacesMatchAssemblyAndDomain()
+        {
+            var legacy = new System.Collections.Generic.HashSet<string>
+            {
+                "Persistence/SaveSystem", "Simulation/WorkshopSchedule", "Simulation/ValleyJourney",
+                "Gameplay/Building/BuildModeController", "Gameplay/Combat/EnemyAI", "Gameplay/World/DayNightCycle",
+                "Gameplay/World/PainterlyMeadow", "Gameplay/Effects/GroundRune", "Gameplay/Effects/ParticleEffects",
+                "Gameplay/Interaction/GuideMotion", "Presentation/PlayerAnimator", "Presentation/WorkshopResident",
+                "Presentation/UI/Qi/LiquidCircle", "Presentation/UI/Qi/VitalBar"
+            };
+            var scripts = Root + "Scripts/";
+            foreach (var file in Directory.EnumerateFiles(scripts, "*.cs", SearchOption.AllDirectories))
+            {
+                var path = Path.GetRelativePath(scripts, file).Replace('\\', '/');
+                var parts = path.Split('/');
+                var expected = "CultivationGame." + parts[0];
+                if (path.StartsWith("Gameplay/Player/") || path == "Presentation/PlayerAnimator.cs")
+                    expected = "CultivationGame.Player";
+                else if (path.StartsWith("Gameplay/Systems/Combat/") || path.StartsWith("Presentation/Machines/") ||
+                         legacy.Contains(path.Split('.')[0]))
+                {
+                    if (path.StartsWith("Simulation/")) expected = "CultivationGame.Data";
+                    else if (path.StartsWith("Presentation/UI/")) expected = "CultivationGame.UI";
+                    else expected = "CultivationGame.Systems";
+                }
+                else if (parts.Length > 2 && (parts[0] == "Simulation" || parts[0] == "Gameplay" || parts[0] == "Presentation"))
+                {
+                    expected += "." + parts[1];
+                }
+                var matches = Regex.Matches(File.ReadAllText(file), @"(?m)^namespace ([\w.]+)");
+                Assert.IsNotEmpty(matches, path);
+                foreach (Match match in matches)
+                {
+                    var value = match.Groups[1].Value;
+                    Assert.IsTrue(value == expected || value.StartsWith(expected + "."), path + " uses " + value);
+                }
+            }
+        }
+
         [Test]
         public void MenusDependOnContracts()
         {

@@ -4,6 +4,7 @@ using UnityEngine.AI;
 using CultivationGame.Core;
 using CultivationGame.Data;
 using CultivationGame.Player;
+using CultivationGame.Gameplay.Combat;
 
 namespace CultivationGame.Systems
 {

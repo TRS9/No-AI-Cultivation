@@ -4,8 +4,9 @@ using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 using CultivationGame.Core;
 using CultivationGame.Data;
+using CultivationGame.UI;
 
-namespace CultivationGame.UI
+namespace CultivationGame.Presentation.UI.Dialogue
 {
     public class DialogueUI : MonoBehaviour
     {

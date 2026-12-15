@@ -2,8 +2,11 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEngine.InputSystem;
 using CultivationGame.Core;
+using CultivationGame.Presentation.UI.Feedback;
+using CultivationGame.Presentation.UI.RecipeBook;
+using CultivationGame.UI;
 
-namespace CultivationGame.UI
+namespace CultivationGame.Presentation.UI
 {
     [RequireComponent(typeof(UIDocument))]
     [DefaultExecutionOrder(-60)] // Reject duplicate event systems before their OnEnable.

@@ -1,6 +1,6 @@
 using CultivationGame.Data;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Simulation.Factory
 {
     // One decision for both live pipes and unloaded graphs. The adapter exposes
     // endpoints only. No scene object is needed to evaluate a whole chain.

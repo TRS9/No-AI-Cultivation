@@ -6,8 +6,9 @@ using CultivationGame.Data;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using UnityEngine;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Persistence
 {
     /// <summary>
     /// The on-disk contract is a dictionary of independently versioned blocks.

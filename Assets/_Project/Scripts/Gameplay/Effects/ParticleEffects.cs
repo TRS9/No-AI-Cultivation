@@ -2,6 +2,7 @@ using System.Collections;
 using CultivationGame.Core;
 using CultivationGame.Data;
 using UnityEngine;
+using CultivationGame.Gameplay.Effects;
 
 namespace CultivationGame.Systems
 {

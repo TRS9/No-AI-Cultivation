@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using CultivationGame.Data;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Simulation.Factory
 {
     public static class InventoryArchive
     {

@@ -3,8 +3,9 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UIElements;
 using CultivationGame.Data;
+using CultivationGame.UI;
 
-namespace CultivationGame.UI
+namespace CultivationGame.Presentation.UI
 {
     /// <summary>
     /// Displays a short "+N Item Name" notification whenever the player collects something:

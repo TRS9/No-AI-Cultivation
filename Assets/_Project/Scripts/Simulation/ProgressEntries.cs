@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using CultivationGame.Data;
+using CultivationGame.Simulation.Factory;
 
-namespace CultivationGame.Data
+namespace CultivationGame.Simulation
 {
     [Serializable]
     public class WorkshopSaveEntry

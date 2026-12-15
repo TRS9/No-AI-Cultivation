@@ -1,5 +1,4 @@
 using CultivationGame.Gameplay;
-using CultivationGame.UI;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,6 +7,9 @@ using UnityEngine.InputSystem;
 using CultivationGame.Core;
 using CultivationGame.Data;
 using CultivationGame.Player;
+using CultivationGame.Gameplay.Building;
+using CultivationGame.Gameplay.Factory;
+using CultivationGame.Simulation.Factory;
 
 namespace CultivationGame.Systems
 {

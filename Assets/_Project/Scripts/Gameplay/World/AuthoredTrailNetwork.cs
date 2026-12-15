@@ -2,8 +2,9 @@ using CultivationGame.Core;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.World
 {
     /// <summary>Authored world-space paths shared by terrain painting and grass clearance.</summary>
     public sealed class AuthoredTrailNetwork : MonoBehaviour

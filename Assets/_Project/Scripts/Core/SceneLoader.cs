@@ -1,7 +1,6 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using CultivationGame.UI;
 
 namespace CultivationGame.Core
 {

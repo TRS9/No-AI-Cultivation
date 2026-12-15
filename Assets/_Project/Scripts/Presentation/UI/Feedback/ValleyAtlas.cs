@@ -7,8 +7,11 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
+using CultivationGame.Gameplay.Interaction;
+using CultivationGame.Gameplay.World;
+using CultivationGame.UI;
 
-namespace CultivationGame.UI
+namespace CultivationGame.Presentation.UI.Feedback
 {
     /// <summary>North-up relief map. All pins and paths come from the loaded world.</summary>
     public sealed class ValleyAtlas : MonoBehaviour

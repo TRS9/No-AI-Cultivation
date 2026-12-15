@@ -2,8 +2,9 @@ using CultivationGame.Core;
 using CultivationGame.Data;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Audio
 {
     /// <summary>A sparse plucked-string score. Pitches are ratios to a single D sample.</summary>
     public sealed class ValleyScore : MonoBehaviour

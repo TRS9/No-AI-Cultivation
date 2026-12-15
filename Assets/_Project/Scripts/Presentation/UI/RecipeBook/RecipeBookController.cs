@@ -9,8 +9,9 @@ using UnityEngine.UIElements;
 using CultivationGame.Core;
 using CultivationGame.Data;
 using CultivationGame.Player;
+using CultivationGame.UI;
 
-namespace CultivationGame.UI
+namespace CultivationGame.Presentation.UI.RecipeBook
 {
     /// <summary>
     /// The alchemist's recipe book: one page per product, not per recipe. A pill that can be

@@ -3,8 +3,9 @@ using UnityEngine.SceneManagement;
 using CultivationGame.Core;
 using CultivationGame.Data;
 using CultivationGame.Player;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Progression
 {
     /// <summary>Local workshop commission; saved separately from the hub tutorial.</summary>
     public class GrottoWorkshop : MonoBehaviour, IInteractable, IInteractPrompt

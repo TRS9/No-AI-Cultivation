@@ -1,6 +1,7 @@
 using UnityEngine;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Interaction
 {
     /// <summary>
     /// Place one instance of this in every scene that can be entered via a Portal.

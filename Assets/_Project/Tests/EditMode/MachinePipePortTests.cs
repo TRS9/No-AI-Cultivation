@@ -5,6 +5,8 @@ using CultivationGame.Systems;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
+using CultivationGame.Gameplay.Factory;
+using CultivationGame.Simulation.Factory;
 
 namespace CultivationGame.Tests
 {

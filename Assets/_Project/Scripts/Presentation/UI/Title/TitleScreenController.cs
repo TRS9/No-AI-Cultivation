@@ -8,8 +8,10 @@ using UnityEngine.UIElements;
 using CultivationGame.Core;
 using CultivationGame.Data;
 using CultivationGame.Systems;
+using CultivationGame.Gameplay.Audio;
+using CultivationGame.UI;
 
-namespace CultivationGame.UI
+namespace CultivationGame.Presentation.UI.Title
 {
     /// <summary>
     /// The first screen of the game: continue the latest save, start a new game in a slot,

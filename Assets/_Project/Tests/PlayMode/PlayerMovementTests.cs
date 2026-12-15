@@ -129,7 +129,7 @@ namespace CultivationGame.Tests
             cover.transform.localScale = new Vector3(3, 5, .5f);
             cover.SetActive(false);
             var probe = target.GetComponent<CombatDamageProbe>();
-            void Fire() => CultivationGame.Systems.EnemyProjectile.Launch(new Vector3(0, 1, 1), target.transform.position,
+            void Fire() => CultivationGame.Gameplay.Combat.EnemyProjectile.Launch(new Vector3(0, 1, 1), target.transform.position,
                 20, 7, 1, root, Color.cyan);
             try
             {
@@ -147,7 +147,7 @@ namespace CultivationGame.Tests
             finally
             {
                 Object.Destroy(target); Object.Destroy(cover);
-                foreach (var bolt in Object.FindObjectsByType<CultivationGame.Systems.EnemyProjectile>(FindObjectsSortMode.None)) Object.Destroy(bolt.gameObject);
+                foreach (var bolt in Object.FindObjectsByType<CultivationGame.Gameplay.Combat.EnemyProjectile>(FindObjectsSortMode.None)) Object.Destroy(bolt.gameObject);
             }
         }
 

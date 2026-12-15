@@ -5,8 +5,10 @@ using CultivationGame.Core;
 using CultivationGame.Data;
 using CultivationGame.Systems;
 using CultivationGame.Player;
+using CultivationGame.Gameplay.Factory;
+using CultivationGame.UI;
 
-namespace CultivationGame.UI
+namespace CultivationGame.Presentation.UI.Storage
 {
     /// <summary>
     /// The chest screen: the container's slots on the left, the player's items on the

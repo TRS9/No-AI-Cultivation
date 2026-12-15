@@ -6,8 +6,10 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using Unity.Properties;
 using CultivationGame.Core;
+using CultivationGame.Presentation.UI.DataSources;
+using CultivationGame.UI;
 
-namespace CultivationGame.UI
+namespace CultivationGame.Presentation.UI.Qi
 {
     public class HUDController : MonoBehaviour
     {
@@ -185,7 +187,7 @@ namespace CultivationGame.UI
             if (health != null) PlayerHealthChangedEvent.Publish(health.CurrentHealth, health.MaxHealth);
             var movement = player.GetComponent<CultivationGame.Player.PlayerLocomotion>();
             if (movement != null) StaminaChangedEvent.Publish(movement.currentStamina, movement.EffectiveMaxStamina);
-            Services.Get<CultivationGame.Systems.PillBuffSystem>()?.PublishActiveBuffs();
+            Services.Get<CultivationGame.Gameplay.Progression.PillBuffSystem>()?.PublishActiveBuffs();
         }
 
         private void ReceiveMeditationToggled(MeditationToggledEvent value) => HandleMeditation(value.IsMeditating);

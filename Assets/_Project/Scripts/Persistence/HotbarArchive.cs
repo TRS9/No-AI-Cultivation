@@ -7,7 +7,7 @@ using CultivationGame.Data;
 using CultivationGame.Player;
 using CultivationGame.Systems;
 
-namespace CultivationGame.UI
+namespace CultivationGame.Persistence
 {
     internal sealed class HotbarArchive : ISaveable
     {

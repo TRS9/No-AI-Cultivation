@@ -1,4 +1,8 @@
-namespace CultivationGame.Systems
+
+using CultivationGame.Simulation.Factory;
+using CultivationGame.Systems;
+
+namespace CultivationGame.Gameplay.Factory
 {
     /// <summary>Distributes buffered items fairly across connected, accepting output pipes.</summary>
     public sealed class Splitter : PipeJunction

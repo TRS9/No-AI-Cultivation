@@ -1,6 +1,7 @@
 using UnityEngine;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.World
 {
     /// <summary>A projected footprint clears grass under decks and rest shelters.</summary>
     public sealed class GroundCoverClearance : MonoBehaviour

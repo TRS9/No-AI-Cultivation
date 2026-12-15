@@ -11,6 +11,11 @@ using CultivationGame.Core;
 using CultivationGame.Data;
 using CultivationGame.Player;
 using CultivationGame.Systems;
+using CultivationGame.Gameplay.Building;
+using CultivationGame.Gameplay.Crafting;
+using CultivationGame.Gameplay.Factory;
+using CultivationGame.Gameplay.Interaction;
+using CultivationGame.Gameplay.Progression;
 
 namespace CultivationGame.Editor
 {
@@ -149,7 +154,7 @@ namespace CultivationGame.Editor
 
             var keys = new List<Key>();
             // A panel (machine inspect, crafting) freezes the player — close it like a player would.
-            var gsm = Services.Get<CultivationGame.UI.GameStateMachine>();
+            var gsm = Services.Get<CultivationGame.Core.GameStateMachine>();
             if (gsm != null && (gsm.IsPanelOpen("MachineInspect") || gsm.IsPanelOpen("Crafting") || gsm.IsPanelOpen("Inventory") || gsm.IsPanelOpen("PipeConnection")))
             {
                 if (_panelTimer <= 0f) { Log("closing an open panel (Esc)"); _panelTimer = 0.5f; }

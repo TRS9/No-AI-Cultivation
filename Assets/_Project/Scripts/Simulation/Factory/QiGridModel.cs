@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Simulation.Factory
 {
     /// <summary>Cache symmetric conduit links until a conduit changes. The source may move each tick.</summary>
     public sealed class QiGridModel

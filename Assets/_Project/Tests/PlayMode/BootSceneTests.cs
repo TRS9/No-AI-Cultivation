@@ -9,6 +9,11 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
+using CultivationGame.Gameplay.Audio;
+using CultivationGame.Gameplay.Combat;
+using CultivationGame.Gameplay.Save;
+using CultivationGame.Persistence;
+using CultivationGame.Presentation.UI;
 
 namespace CultivationGame.Tests
 {

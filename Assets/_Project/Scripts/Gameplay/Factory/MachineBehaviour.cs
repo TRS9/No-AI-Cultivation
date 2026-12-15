@@ -1,8 +1,10 @@
 using CultivationGame.Core;
 using CultivationGame.Data;
 using UnityEngine;
+using CultivationGame.Simulation.Factory;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Factory
 {
     [DisallowMultipleComponent, RequireComponent(typeof(MachineGuid))]
     public sealed class MachineBehaviour : MonoBehaviour

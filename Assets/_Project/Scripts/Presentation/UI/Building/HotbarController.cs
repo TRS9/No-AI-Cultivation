@@ -5,8 +5,9 @@ using UnityEngine.InputSystem;
 using CultivationGame.Core;
 using CultivationGame.Data;
 using CultivationGame.Systems;
+using CultivationGame.UI;
 
-namespace CultivationGame.UI
+namespace CultivationGame.Presentation.UI.Building
 {
     public class HotbarController : MonoBehaviour
     {

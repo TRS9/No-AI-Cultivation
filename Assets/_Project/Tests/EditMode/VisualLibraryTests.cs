@@ -1,6 +1,7 @@
 using CultivationGame.Systems;
 using NUnit.Framework;
 using UnityEditor;
+using CultivationGame.Gameplay.Effects;
 
 namespace CultivationGame.Tests
 {

@@ -7,8 +7,11 @@ using CultivationGame.Core;
 using CultivationGame.Data;
 using CultivationGame.Player;
 using CultivationGame.Systems;
+using CultivationGame.Gameplay.Audio;
+using CultivationGame.Gameplay.Building;
+using CultivationGame.Gameplay.Progression;
 
-namespace CultivationGame.UI
+namespace CultivationGame.Persistence
 {
     /// <summary>Keeps the inspector data and service bindings on the original scene component.</summary>
     public abstract class SaveBindings : MonoBehaviour, ISaveCommands

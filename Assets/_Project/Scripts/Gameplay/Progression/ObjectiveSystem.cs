@@ -3,8 +3,12 @@ using UnityEngine;
 using CultivationGame.Core;
 using CultivationGame.Data;
 using CultivationGame.Player;
+using CultivationGame.Gameplay.Factory;
+using CultivationGame.Simulation;
+using CultivationGame.Simulation.Factory;
+using CultivationGame.Systems;
 
-namespace CultivationGame.Systems
+namespace CultivationGame.Gameplay.Progression
 {
     /// <summary>Records evidence for each objective, including actions completed out of order.</summary>
     [DefaultExecutionOrder(-50)]
