@@ -10,37 +10,35 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 432ecbef4c3561342b1e6f543765a9c3, type: 3}
-  m_Name: StoneMountain
+  m_Name: Biome_Plains
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.MinorRealmConfig
-  biome: 5
-  displayName: Stone Mountain
-  requiredRealm: {fileID: 11400000, guid: efb29ca98e5dd554e9c07598585fd7a4, type: 2}
+  biome: 4
+  displayName: Verdant Plains
+  requiredRealm: {fileID: 0}
   shapeProfile:
     octaves:
     - frequency: 2
-      amplitude: 0.45
+      amplitude: 0.7
     - frequency: 5
-      amplitude: 0.3
+      amplitude: 0.22
     - frequency: 11
-      amplitude: 0.17
-    - frequency: 22
       amplitude: 0.08
-    ridgeWeight: 0.6
-    terraceSteps: 3
-    terraceSharpness: 0.6
-    heightContrast: 2
-    heightFloor: 0.03
-    heightCeiling: 1
+    ridgeWeight: 0
+    terraceSteps: 0
+    terraceSharpness: 0
+    heightContrast: 1.3
+    heightFloor: 0.12
+    heightCeiling: 0.85
   terrainLayers:
-  - {fileID: 8574412962073106934, guid: 1a38d4c34dd5372459e0f0d2252ce1d4, type: 2}
-  maxHeight: 120
+  - {fileID: 8574412962073106934, guid: 21d3759ca904e5e4fbb234fad2c64889, type: 2}
+  maxHeight: 28
   water:
     enabled: 1
     waterPrefab: {fileID: 802339559495243202, guid: 623ff708cff91794fb1a71aa999d1476, type: 3}
-    waterLevel: 0.08
-    beachBandWidth: 0.04
-    beachFlattenStrength: 0.5
-    lakeCount: 2
+    waterLevel: 0.14
+    beachBandWidth: 0.09
+    beachFlattenStrength: 0.75
+    lakeCount: 4
     lakeRadius: 0.105
     lakeDepth: 0.065
   caves:
@@ -53,52 +51,45 @@ MonoBehaviour:
   multiBiome:
     allowMultiBiome: 1
     multiBiomeChance: 1
-    secondaryBiomes: 0500000002000000
-    voronoiCellCount: 4
+    secondaryBiomes: 0200000006000000
+    voronoiCellCount: 6
     blendRadius: 28
   decorationPrefabs:
-  - {fileID: 2573445445072067727, guid: acead32fcfe7e974b8fbcb40b4f505d5, type: 3}
-  - {fileID: 6518611050403170986, guid: b661e577669129a45b34186c9e954b25, type: 3}
-  - {fileID: 2983586817687365363, guid: cea5085bdf45c0f48aa9316dea64bd9a, type: 3}
-  - {fileID: 2436193297682959628, guid: b6bf76dceb432c14484fcf726ca37bf3, type: 3}
-  - {fileID: 2154158957462258968, guid: 81b3a5bc38ffe9d469083fcecd1142d7, type: 3}
-  - {fileID: 1624944681054040190, guid: 8d8b05723e88109418dfb0906bc883fe, type: 3}
+  - {fileID: 6075794999059186035, guid: ab91f882c66209b4fb4096d840f14a7f, type: 3}
+  - {fileID: 1711771980493933981, guid: 0379cdea0729f4c43b31458a57489391, type: 3}
+  - {fileID: 7990151962755034676, guid: c16b9d991af65624b98c6acda6ed69a7, type: 3}
   decorationGroups: []
-  decorationCount: 170
-  minDecorSpacing: 4
+  decorationCount: 130
+  minDecorSpacing: 6.5
   waterDecorationPrefabs: []
   waterDecorationCount: 10
   poiCount: 3
   poiSpacing: 30
   poiRingCount: 3
-  clusterSize: 2
-  clusterSpread: 2
+  clusterSize: 4
+  clusterSpread: 4
   essencePrefabs: []
   essenceCount: 5
   availableResources:
   - oreVeinData: {fileID: 11400000, guid: bd64461442d1cf641be33c6b470c57b2, type: 2}
-    minCount: 6
-    maxCount: 10
-    spawnWeight: 1.2
-  - oreVeinData: {fileID: 11400000, guid: 0196dc4bbb7c8af4f8de544d15a20a93, type: 2}
     minCount: 4
     maxCount: 7
     spawnWeight: 1
-  - oreVeinData: {fileID: 11400000, guid: b6c61766d76fd9c4c9cc4fd58b2d7fa1, type: 2}
-    minCount: 1
-    maxCount: 2
-    spawnWeight: 0.35
+  - oreVeinData: {fileID: 11400000, guid: 0196dc4bbb7c8af4f8de544d15a20a93, type: 2}
+    minCount: 3
+    maxCount: 5
+    spawnWeight: 0.8
   availableEnemies:
-  - enemyData: {fileID: 11400000, guid: 90ab96954ba93ed41806cec5c35df7ca, type: 2}
+  - enemyData: {fileID: 11400000, guid: 93783d2cbdd80e847a23c1bd6e4e72d8, type: 2}
     prefabOverride: {fileID: 4507884116570376267, guid: 40fb8343c11d5b3449a986cb4169fb6a, type: 3}
     minCount: 3
     maxCount: 5
     respawnSeconds: 45
-  - enemyData: {fileID: 11400000, guid: f81a1bba50aa85521c2c0a3a68306509, type: 2}
+  - enemyData: {fileID: 11400000, guid: a2896058ea5506458460a5e612743299, type: 2}
     prefabOverride: {fileID: 4507884116570376267, guid: 40fb8343c11d5b3449a986cb4169fb6a, type: 3}
-    minCount: 1
-    maxCount: 3
-    respawnSeconds: 60
+    minCount: 2
+    maxCount: 4
+    respawnSeconds: 50
   enemySpawnClearance: 35
   minEnemySpacing: 18
   minVeinSpacing: 5

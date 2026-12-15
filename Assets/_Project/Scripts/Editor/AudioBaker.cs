@@ -84,7 +84,9 @@ namespace CultivationGame.Editor
             var clips = new System.Collections.Generic.Dictionary<string, SoundClip>();
             foreach (var def in defs)
             {
-                string wavPath = $"{WavFolder}/{def.name}.wav";
+                string fileName = string.Concat(Array.ConvertAll(def.name.Split('_'),
+                    part => char.ToUpperInvariant(part[0]) + part.Substring(1)));
+                string wavPath = $"{WavFolder}/SFX_{fileName}.wav";
                 WriteWav(wavPath, Master(def.make(), def.level));
                 ImportAs(wavPath, false);
                 var audio = AssetDatabase.LoadAssetAtPath<AudioClip>(wavPath);
@@ -96,7 +98,7 @@ namespace CultivationGame.Editor
                 clips[def.name] = clip;
             }
 
-            string themePath = $"{MusicFolder}/title_theme.wav";
+            string themePath = $"{MusicFolder}/SFX_TitleTheme.wav";
             WriteWav(themePath, Master(TitleTheme(), new Level(-9f, -24f)));
             ImportAs(themePath, true);
             AssetDatabase.SaveAssets();

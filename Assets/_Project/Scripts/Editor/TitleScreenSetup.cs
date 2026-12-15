@@ -25,7 +25,7 @@ namespace CultivationGame.Editor
         private const string Uxml = "Assets/_Project/UI/Title/TitleScreen.uxml";
         private const string PanelSettingsPath = "Assets/UI Toolkit/PanelSettings.asset";
         private const string Backdrop = "Assets/_Project/Art/UI/Icons/Biomes/biome_celestial_peak.png";
-        private const string Theme = "Assets/_Project/Audio/Music/title_theme.wav";
+        private const string Theme = "Assets/_Project/Audio/Music/SFX_TitleTheme.wav";
         private const string Click = "Assets/_Project/Audio/Clips/ui_click.asset";
 
         [MenuItem("Tools/Cultivation/Build Title Screen")]

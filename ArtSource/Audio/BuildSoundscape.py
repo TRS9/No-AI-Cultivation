@@ -22,7 +22,7 @@ def transient(start, decay):
 def save(name,y):
     # Centre at DC, moderate peaks; in-engine mix controls relative gain.
     y = y - y.mean()
-    with wave.open(str(root/(name+".wav")),"wb") as w:
+    with wave.open(str(root/("SFX_"+name+".wav")),"wb") as w:
         w.setparams((1,2,rate,len(y),"NONE",""))
         w.writeframes((y/max(abs(y))*21800).astype('<i2').tobytes())
 begin(16)
