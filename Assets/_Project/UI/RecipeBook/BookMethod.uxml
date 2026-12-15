@@ -1,0 +1,14 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement name="BookMethod" class="recipe-book-method">
+        <ui:VisualElement class="recipe-book-method__top">
+            <ui:Label picking-mode="Ignore" name="BookStation" class="recipe-book-station-badge"/>
+            <ui:Label picking-mode="Ignore" name="MethodName" class="recipe-book-method__name"/>
+            <ui:Label picking-mode="Ignore" name="MethodTag" class="recipe-book-method__tag"/>
+        </ui:VisualElement>
+        <ui:Label picking-mode="Ignore" name="MethodHint" class="recipe-book-method__how"/>
+        <ui:VisualElement name="MethodYield" class="recipe-book-yield">
+            <ui:Label picking-mode="Ignore" text="YIELDS" class="recipe-book-yield__label"/>
+        </ui:VisualElement>
+        <ui:Label picking-mode="Ignore" name="BookAvailability" class="recipe-book-availability"/>
+    </ui:VisualElement>
+</ui:UXML>

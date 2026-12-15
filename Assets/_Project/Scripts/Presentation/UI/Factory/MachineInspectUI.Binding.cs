@@ -59,7 +59,8 @@ namespace CultivationGame.UI
                 else
                 {
                     bool powered = _currentMachine != null && _currentMachine.IsPowered;
-                    bool drawing = powered && _currentMachine.IsProcessing && !_currentMachine.IsWaitingForOutput && !_currentMachine.IsStandby;
+                    bool drawing = powered && _currentMachine.IsProcessing && !_currentMachine.IsWaitingForOutput &&
+                        !_currentMachine.IsStandby;
                     string supply = powered ? (drawing ? "drawing Qi" : "connected") : MachineView.PowerProblem(_currentMachine);
                     if (_currentMachine != null && _currentMachine.IsStandby) supply = "standby — no Qi draw";
                     _powerLabel.text = $"Power: {rate:0.#} Qi/s while working  ·  {supply}";
@@ -161,7 +162,8 @@ namespace CultivationGame.UI
             for (int i = 0; i < _availableRecipes.Count; i++)
             {
                 var recipe = _availableRecipes[i];
-                choices.Add(recipe.recipeName + (_currentMachine.IsRecipeUnlocked(recipe) ? "" : $" — requires {recipe.requiredRealm.realmName}"));
+                choices.Add(recipe.recipeName + (_currentMachine.IsRecipeUnlocked(recipe) ? ""
+                    : $" — requires {recipe.requiredRealm.realmName}"));
                 if (_currentMachine.CurrentRecipe == _availableRecipes[i])
                     selectedIndex = i;
             }
@@ -219,7 +221,8 @@ namespace CultivationGame.UI
                     snapshot.TryGetValue(req.item, out int have);
                     int playerHas = 0;
                     if (BoundPlayerInventory != null) BoundPlayerInventory.GetItems().TryGetValue(req.item, out playerHas);
-                    AddSlot(container, req.item, $"{req.item.DisplayName}\nIn machine: {have} / {req.amount} per batch\nYou carry: {playerHas}", have >= req.amount);
+                    AddSlot(container, req.item,
+                        $"{req.item.DisplayName}\nIn machine: {have} / {req.amount} per batch\nYou carry: {playerHas}", have >= req.amount);
                 }
             }
             foreach (var kv in snapshot)
@@ -237,22 +240,17 @@ namespace CultivationGame.UI
             }
         }
 
-        private static void AddSlot(VisualElement container, ItemData item, string text, bool satisfied)
+        private VisualTreeAsset slotTemplate;
+
+        private void AddSlot(VisualElement container, ItemData item, string text, bool satisfied)
         {
-            var slot = new VisualElement();
-            slot.AddToClassList("inspect-slot");
-            if (item != null && item.icon != null)
-            {
-                var icon = new VisualElement();
-                icon.AddToClassList("inspect-slot__icon");
-                icon.style.backgroundImage = new StyleBackground(item.icon);
-                slot.Add(icon);
-            }
-            var label = new Label(text);
-            label.AddToClassList("inspect-slot__label");
-            // Missing ingredient — the shared "blocked" red, not a one-off orange.
-            if (!satisfied) label.AddToClassList("is-bad");
-            slot.Add(label);
+            var slot = slotTemplate.CreateRow<VisualElement>();
+            var icon = slot.Q("SlotIcon");
+            if (item && item.icon) icon.style.backgroundImage = new StyleBackground(item.icon);
+            else icon.RemoveFromHierarchy();
+            var label = slot.Q<Label>("SlotText");
+            label.text = text;
+            label.EnableInClassList("is-bad", !satisfied);
             container.Add(slot);
         }
 
@@ -312,7 +310,9 @@ namespace CultivationGame.UI
             if (missing.Count > 0)
                 NotificationEvent.Publish("Missing: " + string.Join(", ", missing), NotificationKind.Warning);
             else if (inserted > 0)
-                NotificationEvent.Publish($"Inserted one batch into {(_currentMachine.MachineData != null ? _currentMachine.MachineData.machineName : "the machine")}", NotificationKind.Info);
+                NotificationEvent.Publish($"Inserted one batch into " +
+                    $"{(_currentMachine.MachineData != null ? _currentMachine.MachineData.machineName : "the machine")}",
+                        NotificationKind.Info);
 
             InventoryChangedEvent.Publish();
             MachineInventoryChangedEvent.Publish(_currentMachine);

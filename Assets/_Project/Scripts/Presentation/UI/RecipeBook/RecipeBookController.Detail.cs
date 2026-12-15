@@ -50,12 +50,14 @@ namespace CultivationGame.UI
 
             if (product != null)
             {
-                _detail.Add(Text(product.Methods.Count == 1 ? "HOW TO MAKE IT" : $"{product.Methods.Count} WAYS TO MAKE IT", "recipe-book-heading"));
+                _detail.Add(Text(product.Methods.Count == 1 ? "HOW TO MAKE IT" : $"{product.Methods.Count} WAYS TO MAKE IT",
+                    "recipe-book-heading"));
                 foreach (var recipe in product.Methods) AddMethod(recipe, item);
             }
             else
             {
-                _detail.Add(Text($"No recipe makes {item.DisplayName}. Find it by mining, harvesting or exploring — this page shows what it is good for.",
+                _detail.Add(Text($"No recipe makes {item.DisplayName}. Find it by mining, harvesting or exploring " +
+                    $"— this page shows what it is good for.",
                     "recipe-book-callout"));
             }
 
@@ -88,64 +90,43 @@ namespace CultivationGame.UI
         {
             bool byHand = recipe.requiredMachine == MachineType.None;
             var view = new MethodView { Recipe = recipe };
-            var card = new VisualElement { name = "BookMethod", userData = recipe };
-            card.AddToClassList("recipe-book-method");
+            var card = methodTemplate.CreateRow<VisualElement>();
+            card.userData = recipe;
             card.EnableInClassList("recipe-book-method--hand", byHand);
-
-            var top = new VisualElement();
-            top.AddToClassList("recipe-book-method__top");
-            var badge = Text(StationName(recipe.requiredMachine).ToUpperInvariant(), "recipe-book-station-badge");
-            badge.name = "BookStation";
+            var badge = card.Q<Label>("BookStation");
+            badge.text = StationName(recipe.requiredMachine).ToUpperInvariant();
             badge.EnableInClassList("recipe-book-station-badge--hand", byHand);
-            top.Add(badge);
-            top.Add(Text(recipe.recipeName, "recipe-book-method__name"));
-            view.Tag = Text("", "recipe-book-method__tag");
-            top.Add(view.Tag);
-            card.Add(top);
+            card.Q<Label>("MethodName").text = recipe.recipeName;
+            view.Tag = card.Q<Label>("MethodTag");
+            view.Availability = card.Q<Label>("BookAvailability");
+            var yields = card.Q("MethodYield");
 
             string duration = $"{Mathf.Max(0, recipe.craftingDuration):0.#}s";
-            card.Add(Text(byHand
+            card.Q<Label>("MethodHint").text = byHand
                 ? $"Refined by hand at an alchemy table · {duration} · {recipe.qiCost:0.#} Qi · {recipe.successRate:P0} success"
-                : $"Load a {StationName(recipe.requiredMachine)} and it runs on its own · {duration} per batch at base speed",
-                "recipe-book-method__how"));
+                : $"Load a {StationName(recipe.requiredMachine)} and it runs on its own · {duration} per batch at base speed";
 
             var seen = new HashSet<ItemData>();
             foreach (var input in recipe.inputs)
             {
                 if (!seen.Add(input.item)) continue;
                 var item = input.item;
-                var row = new Button(() => ShowItem(item))
-                {
-                    name = "BookIngredient",
-                    userData = item,
-                    tooltip = $"Turn to the page for {item.DisplayName}"
-                };
-                row.AddToClassList("recipe-book-ingredient");
-                row.Add(Icon(item, "recipe-book-ingredient__icon"));
-                row.Add(Text(item.DisplayName, "recipe-book-ingredient__name"));
-                var count = Text("", "recipe-book-ingredient__count");
-                count.name = "BookCount";
-                row.Add(count);
-                row.Add(Text("›", "recipe-book-ingredient__arrow"));
-                view.Rows.Add((item, recipe.TotalRequired(item), count));
-                card.Add(row);
+                var row = ingredientTemplate.CreateRow<Button>();
+                row.clicked += () => ShowItem(item);
+                row.userData = item;
+                row.tooltip = $"Turn to the page for {item.DisplayName}";
+                row.Insert(0, Icon(item, "recipe-book-ingredient__icon"));
+                row.Q<Label>("IngredientName").text = item.DisplayName;
+                view.Rows.Add((item, recipe.TotalRequired(item), row.Q<Label>("BookCount")));
+                card.Insert(card.IndexOf(yields), row);
             }
 
-            var yields = new VisualElement();
-            yields.AddToClassList("recipe-book-yield");
-            yields.Add(Text("YIELDS", "recipe-book-yield__label"));
             foreach (var output in recipe.outputs)
             {
                 yields.Add(Icon(output.item, "recipe-book-yield__icon"));
                 yields.Add(Text($"{output.amount} × {output.item.DisplayName}",
                     output.item == product ? "recipe-book-yield__text" : "recipe-book-yield__text recipe-book-yield__text--extra"));
             }
-            card.Add(yields);
-
-            view.Availability = Text("", "recipe-book-availability");
-            view.Availability.name = "BookAvailability";
-            card.Add(view.Availability);
-
             _methods.Add(view);
             _detail.Add(card);
         }
@@ -201,7 +182,8 @@ namespace CultivationGame.UI
                         (batches > 0 ? $" · you already carry ingredients for {batches}" : "");
                 else if (batches > 0)
                     view.Availability.text = $"Ingredients for {batches} batch{(batches == 1 ? "" : "es")}" +
-                        (recipe.requiredMachine == MachineType.None ? " · refine at an alchemy table" : $" · feed them into a {StationName(recipe.requiredMachine)}");
+                        (recipe.requiredMachine == MachineType.None ? " · refine at an alchemy table"
+                            : $" · feed them into a {StationName(recipe.requiredMachine)}");
                 else
                     view.Availability.text = "Still missing " + string.Join(", ", view.Rows
                         .Where(r => Held(items, r.item) < r.required)

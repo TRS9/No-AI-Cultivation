@@ -1,0 +1,9 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Button name="BookEntry" class="recipe-book-entry">
+        <ui:VisualElement picking-mode="Ignore" class="recipe-book-entry__text">
+            <ui:Label picking-mode="Ignore" name="EntryName" class="recipe-book-entry__name"/>
+            <ui:Label picking-mode="Ignore" name="EntryStations" class="recipe-book-entry__meta"/>
+        </ui:VisualElement>
+        <ui:Label picking-mode="Ignore" name="EntryStatus" class="recipe-book-entry__status"/>
+    </ui:Button>
+</ui:UXML>

@@ -54,6 +54,7 @@ namespace CultivationGame.UI
         private Button _back;
         private ScrollView _list;
         private ScrollView _detail;
+        private VisualTreeAsset entryTemplate, methodTemplate, ingredientTemplate;
 
         private readonly List<Product> _products = new();
         private readonly Dictionary<ItemData, Product> _productByItem = new();
@@ -79,6 +80,9 @@ namespace CultivationGame.UI
                 Debug.LogWarning("RecipeBookController: RecipeBookPanel is missing from the UI document.");
                 return;
             }
+            entryTemplate = PanelTemplate.Require(_panel, "BookEntry");
+            methodTemplate = PanelTemplate.Require(_panel, "BookMethod");
+            ingredientTemplate = PanelTemplate.Require(_panel, "BookIngredient");
             _chapters = _panel.Q<VisualElement>("BookChapters");
             _search = _panel.Q<TextField>("BookSearch");
             _unlocked = _panel.Q<Toggle>("BookUnlocked");
@@ -267,16 +271,13 @@ namespace CultivationGame.UI
         private Entry AddEntry(Product product)
         {
             var entry = new Entry { Product = product };
-            entry.Element = new Button(() => Select(product.Item)) { name = "BookEntry", userData = product.Item };
-            entry.Element.AddToClassList("recipe-book-entry");
-            entry.Element.Add(Icon(product.Item, "recipe-book-entry__icon"));
-            var text = new VisualElement { pickingMode = PickingMode.Ignore };
-            text.AddToClassList("recipe-book-entry__text");
-            text.Add(Text(product.Item.DisplayName, "recipe-book-entry__name"));
-            text.Add(Text(string.Join(" · ", Stations(product)), "recipe-book-entry__meta"));
-            entry.Element.Add(text);
-            entry.Status = Text("", "recipe-book-entry__status");
-            entry.Element.Add(entry.Status);
+            entry.Element = entryTemplate.CreateRow<Button>();
+            entry.Element.clicked += () => Select(product.Item);
+            entry.Element.userData = product.Item;
+            entry.Element.Insert(0, Icon(product.Item, "recipe-book-entry__icon"));
+            entry.Element.Q<Label>("EntryName").text = product.Item.DisplayName;
+            entry.Element.Q<Label>("EntryStations").text = string.Join(" · ", Stations(product));
+            entry.Status = entry.Element.Q<Label>("EntryStatus");
             _list.Add(entry.Element);
             return entry;
         }

@@ -124,7 +124,8 @@ namespace CultivationGame.UI
             var root = _root ?? Services.Get<UIManager>()?.Root;
             if (root == null)
             {
-                Debug.LogWarning($"[MachineInspectUI] TryBindPanel: root is null (_root={_root != null}, Services.Get<UIManager>()={Services.Get<UIManager>() != null})");
+                Debug.LogWarning($"[MachineInspectUI] TryBindPanel: root is null " +
+                    $"(_root={_root != null}, Services.Get<UIManager>()={Services.Get<UIManager>() != null})");
                 return false;
             }
             _root = root;
@@ -136,6 +137,7 @@ namespace CultivationGame.UI
                 return false;
             }
 
+            slotTemplate = PanelTemplate.Require(_panel, "InspectSlot");
             _machineNameLabel = _panel.Q<Label>("InspectMachineName");
             _statusLabel = _panel.Q<Label>("InspectStatus");
             _powerLabel = _panel.Q<Label>("InspectPower");
@@ -156,18 +158,6 @@ namespace CultivationGame.UI
             _closeButton = _panel.Q<Button>("InspectCloseButton");
             _standbyButton = _panel.Q<Button>("InspectStandby");
             if (_standbyButton != null) _standbyButton.clicked += ToggleStandby;
-
-            // Fallback for older markup that lacks the power row — styled by class,
-            // not inline, so it matches the authored one exactly.
-            if (_powerLabel == null && _statusLabel != null)
-            {
-                _powerLabel = new Label { name = "InspectPower" };
-                _powerLabel.AddToClassList("inspect-power");
-                _statusLabel.parent.Insert(_statusLabel.parent.IndexOf(_statusLabel) + 1, _powerLabel);
-            }
-            if (_recipeDropdown != null) _recipeDropdown.label = "Recipe";
-            if (_transferInButton != null) _transferInButton.text = "+  Insert inputs";
-            if (_emptyButton != null) _emptyButton.text = "Take all";
 
             _panel.style.display = DisplayStyle.None;
 
@@ -225,7 +215,8 @@ namespace CultivationGame.UI
         //  Event handlers
         // ------------------------------------------------------------------ //
 
-        private void ReceiveMachineInteracted(MachineInteractedEvent value) => OnMachineInteracted(value.Machine.Resolve<UnityEngine.MonoBehaviour>());
+        private void ReceiveMachineInteracted(MachineInteractedEvent value) =>
+            OnMachineInteracted(value.Machine.Resolve<UnityEngine.MonoBehaviour>());
 
         private void OnMachineInteracted(MonoBehaviour machine)
         {
@@ -355,66 +346,6 @@ namespace CultivationGame.UI
             _slotsDirty = true;
             UpdateSlots();
             _slotsDirty = false;
-        }
-
-        private void PopulatePipeFilters()
-        {
-            if (_pipeFilterDropdown == null || _currentConnectable is not SpiritPipe pipe) return;
-
-            _pipeFilterItems.Clear();
-            var seen = new HashSet<ItemData>();
-            if (Services.Get<ISaveCommands>() != null && Services.Get<ISaveCommands>().Items != null)
-            {
-                foreach (var item in Services.Get<ISaveCommands>().Items)
-                    if (item != null && seen.Add(item)) _pipeFilterItems.Add(item);
-            }
-            // A partially configured ISaveCommands should not make a pipe unusable:
-            // include items already visible in the local chain and inventory as a fallback.
-            AddPipeItems(pipe.Source?.OutputInventory, seen);
-            AddPipeItems(pipe.Transit, seen);
-            if (pipe.FilterItem != null && seen.Add(pipe.FilterItem)) _pipeFilterItems.Add(pipe.FilterItem);
-            if (pipe.Destination is BaseMachine destination && destination.CurrentRecipe != null)
-                foreach (var ingredient in destination.CurrentRecipe.inputs)
-                    if (ingredient.item != null && seen.Add(ingredient.item)) _pipeFilterItems.Add(ingredient.item);
-            if (BoundPlayerInventory != null)
-                foreach (var item in BoundPlayerInventory.GetItems().Keys)
-                    if (item != null && seen.Add(item)) _pipeFilterItems.Add(item);
-            _pipeFilterItems.Sort((a, b) => string.Compare(a.DisplayName, b.DisplayName, System.StringComparison.OrdinalIgnoreCase));
-
-            var choices = new List<string>(_pipeFilterItems.Count + 1) { "Any item" };
-            var nameCounts = new Dictionary<string, int>();
-            foreach (var item in _pipeFilterItems)
-            {
-                nameCounts.TryGetValue(item.DisplayName, out int count);
-                nameCounts[item.DisplayName] = count + 1;
-            }
-            foreach (var item in _pipeFilterItems)
-                choices.Add(nameCounts[item.DisplayName] > 1 || item.DisplayName == "Any item"
-                    ? $"{item.DisplayName} ({item.ItemId})" : item.DisplayName);
-            _pipeFilterDropdown.choices = choices;
-            UpdatePipeFilterUI();
-        }
-
-        private void AddPipeItems(IItemBuffer buffer, HashSet<ItemData> seen)
-        {
-            if (buffer == null) return;
-            foreach (var item in buffer.Items.Keys)
-                if (item != null && seen.Add(item)) _pipeFilterItems.Add(item);
-        }
-
-        private void UpdatePipeFilterUI()
-        {
-            if (_pipeFilterDropdown == null || _currentConnectable is not SpiritPipe pipe) return;
-            int selected = 0;
-            if (pipe.FilterItem != null)
-            {
-                int index = _pipeFilterItems.IndexOf(pipe.FilterItem);
-                if (index >= 0) selected = index + 1;
-            }
-            if (_pipeFilterDropdown.choices != null && _pipeFilterDropdown.choices.Count > selected)
-                _pipeFilterDropdown.SetValueWithoutNotify(_pipeFilterDropdown.choices[selected]);
-            _pipeClearButton?.SetEnabled(pipe.FilterItem != null);
-            UpdateStatus();
         }
 
         private void Close()
