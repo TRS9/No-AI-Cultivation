@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using CultivationGame.Core;
 using CultivationGame.Data;
 using CultivationGame.Player;
@@ -17,7 +16,7 @@ namespace CultivationGame.Systems
     /// third of the time and fell back with a warning; and without a realm gate a Mortal
     /// could be dropped into the biome that spawns a Realm Boss.
     /// </summary>
-    public class RealmPortal : MonoBehaviour, IInteractable, IInteractPrompt
+    public class RealmPortal : ScenePortal
     {
         [Tooltip("Every realm this portal can open. Only configured biomes are reachable, " +
                  "and each may require a cultivation realm of its own.")]
@@ -30,7 +29,7 @@ namespace CultivationGame.Systems
 
         private readonly List<MinorRealmConfig> _eligible = new();
 
-        public string InteractPrompt
+        public override string InteractPrompt
         {
             get
             {
@@ -41,9 +40,8 @@ namespace CultivationGame.Systems
             }
         }
 
-        public void Interact(GameObject user)
+        protected override void Travel(Transform traveller)
         {
-            if (CultivationGame.Core.UniverseLayers.Loading) return;
             var config = PickConfig();
             BiomeType biome;
 
@@ -68,17 +66,7 @@ namespace CultivationGame.Systems
                 biome = LegacyPick();
             }
 
-            // The hub owns the objective system. Record the accepted journey while
-            // that listener is alive, then include its progress in the departure save.
-            WorldTriggerReachedEvent.Publish("minor_realm_entered");
-            SceneTransitionData.CaptureBeforeTransition();
-            SceneTransitionData.SetRealm(biome, Random.Range(0, int.MaxValue));
-            SceneTransitionData.SetReturn(
-                SceneManager.GetActiveScene().name,
-                user.transform.position,
-                user.transform.eulerAngles.y);
-
-            SceneLoader.Load(minorRealmScene);
+            Enter(traveller, minorRealmScene, default, biome);
         }
 
         private int CollectEligible()

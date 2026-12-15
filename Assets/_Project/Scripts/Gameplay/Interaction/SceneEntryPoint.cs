@@ -12,33 +12,10 @@ namespace CultivationGame.Systems
     {
         private void Start()
         {
-            if (SceneTransitionData.RestoringSave) return;
-            if (!SceneTransitionData.HasPendingDestination && !SceneTransitionData.HasPendingReturn)
-                return;
-
             var player = CultivationGame.Player.PlayerPersistence.Current;
-            if (player == null) return;
-
-            Vector3 pos;
-            float rotY;
-
-            if (SceneTransitionData.HasPendingDestination)
-            {
-                pos = SceneTransitionData.DestinationPosition;
-                rotY = SceneTransitionData.DestinationRotationY;
-                SceneTransitionData.ClearDestination();
-            }
-            else
-            {
-                // A save loaded inside a side realm retains its return ticket. Only
-                // consume it after actually arriving back in the recorded scene.
-                if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != SceneTransitionData.ReturnScene) return;
-                pos = SceneTransitionData.ReturnPosition;
-                rotY = SceneTransitionData.ReturnRotationY;
-                SceneTransitionData.ClearReturn();
-            }
-
-            player.transform.SetPositionAndRotation(pos, Quaternion.Euler(0f, rotY, 0f));
+            if (player == null || !SpawnPoint.TryConsume(gameObject.scene.name, out var spawn)) return;
+            var pos = spawn.Position;
+            player.transform.SetPositionAndRotation(pos, Quaternion.Euler(0f, spawn.Yaw, 0f));
 
             var rb = player.GetComponent<Rigidbody>();
             if (rb != null)
