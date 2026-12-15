@@ -1,11 +1,9 @@
 {
-    "name": "Game.Player",
-    "rootNamespace": "CultivationGame.Player",
+    "name": "Game.Simulation",
+    "rootNamespace": "CultivationGame.Systems",
     "references": [
         "Game.Core",
-        "Game.Data",
-        "Unity.InputSystem",
-        "Unity.Cinemachine"
+        "Game.Data"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

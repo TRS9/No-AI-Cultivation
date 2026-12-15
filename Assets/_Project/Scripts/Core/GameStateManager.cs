@@ -100,7 +100,7 @@ namespace CultivationGame.UI
         /// </summary>
         public static bool IsTextInputFocused()
         {
-            var root = UIManager.Instance != null ? UIManager.Instance.Root : null;
+            var root = Services.Get<VisualElement>();
             var focused = root?.panel?.focusController?.focusedElement as VisualElement;
             return focused != null && (focused is TextField || focused.GetFirstAncestorOfType<TextField>() != null);
         }

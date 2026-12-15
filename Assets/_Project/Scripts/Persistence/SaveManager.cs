@@ -647,19 +647,22 @@ namespace CultivationGame.UI
 
         private void SaveHotbar(SaveData data)
         {
-            var source = FindFirstObjectByType<HotbarController>()?.DataSource;
+            var source = Services.Get<HotbarDataSource>();
             if (source == null) return;
 
             data.hotbarMachineIds = new List<string>(source.SlotCount);
             for (int i = 0; i < source.SlotCount; i++)
-                data.hotbarMachineIds.Add(source.GetSlot(i)?.MachineId);
+                {
+                var slot = source.GetSlot(i);
+                data.hotbarMachineIds.Add(slot != null ? slot.MachineId : null);
+            }
         }
 
         private void RestoreHotbar(SaveData data)
         {
             // Old saves have no hotbar field. Leave the catalogue defaults intact in that case.
             if (data?.hotbarMachineIds == null) return;
-            var source = FindFirstObjectByType<HotbarController>()?.DataSource;
+            var source = Services.Get<HotbarDataSource>();
             if (source == null) return;
 
             for (int i = 0; i < source.SlotCount; i++)
@@ -675,7 +678,8 @@ namespace CultivationGame.UI
 
         private void ClearHotbar()
         {
-            FindFirstObjectByType<HotbarController>()?.DataSource?.ClearAll();
+            var source = Services.Get<HotbarDataSource>();
+            if (source != null) source.ClearAll();
         }
 
         private void ApplyPlayerState(SaveData data)

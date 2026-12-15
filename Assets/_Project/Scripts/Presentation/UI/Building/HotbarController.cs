@@ -26,6 +26,7 @@ namespace CultivationGame.UI
 
         public void InitializeUI(VisualElement root)
         {
+            if (dataSource != null) Services.Register(dataSource);
             _panel = root.Q<VisualElement>("HotbarPanel");
             if (_panel == null)
             {
@@ -49,6 +50,8 @@ namespace CultivationGame.UI
                 dataSource.OnSlotChanged += OnSlotDataChanged;
             }
         }
+
+        private void OnDestroy() => Services.Unregister(dataSource);
 
         private void OnDisable()
         {

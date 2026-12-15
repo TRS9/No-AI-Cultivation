@@ -3,9 +3,12 @@
     "references": [
         "Game.Core",
         "Game.Data",
-        "Game.Player",
-        "Game.Systems",
-        "Game.UI",
+        "Game.Simulation",
+        "Game.Gameplay",
+        "Game.Persistence",
+        "Game.Presentation",
+        "Game.Dev",
+        "Game.Tests.Fixtures",
         "Unity.InputSystem",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"

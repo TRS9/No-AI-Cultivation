@@ -36,6 +36,7 @@ namespace CultivationGame.UI
             DontDestroyOnLoad(gameObject);
 
             Root = GetComponent<UIDocument>().rootVisualElement;
+            Services.Register(Root);
             UiPointerGuard.HitTest = IsPointerOverPanel;
             // Code-only controllers ride along on the UI object so no scene needs re-authoring.
             if (GetComponent<RecipeBookController>() == null) gameObject.AddComponent<RecipeBookController>();
@@ -46,6 +47,7 @@ namespace CultivationGame.UI
 
         private void OnDestroy()
         {
+            Services.Unregister(Root);
             _returnGuidance?.Dispose();
             if (_instance == this) { _instance = null; UiPointerGuard.HitTest = null; }
         }

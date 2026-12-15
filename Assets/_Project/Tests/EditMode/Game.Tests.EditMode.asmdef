@@ -4,9 +4,12 @@
     "references": [
         "Game.Core",
         "Game.Data",
-        "Game.Systems",
-        "Game.UI",
-        "Game.Player"
+        "Game.Simulation",
+        "Game.Gameplay",
+        "Game.Persistence",
+        "Game.Presentation",
+        "Game.Dev",
+        "Game.Tests.Fixtures"
     ],
     "includePlatforms": [
         "Editor"

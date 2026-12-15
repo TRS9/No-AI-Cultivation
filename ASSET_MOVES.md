@@ -34,3 +34,22 @@ Unity asset GUIDs are retained. Scene names and save keys are unchanged.
 - `Assets/_Project/Tests/PlayMode/Game.Movement.Tests.asmdef` → `Assets/_Project/Tests/PlayMode/Game.Tests.PlayMode.asmdef`
 - `Assets/_Project/Scripts/Ui` → `Assets/_Project/Scripts/Presentation/UI`
 - `Assets/_Project/Ui` → `Assets/_Project/UI`
+
+## AP-2.1
+
+- `Assets/_Project/Scripts/Player/Game.Player.asmdef` → `Assets/_Project/Scripts/Gameplay/Game.Gameplay.asmdef`
+- `Assets/_Project/Scripts/Systems/Game.Systems.asmdef` → `Assets/_Project/Scripts/Simulation/Game.Simulation.asmdef`
+- `Assets/_Project/Scripts/Presentation/UI/Game.UI.asmdef` → `Assets/_Project/Scripts/Presentation/Game.Presentation.asmdef`
+- `Assets/_Project/Scripts/Presentation/UI/GameStateManager.cs` → `Assets/_Project/Scripts/Core/GameStateManager.cs`
+- `Assets/_Project/Scripts/Presentation/UI/Save/SaveManager.cs` → `Assets/_Project/Scripts/Persistence/SaveManager.cs`
+- `Assets/_Project/Scripts/Presentation/UI/ValidationProfile.cs` → `Assets/_Project/Scripts/Dev/ValidationProfile.cs`
+- `Assets/_Project/Scripts/Data/SaveData.cs` → `Assets/_Project/Scripts/Persistence/SaveData.cs`
+- `Assets/_Project/Scripts/Data/ValleyJourney.cs` → `Assets/_Project/Scripts/Simulation/ValleyJourney.cs`
+- `Assets/_Project/Scripts/Systems/Save/SaveSystem.cs` → `Assets/_Project/Scripts/Persistence/SaveSystem.cs`
+- `Assets/_Project/Scripts/Systems/World/TraversalCourseBuilder.cs` → `Assets/_Project/Tests/Fixtures/TraversalCourseBuilder.cs`
+- `Assets/_Project/Scripts/Systems/Factory/ProductionHistory.cs` → `Assets/_Project/Scripts/Simulation/Factory/ProductionHistory.cs`
+- `Assets/_Project/Scripts/Systems/Factory/SlotInventory.cs` → `Assets/_Project/Scripts/Simulation/Factory/SlotInventory.cs`
+- `Assets/_Project/Scripts/Systems/Factory/MachineInventory.cs` → `Assets/_Project/Scripts/Simulation/Factory/MachineInventory.cs`
+- `Assets/_Project/Scripts/Systems/Factory/IMachineConnectable.cs` → `Assets/_Project/Scripts/Simulation/Factory/IMachineConnectable.cs`
+- `Assets/_Project/Scripts/Player` → `Assets/_Project/Scripts/Gameplay/Player`
+- `Assets/_Project/Scripts/Systems` → `Assets/_Project/Scripts/Gameplay/Systems`

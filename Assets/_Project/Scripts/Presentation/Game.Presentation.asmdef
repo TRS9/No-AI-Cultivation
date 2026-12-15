@@ -1,11 +1,12 @@
 {
-    "name": "Game.UI",
+    "name": "Game.Presentation",
     "rootNamespace": "CultivationGame.UI",
     "references": [
         "Game.Core",
         "Game.Data",
-        "Game.Systems",
-        "Game.Player",
+        "Game.Simulation",
+        "Game.Gameplay",
+        "Game.Persistence",
         "Unity.InputSystem",
         "Unity.Properties",
         "Unity.ugui"
