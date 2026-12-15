@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: SpiritPipe
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.MachineData
   machineId: eabc4eae2b914baebb17fb3130b6e5eb
+  _previousMachineIds: []
   machineName: Spirit Pipe
   description: Carries items from one machine to another. Select it, click the source
     machine, then the destination. Costs 1 Iron Ore per 4 m, up to 24 m.
   icon: {fileID: 21300000, guid: f835841e753123540b92caafaca7d4cb, type: 3}
   machineType: 8
-  prefab: {fileID: 7743275428932413136, guid: ad69c70e935743942a3e2a7754d6f0f7, type: 3}
-  ghostPrefab: {fileID: 5113866121212887693, guid: 1272555552051f047b718b4af6a35f34, type: 3}
+  prefab: {fileID: 989776586436871506, guid: ad69c70e935743942a3e2a7754d6f0f7, type: 3}
   gridSize: {x: 1, y: 1}
   buildCost:
   - item: {fileID: 11400000, guid: 98407529277e04a42886f1dc6beb7720, type: 2}

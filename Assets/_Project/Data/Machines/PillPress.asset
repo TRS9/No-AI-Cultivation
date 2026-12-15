@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: PillPress
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.MachineData
   machineId: 7de3da4657024cbdb1934fd750bae51c
+  _previousMachineIds: []
   machineName: Pill Press
   description: Presses pills in batches. Requires Qi Refinement I.
   icon: {fileID: 21300000, guid: 1bccb2058cca1154080c2951e5163c27, type: 3}
   machineType: 6
-  prefab: {fileID: 3821406247560929826, guid: 1a8ae08286981394a81158521721821e, type: 3}
-  ghostPrefab: {fileID: 5113866121212887693, guid: 1272555552051f047b718b4af6a35f34, type: 3}
+  prefab: {fileID: 6457503018613323320, guid: 1a8ae08286981394a81158521721821e, type: 3}
   gridSize: {x: 3, y: 3}
   buildCost:
   - item: {fileID: 11400000, guid: 82d1bc56afc746ecac9946bd85a39065, type: 2}

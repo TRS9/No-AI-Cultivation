@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: ItemBarrel
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.MachineData
   machineId: b050b07b537e6154489a53c25c6652aa
+  _previousMachineIds: []
   machineName: Item Barrel
   description: "Bulk storage for a single kind of item. No slots to sort \u2014 set
     a filter and let pipes fill it. Cheaper and smaller than a container."
   icon: {fileID: 21300000, guid: dc9d45ea88806a947ace9fd3e16b81c5, type: 3}
   machineType: 13
-  prefab: {fileID: 993562034460616759, guid: 7fe79f7e45770634fbfa7f2ba08e8880, type: 3}
-  ghostPrefab: {fileID: 5113866121212887693, guid: 1272555552051f047b718b4af6a35f34, type: 3}
+  prefab: {fileID: 5169246871892319508, guid: 7fe79f7e45770634fbfa7f2ba08e8880, type: 3}
   gridSize: {x: 1, y: 1}
   buildCost:
   - item: {fileID: 11400000, guid: 70023b6a22e6cb541ad8460b0efd75da, type: 2}

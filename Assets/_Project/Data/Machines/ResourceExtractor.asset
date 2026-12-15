@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: ResourceExtractor
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.MachineData
   machineId: f5ceedbbfbe046c5b118568038054b75
+  _previousMachineIds: []
   machineName: Resource Extractor
   description: Drills an ore vein within 4 m and buffers the ore. Needs no Qi.
   icon: {fileID: 21300000, guid: eae4e52a282b00644ae694d86e78537a, type: 3}
   machineType: 9
-  prefab: {fileID: 6885736441710309717, guid: eb86cbdbb2a593846a46728b30daef19, type: 3}
-  ghostPrefab: {fileID: 5113866121212887693, guid: 1272555552051f047b718b4af6a35f34, type: 3}
+  prefab: {fileID: 5786148146805380795, guid: eb86cbdbb2a593846a46728b30daef19, type: 3}
   gridSize: {x: 2, y: 2}
   buildCost:
   - item: {fileID: 11400000, guid: 98407529277e04a42886f1dc6beb7720, type: 2}

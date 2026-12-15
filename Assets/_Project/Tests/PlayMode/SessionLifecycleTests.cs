@@ -581,10 +581,8 @@ namespace CultivationGame.Tests
 
             var furnaceData = save.allMachines.First(m=>m.name=="Furnace");
             var conduitData = save.allMachines.First(m=>m.machineType==MachineType.QiConduit);
-            var furnaceObject = Object.Instantiate(furnaceData.prefab,table.transform.position+new Vector3(4,0,0),Quaternion.identity);
-            MachineWiring.Wire(furnaceObject,furnaceData);
-            var conduitObject = Object.Instantiate(conduitData.prefab,table.transform.position+new Vector3(2,0,0),Quaternion.identity);
-            MachineWiring.Wire(conduitObject,conduitData);
+            var furnaceObject = MachineBehaviour.Spawn(furnaceData,table.transform.position+new Vector3(4,0,0),Quaternion.identity);
+            var conduitObject = MachineBehaviour.Spawn(conduitData,table.transform.position+new Vector3(2,0,0),Quaternion.identity);
             var furnace=furnaceObject.GetComponent<BaseMachine>();
             var stats=PlayerPersistence.Current.GetComponent<PlayerStats>();
             stats.currentRealm=save.allRealms.First(r=>r.realmIndex==1);stats.AddQi(1000);
@@ -624,8 +622,7 @@ namespace CultivationGame.Tests
             var inventory=PlayerPersistence.Current.GetComponent<PlayerInventory>();
             inventory.AddItem(iron,137);
             var data=save.allMachines.First(m=>m.machineType==MachineType.Storage);
-            var chestObject=Object.Instantiate(data.prefab,PlayerPersistence.Current.transform.position+Vector3.right*4,Quaternion.identity);
-            MachineWiring.Wire(chestObject,data);
+            var chestObject=MachineBehaviour.Spawn(data,PlayerPersistence.Current.transform.position+Vector3.right*4,Quaternion.identity);
             var chest=chestObject.GetComponent<StorageContainer>();
             chest.Slots.TryAdd(copper,4);
             Assert.That(UIManager.Instance.GetComponent<StorageScreenController>(),Is.Not.Null);
@@ -1363,8 +1360,7 @@ namespace CultivationGame.Tests
             UIManager.Instance.GetComponent<ControlsOverlayUI>().SetVisible(false);
             var placement=Object.FindFirstObjectByType<PlacementController>();
             var data=SaveService.Instance.allMachines.First(m=>m.name=="Crusher");
-            var go=Object.Instantiate(data.prefab,new Vector3(350,100,270),Quaternion.identity);
-            MachineWiring.Wire(go,data);
+            var go=MachineBehaviour.Spawn(data,new Vector3(350,100,270),Quaternion.identity);
             var machine=go.GetComponent<BaseMachine>();
             var sources=go.GetComponentsInChildren<MeshRenderer>();
             var materials=sources.Select(r=>r.sharedMaterials).ToArray();
@@ -1439,8 +1435,7 @@ namespace CultivationGame.Tests
             player.GetComponent<PlayerStats>().ToggleMeditation();
             var root = UIManager.Instance.Root;
             var data = SaveService.Instance.allMachines.First(m=>m.name=="Crusher");
-            var machineObject = Object.Instantiate(data.prefab, new Vector3(345,0,265), Quaternion.identity);
-            MachineWiring.Wire(machineObject, data);
+            var machineObject = MachineBehaviour.Spawn(data, new Vector3(345,0,265), Quaternion.identity);
             var machine = machineObject.GetComponent<BaseMachine>();
             machine.SetRecipe(SaveService.Instance.recipeDatabase.allRecipes.First(r=>r.name=="CrushIronOre"));
             yield return new WaitForSecondsRealtime(.7f);

@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: Mixer
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.MachineData
   machineId: a84f5db8013f4672bc1c10cee5928a0d
+  _previousMachineIds: []
   machineName: Mixer
   description: Blends powders and essences.
   icon: {fileID: 21300000, guid: 7e43187050880e942bb76a435ab2e338, type: 3}
   machineType: 3
-  prefab: {fileID: 7569170532144997160, guid: 007c3acd4e704ae4eac90bbdf4a98090, type: 3}
-  ghostPrefab: {fileID: 5113866121212887693, guid: 1272555552051f047b718b4af6a35f34, type: 3}
+  prefab: {fileID: 1687354858003996962, guid: 007c3acd4e704ae4eac90bbdf4a98090, type: 3}
   gridSize: {x: 2, y: 3}
   buildCost:
   - item: {fileID: 11400000, guid: 82d1bc56afc746ecac9946bd85a39065, type: 2}

@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: Storage
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.MachineData
   machineId: a68412cd46924593b5adb43e48e47bba
+  _previousMachineIds: []
   machineName: Storage
   description: A chest with 30 slots. Open it to sort by hand; pipes fill and drain
     the same slots.
   icon: {fileID: 21300000, guid: 934a09ce613147246b04bb141a75a5d9, type: 3}
   machineType: 7
-  prefab: {fileID: 993562034460616759, guid: 5a6aee75a0af3e74aafd1492da833a37, type: 3}
-  ghostPrefab: {fileID: 5113866121212887693, guid: 1272555552051f047b718b4af6a35f34, type: 3}
+  prefab: {fileID: 5134384501115193050, guid: 5a6aee75a0af3e74aafd1492da833a37, type: 3}
   gridSize: {x: 2, y: 2}
   buildCost:
   - item: {fileID: 11400000, guid: 98407529277e04a42886f1dc6beb7720, type: 2}

@@ -1041,10 +1041,41 @@ namespace CultivationGame.Tests
             data.name = name; data.machineName = name; data.machineType = type; data.gridSize = new Vector2Int(size, size);
             data.qiConsumptionRate = qi; data.processingSpeed = 1f;
             data.buildCost = new[] { new RecipeIngredient { item = cost.Item1, amount = cost.Item2 } };
-            // Visual-only prefab (behaviour is added by MachineWiring); parked far below the test floor.
-            var prefab = Track(GameObject.CreatePrimitive(PrimitiveType.Cube));
-            prefab.name = name + "Prefab"; prefab.transform.localScale = new Vector3(size * 1.6f, 1f, size * 1.6f);
-            prefab.transform.position = new Vector3(0, -500, 0); prefab.layer = 2;
+            // Inactive test template with the same components as the shipped variants.
+            var prefab = Track(new GameObject(name + "Prefab"));
+            prefab.SetActive(false);
+            prefab.layer = PhysicsLayers.Machine;
+            var visual = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            visual.name = "Visual";
+            visual.transform.SetParent(prefab.transform, false);
+            visual.transform.localScale = new Vector3(size * 1.6f, 1f, size * 1.6f);
+            visual.layer = PhysicsLayers.Machine;
+            Object.DestroyImmediate(visual.GetComponent<BoxCollider>());
+            var bounds = prefab.AddComponent<BoxCollider>();
+            bounds.size = visual.transform.localScale;
+            if (type != MachineType.SpiritPipe)
+            {
+                var obstacle = prefab.AddComponent<UnityEngine.AI.NavMeshObstacle>();
+                obstacle.shape = UnityEngine.AI.NavMeshObstacleShape.Box;
+                obstacle.size = bounds.size;
+                obstacle.center = bounds.center;
+                obstacle.carving = true;
+            }
+            prefab.AddComponent<MachineBehaviour>();
+            switch (type)
+            {
+                case MachineType.Splitter: prefab.AddComponent<Splitter>(); break;
+                case MachineType.Merger: prefab.AddComponent<Merger>(); break;
+                case MachineType.Storage: prefab.AddComponent<StorageContainer>(); break;
+                case MachineType.QiConduit: prefab.AddComponent<QiConduit>(); break;
+                case MachineType.ResourceExtractor: prefab.AddComponent<ResourceExtractor>(); break;
+                case MachineType.SpiritPipe:
+                    prefab.AddComponent<SpiritPipe>();
+                    prefab.AddComponent<SpiritPipeVisual>();
+                    break;
+                default: prefab.AddComponent<BaseMachine>(); break;
+            }
+            if (type != MachineType.SpiritPipe) prefab.AddComponent<MachineFeedback>();
             data.prefab = prefab;
             return data;
         }

@@ -105,8 +105,7 @@ namespace CultivationGame.UI
                     a.SetRecipe(save.recipeDatabase.allRecipes.First(r=>r.name=="CrushIronOre"));
                     b.SetRecipe(save.recipeDatabase.allRecipes.First(r=>r.name=="SmeltIron"));
                     _machines.Add(a); _machines.Add(b);
-                    var pipeObject = Instantiate(pipeData.prefab);
-                    MachineWiring.Wire(pipeObject, pipeData);
+                    var pipeObject = MachineBehaviour.Spawn(pipeData, Vector3.zero, Quaternion.identity);
                     var pipe = pipeObject.GetComponent<SpiritPipe>();
                     pipe.SetMachineData(pipeData); pipe.Connect(a,b);
                 }
@@ -114,8 +113,8 @@ namespace CultivationGame.UI
         }
         private GameObject Place(MachineData data, Vector3 pos, BuildGrid grid)
         {
-            var go = Instantiate(data.prefab, pos, Quaternion.identity);
-            MachineWiring.Wire(go, data); MachineWiring.SettleOnGround(go, grid);
+            var go = MachineBehaviour.Spawn(data, pos, Quaternion.identity);
+            MachinePlacement.SettleOnGround(go, grid);
             return go;
         }
     }

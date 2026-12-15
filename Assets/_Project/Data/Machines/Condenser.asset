@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: Condenser
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.MachineData
   machineId: dbc588214d404484b24c1d53484a2cba
+  _previousMachineIds: []
   machineName: Condenser
   description: Condenses vapours back into liquids.
   icon: {fileID: 21300000, guid: e8c97d1f876b9e9478bc2d08f0ee40cc, type: 3}
   machineType: 5
-  prefab: {fileID: 6295854745015128818, guid: 6750c52dae5fc8d499a73135f4906592, type: 3}
-  ghostPrefab: {fileID: 5113866121212887693, guid: 1272555552051f047b718b4af6a35f34, type: 3}
+  prefab: {fileID: 1012516008400678785, guid: 6750c52dae5fc8d499a73135f4906592, type: 3}
   gridSize: {x: 2, y: 2}
   buildCost:
   - item: {fileID: 11400000, guid: 82d1bc56afc746ecac9946bd85a39065, type: 2}

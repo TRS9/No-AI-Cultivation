@@ -382,12 +382,6 @@ namespace CultivationGame.Editor
                 so.FindProperty("removeAction").objectReferenceValue = ActionRef(input, "Build", "Remove");
                 so.ApplyModifiedProperties();
             }
-            var conduit = AssetDatabase.LoadAssetAtPath<MachineData>("Assets/_Project/Data/Machines/QiConduit.asset");
-            if (conduit != null && conduit.ghostPrefab == null)
-            {
-                conduit.ghostPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/CraftingStations/P_MachineGhost.prefab");
-                EditorUtility.SetDirty(conduit);
-            }
             // SaveService machine list includes every MachineData
             var save = Object.FindFirstObjectByType<SaveService>();
             if (save != null)

@@ -33,6 +33,10 @@ namespace CultivationGame.Editor
         private static IEnumerable<string> Inspect(MachineData data)
         {
             var obj = data.prefab;
+            if (!obj.GetComponent<MachineBehaviour>() || !obj.GetComponent<MachineGuid>() ||
+                obj.GetComponents<IMachineDataReceiver>().Length != 1 ||
+                obj.GetComponent<IMachineConnectable>()?.MachineData != data)
+                yield return "Machine behaviour or catalog binding missing.";
             var root = obj.transform;
             var required = new[] { "Visual", "Collision", "Interaction", "Sockets", "FX" };
             foreach (string name in required)
@@ -54,7 +58,7 @@ namespace CultivationGame.Editor
                 yield return "Collider outside Collision or Interaction.";
             if (obj.GetComponentsInChildren<MachinePipeSocket>(true).Any(p => !p.transform.IsChildOf(root.Find("Sockets"))))
                 yield return "Socket outside Sockets.";
-            if (Mathf.Abs(MachineWiring.BottomY(obj) - root.position.y) > .01f)
+            if (Mathf.Abs(MachinePlacement.BottomY(obj) - root.position.y) > .01f)
                 yield return "Pivot not on ground.";
             var renderers = root.Find("Visual").GetComponentsInChildren<Renderer>(true)
                 .Where(r => r.enabled && r.gameObject.activeSelf).ToList();

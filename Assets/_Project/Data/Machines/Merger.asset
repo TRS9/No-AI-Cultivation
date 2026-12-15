@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: Merger
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.MachineData
   machineId: cac072ff60ca4b0c94d901b89efa8820
+  _previousMachineIds: []
   machineName: Merger
   description: Merges two input streams into one output.
   icon: {fileID: 21300000, guid: 50c5ed120239fdb4cb3304914d7faba9, type: 3}
   machineType: 11
-  prefab: {fileID: 8457385206065172183, guid: 82ed2945c59607d46b92c2a7056ea87d, type: 3}
-  ghostPrefab: {fileID: 5113866121212887693, guid: 1272555552051f047b718b4af6a35f34, type: 3}
+  prefab: {fileID: 2426284738460157292, guid: 82ed2945c59607d46b92c2a7056ea87d, type: 3}
   gridSize: {x: 1, y: 1}
   buildCost:
   - item: {fileID: 11400000, guid: 82d1bc56afc746ecac9946bd85a39065, type: 2}

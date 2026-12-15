@@ -301,26 +301,8 @@ namespace CultivationGame.Systems
             _isPlacing = true;
             EnsureGridOverlay();
 
-            // The ghost is the real prefab in the ghost material: a stand-in "proto" mesh
-            // has a different pivot and left placed machines floating above the ground.
-            _ghostInstance = Instantiate(machine.prefab);
-            _ghostInstance.name = $"Ghost_{machine.machineName}";
-            // The ghost must never count as an obstruction for its own footprint.
-            LayerHelper.SetLayerRecursive(_ghostInstance, LayerMask.NameToLayer("Ignore Raycast"));
-
-            // Disable all colliders on the ghost so it doesn't interfere with raycasts
-            foreach (var col in _ghostInstance.GetComponentsInChildren<Collider>())
-                col.enabled = false;
-
-            // Disable all MonoBehaviours on the ghost so it doesn't run game logic
-            foreach (var mb in _ghostInstance.GetComponentsInChildren<MonoBehaviour>())
-                mb.enabled = false;
-
-            // Cache renderers for material swapping
+            _ghostInstance = PlacementGhost.Create(machine, out _pivotYOffset);
             _ghostRenderers = _ghostInstance.GetComponentsInChildren<Renderer>();
-
-            // Y offset so the bottom of the placement volume (collider) sits on the terrain
-            _pivotYOffset = _ghostInstance.transform.position.y - MachineWiring.BottomY(_ghostInstance);
 
             // Pre-allocate material arrays to avoid per-frame heap allocations
             _cachedMaterialArrays = new Material[_ghostRenderers.Length][];
@@ -675,31 +657,10 @@ namespace CultivationGame.Systems
             }
             else position = buildGrid.SnapToGrid(position, machine.gridSize, rotationIndex);
 
-            // Deduct build cost from inventory
+            var placed = MachineBehaviour.Spawn(machine, position, rotation);
+            if (!placed) return null;
             DeductBuildResources(machine);
-
-            // Footprint centre on the ground; the machine's placement volume is settled onto it.
-
-            // Instantiate the real machine prefab
-            GameObject placed = Instantiate(machine.prefab, position, rotation);
-            placed.name = machine.machineName;
-            MachineWiring.SettleOnGround(placed, position.y);
-
-            // Assign persistent GUID for save/load identification
-            var machineGuid = placed.GetComponent<MachineGuid>();
-            if (machineGuid == null) machineGuid = placed.AddComponent<MachineGuid>();
-            machineGuid.AssignNewGuid();
-
-            // Wire machine data to the placed component (shared with SaveService)
-            if (!MachineWiring.Wire(placed, machine))
-            {
-                Debug.LogWarning($"[PlacementController] Prefab '{machine.machineName}' has NO recognized machine component! " +
-                    $"Components: {string.Join(", ", placed.GetComponents<Component>().Select(c => c.GetType().Name))}");
-            }
-
-            // Set the layer so the machine is detectable for interaction and removal
-            // Must use the Interactable layer so PlayerInteractor's OverlapSphere finds it
-            LayerHelper.SetLayerRecursive(placed, _interactableLayerIndex);
+            MachinePlacement.SettleOnGround(placed, position.y);
 
             if (placed.GetComponentInChildren<Collider>() == null)
                 Debug.LogWarning($"[PlacementController] Placed machine '{placed.name}' has NO collider — interaction will not work!");
@@ -1047,16 +1008,9 @@ namespace CultivationGame.Systems
             string missing = DescribeMissingResources(pipeData, units);
             if (missing != null) { NotificationEvent.Publish($"{pipeData.machineName}: need {missing}", NotificationKind.Warning); return null; }
 
+            var placed = MachineBehaviour.Spawn(pipeData, (a + b) * .5f, Quaternion.identity);
+            if (!placed) return null;
             DeductBuildResources(pipeData, units);
-
-            Vector3 mid = (a + b) * 0.5f;
-            GameObject placed = pipeData.prefab != null ? Instantiate(pipeData.prefab, mid, Quaternion.identity) : new GameObject();
-            placed.name = pipeData.machineName;
-            var machineGuid = placed.GetComponent<MachineGuid>();
-            if (machineGuid == null) machineGuid = placed.AddComponent<MachineGuid>();
-            machineGuid.AssignNewGuid();
-            MachineWiring.Wire(placed, pipeData);
-            LayerHelper.SetLayerRecursive(placed, _interactableLayerIndex);
 
             var pipe = placed.GetComponent<SpiritPipe>();
             pipe.SetCostUnits(units);
@@ -1067,7 +1021,6 @@ namespace CultivationGame.Systems
             // Continuing from an open end couples the upstream run to this one, which is
             // what turns two runs into a single delivery.
             if (source is SpiritPipe upstream) upstream.Connect(upstream.Source, pipe);
-            LayerHelper.SetLayerRecursive(placed, _interactableLayerIndex); // the run parts are created on Connect
 
             MachinePlacedEvent.Publish(pipeData, placed.transform.position, Quaternion.identity);
             string ending = destination != null ? Name(destination) : "open end";

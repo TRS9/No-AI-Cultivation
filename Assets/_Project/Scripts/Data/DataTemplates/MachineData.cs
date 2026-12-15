@@ -23,7 +23,6 @@ namespace CultivationGame.Data
 
         [Header("Prefabs")]
         public GameObject prefab;
-        public GameObject ghostPrefab;
 
         [Header("Grid")]
         public Vector2Int gridSize = new Vector2Int(1, 1);

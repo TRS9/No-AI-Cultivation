@@ -709,22 +709,11 @@ namespace CultivationGame.UI
                     OreVeinMount.TrySnap(position, buildGrid, out var veinAnchor)) position = veinAnchor;
                 Quaternion rotation = Quaternion.Euler(0f, entry.rotation * 90f, 0f);
 
-                GameObject placed = Instantiate(md.prefab, position, rotation);
-                placed.name = md.machineName;
-
-                // Restore persistent GUID
-                var guidComp = placed.GetComponent<MachineGuid>();
-                if (guidComp == null) guidComp = placed.AddComponent<MachineGuid>();
-                guidComp.SetGuid(guid);
+                var placed = MachineBehaviour.Spawn(md, position, rotation, guid);
+                if (!placed) continue;
                 existingGuids.Add(guid);
-
-                // Wire machine data (shared with PlacementController)
-                MachineWiring.Wire(placed, md);
                 if (md.machineType != MachineType.SpiritPipe)
-                    MachineWiring.SettleOnGround(placed, buildGrid); // never float above the terrain
-
-                // Set layer for interaction and removal detection
-                LayerHelper.SetLayerRecursive(placed, _interactableLayerIndex);
+                    MachinePlacement.SettleOnGround(placed, buildGrid);
 
                 // Occupy grid cells
                 if (buildGrid != null && md.machineType != MachineType.SpiritPipe)

@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: QiConduit
   m_EditorClassIdentifier: 
   machineId: c12ecf5806584262afed1b92a25e5c55
+  _previousMachineIds: []
   machineName: Qi Conduit
   description: Relays Qi from the Alchemy Table. Powers machines within 8 m; chains
     to other conduits within 12 m.
   icon: {fileID: 21300000, guid: 119e4ffc0de4b1049b93f7828ef7022c, type: 3}
   machineType: 12
-  prefab: {fileID: 4591648845487740195, guid: e5aec59d06ec63f4fb3abd940df5549a, type: 3}
-  ghostPrefab: {fileID: 5113866121212887693, guid: 1272555552051f047b718b4af6a35f34, type: 3}
+  prefab: {fileID: 6231761187945788496, guid: e5aec59d06ec63f4fb3abd940df5549a, type: 3}
   gridSize: {x: 1, y: 1}
   buildCost:
   - item: {fileID: 11400000, guid: 98407529277e04a42886f1dc6beb7720, type: 2}
