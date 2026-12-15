@@ -21,7 +21,7 @@ lod=hero.copy();lod.data=hero.data.copy();collection.objects.link(lod);lod.name=
 bpy.ops.object.select_all(action='DESELECT');lod.select_set(True);bpy.context.view_layer.objects.active=lod
 merge=lod.modifiers.new('Weld leaf midribs','WELD');merge.merge_threshold=.0001;bpy.ops.object.modifier_apply(modifier=merge.name)
 dec=lod.modifiers.new('Distant leaf silhouette','DECIMATE');dec.ratio=.32;bpy.ops.object.modifier_apply(modifier=dec.name)
-bpy.ops.export_scene.fbx(filepath=str(ROOT/'Assets/_Project/Models/GraphicsBeauty/HeroWillow_LOD1.fbx'),use_selection=True,axis_forward='-Z',axis_up='Y',apply_unit_scale=True,bake_anim=False,add_leaf_bones=False)
+bpy.ops.export_scene.fbx(filepath=str(ROOT/'Assets/_Project/Art/Environment/Models/GraphicsBeauty/HeroWillow_LOD1.fbx'),use_selection=True,axis_forward='-Z',axis_up='Y',apply_unit_scale=True,bake_anim=False,add_leaf_bones=False)
 lod.location=(0,10,0)
 stats_path=ROOT/'ArtSource/GraphicsBeauty/mesh_qa.json';stats=json.loads(stats_path.read_text());stats[lod.name]={'vertices':len(lod.data.vertices),'triangles':sum(len(p.vertices)-2 for p in lod.data.polygons),'bounds':list(lod.dimensions)};stats_path.write_text(json.dumps(stats,indent=2))
 bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'ArtSource/GraphicsBeauty/BeautyAssets.blend'),copy=True)

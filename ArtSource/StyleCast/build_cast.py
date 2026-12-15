@@ -5,7 +5,7 @@ import bpy,bmesh,math,json
 from pathlib import Path
 from mathutils import Vector
 ROOT=Path(__file__).resolve().parents[2];SOURCE=Path(__file__).resolve().parent
-OUT=ROOT/'Assets/_Project/Characters/StyleCast';OUT.mkdir(parents=True,exist_ok=True)
+OUT=ROOT/'Assets/_Project/Art/Characters/StyleCast';OUT.mkdir(parents=True,exist_ok=True)
 bpy.ops.wm.open_mainfile(filepath=str(ROOT/'ArtSource/PrisonAlchemist/PainterlyAlchemist.blend'))
 scene=bpy.context.scene;rig=bpy.data.objects['PrisonAlchemist_Rig'];original=bpy.data.objects['PrisonAlchemist_Body']
 rig.animation_data.action=None
@@ -13,7 +13,7 @@ for pb in rig.pose.bones:pb.rotation_quaternion=(1,0,0,0);pb.location=(0,0,0);pb
 for ob in list(bpy.data.objects):
     if ob not in (rig,original):bpy.data.objects.remove(ob,do_unlink=True)
 rig.hide_set(False);original.hide_set(False)
-swatches=json.loads((ROOT/'Assets/_Project/Characters/PrisonAlchemist/palette_swatches.json').read_text())['swatches']
+swatches=json.loads((ROOT/'Assets/_Project/Art/Characters/PrisonAlchemist/palette_swatches.json').read_text())['swatches']
 indices={s['name']:i for i,s in enumerate(swatches)}
 parts=[];material=None
 def atlas_uv(mesh,region):

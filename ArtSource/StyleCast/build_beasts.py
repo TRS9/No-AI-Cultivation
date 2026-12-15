@@ -1,7 +1,7 @@
 import bpy,math,json
 from pathlib import Path
 from mathutils import Vector
-ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/'Assets/_Project/Characters/StyleCast';OUT.mkdir(parents=True,exist_ok=True)
+ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/'Assets/_Project/Art/Characters/StyleCast';OUT.mkdir(parents=True,exist_ok=True)
 bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
 mats={}
 for name,color in {'Fur':(.19,.24,.28),'FurLight':(.43,.49,.48),'JadeHorn':(.13,.40,.33),'Eyes':(.71,.87,.48),'StoneScale':(.28,.36,.31),'Dark':(.025,.034,.045)}.items():

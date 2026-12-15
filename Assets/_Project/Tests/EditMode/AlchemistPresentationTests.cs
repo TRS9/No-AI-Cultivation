@@ -12,7 +12,7 @@ namespace CultivationGame.Tests
 {
     public class AlchemistPresentationTests
     {
-        private const string Prefab = "Assets/_Project/Characters/PrisonAlchemist/PrisonAlchemistVisual.prefab";
+        private const string Prefab = "Assets/_Project/Art/Characters/PrisonAlchemist/PrisonAlchemistVisual.prefab";
 
         [Test]
         public void PlayableMeshesHaveMetreScaleNormalizedWeightsAndSeparateEyeMaterials()
@@ -65,13 +65,13 @@ namespace CultivationGame.Tests
         [Test]
         public void IdleVariationsAndFingerMusclesRemainUsableAfterRetargeting()
         {
-            var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>("Assets/_Project/Animations/PlayerAnimator.controller");
+            var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>("Assets/_Project/Art/Characters/Animations/PlayerAnimator.controller");
             var tree = controller.layers[0].stateMachine.states.First(s => s.state.name == "IdleFidget").state.motion as BlendTree;
             Assert.That(tree, Is.Not.Null);
             Assert.That(tree.children.Select(c => c.motion.name), Is.EquivalentTo(new[]{"IdleFidget","IdleLook","IdleStretch"}));
             foreach (string name in new[]{"Idle","Walk","Run"})
             {
-                var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>($"Assets/_Project/Characters/StyleCast/Refined{name}.anim");
+                var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>($"Assets/_Project/Art/Characters/StyleCast/Refined{name}.anim");
                 var bindings = AnimationUtility.GetCurveBindings(clip).Where(b => b.type == typeof(Animator) && b.propertyName.Contains("Hand.") && b.propertyName.EndsWith(".Spread")).ToArray();
                 Assert.That(bindings.Length, Is.GreaterThanOrEqualTo(8));
                 foreach (var binding in bindings) Assert.That(AnimationUtility.GetEditorCurve(clip,binding).keys.All(k => k.value >= -1 && k.value <= 1), Is.True, name + ": " + binding.propertyName);
@@ -87,7 +87,7 @@ namespace CultivationGame.Tests
             try
             {
                 var animator=root.GetComponent<Animator>();animator.cullingMode=AnimatorCullingMode.AlwaysAnimate;
-                var clip=AssetDatabase.LoadAssetAtPath<AnimationClip>($"Assets/_Project/Characters/StyleCast/Refined{name}.anim");
+                var clip=AssetDatabase.LoadAssetAtPath<AnimationClip>($"Assets/_Project/Art/Characters/StyleCast/Refined{name}.anim");
                 var playable=AnimationClipPlayable.Create(graph,clip);var output=AnimationPlayableOutput.Create(graph,"Torso review",animator);output.SetSourcePlayable(playable);graph.Play();
                 var chest=animator.GetBoneTransform(HumanBodyBones.Chest);playable.SetTime(clip.length*.15);graph.Evaluate(0);var before=chest.localRotation;
                 playable.SetTime(clip.length*.65);graph.Evaluate(0);

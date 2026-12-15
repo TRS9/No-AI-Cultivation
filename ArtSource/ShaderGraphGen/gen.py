@@ -27,7 +27,7 @@ g.block('SurfaceDescription.Metallic', metal)
 g.block('SurfaceDescription.Smoothness', smooth)
 g.block('SurfaceDescription.Emission', em)
 g.block('SurfaceDescription.Occlusion')
-g.write('Assets/_Project/Shaders/Style/OreVeinSurface.shadergraph')
+g.write('Assets/_Project/Art/Shaders/Style/OreVeinSurface.shadergraph')
 
 # ---------- Qi flow: generated separately by spirit_pipe_flow.py ----------
 # The dedicated generator uses arc-length UVs for curved pipes and transfer-driven flow.
@@ -55,4 +55,4 @@ facing = g.add(g.add(g.mul(fres, 1.1), 0.18), scan)
 alpha = g.sat(g.add(g.mul((bsp, 4), facing), g.mul(g.sine(g.mul(time, 23.0)), flk)))
 g.block('SurfaceDescription.BaseColor', col)
 g.block('SurfaceDescription.Alpha', alpha)
-g.write('Assets/_Project/Shaders/Style/PlacementHologram.shadergraph')
+g.write('Assets/_Project/Art/Shaders/Style/PlacementHologram.shadergraph')

@@ -14,7 +14,7 @@ def _project_root():
     raise RuntimeError("Run from the Unity project or open a blend file under ArtSource.")
 
 
-ROOT=(_project_root());SRC=ROOT/'ArtSource/AlchemistAtelier';OUT=ROOT/'Assets/_Project/Characters/StyleCast'
+ROOT=(_project_root());SRC=ROOT/'ArtSource/AlchemistAtelier';OUT=ROOT/'Assets/_Project/Art/Characters/StyleCast'
 scene=bpy.context.scene;rig=bpy.data.objects[scene['rig']];body=bpy.data.objects[scene['low_body']]
 def reset():
  for p in rig.pose.bones:p.rotation_mode='QUATERNION';p.matrix_basis.identity()

@@ -13,8 +13,8 @@ namespace CultivationGame.Tests
     /// </summary>
     public class PlayerAnimatorTests
     {
-        private const string ControllerPath = "Assets/_Project/Animations/PlayerAnimator.controller";
-        private const string ModelPath = "Assets/_Project/Characters/PrisonAlchemist/PrisonAlchemist.fbx";
+        private const string ControllerPath = "Assets/_Project/Art/Characters/Animations/PlayerAnimator.controller";
+        private const string ModelPath = "Assets/_Project/Art/Characters/PrisonAlchemist/PrisonAlchemist.fbx";
 
         private static AnimatorController Controller => AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath);
 

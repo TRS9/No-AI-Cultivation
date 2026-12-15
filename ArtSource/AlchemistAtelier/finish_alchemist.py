@@ -13,7 +13,7 @@ def _project_root():
     raise RuntimeError("Run from the Unity project or open a blend file under ArtSource.")
 
 
-ROOT=(_project_root());SRC=ROOT/'ArtSource/AlchemistAtelier';OUT=ROOT/'Assets/_Project/Characters/StyleCast'
+ROOT=(_project_root());SRC=ROOT/'ArtSource/AlchemistAtelier';OUT=ROOT/'Assets/_Project/Art/Characters/StyleCast'
 scene=bpy.context.scene;body=bpy.data.objects[scene['low_body']];rig=bpy.data.objects[scene['rig']]
 manifest=json.loads((SRC/'model-report.json').read_text())['parts'];ridges={i+1 for i,p in enumerate(manifest) if 'topknot folded lock' in p['name']};neck={i+1 for i,p in enumerate(manifest) if 'long slender neck' in p['name']}
 lods=[body]+[o for o in scene.objects if o.name in ('Atelier_Player_Medium','Atelier_Player_Far')]

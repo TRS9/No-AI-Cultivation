@@ -18,7 +18,7 @@ def _project_root():
 
 
 ROOT=(_project_root())
-OUT=ROOT/'Assets/_Project/Characters/StyleCast';SOURCE=ROOT/'ArtSource/GraphicsBeauty'
+OUT=ROOT/'Assets/_Project/Art/Characters/StyleCast';SOURCE=ROOT/'ArtSource/GraphicsBeauty'
 backup=SOURCE/'BeforeCharacters';backup.mkdir(parents=True,exist_ok=True)
 for role in ('Player','Guard','Caster','Elder'):
  for suffix in ('.fbx','Palette.png'):

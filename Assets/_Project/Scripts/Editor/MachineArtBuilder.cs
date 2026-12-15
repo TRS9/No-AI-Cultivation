@@ -14,7 +14,7 @@ namespace CultivationGame.Editor
     /// </summary>
     public static class MachineArtBuilder
     {
-        public const string Folder = "Assets/_Project/Prefab/Machines";
+        public const string Folder = "Assets/_Project/Prefabs/Machines";
 
         private static Material Iron => SliceMaterials.Get("MachineIron", new Color(0.24f, 0.25f, 0.28f), 0.7f, 0.45f);
         private static Material DarkIron => SliceMaterials.Get("MachineDarkIron", new Color(0.14f, 0.14f, 0.16f), 0.6f, 0.35f);
@@ -28,7 +28,7 @@ namespace CultivationGame.Editor
         [MenuItem("Tools/Cultivation/Slice/Build Machine Art")]
         public static void BuildAll()
         {
-            if (!AssetDatabase.IsValidFolder(Folder)) AssetDatabase.CreateFolder("Assets/_Project/Prefab", "Machines");
+            if (!AssetDatabase.IsValidFolder(Folder)) AssetDatabase.CreateFolder("Assets/_Project/Prefabs", "Machines");
             var machines = new Dictionary<string, GameObject>
             {
                 ["ResourceExtractor"] = BuildExtractor(),
@@ -54,7 +54,7 @@ namespace CultivationGame.Editor
                 {
                     data.prefab = prefab;
                     if (data.ghostPrefab == null)
-                        data.ghostPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefab/CraftingStations/GostProto.prefab");
+                        data.ghostPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/CraftingStations/GostProto.prefab");
                     EditorUtility.SetDirty(data);
                 }
             }

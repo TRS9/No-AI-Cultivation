@@ -13,7 +13,7 @@ def _project_root():
     raise RuntimeError("Run from the Unity project or open a blend file under ArtSource.")
 
 
-ROOT=(_project_root());SRC=ROOT/'ArtSource/AlchemistAtelier';OUT=ROOT/'Assets/_Project/Characters/StyleCast'
+ROOT=(_project_root());SRC=ROOT/'ArtSource/AlchemistAtelier';OUT=ROOT/'Assets/_Project/Art/Characters/StyleCast'
 sc=next(s for s in bpy.data.scenes if s.get('low_body')=='Atelier_Player_Body');bpy.context.window.scene=sc;body=bpy.data.objects[sc['low_body']];rig=bpy.data.objects[sc['rig']]
 if not sc.get('polished_hairline'):
  for ob in [body,bpy.data.objects['Atelier_Player_Medium'],bpy.data.objects['Atelier_Player_Far']]:

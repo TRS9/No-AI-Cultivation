@@ -16,7 +16,7 @@ def _project_root():
 
 
 ROOT=(_project_root())
-SRC=ROOT/'ArtSource/AlchemistAtelier';OUT=ROOT/'Assets/_Project/Characters/StyleCast'
+SRC=ROOT/'ArtSource/AlchemistAtelier';OUT=ROOT/'Assets/_Project/Art/Characters/StyleCast'
 TAU=math.tau
 def progress(stage): (SRC/'progress.json').write_text(json.dumps({'stage':stage}))
 progress('building reference silhouette')

@@ -14,7 +14,7 @@ def _project_root():
     raise RuntimeError("Run from the Unity project or open a blend file under ArtSource.")
 
 
-ROOT=(_project_root());SRC=ROOT/'ArtSource/AlchemistAtelier';OLD=ROOT/'ArtSource/PrisonAlchemist';OUT=ROOT/'Assets/_Project/Characters/StyleCast'
+ROOT=(_project_root());SRC=ROOT/'ArtSource/AlchemistAtelier';OLD=ROOT/'ArtSource/PrisonAlchemist';OUT=ROOT/'Assets/_Project/Art/Characters/StyleCast'
 sc=bpy.context.scene;targetrig=bpy.data.objects[sc['rig']];targetbody=bpy.data.objects[sc['low_body']]
 base=(OLD/'animate_character.py').read_text().split('rig.animation_data_create()')[0]
 exec(compile(base[base.index('def reset_pose():'):],'anatomical_helpers','exec'))

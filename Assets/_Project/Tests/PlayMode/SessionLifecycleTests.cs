@@ -353,7 +353,7 @@ namespace CultivationGame.Tests
         [UnityTest]
         public IEnumerator StyleCast_EnemyVariantsKeepMaterialColoursAndCombatLifecycle()
         {
-            var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefab/World/PrisonGuard.prefab");
+            var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/World/PrisonGuard.prefab");
             foreach (string id in new[] { "PrisonGuard", "CorruptCultivator", "AshWolf", "StoneSerpent" })
             {
                 var data = Object.Instantiate(UnityEditor.AssetDatabase.LoadAssetAtPath<EnemyData>("Assets/_Project/Data/Enemies/" + id + ".asset"));

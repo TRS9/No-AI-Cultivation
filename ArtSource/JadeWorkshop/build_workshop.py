@@ -6,7 +6,7 @@ import bpy, math, json
 from mathutils import Vector
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
-OUT=ROOT/'Assets/_Project/Models/JadeWorkshop';OUT.mkdir(parents=True,exist_ok=True)
+OUT=ROOT/'Assets/_Project/Art/Environment/Models/JadeWorkshop';OUT.mkdir(parents=True,exist_ok=True)
 SOURCE=Path(__file__).resolve().parent
 bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
 scene=bpy.context.scene;scene.unit_settings.system='METRIC';scene.unit_settings.scale_length=1

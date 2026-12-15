@@ -13,7 +13,7 @@ def _project_root():
     raise RuntimeError("Run from the Unity project or open a blend file under ArtSource.")
 
 
-ROOT=(_project_root());SRC=ROOT/'ArtSource/AlchemistAtelier';OUT=ROOT/'Assets/_Project/Characters/StyleCast'
+ROOT=(_project_root());SRC=ROOT/'ArtSource/AlchemistAtelier';OUT=ROOT/'Assets/_Project/Art/Characters/StyleCast'
 scene=bpy.context.scene;rig=bpy.data.objects[scene['rig']];body=bpy.data.objects[scene['low_body']]
 manifest=json.loads((SRC/'model-report.json').read_text())['parts']
 cloth={i+1 for i,p in enumerate(manifest) if any(k in p['name'] for k in ('utility apron','apron embroidered','apron corner','dried','herb bundle'))}

@@ -14,7 +14,7 @@ def _project_root():
 
 
 ROOT=(_project_root())
-DEST=ROOT/'Assets/_Project/Characters/PrisonAlchemist';body=bpy.data.objects['PrisonAlchemist_Body']
+DEST=ROOT/'Assets/_Project/Art/Characters/PrisonAlchemist';body=bpy.data.objects['PrisonAlchemist_Body']
 rig=bpy.data.objects['PrisonAlchemist_Rig']
 if not body.get('palette_atlas'):
     colors=[tuple(m.diffuse_color) for m in body.data.materials]

@@ -33,7 +33,7 @@ normals.keep_sharp=True;normals.weight=30
 while list(body.modifiers).index(normals)>0:bpy.ops.object.modifier_move_up(modifier=normals.name)
 bpy.ops.object.modifier_apply(modifier=normals.name)
 rig.hide_set(False);rig.select_set(True)
-destination=root/'Assets/_Project/Characters/PrisonAlchemist/PrisonAlchemistSculpt.fbx'
+destination=root/'Assets/_Project/Art/Characters/PrisonAlchemist/PrisonAlchemistSculpt.fbx'
 bpy.ops.export_scene.fbx(filepath=str(destination),use_selection=True,object_types={'ARMATURE','MESH'},
     global_scale=1,apply_unit_scale=True,apply_scale_options='FBX_SCALE_UNITS',axis_forward='-Z',axis_up='Y',
     use_mesh_modifiers=True,mesh_smooth_type='FACE',add_leaf_bones=False,primary_bone_axis='Y',secondary_bone_axis='X',

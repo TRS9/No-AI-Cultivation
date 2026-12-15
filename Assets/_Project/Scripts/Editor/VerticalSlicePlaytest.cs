@@ -349,7 +349,7 @@ namespace CultivationGame.Editor
                 var crusher = UnityEngine.Object.FindObjectsByType<BaseMachine>(FindObjectsSortMode.None).FirstOrDefault(m => m.MachineData != null && m.MachineData.machineType == MachineType.Crusher);
                 var furnace = UnityEngine.Object.FindObjectsByType<BaseMachine>(FindObjectsSortMode.None).FirstOrDefault(m => m.MachineData != null && m.MachineData.machineType == MachineType.Furnace);
                 if (extractor == null || crusher == null || furnace == null) { Log("chain machines missing"); return; }
-                var db = AssetDatabase.LoadAssetAtPath<RecipeDatabase>("Assets/_Project/Data/Crafting/RecipeDatabase.asset");
+                var db = AssetDatabase.LoadAssetAtPath<RecipeDatabase>("Assets/_Project/Data/Recipes/RecipeDatabase.asset");
                 crusher.SetRecipe(db.allRecipes.First(r => r.name == "CrushIronOre"));
                 furnace.SetRecipe(db.allRecipes.First(r => r.name == "SmeltIron"));
                 // Same call the pipe tool makes after the player clicked source then destination.
@@ -405,7 +405,7 @@ namespace CultivationGame.Editor
 
         private static void Craft(List<Key> keys)
         {
-            var recipeData = AssetDatabase.LoadAssetAtPath<RecipeData>("Assets/_Project/Data/Crafting/RefineIronMarrowPill.asset");
+            var recipeData = AssetDatabase.LoadAssetAtPath<RecipeData>("Assets/_Project/Data/Recipes/RefineIronMarrowPill.asset");
             if (_stats.currentQi < recipeData.qiCost + 1)
             {
                 if (!_phaseNote.Contains("meditated for the recipe")) { _phaseNote += "meditated for the recipe's Qi cost; "; Log($"crafting needs {recipeData.qiCost} Qi — meditating first (qi {_stats.currentQi:F0})"); }
@@ -417,7 +417,7 @@ namespace CultivationGame.Editor
             if (table == null) return;
             if (Steer(table.transform.position, keys, sprint: true, stopDistance: 2.8f) && _actionTimer <= 0f)
             {
-                var recipe = AssetDatabase.LoadAssetAtPath<RecipeData>("Assets/_Project/Data/Crafting/RefineIronMarrowPill.asset");
+                var recipe = AssetDatabase.LoadAssetAtPath<RecipeData>("Assets/_Project/Data/Recipes/RefineIronMarrowPill.asset");
                 bool can = CraftingSystem.Instance != null && CraftingSystem.Instance.CanCraft(recipe);
                 Log($"craft attempt: canCraft={can} qi={_stats.currentQi:F0}");
                 if (can) CraftingSystem.Instance.TryCraft(recipe);

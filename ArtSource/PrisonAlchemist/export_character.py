@@ -14,7 +14,7 @@ def _project_root():
 
 
 ROOT=(_project_root())
-SOURCE=ROOT/'ArtSource/PrisonAlchemist';DEST=ROOT/'Assets/_Project/Characters/PrisonAlchemist'
+SOURCE=ROOT/'ArtSource/PrisonAlchemist';DEST=ROOT/'Assets/_Project/Art/Characters/PrisonAlchemist'
 rig=bpy.data.objects['PrisonAlchemist_Rig'];body=bpy.data.objects['PrisonAlchemist_Body'];scene=bpy.context.scene
 qa={}
 definitions=json.loads((SOURCE/'clips.json').read_text())

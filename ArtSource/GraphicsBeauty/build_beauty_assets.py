@@ -15,7 +15,7 @@ def _project_root():
 
 
 ROOT=(_project_root())
-OUT=ROOT/'Assets/_Project/Models/GraphicsBeauty';OUT.mkdir(parents=True,exist_ok=True)
+OUT=ROOT/'Assets/_Project/Art/Environment/Models/GraphicsBeauty';OUT.mkdir(parents=True,exist_ok=True)
 source=ROOT/'ArtSource/GraphicsBeauty';source.mkdir(parents=True,exist_ok=True)
 random.seed(4102026)
 scene=bpy.data.scenes.get('Beauty Asset Studio') or bpy.data.scenes.new('Beauty Asset Studio')

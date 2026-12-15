@@ -15,7 +15,7 @@ def _project_root():
 
 
 ROOT=(_project_root())
-SRC=ROOT/'ArtSource/AlchemistAtelier';OUT=ROOT/'Assets/_Project/Characters/StyleCast'
+SRC=ROOT/'ArtSource/AlchemistAtelier';OUT=ROOT/'Assets/_Project/Art/Characters/StyleCast'
 sc=bpy.context.scene;body=bpy.data.objects[sc['low_body']];rig=bpy.data.objects[sc['rig']]
 if sc.get('structure_revision')==2:raise RuntimeError('Refinement already applied; use BeforeStructuralRefinement.blend to rebuild.')
 bpy.ops.wm.save_as_mainfile(filepath=str(SRC/'BeforeStructuralRefinement.blend'),copy=True)

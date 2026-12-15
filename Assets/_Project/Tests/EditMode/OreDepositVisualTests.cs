@@ -18,10 +18,10 @@ namespace CultivationGame.Tests
             deposit.transform.localScale=Vector3.one*100;
             deposit.AddComponent<MeshRenderer>();deposit.AddComponent<BoxCollider>();
             visual=deposit.AddComponent<OreDepositVisual>();
-            visual.crownMesh=AssetDatabase.LoadAssetAtPath<Mesh>("Assets/_Project/World/Beauty/Meshes/CopperOreCrown.asset");
-            visual.hostMesh=AssetDatabase.LoadAssetAtPath<Mesh>("Assets/_Project/World/Beauty/Meshes/OreHostRock.asset");
-            visual.crownMaterial=AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/World/Beauty/Materials/CopperOre.mat");
-            visual.hostMaterial=AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/World/Beauty/Materials/WeatheredStone.mat");
+            visual.crownMesh=AssetDatabase.LoadAssetAtPath<Mesh>("Assets/_Project/Art/Environment/World/Beauty/Meshes/CopperOreCrown.asset");
+            visual.hostMesh=AssetDatabase.LoadAssetAtPath<Mesh>("Assets/_Project/Art/Environment/World/Beauty/Meshes/OreHostRock.asset");
+            visual.crownMaterial=AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Art/Environment/World/Beauty/Materials/CopperOre.mat");
+            visual.hostMaterial=AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Art/Environment/World/Beauty/Materials/WeatheredStone.mat");
             Assert.NotNull(visual.crownMesh);Assert.NotNull(visual.hostMesh);
         }
         [TearDown] public void Cleanup(){if(deposit)Object.DestroyImmediate(deposit);if(data)Object.DestroyImmediate(data);}

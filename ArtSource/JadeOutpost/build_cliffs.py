@@ -1,6 +1,6 @@
 import bpy, random, math
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/'Assets/_Project/Models/JadeOutpost'
+ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/'Assets/_Project/Art/Environment/Models/JadeOutpost'
 bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
 materials=[]
 for name,color in [('Slate',(.43,.48,.46)),('StoneShade',(.32,.37,.34)),('Moss',(.29,.37,.20))]:

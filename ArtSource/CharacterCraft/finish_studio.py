@@ -15,7 +15,7 @@ def _project_root():
 
 
 ROOT=(_project_root())
-SRC=ROOT/'ArtSource/CharacterCraft';OUT=ROOT/'Assets/_Project/Characters/StyleCast'
+SRC=ROOT/'ArtSource/CharacterCraft';OUT=ROOT/'Assets/_Project/Art/Characters/StyleCast'
 scene=bpy.context.scene
 for role in ('Player','Guard','Caster','Elder'):
  body=scene.objects[role+'_Body'];rig=body.parent;body.hide_set(False);body.hide_render=False

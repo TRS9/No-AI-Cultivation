@@ -12,7 +12,7 @@ namespace CultivationGame.Editor
     /// </summary>
     public static class TraversalCourseMenu
     {
-        public const string PrefabPath = "Assets/_Project/Prefab/World/TraversalCourse.prefab";
+        public const string PrefabPath = "Assets/_Project/Prefabs/World/TraversalCourse.prefab";
         public static readonly Vector3 CourseOrigin = new Vector3(356f, 0f, 246f);
 
         [MenuItem("Tools/Cultivation/Playtest/Build Traversal Course")]
@@ -73,12 +73,12 @@ namespace CultivationGame.Editor
     /// <summary>Shared URP material factory for procedurally built slice content.</summary>
     public static class SliceMaterials
     {
-        public const string Folder = "Assets/_Project/Materials/Slice";
+        public const string Folder = "Assets/_Project/Art/Materials/Slice";
 
         public static Material Get(string name, Color color, float metallic = 0f, float smoothness = 0.5f, Color? emission = null)
         {
             if (!AssetDatabase.IsValidFolder(Folder))
-                AssetDatabase.CreateFolder("Assets/_Project/Materials", "Slice");
+                AssetDatabase.CreateFolder("Assets/_Project/Art/Materials", "Slice");
             string path = $"{Folder}/{name}.mat";
             var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
             if (mat == null)

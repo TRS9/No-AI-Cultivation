@@ -11,8 +11,8 @@ namespace CultivationGame.Editor
     /// </summary>
     public static class MachineIconBaker
     {
-        public const string Folder = "Assets/_Project/Sprites/Buildings";
-        public const string ItemFolder = "Assets/_Project/Sprites/Items";
+        public const string Folder = "Assets/_Project/Art/UI/Icons/Buildings";
+        public const string ItemFolder = "Assets/_Project/Art/UI/Icons/Items";
 
         [MenuItem("Tools/Cultivation/Slice/Bake Machine And Item Icons")]
         public static void BakeAll()

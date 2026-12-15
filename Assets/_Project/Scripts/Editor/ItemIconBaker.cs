@@ -20,7 +20,7 @@ namespace CultivationGame.Editor
     {
         private const int Size = 128;          // icon resolution
         private const int Super = 3;           // supersampling factor per axis
-        private const string Folder = "Assets/_Project/Sprites/Items";
+        private const string Folder = "Assets/_Project/Art/UI/Icons/Items";
 
         [MenuItem("Tools/Cultivation/Bake Item Icons")]
         public static void BakeAll() => Bake(false);

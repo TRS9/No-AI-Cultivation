@@ -14,7 +14,7 @@ def _project_root():
     raise RuntimeError("Run from the Unity project or open a blend file under ArtSource.")
 
 
-ROOT=(_project_root());OUT=ROOT/'Assets/_Project/Models/GraphicsBeauty';SOURCE=ROOT/'ArtSource/GraphicsBeauty'
+ROOT=(_project_root());OUT=ROOT/'Assets/_Project/Art/Environment/Models/GraphicsBeauty';SOURCE=ROOT/'ArtSource/GraphicsBeauty'
 scene=bpy.data.scenes.get('Ore Deposit Atelier') or bpy.data.scenes.new('Ore Deposit Atelier');bpy.context.window.scene=scene
 for obj in list(scene.objects):bpy.data.objects.remove(obj,do_unlink=True)
 random.seed(8130);stats={}

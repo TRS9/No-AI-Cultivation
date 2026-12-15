@@ -24,7 +24,7 @@ namespace CultivationGame.Editor
         public const string ScenePath = "Assets/_Project/Scenes/TitleScreen.unity";
         private const string Uxml = "Assets/_Project/UI/Title/TitleScreen.uxml";
         private const string PanelSettingsPath = "Assets/UI Toolkit/PanelSettings.asset";
-        private const string Backdrop = "Assets/_Project/Sprites/Biomes/biome_celestial_peak.png";
+        private const string Backdrop = "Assets/_Project/Art/UI/Icons/Biomes/biome_celestial_peak.png";
         private const string Theme = "Assets/_Project/Audio/Music/title_theme.wav";
         private const string Click = "Assets/_Project/Audio/Clips/ui_click.asset";
 
@@ -68,7 +68,7 @@ namespace CultivationGame.Editor
             so.FindProperty("backdrop").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Texture2D>(Backdrop);
             so.FindProperty("titleTheme").objectReferenceValue = AssetDatabase.LoadAssetAtPath<AudioClip>(Theme);
             so.FindProperty("clickSound").objectReferenceValue = AssetDatabase.LoadAssetAtPath<SoundClip>(Click);
-            var realms = AssetDatabase.FindAssets("t:RealmDefinition", new[] { "Assets/_Project/Data/Realm" })
+            var realms = AssetDatabase.FindAssets("t:RealmDefinition", new[] { "Assets/_Project/Data/Realms" })
                 .Select(g => AssetDatabase.LoadAssetAtPath<RealmDefinition>(AssetDatabase.GUIDToAssetPath(g)))
                 .Where(r => r != null).OrderBy(r => r.realmIndex).ToList();
             var realmList = so.FindProperty("realms");

@@ -17,7 +17,7 @@ def _project_root():
 
 ROOT = (_project_root())
 SOURCE = ROOT / 'ArtSource/PrisonAlchemist'
-EXPORT = ROOT / 'Assets/_Project/Characters/PrisonAlchemist'
+EXPORT = ROOT / 'Assets/_Project/Art/Characters/PrisonAlchemist'
 EXPORT.mkdir(parents=True, exist_ok=True)
 SOURCE.mkdir(parents=True, exist_ok=True)
 if not (SOURCE/'PreCharacterWorkspace.blend').exists():

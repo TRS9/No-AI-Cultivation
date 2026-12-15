@@ -13,9 +13,9 @@ namespace CultivationGame.Editor
     /// <summary>Reproducible import and visual-only installation of the authored character.</summary>
     public static class PrisonAlchemistSetup
     {
-        public const string Folder = "Assets/_Project/Characters/PrisonAlchemist";
+        public const string Folder = "Assets/_Project/Art/Characters/PrisonAlchemist";
         public const string ModelPath = Folder + "/PrisonAlchemist.fbx";
-        private const string ControllerPath = "Assets/_Project/Animations/PlayerAnimator.controller";
+        private const string ControllerPath = "Assets/_Project/Art/Characters/Animations/PlayerAnimator.controller";
 
         [MenuItem("Tools/Cultivation/Character/Configure Prison Alchemist Import")]
         public static void ConfigureImport()

@@ -8,7 +8,7 @@ def objects(path):
         o, j = dec.raw_decode(txt, i); out.append(o); i = j
     return out
 lib = {}
-files = glob.glob('Assets/_Project/Shaders/**/*.shadergraph', recursive=True)
+files = glob.glob('Assets/_Project/Art/Shaders/**/*.shadergraph', recursive=True)
 for f in files:
     objs = objects(f); by = {o['m_ObjectId']: o for o in objs if 'm_ObjectId' in o}
     for o in objs:

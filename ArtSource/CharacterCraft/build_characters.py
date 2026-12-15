@@ -17,7 +17,7 @@ def _project_root():
 
 
 ROOT=(_project_root())
-SRC=ROOT/'ArtSource/CharacterCraft'; OUT=ROOT/'Assets/_Project/Characters/StyleCast'
+SRC=ROOT/'ArtSource/CharacterCraft'; OUT=ROOT/'Assets/_Project/Art/Characters/StyleCast'
 SRC.mkdir(parents=True,exist_ok=True); (SRC/'Before').mkdir(exist_ok=True)
 def progress(role,stage):
  (SRC/'build-progress.json').write_text(json.dumps({'role':role,'stage':stage}))

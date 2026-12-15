@@ -100,7 +100,7 @@ namespace CultivationGame.Editor
             }
 
             // --- Extra iron veins so the extractor and manual mining don't fight over one node ---
-            var veinPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefab/World/Iron Ore Vein.prefab");
+            var veinPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/World/Iron Ore Vein.prefab");
             var ironVein = AssetDatabase.LoadAssetAtPath<OreVeinData>("Assets/_Project/Data/Items/OreVeins/IronVein.asset");
             if (ironVein != null) { ironVein.requiredRealm = null; ironVein.yieldPerExtraction = 3; ironVein.totalYield = 240; EditorUtility.SetDirty(ironVein); }
             if (veinPrefab != null)
@@ -250,7 +250,7 @@ namespace CultivationGame.Editor
             var barrier = Prim(gateGo, PrimitiveType.Cube, "Barrier", gate + new Vector3(0f, 2.6f, 0f), new Vector3(5.8f, 5.2f, 0.3f), jade, interactable, keepCollider: true);
             var gateComp = gateGo.AddComponent<RealmGate>();
             var so = new SerializedObject(gateComp);
-            so.FindProperty("requiredRealm").objectReferenceValue = AssetDatabase.LoadAssetAtPath<RealmDefinition>("Assets/_Project/Data/Realm/QiRefinement_I.asset");
+            so.FindProperty("requiredRealm").objectReferenceValue = AssetDatabase.LoadAssetAtPath<RealmDefinition>("Assets/_Project/Data/Realms/QiRefinement_I.asset");
             so.FindProperty("barrier").objectReferenceValue = barrier;
             so.FindProperty("gateName").stringValue = "Spirit Gate";
             so.ApplyModifiedProperties();
@@ -294,7 +294,7 @@ namespace CultivationGame.Editor
 
         private static GameObject BuildGuardPrefab()
         {
-            const string path = "Assets/_Project/Prefab/World/PrisonGuard.prefab";
+            const string path = "Assets/_Project/Prefabs/World/PrisonGuard.prefab";
             var root = new GameObject("PrisonGuard");
             int enemyLayer = LayerMask.NameToLayer("Enemy"); if (enemyLayer < 0) enemyLayer = 0;
             root.layer = enemyLayer;
@@ -351,7 +351,7 @@ namespace CultivationGame.Editor
                 if (go.GetComponent<PlacementFeedbackUI>() == null) Undo.AddComponent<PlacementFeedbackUI>(go);
                 if (go.GetComponent<ObjectiveHUD>() == null) Undo.AddComponent<ObjectiveHUD>(go);
                 var overlay = go.GetComponent<ControlsOverlayUI>() ?? Undo.AddComponent<ControlsOverlayUI>(go);
-                var input = AssetDatabase.LoadAssetAtPath<UnityEngine.InputSystem.InputActionAsset>("Assets/_Project/Input/InputSystem_Actions.inputactions");
+                var input = AssetDatabase.LoadAssetAtPath<UnityEngine.InputSystem.InputActionAsset>("Assets/_Project/Settings/Input/InputSystem_Actions.inputactions");
                 var controlsRef = ActionRef(input, "UI", "Controls");
                 var oso = new SerializedObject(overlay); oso.FindProperty("toggleAction").objectReferenceValue = controlsRef; oso.ApplyModifiedProperties();
             }
@@ -378,14 +378,14 @@ namespace CultivationGame.Editor
                 so.FindProperty("maxSlopeAngle").floatValue = 14f;
                 so.FindProperty("maxHeightSpread").floatValue = 0.6f;
                 so.FindProperty("maxBuildDistance").floatValue = 14f;
-                var input = AssetDatabase.LoadAssetAtPath<UnityEngine.InputSystem.InputActionAsset>("Assets/_Project/Input/InputSystem_Actions.inputactions");
+                var input = AssetDatabase.LoadAssetAtPath<UnityEngine.InputSystem.InputActionAsset>("Assets/_Project/Settings/Input/InputSystem_Actions.inputactions");
                 so.FindProperty("removeAction").objectReferenceValue = ActionRef(input, "BuildMode", "Remove");
                 so.ApplyModifiedProperties();
             }
             var conduit = AssetDatabase.LoadAssetAtPath<MachineData>("Assets/_Project/Data/Machines/QiConduit.asset");
             if (conduit != null && conduit.ghostPrefab == null)
             {
-                conduit.ghostPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefab/CraftingStations/GostProto.prefab");
+                conduit.ghostPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/CraftingStations/GostProto.prefab");
                 EditorUtility.SetDirty(conduit);
             }
             // SaveManager machine list includes every MachineData
@@ -393,7 +393,7 @@ namespace CultivationGame.Editor
             if (save != null)
             {
                 save.allMachines = AssetDatabase.FindAssets("t:MachineData").Select(g => AssetDatabase.LoadAssetAtPath<MachineData>(AssetDatabase.GUIDToAssetPath(g))).Where(m => m != null).ToList();
-                save.recipeDatabase = AssetDatabase.LoadAssetAtPath<RecipeDatabase>("Assets/_Project/Data/Crafting/RecipeDatabase.asset");
+                save.recipeDatabase = AssetDatabase.LoadAssetAtPath<RecipeDatabase>("Assets/_Project/Data/Recipes/RecipeDatabase.asset");
                 EditorUtility.SetDirty(save);
             }
             // Machine inspect / catalogue references
@@ -403,7 +403,7 @@ namespace CultivationGame.Editor
                 so.FindProperty("catalogueSource").objectReferenceValue = AssetDatabase.LoadAssetAtPath<BuildMenuDataSource>("Assets/_Project/Data/UI/BuildMenuDataSource.asset");
                 so.FindProperty("hotbarData").objectReferenceValue = AssetDatabase.LoadAssetAtPath<HotbarDataSource>("Assets/_Project/Data/UI/HotbarDataSource.asset");
                 so.FindProperty("playerInventory").objectReferenceValue = Object.FindFirstObjectByType<PlayerInventory>();
-                var input = AssetDatabase.LoadAssetAtPath<UnityEngine.InputSystem.InputActionAsset>("Assets/_Project/Input/InputSystem_Actions.inputactions");
+                var input = AssetDatabase.LoadAssetAtPath<UnityEngine.InputSystem.InputActionAsset>("Assets/_Project/Settings/Input/InputSystem_Actions.inputactions");
                 so.FindProperty("catalogueToggleAction").objectReferenceValue = ActionRef(input, "UI", "Cataloge");
                 so.ApplyModifiedProperties();
             }
@@ -569,7 +569,7 @@ namespace CultivationGame.Editor
             if (asset == null) return null;
             var act = asset.FindActionMap(map)?.FindAction(action);
             if (act == null) return null;
-            string path = $"Assets/_Project/Input/AutoGenerated/{map}_{action}.asset";
+            string path = $"Assets/_Project/Settings/Input/AutoGenerated/{map}_{action}.asset";
             var existing = AssetDatabase.LoadAssetAtPath<UnityEngine.InputSystem.InputActionReference>(path);
             if (existing != null) return existing;
             var created = UnityEngine.InputSystem.InputActionReference.Create(act);

@@ -2,7 +2,7 @@
 import bpy, math, json
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
-OUT=ROOT/'Assets/_Project/Models/WorldExpansion';OUT.mkdir(parents=True,exist_ok=True)
+OUT=ROOT/'Assets/_Project/Art/Environment/Models/WorldExpansion';OUT.mkdir(parents=True,exist_ok=True)
 bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
 colors={'Cedar':(.24,.12,.065),'Bronze':(.64,.40,.13),'Limestone':(.58,.56,.44),'JadeDark':(.035,.18,.18),'Reed':(.31,.39,.14),'ReedHead':(.30,.19,.09)}
 mats={}

@@ -18,7 +18,7 @@ def _project_root():
 
 
 ROOT=(_project_root())
-SRC=ROOT/'ArtSource/AlchemistAtelier'; OUT=ROOT/'Assets/_Project/Characters/StyleCast'
+SRC=ROOT/'ArtSource/AlchemistAtelier'; OUT=ROOT/'Assets/_Project/Art/Characters/StyleCast'
 scene=bpy.context.scene; body=bpy.data.objects[scene['low_body']]; rig=bpy.data.objects[scene['rig']]
 def progress(stage,**kw): (SRC/'progress.json').write_text(json.dumps(dict(stage=stage,**kw)))
 def active(obj):

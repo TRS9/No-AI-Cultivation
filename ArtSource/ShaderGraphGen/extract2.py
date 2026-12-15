@@ -8,7 +8,7 @@ def objects(path):
         o, j = dec.raw_decode(txt, i); out.append(o); i = j
     return out
 blocks, propnodes, targets = {}, {}, {}
-for f in glob.glob('Assets/_Project/Shaders/**/*.shadergraph', recursive=True):
+for f in glob.glob('Assets/_Project/Art/Shaders/**/*.shadergraph', recursive=True):
     objs = objects(f); by = {o['m_ObjectId']: o for o in objs if 'm_ObjectId' in o}
     for o in objs:
         t = o.get('m_Type', '')

@@ -14,7 +14,7 @@ def _project_root():
 
 
 ROOT=(_project_root())
-SRC=ROOT/'ArtSource/CharacterCraft';OUT=ROOT/'Assets/_Project/Characters/StyleCast'
+SRC=ROOT/'ArtSource/CharacterCraft';OUT=ROOT/'Assets/_Project/Art/Characters/StyleCast'
 scene=bpy.context.scene;previous_engine=scene.render.engine;scene.render.engine='CYCLES';scene.cycles.samples=16;scene.cycles.device='CPU'
 scene.render.bake.margin=12;report=[]
 try:

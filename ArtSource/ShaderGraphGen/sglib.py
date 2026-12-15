@@ -28,7 +28,7 @@ def objects(path):
 
 T = json.load(open('Temp/sg/templates.json'))
 T2 = json.load(open('Temp/sg/templates2.json'))
-SURF = objects('Assets/_Project/Shaders/Workshop/WorkshopSurface.shadergraph')
+SURF = objects('Assets/_Project/Art/Shaders/Workshop/WorkshopSurface.shadergraph')
 MAT = ["e%d%d" % (i, j) for i in range(4) for j in range(4)]
 VERTEX_BLOCKS = ('VertexDescription.Position', 'VertexDescription.Normal', 'VertexDescription.Tangent')
 

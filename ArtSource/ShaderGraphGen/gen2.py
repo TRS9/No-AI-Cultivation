@@ -39,7 +39,7 @@ g.block('SurfaceDescription.Emission', em)
 g.block('SurfaceDescription.Occlusion')
 g.block('SurfaceDescription.Alpha', noise)
 g.block('SurfaceDescription.AlphaClipThreshold', diss)
-g.write('Assets/_Project/Shaders/Style/EnemySurface.shadergraph')
+g.write('Assets/_Project/Art/Shaders/Style/EnemySurface.shadergraph')
 
 # ---------- Spirit orb: pulsing core, bright rim, gently breathing surface ----------
 g = Graph('Cultivation/Style', 'unlit', alpha_mode=ADDITIVE)
@@ -62,7 +62,7 @@ glow = g.add(g.mul(fres, rimB), g.mul(pulse, coreB))
 g.block('SurfaceDescription.BaseColor', g.mul(base, glow))
 # Additive output is colour x alpha: a 0.35 floor left the orb reading as a dim brown box.
 g.block('SurfaceDescription.Alpha', g.sat(g.add(g.mul(fres, 0.6), 0.75)))
-g.write('Assets/_Project/Shaders/Style/SpiritOrb.shadergraph')
+g.write('Assets/_Project/Art/Shaders/Style/SpiritOrb.shadergraph')
 
 # ---------- Machine glow: dim at rest, breathing while the machine works ----------
 g = Graph('Cultivation/Workshop', 'lit')
@@ -84,7 +84,7 @@ g.block('SurfaceDescription.Metallic', metal)
 g.block('SurfaceDescription.Smoothness', smooth)
 g.block('SurfaceDescription.Emission', g.mul(emis, level))
 g.block('SurfaceDescription.Occlusion')
-g.write('Assets/_Project/Shaders/Workshop/MachineGlow.shadergraph')
+g.write('Assets/_Project/Art/Shaders/Workshop/MachineGlow.shadergraph')
 
 # ---------- Qi bolt: hot core fading to a flickering halo ----------
 g = Graph('Cultivation/Effects', 'unlit', alpha_mode=ADDITIVE)
@@ -97,7 +97,7 @@ flick = g.add(g.mul(g.sine(g.mul(g.time(), fspd)), 0.15), 1.0)
 glow = g.add(g.mul(core, flick), g.mul(fres, 0.4))
 g.block('SurfaceDescription.BaseColor', g.mul(base, glow))  # C# already pushes the colour into HDR
 g.block('SurfaceDescription.Alpha', g.sat(glow))
-g.write('Assets/_Project/Shaders/Effects/QiBolt.shadergraph')
+g.write('Assets/_Project/Art/Shaders/Effects/QiBolt.shadergraph')
 
 # ---------- Flow line: dashes travelling along a LineRenderer, tinted by vertex colour ----------
 g = Graph('Cultivation/Effects', 'unlit', alpha_mode=ALPHA, render_face=FACE_BOTH)
@@ -113,7 +113,7 @@ dash = g.smooth(-0.1, 0.5, wave)
 col = g.mul(g.mul(vc, tint), g.add(g.mul(dash, 0.6), 1.0))
 g.block('SurfaceDescription.BaseColor', col)
 g.block('SurfaceDescription.Alpha', g.mul((vcs, 4), g.lerp(minA, 1.0, dash)))
-g.write('Assets/_Project/Shaders/Effects/FlowLine.shadergraph')
+g.write('Assets/_Project/Art/Shaders/Effects/FlowLine.shadergraph')
 
 # QiRune is authored through the live Editor's native node API now. Preserve it
 # when regenerating this batch. Rebuild with:
