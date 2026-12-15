@@ -18,7 +18,7 @@ namespace CultivationGame.UI
     ///     and CameraSystem disables camera look via the PanelStateChanged event.
     ///   - When the catalogue closes, the cursor re-locks and camera look resumes.
     ///
-    /// Does NOT use GameStateManager.OpenPanel because that disables the Player
+    /// Does NOT use GameStateMachine.OpenPanel because that disables the Player
     /// action map, which would block the B and Tab keys.
     /// </summary>
     public class MachineCatalogueController : MonoBehaviour
@@ -105,10 +105,10 @@ namespace CultivationGame.UI
             }
 
             // Escape must close this panel rather than fall through to the pause menu.
-            // The catalogue deliberately stays out of GameStateManager's panel set (see
+            // The catalogue deliberately stays out of GameStateMachine's panel set (see
             // the class summary), so it claims the key through the router instead.
-            EscapeRouter.Unregister(TryCloseOnEscape);
-            EscapeRouter.Register(TryCloseOnEscape);
+            GameStateMachine.Unregister(TryCloseOnEscape);
+            GameStateMachine.Register(TryCloseOnEscape);
 
             // Root-level pointer tracking for drag move and drop
             _root.UnregisterCallback<PointerMoveEvent>(OnPointerMove);
@@ -129,7 +129,7 @@ namespace CultivationGame.UI
         {
             EventBus<BuildModeToggledEvent>.Unsubscribe(ReceiveBuildModeToggled);
             EventBus<PlayerSpawnedEvent>.Unsubscribe(ReceivePlayerSpawned);
-            EscapeRouter.Unregister(TryCloseOnEscape);
+            GameStateMachine.Unregister(TryCloseOnEscape);
 
             if (catalogueToggleAction != null)
                 catalogueToggleAction.action.performed -= OnToggleInput;
@@ -182,7 +182,7 @@ namespace CultivationGame.UI
             _panel.style.display = DisplayStyle.Flex;
 
             // Free cursor so the player can click and drag
-            CursorState.Free();
+            GameStateMachine.Free();
 
             // Tell CameraSystem to pause camera look input
             PanelStateChangedEvent.Publish(PanelId, true);
@@ -197,7 +197,7 @@ namespace CultivationGame.UI
             _panel.style.display = DisplayStyle.None;
 
             // Back to the mode's default (locked in third person, free in Spirit Sense)
-            CursorState.ApplyDefault();
+            GameStateMachine.ApplyDefault();
 
             // Tell CameraSystem to resume camera look input
             PanelStateChangedEvent.Publish(PanelId, false);

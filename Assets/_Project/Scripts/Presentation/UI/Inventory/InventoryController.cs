@@ -155,7 +155,7 @@ namespace CultivationGame.UI
 
         private void RequestClose()
         {
-            GameStateManager.Instance?.ClosePanel("Inventory");
+            GameStateMachine.Instance?.ClosePanel("Inventory");
         }
 
         private void OnPropertyChanged(object sender, PropertyChangedEventArgs e)

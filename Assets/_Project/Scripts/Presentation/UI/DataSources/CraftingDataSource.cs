@@ -234,7 +234,7 @@ namespace CultivationGame.UI
         {
             // Runs on every inventory change — pointless while the panel is closed,
             // since BuildRecipeList recomputes everything on open.
-            if (GameStateManager.Instance == null || !GameStateManager.Instance.IsPanelOpen("Crafting"))
+            if (GameStateMachine.Instance == null || !GameStateMachine.Instance.IsPanelOpen("Crafting"))
                 return;
 
             bool changed = false;

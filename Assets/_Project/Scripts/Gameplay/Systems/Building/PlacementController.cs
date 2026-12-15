@@ -1,3 +1,4 @@
+using CultivationGame.UI;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -136,7 +137,7 @@ namespace CultivationGame.Systems
         private static Vector3 ScreenCenter => new Vector3(Screen.width * 0.5f, Screen.height * 0.5f, 0f);
 
         /// <summary>Build range from the player: wider while the Spirit Sense camera is active.</summary>
-        private float BuildRange => CursorState.FreeCursorMode ? Mathf.Max(maxBuildDistance, spiritSenseBuildDistance) : maxBuildDistance;
+        private float BuildRange => GameStateMachine.FreeCursorMode ? Mathf.Max(maxBuildDistance, spiritSenseBuildDistance) : maxBuildDistance;
 
         // ------------------------------------------------------------------ //
         //  Initialization
@@ -184,7 +185,7 @@ namespace CultivationGame.Systems
             EventBus<BuildModeToggledEvent>.Subscribe(ReceiveBuildModeToggled);
             EventBus<PanelStateChangedEvent>.Subscribe(ReceivePanelStateChanged);
             EventBus<PauseStateChangedEvent>.Subscribe(ReceivePauseStateChanged);
-            EscapeRouter.Register(HandleEscape);
+            GameStateMachine.Register(HandleEscape);
             if (placeAction != null)
                 placeAction.action.performed += OnPlace;
             if (cancelAction != null)
@@ -201,7 +202,7 @@ namespace CultivationGame.Systems
             EventBus<PanelStateChangedEvent>.Unsubscribe(ReceivePanelStateChanged);
             EventBus<PauseStateChangedEvent>.Unsubscribe(ReceivePauseStateChanged);
             _hoverVisual.Clear(); _hoverPanels.Clear(); _buildModeActive = false;
-            EscapeRouter.Unregister(HandleEscape);
+            GameStateMachine.Unregister(HandleEscape);
             if (placeAction != null)
                 placeAction.action.performed -= OnPlace;
             if (cancelAction != null)
@@ -228,8 +229,7 @@ namespace CultivationGame.Systems
                 _gridOverlay?.SetVisible(false);
                 return;
             }
-            var kb = Keyboard.current;
-            if (!_pipeMode && kb != null && kb.vKey.wasPressedThisFrame)
+            if (!_pipeMode && SessionInput.Pressed("Build/Grid") && !GameStateMachine.IsTextInputFocused())
                 TogglePlacementGrid();
             if (_pipeMode) { UpdatePipeMode(); return; }
             if (_ghostInstance == null) return;
@@ -241,8 +241,8 @@ namespace CultivationGame.Systems
         {
             // Cursor.lockState is not a reliable signal (in the editor it stays None until the
             // Game view is clicked), so use the explicit mode: Spirit Sense aims with the mouse.
-            if (CursorState.FreeCursorMode && Mouse.current != null)
-                return cam.ScreenPointToRay(Mouse.current.position.ReadValue());
+            if (GameStateMachine.FreeCursorMode && SessionInput.HasPointer)
+                return cam.ScreenPointToRay(SessionInput.Pointer);
             return cam.ScreenPointToRay(ScreenCenter);
         }
 
@@ -634,8 +634,7 @@ namespace CultivationGame.Systems
 
         private void OnPlace(InputAction.CallbackContext ctx)
         {
-            var kb = Keyboard.current;
-            bool repeat = kb != null && (kb.leftShiftKey.isPressed || kb.rightShiftKey.isPressed);
+            bool repeat = SessionInput.Held("Build/Repeat");
             if (!UiPointerGuard.IsBlocked && !_hoverPaused && _hoverPanels.Count == 0) ConfirmPlacement(repeat);
         }
 

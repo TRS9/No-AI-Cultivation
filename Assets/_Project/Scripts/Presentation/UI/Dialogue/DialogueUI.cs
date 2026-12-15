@@ -77,20 +77,18 @@ namespace CultivationGame.UI
                 return;
             if (Time.frameCount <= _openedFrame) return;
 
-            var kb = Keyboard.current;
-            if (kb == null) return;
+            if (GameStateMachine.IsTextInputFocused()) return;
 
             if (!_isTyping && _currentNode?.choices != null)
             {
-                int choice = kb.digit1Key.wasPressedThisFrame ? 0 : kb.digit2Key.wasPressedThisFrame ? 1 :
-                    kb.digit3Key.wasPressedThisFrame ? 2 : kb.digit4Key.wasPressedThisFrame ? 3 : -1;
+                int choice = SessionInput.SelectedSlot(4);
                 if (choice >= 0 && choice < _currentNode.choices.Length)
                 {
                     OnChoiceSelected(_currentNode.choices[choice].nextNode);
                     return;
                 }
             }
-            if (kb.spaceKey.wasPressedThisFrame || kb.eKey.wasPressedThisFrame)
+            if (SessionInput.Pressed("UI/Advance") || SessionInput.Pressed("UI/CloseInteraction"))
             {
                 if (_isTyping)
                 {
@@ -114,7 +112,7 @@ namespace CultivationGame.UI
             _currentNPC = npcData;
             _openedFrame = Time.frameCount;
             Show();
-            GameStateManager.Instance?.OpenPanel(PanelId);
+            GameStateMachine.Instance?.OpenPanel(PanelId);
             DialogueStateChangedEvent.Publish(true);
             ShowNode(startNode);
         }
@@ -226,8 +224,8 @@ namespace CultivationGame.UI
 
         private void EndDialogue()
         {
-            if (GameStateManager.Instance != null && GameStateManager.Instance.IsPanelOpen(PanelId))
-                GameStateManager.Instance.ClosePanel(PanelId);
+            if (GameStateMachine.Instance != null && GameStateMachine.Instance.IsPanelOpen(PanelId))
+                GameStateMachine.Instance.ClosePanel(PanelId);
             else ResetDialogue();
         }
 

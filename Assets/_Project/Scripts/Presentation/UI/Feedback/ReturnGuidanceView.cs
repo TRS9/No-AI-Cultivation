@@ -43,7 +43,7 @@ namespace CultivationGame.UI
         private void Refresh()
         {
             var player = PlayerPersistence.Current;
-            var state = GameStateManager.Instance;
+            var state = GameStateMachine.Instance;
             var stats = player != null ? player.GetComponent<PlayerStats>() : null;
             var controls = _root.Q<VisualElement>("ControlsOverlay");
             bool hidden = player == null || state == null || state.IsPaused || state.AnyPanelOpen ||

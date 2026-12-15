@@ -135,7 +135,7 @@ namespace CultivationGame.UI
 
         private void OnStationInteracted(CraftingStationInteractedEvent _)
         {
-            GameStateManager.Instance?.OpenPanel("Crafting");
+            GameStateMachine.Instance?.OpenPanel("Crafting");
         }
 
         private void ReceivePanelStateChanged(PanelStateChangedEvent value) => OnPanelStateChanged(value.PanelId, value.IsOpen);
@@ -161,7 +161,7 @@ namespace CultivationGame.UI
 
         private void RequestClose()
         {
-            GameStateManager.Instance?.ClosePanel("Crafting");
+            GameStateMachine.Instance?.ClosePanel("Crafting");
         }
 
         private void OnPropertyChanged(object sender, PropertyChangedEventArgs e)

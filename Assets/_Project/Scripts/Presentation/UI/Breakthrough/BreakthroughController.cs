@@ -36,8 +36,8 @@ namespace CultivationGame.UI
             EventBus<PanelStateChangedEvent>.Subscribe(ReceivePanelStateChanged);
 
             // Escape cancels the attempt instead of opening the pause menu behind it.
-            EscapeRouter.Unregister(TryCancelOnEscape);
-            EscapeRouter.Register(TryCancelOnEscape);
+            GameStateMachine.Unregister(TryCancelOnEscape);
+            GameStateMachine.Register(TryCancelOnEscape);
         }
 
         private void OnDisable()
@@ -47,7 +47,7 @@ namespace CultivationGame.UI
             EventBus<PanelStateChangedEvent>.Unsubscribe(ReceivePanelStateChanged);
             _hideSchedule?.Pause(); _finalizeSchedule?.Pause();
             _refreshSchedule?.Pause();
-            EscapeRouter.Unregister(TryCancelOnEscape);
+            GameStateMachine.Unregister(TryCancelOnEscape);
         }
 
         /// <summary>True only while the confirm/cancel prompt is actually on screen.</summary>
@@ -74,7 +74,7 @@ namespace CultivationGame.UI
         {
             if (_overlay == null) return;
             _hideSchedule?.Pause(); _finalizeSchedule?.Pause();
-            GameStateManager.Instance?.OpenPanel(PanelId);
+            GameStateMachine.Instance?.OpenPanel(PanelId);
             _overlay.style.display = DisplayStyle.Flex;
             _panel.style.display = DisplayStyle.Flex;
             _confirmVisible = true;
@@ -148,7 +148,7 @@ namespace CultivationGame.UI
         {
             if (_resultLabel == null || _overlay == null) return;
             _hideSchedule?.Pause(); _finalizeSchedule?.Pause();
-            GameStateManager.Instance?.OpenPanel(PanelId);
+            GameStateMachine.Instance?.OpenPanel(PanelId);
 
             _overlay.style.display = DisplayStyle.Flex;
             _panel.style.display = DisplayStyle.None;
@@ -182,7 +182,7 @@ namespace CultivationGame.UI
 
         private void Hide()
         {
-            GameStateManager.Instance?.ClosePanel(PanelId);
+            GameStateMachine.Instance?.ClosePanel(PanelId);
             HideVisuals();
         }
 

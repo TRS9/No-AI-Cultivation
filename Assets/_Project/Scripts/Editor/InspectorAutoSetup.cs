@@ -53,9 +53,9 @@ namespace CultivationGame.Editor
             var allItems = FindAllAssets<ItemData>().OrderBy(i => i.name).ToList();
 
             InputActionReference playerInteractRef = GetOrCreateActionRef(inputAsset, "Player", "Interact", fix);
-            InputActionReference buildPlaceRef = GetOrCreateActionRef(inputAsset, "BuildMode", "Place", fix);
-            InputActionReference buildCancelRef = GetOrCreateActionRef(inputAsset, "BuildMode", "Cancel", fix);
-            InputActionReference buildRotateRef = GetOrCreateActionRef(inputAsset, "BuildMode", "Rotate", fix);
+            InputActionReference buildPlaceRef = GetOrCreateActionRef(inputAsset, "Build", "Place", fix);
+            InputActionReference buildCancelRef = GetOrCreateActionRef(inputAsset, "Build", "Cancel", fix);
+            InputActionReference buildRotateRef = GetOrCreateActionRef(inputAsset, "Build", "Rotate", fix);
             InputActionReference uiPauseRef = GetOrCreateActionRef(inputAsset, "UI", "Pause", fix);
             InputActionReference uiInventoryRef = GetOrCreateActionRef(inputAsset, "UI", "Inventory", fix);
 
@@ -77,7 +77,7 @@ namespace CultivationGame.Editor
                 ApplyObject(so, "rotateAction", buildRotateRef, ref fixedCount, ref issueCount, fix);
 
                 // Best-effort: removal action is optional in current input asset.
-                InputActionReference removeRef = GetOrCreateActionRef(inputAsset, "BuildMode", "Remove", fix);
+                InputActionReference removeRef = GetOrCreateActionRef(inputAsset, "Build", "Remove", fix);
                 if (removeRef != null)
                     ApplyObject(so, "removeAction", removeRef, ref fixedCount, ref issueCount, fix);
 
@@ -102,7 +102,7 @@ namespace CultivationGame.Editor
                 Commit(so, fix, interactor);
             }
 
-            foreach (var gsm in Object.FindObjectsByType<GameStateManager>(FindObjectsSortMode.None))
+            foreach (var gsm in Object.FindObjectsByType<GameStateMachine>(FindObjectsSortMode.None))
             {
                 var so = new SerializedObject(gsm);
                 ApplyObject(so, "pauseAction", uiPauseRef, ref fixedCount, ref issueCount, fix);

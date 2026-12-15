@@ -61,7 +61,7 @@ namespace CultivationGame.UI
         private void Update()
         {
             if (_panel == null || !_buildMode || _panel.panel == null) return;
-            var state = GameStateManager.Instance;
+            var state = GameStateMachine.Instance;
             var catalogue = _root.Q<VisualElement>("MachineCataloguePanel");
             bool obscured = state != null && (state.IsPaused || state.AnyPanelOpen) ||
                 catalogue != null && catalogue.resolvedStyle.display != DisplayStyle.None;

@@ -54,8 +54,8 @@ namespace CultivationGame.UI
 
         private bool IsPointerOverPanel()
         {
-            if (Root?.panel == null || Mouse.current == null) return false;
-            var position = Mouse.current.position.ReadValue();
+            if (Root?.panel == null || !SessionInput.HasPointer) return false;
+            var position = SessionInput.Pointer;
             position.y = Screen.height - position.y;
             var hit = Root.panel.Pick(RuntimePanelUtils.ScreenToPanel(Root.panel, position));
             for (var element = hit; element != null && element != Root; element = element.parent)

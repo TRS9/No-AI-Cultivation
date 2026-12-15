@@ -105,7 +105,7 @@ namespace CultivationGame.UI
         }
 
         private bool ShouldShow => _isSpiritSense && _openPanels.Count == 0 &&
-            (GameStateManager.Instance == null || !GameStateManager.Instance.IsPaused) &&
+            (GameStateMachine.Instance == null || !GameStateMachine.Instance.IsPaused) &&
             (_root?.Q<VisualElement>("ControlsOverlay") is not VisualElement controls || controls.style.display.value == DisplayStyle.None);
 
         private void PositionPanel()

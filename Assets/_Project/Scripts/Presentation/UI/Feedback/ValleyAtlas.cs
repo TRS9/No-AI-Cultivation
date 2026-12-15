@@ -72,7 +72,7 @@ namespace CultivationGame.UI
         private void ReceiveBuildModeToggled(BuildModeToggledEvent value) => BuildMode(value.IsBuildMode);
 
         void BuildMode(bool active) => building = active;
-        void Close() => GameStateManager.Instance?.ClosePanel(Panel);
+        void Close() => GameStateMachine.Instance?.ClosePanel(Panel);
 
         private void ReceivePanelStateChanged(PanelStateChangedEvent value) => PanelChanged(value.PanelId, value.IsOpen);
 
@@ -143,10 +143,10 @@ namespace CultivationGame.UI
 
         void Update()
         {
-            var game = GameStateManager.Instance;
+            var game = GameStateMachine.Instance;
             if (!game || overlay == null) return;
-            if (!building && !game.IsPaused && Keyboard.current?.mKey.wasPressedThisFrame == true &&
-                !GameStateManager.IsTextInputFocused())
+            if (!building && !game.IsPaused && SessionInput.Pressed("UI/Atlas") &&
+                !GameStateMachine.IsTextInputFocused())
             {
                 if (game.IsPanelOpen(Panel)) Close();
                 else if (!game.AnyPanelOpen) game.OpenPanel(Panel);

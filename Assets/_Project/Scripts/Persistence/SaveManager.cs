@@ -162,7 +162,7 @@ namespace CultivationGame.UI
             if (!string.IsNullOrEmpty(_startupRedirect)) return;
             // Autosave runs on unscaled time, so it would otherwise fire while the game
             // is paused — and the player may be sitting in the menu about to load.
-            if (GameStateManager.Instance != null && GameStateManager.Instance.IsPaused) return;
+            if (GameStateMachine.Instance != null && GameStateMachine.Instance.IsPaused) return;
             if (Time.unscaledTime < _nextAutosave) return;
             Save(); // defers the next autosave itself
         }
@@ -535,8 +535,8 @@ namespace CultivationGame.UI
         public void NewGame()
         {
             _startupRedirect = null;
-            GameStateManager.Instance?.Resume();
-            GameStateManager.Instance?.CloseAllPanels();
+            GameStateMachine.Instance?.Resume();
+            GameStateMachine.Instance?.CloseAllPanels();
             PlayerPersistence.RetireCurrentPlayer();
             MeditationToggledEvent.Publish(false);
             SaveSystem.DeleteSave();
@@ -577,8 +577,8 @@ namespace CultivationGame.UI
         {
             Save();
             _startupRedirect = null;
-            GameStateManager.Instance?.Resume();
-            GameStateManager.Instance?.CloseAllPanels();
+            GameStateMachine.Instance?.Resume();
+            GameStateMachine.Instance?.CloseAllPanels();
             MeditationToggledEvent.Publish(false);
             PauseStateChangedEvent.Publish(false);
             ClearHotbar();

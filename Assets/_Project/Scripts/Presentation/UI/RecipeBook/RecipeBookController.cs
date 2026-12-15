@@ -26,7 +26,7 @@ namespace CultivationGame.UI
 
         private static RecipeBookController _instance;
 
-        /// <summary>Live instance, or null once destroyed (see GameStateManager.Instance).</summary>
+        /// <summary>Live instance, or null once destroyed (see GameStateMachine.Instance).</summary>
         public static RecipeBookController Instance => _instance != null ? _instance : null;
 
         private sealed class Product
@@ -68,7 +68,7 @@ namespace CultivationGame.UI
         private PlayerInventory _inventory;
         private PlayerStats _stats;
 
-        public bool IsOpen => GameStateManager.Instance != null && GameStateManager.Instance.IsPanelOpen(PanelId);
+        public bool IsOpen => GameStateMachine.Instance != null && GameStateMachine.Instance.IsPanelOpen(PanelId);
 
         public void InitializeUI(VisualElement root)
         {
@@ -103,7 +103,7 @@ namespace CultivationGame.UI
             _unlocked.RegisterValueChangedCallback(_ => RebuildList());
             _back.clicked += GoBack;
             var close = _panel.Q<Button>("CloseRecipeBookBtn");
-            if (close != null) close.clicked += () => GameStateManager.Instance?.ClosePanel(PanelId);
+            if (close != null) close.clicked += () => GameStateMachine.Instance?.ClosePanel(PanelId);
 
             EventBus<PanelStateChangedEvent>.Unsubscribe(ReceivePanelStateChanged);
             EventBus<PanelStateChangedEvent>.Subscribe(ReceivePanelStateChanged);
@@ -127,11 +127,10 @@ namespace CultivationGame.UI
 
         private void Update()
         {
-            var keyboard = Keyboard.current;
-            if (_panel == null || keyboard == null || !keyboard.jKey.wasPressedThisFrame) return;
-            var state = GameStateManager.Instance;
+            if (_panel == null || !SessionInput.Pressed("UI/RecipeBook")) return;
+            var state = GameStateMachine.Instance;
             // Typing a "j" into the search box must not slam the book shut.
-            if (state == null || state.IsPaused || GameStateManager.IsTextInputFocused()) return;
+            if (state == null || state.IsPaused || GameStateMachine.IsTextInputFocused()) return;
             if (state.IsPanelOpen(PanelId)) state.ClosePanel(PanelId);
             else Show();
         }
@@ -141,7 +140,7 @@ namespace CultivationGame.UI
         {
             _pendingItem = item;
             _pendingChapter = chapter;
-            var state = GameStateManager.Instance;
+            var state = GameStateMachine.Instance;
             if (state == null || _panel == null) return;
             if (state.IsPanelOpen(PanelId)) ApplyOpenRequest();
             else state.OpenPanel(PanelId);   // OnPanelStateChanged applies the request

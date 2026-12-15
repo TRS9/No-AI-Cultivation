@@ -36,7 +36,7 @@ namespace CultivationGame.UI
         {
             _root = GetComponent<UIDocument>().rootVisualElement;
             Time.timeScale = 1f;
-            CursorState.Free();
+            GameStateMachine.EnterTitle();
 
             _backdrop = _root.Q("Backdrop");
             if (backdrop != null) _backdrop.style.backgroundImage = backdrop;
@@ -91,7 +91,7 @@ namespace CultivationGame.UI
             _time += Time.unscaledDeltaTime;
             // The menu always wants the pointer. Returning from the world, teardown of the
             // gameplay objects can re-lock it after this screen woke up, hiding the mouse.
-            if (UnityEngine.Cursor.lockState != CursorLockMode.None || !UnityEngine.Cursor.visible) CursorState.Free();
+            if (UnityEngine.Cursor.lockState != CursorLockMode.None || !UnityEngine.Cursor.visible) GameStateMachine.Free();
             if (_backdrop != null)
             {
                 float s = 1.04f + .03f * Mathf.Sin(_time * .05f);
@@ -99,8 +99,7 @@ namespace CultivationGame.UI
                 _backdrop.style.translate = new Translate(14f * Mathf.Sin(_time * .037f), 8f * Mathf.Sin(_time * .029f));
             }
 
-            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) Back();
-            if (Gamepad.current != null && Gamepad.current.buttonEast.wasPressedThisFrame) Back();
+            if (SessionInput.Pressed("UI/Back")) Back();
         }
 
         private void Back()
@@ -153,6 +152,7 @@ namespace CultivationGame.UI
             _fade.RemoveFromClassList("title-fade--clear");
             if (SoundManager.Instance != null) SoundManager.Instance.FadeMusicTo(null, 1.1f);
             yield return new WaitForSecondsRealtime(1.15f);
+            GameStateMachine.BeginLoading();
             SceneManager.LoadScene(worldScene);
         }
 

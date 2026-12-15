@@ -1,3 +1,4 @@
+using CultivationGame.UI;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -36,7 +37,6 @@ namespace CultivationGame.Player
         [Header("Input")]
         [SerializeField] [Tooltip("The Input Action Asset containing Player and BuildMode action maps.")] private InputActionAsset inputActions;
         [SerializeField] [Tooltip("Name of the Player action map inside the Input Action Asset.")] private string playerMapName = "Player";
-        [SerializeField] [Tooltip("Name of the BuildMode action map inside the Input Action Asset.")] private string buildModeMapName = "BuildMode";
 
         private Camera _mainCamera;
         private Rigidbody actionBody;
@@ -68,8 +68,6 @@ namespace CultivationGame.Player
         private bool _desiredSpiritSense;
         private bool _isBuildMode;
         private InputActionMap _playerMap;
-        private InputActionMap _buildModeMap;
-        private InputAction _meditateAction;
         private InputAction _buildToggleAction;
         private CinemachineInputAxisController _inputAxisController;
         private FirstPersonView _firstPersonView;
@@ -116,8 +114,6 @@ namespace CultivationGame.Player
             if (inputActions != null)
             {
                 _playerMap = inputActions.FindActionMap(playerMapName);
-                _buildModeMap = inputActions.FindActionMap(buildModeMapName);
-                _meditateAction = _playerMap?.FindAction("Meditate");
                 _buildToggleAction = _playerMap?.FindAction("BuildToggle");
                 _lookAction = _playerMap?.FindAction("Look");
             }
@@ -149,9 +145,8 @@ namespace CultivationGame.Player
             if (playerStats != null) playerStats.isMeditating = false;
             MeditationToggledEvent.Publish(false);
             cinemachineBrain.enabled = true;
-            _playerMap?.Enable(); _buildModeMap?.Disable();
             if (_inputAxisController != null) _inputAxisController.enabled = true;
-            CursorState.SetFreeCursorMode(false);
+            GameStateMachine.SetFreeCursorMode(false);
             StartCoroutine(ResetCameraAfterSpawn());
         }
 
@@ -165,7 +160,6 @@ namespace CultivationGame.Player
         private void Start()
         {
             spiritSenseCamera.SetEnabled(false);
-            _buildModeMap?.Disable();
         }
 
         private void OnEnable()
@@ -207,12 +201,12 @@ namespace CultivationGame.Player
         private void Update()
         {
             UpdateActionLens();
-            if (!_lookBlockedByPanel && !_lookBlockedByPause && Keyboard.current != null && Keyboard.current.f3Key.wasPressedThisFrame)
+            if (!_lookBlockedByPanel && !_lookBlockedByPause && SessionInput.Pressed("Player/View"))
                 SetFirstPerson(!_firstPersonSelected);
             if (_firstPersonView == null || !_firstPersonView.Active || _isTransitioning ||
                 _lookBlockedByPanel || _lookBlockedByPause) return;
             Vector2 look = _lookAction != null ? _lookAction.ReadValue<Vector2>() :
-                (Mouse.current != null ? Mouse.current.delta.ReadValue() : Vector2.zero);
+                SessionInput.Axis("Player/Look");
             bool stick = _lookAction?.activeControl?.device is Gamepad || _lookAction?.activeControl?.device is Joystick;
             _firstPersonView.Look(look * (stick ? firstPersonStickSensitivity * Time.unscaledDeltaTime : firstPersonMouseSensitivity));
         }
@@ -321,27 +315,6 @@ namespace CultivationGame.Player
             if (_isBuildMode == enabled) return;
             _isBuildMode = enabled;
 
-            if (_isBuildMode)
-            {
-                // Enable BuildMode map (may already be enabled in Spirit Sense for camera controls)
-                _buildModeMap?.Enable();
-
-                // Keep Cinemachine mouse look enabled — placement uses screen-centre
-                // raycasts, not the mouse cursor, so free-look still works.
-            }
-            else
-            {
-                if (!_inSpiritSense)
-                {
-                    // Back to pure 3rd person — disable BuildMode map
-                    _buildModeMap?.Disable();
-                }
-                // else: in Spirit Sense, keep BuildMode map enabled for camera controls
-            }
-
-            // Third person keeps the cursor locked; Spirit Sense keeps it free (build by pointing).
-            CursorState.ApplyDefault();
-
             BuildModeToggledEvent.Publish(_isBuildMode);
         }
 
@@ -412,16 +385,9 @@ namespace CultivationGame.Player
             // Spirit sense takes over driving the main camera
             spiritSenseCamera.SetEnabled(true);
 
-            // Input: disable Player map, re-enable Meditate and BuildToggle,
-            // enable BuildMode map for camera controls (Pan/Orbit/Zoom)
-            _playerMap?.Disable();
-            _meditateAction?.Enable();
-            _buildToggleAction?.Enable();
-            _buildModeMap?.Enable();
-
             // Spirit Sense frees the cursor: placement and dismantling aim where the
             // mouse points, orbit is middle mouse, pan is WASD.
-            CursorState.SetFreeCursorMode(true);
+            GameStateMachine.SetFreeCursorMode(true);
         }
 
         private IEnumerator TransitionToAction()
@@ -464,15 +430,10 @@ namespace CultivationGame.Player
             // Re-enable Cinemachine — it picks up from the current transform
             ApplyActionPerspective(false);
 
-            // Re-enable full Player map
-            _playerMap?.Enable();
 
             // Restore locked cursor and normal camera controls
             ApplyLookEnabled();
-            CursorState.SetFreeCursorMode(false);
-
-            if (!_isBuildMode)
-                _buildModeMap?.Disable();
+            GameStateMachine.SetFreeCursorMode(false);
         }
 
         private IEnumerator AnimateCamera(Transform cam, Vector3 startPos, Quaternion startRot,

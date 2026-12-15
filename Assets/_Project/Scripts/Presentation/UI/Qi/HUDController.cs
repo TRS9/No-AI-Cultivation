@@ -139,7 +139,7 @@ namespace CultivationGame.UI
             if (_chargeBar == null) return;
             var player = CultivationGame.Player.PlayerPersistence.Current;
             var combat = player != null ? player.GetComponent<CultivationGame.Player.PlayerCombatController>() : null;
-            var state = GameStateManager.Instance;
+            var state = GameStateMachine.Instance;
             bool visible = combat != null && (combat.ChargeProgress > .01f || combat.CounterReady) && !combat.IsDead &&
                 state != null && !state.IsPaused && !state.AnyPanelOpen;
             _chargeBar.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
@@ -331,8 +331,8 @@ namespace CultivationGame.UI
         private void RefreshInteractPrompt()
         {
             if (_interactPrompt == null) return;
-            bool blocked = GameStateManager.Instance != null &&
-                (GameStateManager.Instance.AnyPanelOpen || GameStateManager.Instance.IsPaused);
+            bool blocked = GameStateMachine.Instance != null &&
+                (GameStateMachine.Instance.AnyPanelOpen || GameStateMachine.Instance.IsPaused);
             bool visible;
             if (_buildMode)
             {

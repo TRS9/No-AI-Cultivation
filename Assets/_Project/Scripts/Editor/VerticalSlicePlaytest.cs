@@ -149,7 +149,7 @@ namespace CultivationGame.Editor
 
             var keys = new List<Key>();
             // A panel (machine inspect, crafting) freezes the player — close it like a player would.
-            var gsm = CultivationGame.UI.GameStateManager.Instance;
+            var gsm = CultivationGame.UI.GameStateMachine.Instance;
             if (gsm != null && (gsm.IsPanelOpen("MachineInspect") || gsm.IsPanelOpen("Crafting") || gsm.IsPanelOpen("Inventory") || gsm.IsPanelOpen("PipeConnection")))
             {
                 if (_panelTimer <= 0f) { Log("closing an open panel (Esc)"); _panelTimer = 0.5f; }

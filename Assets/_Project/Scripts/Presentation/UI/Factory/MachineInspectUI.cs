@@ -13,7 +13,7 @@ namespace CultivationGame.UI
     /// Shows live status (with the reason a machine is not working), Qi draw,
     /// processing progress and time, input/output inventories with recipe
     /// requirements (have/need), recipe switching, "Insert" and "Take all".
-    /// Managed by GameStateManager with panel ID "MachineInspect".
+    /// Managed by GameStateMachine with panel ID "MachineInspect".
     /// </summary>
     public class MachineInspectUI : MonoBehaviour
     {
@@ -233,12 +233,12 @@ namespace CultivationGame.UI
             {
                 // Close first: OpenPanel closes an existing inspector synchronously,
                 // and its Close callback must not erase the new selection.
-                GameStateManager.Instance?.ClosePanel(PanelId);
+                GameStateMachine.Instance?.ClosePanel(PanelId);
                 UnsubscribeFromMachine();
                 _currentConnectable = connectable;
                 _currentMachine = machine as BaseMachine; // null for Splitter, Merger, etc.
                 _lastPercent = _lastTimeTenths = int.MinValue; // force a redraw for the new machine
-                GameStateManager.Instance?.OpenPanel(PanelId);
+                GameStateMachine.Instance?.OpenPanel(PanelId);
             }
         }
 
@@ -424,7 +424,7 @@ namespace CultivationGame.UI
 
         private void RequestClose()
         {
-            GameStateManager.Instance?.ClosePanel(PanelId);
+            GameStateMachine.Instance?.ClosePanel(PanelId);
         }
 
         private void SubscribeToMachine()

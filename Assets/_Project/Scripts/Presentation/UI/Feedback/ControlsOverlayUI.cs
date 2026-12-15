@@ -95,8 +95,7 @@ namespace CultivationGame.UI
             // The menu entry is a deliberate reference screen. Keep it open until
             // BACK instead of applying the onboarding card's movement timeout.
             if (!_visible || _autoHidden || _openedFromMenu) return;
-            var kb = Keyboard.current;
-            bool moving = kb != null && (kb.wKey.isPressed || kb.aKey.isPressed || kb.sKey.isPressed || kb.dKey.isPressed);
+            bool moving = SessionInput.Axis("Player/Move").sqrMagnitude > .01f;
             if (!moving) return;
             _movementSeconds += Time.unscaledDeltaTime;
             if (_movementSeconds >= autoHideAfterMovement)
@@ -126,7 +125,7 @@ namespace CultivationGame.UI
             if (_openedFromMenu)
             {
                 _openedFromMenu = false;
-                GameStateManager.Instance?.Resume();
+                GameStateMachine.Instance?.Resume();
             }
         }
 

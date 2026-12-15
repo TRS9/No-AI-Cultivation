@@ -66,19 +66,9 @@ namespace CultivationGame.UI
         {
             if (_panel == null || _panel.style.display == DisplayStyle.None) return;
 
-            var kb = Keyboard.current;
-            if (kb == null) return;
-
-            if (kb.digit1Key.wasPressedThisFrame) SelectSlot(0);
-            else if (kb.digit2Key.wasPressedThisFrame) SelectSlot(1);
-            else if (kb.digit3Key.wasPressedThisFrame) SelectSlot(2);
-            else if (kb.digit4Key.wasPressedThisFrame) SelectSlot(3);
-            else if (kb.digit5Key.wasPressedThisFrame) SelectSlot(4);
-            else if (kb.digit6Key.wasPressedThisFrame) SelectSlot(5);
-            else if (kb.digit7Key.wasPressedThisFrame) SelectSlot(6);
-            else if (kb.digit8Key.wasPressedThisFrame) SelectSlot(7);
-            else if (kb.digit9Key.wasPressedThisFrame) SelectSlot(8);
-            else if (kb.digit0Key.wasPressedThisFrame) SelectSlot(9);
+            if (GameStateMachine.IsTextInputFocused()) return;
+            var index = SessionInput.SelectedSlot(_slotElements.Length);
+            if (index >= 0) SelectSlot(index);
         }
 
         // ------------------------------------------------------------------ //

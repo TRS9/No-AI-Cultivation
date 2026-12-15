@@ -379,7 +379,7 @@ namespace CultivationGame.Editor
                 so.FindProperty("maxHeightSpread").floatValue = 0.6f;
                 so.FindProperty("maxBuildDistance").floatValue = 14f;
                 var input = AssetDatabase.LoadAssetAtPath<UnityEngine.InputSystem.InputActionAsset>("Assets/_Project/Settings/Input/InputSystem_Actions.inputactions");
-                so.FindProperty("removeAction").objectReferenceValue = ActionRef(input, "BuildMode", "Remove");
+                so.FindProperty("removeAction").objectReferenceValue = ActionRef(input, "Build", "Remove");
                 so.ApplyModifiedProperties();
             }
             var conduit = AssetDatabase.LoadAssetAtPath<MachineData>("Assets/_Project/Data/Machines/QiConduit.asset");

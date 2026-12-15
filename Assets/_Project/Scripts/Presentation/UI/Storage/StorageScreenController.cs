@@ -11,7 +11,7 @@ namespace CultivationGame.UI
     /// The chest screen: the container's slots on the left, the player's items on the
     /// right, click a stack to move it across. Opens when the player interacts with a
     /// <see cref="StorageContainer"/>; barrels and production machines keep using the
-    /// machine inspect panel. Managed by GameStateManager with panel ID "Storage".
+    /// machine inspect panel. Managed by GameStateMachine with panel ID "Storage".
     /// </summary>
     public class StorageScreenController : MonoBehaviour
     {
@@ -127,7 +127,7 @@ namespace CultivationGame.UI
             Unbind();
             _container = container;
             _container.Slots.OnChanged += MarkDirty;
-            GameStateManager.Instance?.OpenPanel(PanelId);
+            GameStateMachine.Instance?.OpenPanel(PanelId);
         }
 
         private void ReceivePanelStateChanged(PanelStateChangedEvent value) => OnPanelStateChanged(value.PanelId, value.IsOpen);
@@ -159,7 +159,7 @@ namespace CultivationGame.UI
             _container = null;
         }
 
-        private void RequestClose() => GameStateManager.Instance?.ClosePanel(PanelId);
+        private void RequestClose() => GameStateMachine.Instance?.ClosePanel(PanelId);
 
         private void ReceiveInventoryChanged(InventoryChangedEvent value) => MarkDirty();
 

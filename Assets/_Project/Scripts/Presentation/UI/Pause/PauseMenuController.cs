@@ -82,14 +82,14 @@ namespace CultivationGame.UI
             FindFirstObjectByType<ControlsOverlayUI>()?.OpenFromMenu();
         }
 
-        private void OnResume() => GameStateManager.Instance?.Resume();
+        private void OnResume() => GameStateMachine.Instance?.Resume();
 
         private void OnSave()
         {
             if (SaveManager.Instance != null)
             {
                 SaveManager.Instance.Save();
-                GameStateManager.Instance?.Resume();
+                GameStateMachine.Instance?.Resume();
             }
         }
 
@@ -98,7 +98,7 @@ namespace CultivationGame.UI
             if (SaveManager.Instance != null)
             {
                 SaveManager.Instance.Load();
-                GameStateManager.Instance?.Resume();
+                GameStateMachine.Instance?.Resume();
             }
         }
 
