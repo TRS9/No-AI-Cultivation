@@ -56,7 +56,9 @@ namespace CultivationGame.Systems
             {
                 var bounds=crown.bounds;bounds.Encapsulate(host.bounds);
                 var local=new Bounds(transform.InverseTransformPoint(bounds.center),Vector3.zero);
-                for(int i=0;i<8;i++)local.Encapsulate(transform.InverseTransformPoint(bounds.center+Vector3.Scale(bounds.extents,new Vector3((i&1)==0?-1:1,(i&2)==0?-1:1,(i&4)==0?-1:1))));
+                for(int i=0;i<8;i++)
+                    local.Encapsulate(transform.InverseTransformPoint(bounds.center+Vector3.Scale(bounds.extents,new Vector3((i&1)==0?-1
+                    :1,(i&2)==0?-1:1,(i&4)==0?-1:1))));
                 box.center=local.center;box.size=local.size;
                 box.isTrigger = true;
                 gameObject.layer = PhysicsLayers.Interactable;
@@ -88,9 +90,18 @@ namespace CultivationGame.Systems
         MeshRenderer Part(Transform parent,string name,Mesh mesh,Material material)
         {
             var part=parent.Find(name);
-            if(!part){part=new GameObject(name).transform;part.SetParent(parent,false);part.gameObject.AddComponent<MeshFilter>();part.gameObject.AddComponent<MeshRenderer>();}
+            if(!part)
+            {
+                part=new GameObject(name).transform;
+                part.SetParent(parent,false);
+                part.gameObject.AddComponent<MeshFilter>();
+                part.gameObject.AddComponent<MeshRenderer>();
+            }
             part.gameObject.layer=gameObject.layer;part.GetComponent<MeshFilter>().sharedMesh=mesh;
-            var renderer=part.GetComponent<MeshRenderer>();renderer.sharedMaterial=material;renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.On;return renderer;
+            var renderer=part.GetComponent<MeshRenderer>();
+            renderer.sharedMaterial=material;
+            renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.On;
+            return renderer;
         }
         public void SetTint(Color color,Color emission)
         {

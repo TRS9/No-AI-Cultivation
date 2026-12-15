@@ -132,7 +132,9 @@ namespace CultivationGame.Player
             float radius = Mathf.Min(b.extents.x, b.extents.z);
             const float probeRadius = 0.12f;
             Vector3 footOrigin = new Vector3(b.center.x, b.min.y + probeRadius + 0.03f, b.center.z);
-            if (!Physics.SphereCast(footOrigin, probeRadius, _targetMoveVector, out RaycastHit hit, radius + 0.2f, GroundMask, QueryTriggerInteraction.Ignore)) return;
+            if (!Physics.SphereCast(footOrigin, probeRadius, _targetMoveVector, out RaycastHit hit, radius + 0.2f, GroundMask,
+                QueryTriggerInteraction.Ignore))
+                return;
             float up = Vector3.Dot(hit.normal, Vector3.up);
             if (up < walkableSlopeCos || up > Vector3.Dot(_groundNormal, Vector3.up) - 0.01f) return;
             _groundNormal = hit.normal;
@@ -179,7 +181,8 @@ namespace CultivationGame.Player
             if (_turnStanding)
             {
                 Vector3 facing = transform.forward; facing.y = 0f;
-                if (!IsTurning || _targetMoveVector.sqrMagnitude < 0.01f || Vector3.Angle(facing, _targetMoveVector) < 35f) _turnStanding = false;
+                if (!IsTurning || _targetMoveVector.sqrMagnitude < 0.01f || Vector3.Angle(facing, _targetMoveVector) < 35f)
+                    _turnStanding = false;
                 else { desired = Vector3.zero; rate = braking; }
             }
             // Keep planted feet still through impact recovery; resume input when it ends.
@@ -234,8 +237,16 @@ namespace CultivationGame.Player
 
             // 1. Is something blocking the feet? Only act once the capsule is actually
             //    against the obstacle (the probe is thinner than the capsule).
-            if (!Physics.SphereCast(footOrigin, probeRadius, dir, out RaycastHit low, castDist, GroundMask, QueryTriggerInteraction.Ignore)) { Step("no obstacle"); return; }
-            if (low.distance > radius - probeRadius + 0.08f) { Step($"obstacle {low.collider.name} at {low.distance:F2} not yet in contact"); return; }
+            if (!Physics.SphereCast(footOrigin, probeRadius, dir, out RaycastHit low, castDist, GroundMask, QueryTriggerInteraction.Ignore))
+            {
+                Step("no obstacle");
+                return;
+            }
+            if (low.distance > radius - probeRadius + 0.08f)
+            {
+                Step($"obstacle {low.collider.name} at {low.distance:F2} not yet in contact");
+                return;
+            }
             // A walkable slope in front is not a step — the ground normal handles it.
             if (Vector3.Dot(low.normal, Vector3.up) >= walkableSlopeCos) { Step($"slope ahead {low.collider.name}"); return; }
 
@@ -244,14 +255,27 @@ namespace CultivationGame.Player
             //    flight (0.4 m treads) and refused the climb, wedging a sprinting player.
             Vector3 stepOrigin = footOrigin + Vector3.up * stepHeight;
             float clearance = low.distance + probeRadius * 2f + 0.05f;
-            if (Physics.SphereCast(new Ray(stepOrigin, dir), probeRadius, clearance, GroundMask, QueryTriggerInteraction.Ignore)) { Step($"wall above step ({low.collider.name})"); return; }
+            if (Physics.SphereCast(new Ray(stepOrigin, dir), probeRadius, clearance, GroundMask, QueryTriggerInteraction.Ignore))
+            {
+                Step($"wall above step ({low.collider.name})");
+                return;
+            }
 
             // 3. Find the step's top surface just past its edge.
             Vector3 topOrigin = stepOrigin + dir * (low.distance + probeRadius + 0.08f);
-            if (!Physics.Raycast(topOrigin, Vector3.down, out RaycastHit top, stepHeight + probeRadius + 0.02f, GroundMask, QueryTriggerInteraction.Ignore)) { Step("no top surface"); return; }
+            if (!Physics.Raycast(topOrigin, Vector3.down, out RaycastHit top, stepHeight + probeRadius + 0.02f, GroundMask,
+                QueryTriggerInteraction.Ignore))
+            {
+                Step("no top surface");
+                return;
+            }
             if (Vector3.Dot(top.normal, Vector3.up) < walkableSlopeCos) { Step("top not walkable"); return; }
             float rise = top.point.y - b.min.y;
-            if (rise < 0.03f || rise > stepHeight + .002f) { Step($"rise {rise:F2} outside range (min.y {b.min.y:F2}, top {top.point.y:F2})"); return; }
+            if (rise < 0.03f || rise > stepHeight + .002f)
+            {
+                Step($"rise {rise:F2} outside range (min.y {b.min.y:F2}, top {top.point.y:F2})");
+                return;
+            }
 
             // 4. Begin the climb.
             _stepping = true;

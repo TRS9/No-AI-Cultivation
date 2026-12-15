@@ -137,7 +137,8 @@ namespace CultivationGame.UI
             excerpt.text = index >= 0 ? (ValleyJourney.Found(index) ? ValleyJourney.Sites[index].Memory : ValleyJourney.Sites[index].Clue)
                 : state.oath ? "Oath of the Five   /   Meditation grants 25% more cultivation."
                 : ValleyJourney.Ready ? "Ask Elder Shen to take the oath. He waits at the outpost."
-                : "Visit the five marks, defeat three enemies and finish twelve machine batches. Choose a stop to track it. Choose it again to clear.";
+                : "Visit the five marks, defeat three enemies and finish twelve machine batches. " +
+                    "Choose a stop to track it. Choose it again to clear.";
             if (positions.Count == 0) excerpt.text += "  Guidance resumes in the valley.";
         }
 
@@ -164,7 +165,8 @@ namespace CultivationGame.UI
                 if (cursor != null && player) Place(cursor, player.transform.position);
                 RefreshLog();
             }
-            bool show = player && (controls == null || controls.resolvedStyle.display == DisplayStyle.None) && !building && !game.IsPaused && !game.AnyPanelOpen && positions.Count > 0;
+            bool show = player && (controls == null || controls.resolvedStyle.display == DisplayStyle.None) && !building &&
+                !game.IsPaused && !game.AnyPanelOpen && positions.Count > 0;
             compass.style.display = show ? DisplayStyle.Flex : DisplayStyle.None;
             if (!show) return;
             var pin = ValleyJourney.State.tracked;

@@ -24,8 +24,12 @@ namespace CultivationGame.Systems
         /// </para>
         /// </summary>
 
-        public PlayerInventory playerInventory;
-        public PlayerStats playerStats;
+        [UnityEngine.Serialization.FormerlySerializedAs("playerInventory")]
+        [SerializeField] private PlayerInventory _playerInventory;
+        public PlayerInventory playerInventory { get => _playerInventory; set => _playerInventory = value; }
+        [UnityEngine.Serialization.FormerlySerializedAs("playerStats")]
+        [SerializeField] private PlayerStats _playerStats;
+        public PlayerStats playerStats { get => _playerStats; set => _playerStats = value; }
 
         private bool _isCrafting;
         private RecipeData _activeRecipe;
@@ -116,8 +120,10 @@ namespace CultivationGame.Systems
             if (recipe == null || !recipe.IsValid) return "Invalid recipe";
             if (_isCrafting) return "Already crafting";
             if (playerInventory == null) return "No inventory";
-            if (playerStats != null && playerStats.currentQi < recipe.qiCost) return $"Need {recipe.qiCost:0} Qi (have {playerStats.currentQi:0}) — meditate with G";
-            if (!recipe.IsUnlockedAt(playerStats != null ? playerStats.currentRealm : null)) return $"Requires {recipe.requiredRealm.realmName}";
+            if (playerStats != null && playerStats.currentQi < recipe.qiCost)
+                return $"Need {recipe.qiCost:0} Qi (have {playerStats.currentQi:0}) — meditate with G";
+            if (!recipe.IsUnlockedAt(playerStats != null ? playerStats.currentRealm : null))
+                return $"Requires {recipe.requiredRealm.realmName}";
             var missing = new System.Collections.Generic.List<string>();
             var seen = new System.Collections.Generic.HashSet<ItemData>();
             foreach (var ingredient in recipe.inputs)

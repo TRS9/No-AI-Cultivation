@@ -68,7 +68,8 @@ namespace CultivationGame.UI
                 catalogue != null && catalogue.resolvedStyle.display != DisplayStyle.None;
             _panel.style.display = obscured || !_placing ? DisplayStyle.None : DisplayStyle.Flex;
             _panel.style.width = Mathf.Min(300, Mathf.Max(120, _root.worldBound.width - 32));
-            if (_reasonLabel != null) _reasonLabel.style.display = string.IsNullOrEmpty(_reasonLabel.text) ? DisplayStyle.None : DisplayStyle.Flex;
+            if (_reasonLabel != null)
+                _reasonLabel.style.display = string.IsNullOrEmpty(_reasonLabel.text) ? DisplayStyle.None : DisplayStyle.Flex;
         }
 
         private void ReceiveBuildModeToggled(BuildModeToggledEvent value) => HandleBuildMode(value.IsBuildMode);
@@ -92,7 +93,8 @@ namespace CultivationGame.UI
                 string power = machine.qiConsumptionRate > 0f ? $"  ·  {machine.qiConsumptionRate:0.#} Qi/s" : "";
                 var placement = Services.Get<IPlacementCommands>();
                 _machineLabel.text = _pipeTool
-                    ? $"Laying {machine.machineName}  ·  {cost} per 4 m  ·  {placement?.CurrentPipeRoutingModeLabel ?? "Rounded bends"}  ·  R cycles"
+                    ? $"Laying {machine.machineName}  ·  {cost} per 4 m  ·  " +
+                        $"{placement?.CurrentPipeRoutingModeLabel ?? "Rounded bends"}  ·  R cycles"
                     : $"Placing {machine.machineName}  ·  {cost}{power}";
             }
             if (_reasonLabel != null) { _reasonLabel.text = ""; SetReasonClass("placement-feedback__reason--good"); }
@@ -108,7 +110,8 @@ namespace CultivationGame.UI
             Refresh();
         }
 
-        private void ReceivePlacementValidityChanged(PlacementValidityChangedEvent value) => HandleValidity(value.Valid, value.Block, value.Detail);
+        private void ReceivePlacementValidityChanged(PlacementValidityChangedEvent value) =>
+            HandleValidity(value.Valid, value.Block, value.Detail);
 
         private void HandleValidity(bool valid, PlacementBlock block, string detail)
         {

@@ -29,7 +29,9 @@ namespace CultivationGame.Systems
         }
 
         [Header("Machine Configuration")]
-        [SerializeField] [Tooltip("ScriptableObject containing the machine's name, icon, type, and processing speed.")] private MachineData machineData;
+        [SerializeField]
+        [Tooltip("ScriptableObject containing the machine's name, icon, type, and processing speed.")]
+        private MachineData machineData;
 
         [Header("Recipe")]
         [SerializeField] [Tooltip("Recipe currently assigned to this machine.")] private RecipeData currentRecipe;
@@ -93,7 +95,11 @@ namespace CultivationGame.Systems
         private void OnRealmChanged(string realm, string stage) => MarkRecipeDirty();
         private void ReceivePlayerSpawned(PlayerSpawnedEvent value) => OnPlayerSpawned(value.Player);
 
-        private void OnPlayerSpawned(GameObject player) { _playerStats = player != null ? player.GetComponent<PlayerStats>() : null; MarkRecipeDirty(); }
+        private void OnPlayerSpawned(GameObject player)
+        {
+            _playerStats = player != null ? player.GetComponent<PlayerStats>() : null;
+            MarkRecipeDirty();
+        }
 
         /// <summary>
         /// Raised when anything feeding the machine's visible status changed: power,

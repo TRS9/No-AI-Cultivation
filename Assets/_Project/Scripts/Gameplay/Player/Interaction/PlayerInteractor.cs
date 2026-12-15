@@ -104,7 +104,8 @@ namespace CultivationGame.Player
                 if (interactable is MonoBehaviour mb && (!mb.isActiveAndEnabled)) continue;
 
                 // Unity's exact ClosestPoint excludes terrain and non-convex meshes.
-                Vector3 nearest = col is BoxCollider || col is SphereCollider || col is CapsuleCollider || col is MeshCollider mesh && mesh.convex
+                Vector3 nearest = col is BoxCollider || col is SphereCollider || col is CapsuleCollider || col is MeshCollider mesh &&
+                    mesh.convex
                     ? col.ClosestPoint(transform.position) : col.ClosestPointOnBounds(transform.position);
                 float sqrDist = (nearest - transform.position).sqrMagnitude;
                 if (sqrDist < bestSqrDist)

@@ -42,7 +42,8 @@ namespace CultivationGame.Systems
                     Vector3 h = box.size * 0.5f;
                     for (int i = 0; i < 8; i++)
                     {
-                        var corner = box.center + new Vector3((i & 1) == 0 ? -h.x : h.x, (i & 2) == 0 ? -h.y : h.y, (i & 4) == 0 ? -h.z : h.z);
+                        var corner = box.center + new Vector3((i & 1) == 0 ? -h.x : h.x, (i & 2) == 0 ? -h.y : h.y, (i & 4) == 0 ? -h.z
+                            : h.z);
                         min = Mathf.Min(min, t.TransformPoint(corner).y);
                     }
                     return min;

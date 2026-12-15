@@ -20,7 +20,9 @@ namespace CultivationGame.Player
             Services.Register<IInventoryQuery>(this);
         }
 
-        public PlayerStats playerStats;
+        [UnityEngine.Serialization.FormerlySerializedAs("playerStats")]
+        [SerializeField] private PlayerStats _playerStats;
+        public PlayerStats playerStats { get => _playerStats; set => _playerStats = value; }
 
         private Dictionary<ItemData, int> items = new Dictionary<ItemData, int>();
 
@@ -49,7 +51,8 @@ namespace CultivationGame.Player
         {
             if (pill == null || !items.ContainsKey(pill) || items[pill] <= 0) return;
             playerStats ??= GetComponent<PlayerStats>();
-            if (pill.requiredRealm != null && (playerStats == null || playerStats.currentRealm == null || playerStats.currentRealm.realmIndex < pill.requiredRealm.realmIndex))
+            if (pill.requiredRealm != null && (playerStats == null || playerStats.currentRealm == null ||
+                playerStats.currentRealm.realmIndex < pill.requiredRealm.realmIndex))
             {
                 NotificationEvent.Publish($"{pill.DisplayName} requires {pill.requiredRealm.realmName}.", NotificationKind.Warning);
                 return;
@@ -57,7 +60,8 @@ namespace CultivationGame.Player
             if (pill.cultivationBoost > 0 && playerStats != null &&
                 (playerStats.currentRealm?.nextRealm == null || playerStats.CultivationReady))
             {
-                NotificationEvent.Publish("Cultivation is full — break through before taking another cultivation pill.", NotificationKind.Warning);
+                NotificationEvent.Publish("Cultivation is full — break through before taking another cultivation pill.",
+                    NotificationKind.Warning);
                 return;
             }
 

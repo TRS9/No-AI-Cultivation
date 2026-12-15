@@ -56,7 +56,8 @@ namespace CultivationGame.UI
         private void HandlePill(PillData pill, float effectiveness)
         {
             if (pill == null) return;
-            string text = effectiveness >= 0.99f ? $"{pill.pillName} consumed" : $"{pill.pillName} consumed ({Mathf.RoundToInt(effectiveness * 100)}% potency — tolerance)";
+            string text = effectiveness >= 0.99f ? $"{pill.pillName} consumed"
+                : $"{pill.pillName} consumed ({Mathf.RoundToInt(effectiveness * 100)}% potency — tolerance)";
             if (pill.cultivationBoost > 0) text = $"{pill.pillName}: +{pill.cultivationBoost:N0} cultivation" +
                 (effectiveness < .99f ? " (temporary buffs reduced by tolerance)" : "");
             Show(text, effectiveness > 0.3f ? NotificationKind.Success : NotificationKind.Warning);

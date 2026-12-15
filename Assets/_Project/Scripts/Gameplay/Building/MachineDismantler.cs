@@ -67,7 +67,8 @@ namespace CultivationGame.Systems
 
             // Notify the rest of the game
             MachineRemovedEvent.Publish(data, position);
-            NotificationEvent.Publish($"{data.machineName} dismantled" + (costUnits > 1 ? $" ({BuildCostService.CostText(data, costUnits)} refunded)" : ""), NotificationKind.Info);
+            NotificationEvent.Publish($"{data.machineName} dismantled" + (costUnits > 1
+                ? $" ({BuildCostService.CostText(data, costUnits)} refunded)" : ""), NotificationKind.Info);
 
             // Destroy the machine
             Object.Destroy(mb.gameObject);

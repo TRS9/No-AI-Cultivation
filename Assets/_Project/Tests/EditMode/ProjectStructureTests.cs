@@ -21,6 +21,25 @@ namespace CultivationGame.Tests
         }
 
         [Test]
+        public void RuntimeFilesRespectTheSizeBudget()
+        {
+            var excluded = new System.Collections.Generic.HashSet<string>
+            {
+                "GameControls.cs", "PlayerAnimator.cs", "CharacterSecondaryMotion.cs", "CharacterFabric.cs",
+                "CharacterPosePolish.cs", "CharacterFaceLighting.cs", "BeastArticulation.cs", "EnemyCastVisual.cs",
+                "EnemyVisual.cs", "WorkshopAnimation.cs"
+            };
+            foreach (var file in Directory.EnumerateFiles(Root + "Scripts", "*.cs", SearchOption.AllDirectories))
+            {
+                if (excluded.Contains(Path.GetFileName(file)) || file.Replace('\\', '/').Contains("/Editor/")) continue;
+                var lines = File.ReadAllLines(file);
+                if (lines.Length > 450) Assert.Fail($"{file} has {lines.Length} lines");
+                for (int i = 0; i < lines.Length; i++)
+                    if (lines[i].Length > 140) Assert.Fail($"{file}:{i + 1} has {lines[i].Length} characters");
+            }
+        }
+
+        [Test]
         public void MenusDependOnContracts()
         {
             var implementation = new Regex(@"\b(PlayerInventory|PlayerStats|SaveService|CraftingSystem|BuildModeController)\b");

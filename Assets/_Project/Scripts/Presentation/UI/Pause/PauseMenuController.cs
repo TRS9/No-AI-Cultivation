@@ -35,11 +35,23 @@ namespace CultivationGame.UI
             _sprintToggle = _panel?.Q<Toggle>("SprintToggle");
 
             if (_masterSlider != null)
-                _masterSlider.RegisterValueChangedCallback(e => { if (Services.Get<AudioService>()) Services.Get<AudioService>().SetMasterVolume(e.newValue); });
+                _masterSlider.RegisterValueChangedCallback(e =>
+                {
+                    if (Services.Get<AudioService>())
+                        Services.Get<AudioService>().SetMasterVolume(e.newValue);
+                });
             if (_sfxSlider != null)
-                _sfxSlider.RegisterValueChangedCallback(e => { if (Services.Get<AudioService>()) Services.Get<AudioService>().SetSFXVolume(e.newValue); });
+                _sfxSlider.RegisterValueChangedCallback(e =>
+                {
+                    if (Services.Get<AudioService>())
+                        Services.Get<AudioService>().SetSFXVolume(e.newValue);
+                });
             if (_musicSlider != null)
-                _musicSlider.RegisterValueChangedCallback(e => { if (Services.Get<AudioService>()) Services.Get<AudioService>().SetMusicVolume(e.newValue); });
+                _musicSlider.RegisterValueChangedCallback(e =>
+                {
+                    if (Services.Get<AudioService>())
+                        Services.Get<AudioService>().SetMusicVolume(e.newValue);
+                });
             if (_controlsStartupToggle != null)
                 _controlsStartupToggle.RegisterValueChangedCallback(e => GameSettings.ControlsOnStartup = e.newValue);
             if (_sprintToggle != null)

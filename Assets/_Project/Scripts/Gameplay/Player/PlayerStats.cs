@@ -27,7 +27,8 @@ namespace CultivationGame.Player
         [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("isMeditating")]
         private bool _serializedIsMeditating;
         public bool isMeditating { get => _serializedIsMeditating; set => _serializedIsMeditating = value; }
-        [Tooltip("Bonus usable Qi recovery as a multiple of passive regeneration. Permanent cultivation uses the realm's separate meditation rate.")]
+        [Tooltip("Bonus usable Qi recovery as a multiple of passive regeneration. Permanent " +
+            "cultivation uses the realm's separate meditation rate.")]
         [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("meditationQiRate")]
         private float _serializedMeditationQiRate = 1f;
         public float meditationQiRate { get => _serializedMeditationQiRate; set => _serializedMeditationQiRate = value; }
@@ -38,7 +39,9 @@ namespace CultivationGame.Player
         public float meditationFloorRate { get => _serializedMeditationFloorRate; set => _serializedMeditationFloorRate = value; }
         [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("meditationEssenceMultiplier")]
         private float _serializedMeditationEssenceMultiplier = 1.2f;
-        public float meditationEssenceMultiplier { get => _serializedMeditationEssenceMultiplier; set => _serializedMeditationEssenceMultiplier = value; }
+        public float meditationEssenceMultiplier { get => _serializedMeditationEssenceMultiplier;
+        set => _serializedMeditationEssenceMultiplier = value;
+        }
 
         [Header("Meditation Healing")]
         [Tooltip("Health restored per second while meditating. Nothing else in the game heals, " +
@@ -60,13 +63,15 @@ namespace CultivationGame.Player
         public double CultivationRequired => currentRealm != null ? System.Math.Max(1, currentRealm.cultivationRequired) : 300;
         public double MeditationCultivationRate => currentRealm != null && currentRealm.nextRealm != null
             ? System.Math.Max(0, currentRealm.meditationCultivationRate) * (ValleyJourney.State.oath ? 1.25 : 1) : 0;
-        public bool CultivationReady => currentRealm != null && currentRealm.nextRealm != null && cultivationProgress >= CultivationRequired;
+        public bool CultivationReady => currentRealm != null && currentRealm.nextRealm != null &&
+            cultivationProgress >= CultivationRequired;
         public double BreakthroughQiCost => MaxQi * 0.2;
         public bool CanBreakthrough => CultivationReady && currentQi >= BreakthroughQiCost;
         public string RealmName => currentRealm != null ? currentRealm.realmName : "Unknown";
         public string SubStage => currentRealm != null && currentRealm.realmIndex > 0 ? currentRealm.subStage.ToString() : "";
         public bool HasQiLeap => currentRealm != null && (currentRealm.realmIndex >= 1 || currentRealm.grantsQiLeap);
-        public double PassiveQiRate => currentRealm != null && currentRealm.realmIndex >= 1 ? System.Math.Max(0, currentRealm.baseQiRate) : 0;
+        public double PassiveQiRate => currentRealm != null && currentRealm.realmIndex >= 1 ? System.Math.Max(0, currentRealm.baseQiRate)
+            : 0;
         /// <summary>
         /// Qi/s meditation adds on top of passive regen. Proportional to the realm's own
         /// rate so it scales with the ladder, with a flat floor for the Mortal realm where
@@ -192,7 +197,8 @@ namespace CultivationGame.Player
 
         public void AddCultivation(double amount, bool immediate = true)
         {
-            if (currentRealm == null || currentRealm.nextRealm == null || double.IsNaN(amount) || double.IsInfinity(amount) || amount <= 0) return;
+            if (currentRealm == null || currentRealm.nextRealm == null || double.IsNaN(amount) || double.IsInfinity(amount) || amount <= 0)
+                return;
             double previous = cultivationProgress;
             // Keep one threshold of overflow, so the last dose is useful without stockpiling
             // cheap pills for the whole ladder. A breakthrough still requires an explicit attempt.

@@ -52,7 +52,8 @@ namespace CultivationGame.Systems
         }
 
         /// <summary>A flat circle on the ground around <paramref name="parent"/>.</summary>
-        public static LineRenderer CreateCircle(Transform parent, string name, float radius, Color color, float width = 0.09f, int segments = 56, float yOffset = 0.08f)
+        public static LineRenderer CreateCircle(Transform parent, string name, float radius, Color color, float width = 0.09f,
+            int segments = 56, float yOffset = 0.08f)
         {
             var lr = Create(parent, name, color, width, parent.gameObject.layer);
             lr.loop = true;

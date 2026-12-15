@@ -55,7 +55,8 @@ namespace CultivationGame.Systems
             for (int pass = 0; pass < 32; pass++)
             {
                 for (int i = 0; i < points.Count; i++)
-                    buffer[i] = (points[(i + points.Count - 1) % points.Count].y + 2f * points[i].y + points[(i + 1) % points.Count].y) * .25f;
+                    buffer[i] = (points[(i + points.Count - 1) % points.Count].y + 2f * points[i].y + points[(i +
+                        1) % points.Count].y) * .25f;
                 for (int i = 0; i < points.Count; i++) SetHeight(i, buffer[i]);
             }
             // Lower high segments toward neighbours; dry minimum is preserved because
@@ -116,7 +117,8 @@ namespace CultivationGame.Systems
             for (int z = 0; z < res; z++)
             for (int x = 0; x < res; x++)
             {
-                float d = Vector2.Distance(p, new Vector2(x / (float)(res - 1) * size - size * .5f, z / (float)(res - 1) * size - size * .5f));
+                float d = Vector2.Distance(p, new Vector2(x / (float)(res - 1) * size - size * .5f,
+                    z / (float)(res - 1) * size - size * .5f));
                 if (d > radius + 14f) continue;
                 float t = Mathf.Clamp01((d - radius) / 14f);
                 heights[z, x] = Mathf.Lerp(target, heights[z, x], t * t * (3f - 2f * t));

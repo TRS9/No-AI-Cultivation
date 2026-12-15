@@ -5,7 +5,9 @@ namespace CultivationGame.Systems
     /// <summary>A projected footprint clears grass under decks and rest shelters.</summary>
     public sealed class GroundCoverClearance : MonoBehaviour
     {
-        public Vector2 size = new Vector2(4, 10);
+        [UnityEngine.Serialization.FormerlySerializedAs("size")]
+        [SerializeField] private Vector2 _size = new Vector2(4, 10);
+        public Vector2 size { get => _size; set => _size = value; }
         void OnEnable()
         {
             var x=transform.right*size.x;var z=transform.forward*size.y;

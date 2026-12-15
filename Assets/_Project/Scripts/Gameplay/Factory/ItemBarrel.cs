@@ -22,7 +22,8 @@ namespace CultivationGame.Systems
 
         [Header("Barrel Settings")]
         [SerializeField] [Tooltip("How many items the barrel itself holds.")] private int capacity = 500;
-        [SerializeField] [Tooltip("Landing buffer incoming pipes deliver into. It empties into the barrel, and only backs up once the barrel is full.")]
+        [SerializeField]
+        [Tooltip("Landing buffer incoming pipes deliver into. It empties into the barrel, and only backs up once the barrel is full.")]
         private int inputBufferCapacity = 50;
 
         [Header("Filter (optional)")]

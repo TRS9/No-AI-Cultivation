@@ -39,7 +39,8 @@ namespace CultivationGame.Systems
             bolt._owner = owner;
 
             int terrain = LayerMask.NameToLayer("Terrain");
-            bolt._mask = ~((1 << 2) | (1 << CultivationGame.Core.PhysicsLayers.Projectile) | (1 << CultivationGame.Core.PhysicsLayers.Pickup));
+            bolt._mask = ~((1 << 2) | (1 << CultivationGame.Core.PhysicsLayers.Projectile) | (1 << CultivationGame.Core.PhysicsLayers
+                .Pickup));
             if (terrain >= 0) bolt._mask |= 1 << terrain;   // terrain should stop a bolt
 
             bolt.Paint(color);

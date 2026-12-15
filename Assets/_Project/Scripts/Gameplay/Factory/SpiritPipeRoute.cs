@@ -112,7 +112,8 @@ namespace CultivationGame.Systems
             // Clearance includes the rounding radius; a rounded corner cannot cut into a machine.
             sa.Expand(.95f);sb.Expand(.95f);
             Vector3 start=Exit(a,sa),end=Exit(b,sb);start.y=end.y=height;
-            var candidates=new List<List<Vector3>> { new(){start,end}, new(){start,new Vector3(start.x,height,end.z),end},new(){start,new Vector3(end.x,height,start.z),end} };
+            var candidates=new List<List<Vector3>> { new(){start,end}, new(){start,new Vector3(start.x,height,end.z),end},new(){start,
+                new Vector3(end.x,height,start.z),end} };
             float left=Mathf.Min(sa.min.x,sb.min.x)-.3f,right=Mathf.Max(sa.max.x,sb.max.x)+.3f;
             float back=Mathf.Min(sa.min.z,sb.min.z)-.3f,front=Mathf.Max(sa.max.z,sb.max.z)+.3f;
             foreach(float z in new[]{back,front})candidates.Add(new(){start,new Vector3(start.x,height,z),new Vector3(end.x,height,z),end});
@@ -130,7 +131,11 @@ namespace CultivationGame.Systems
                 for(int i=1;i<candidate.Count;i++)
                 {
                     length+=Vector3.Distance(candidate[i-1],candidate[i]);
-                    if(CrossesFootprint(candidate[i-1],candidate[i],sa)||CrossesFootprint(candidate[i-1],candidate[i],sb)){clear=false;break;}
+                    if(CrossesFootprint(candidate[i-1],candidate[i],sa)||CrossesFootprint(candidate[i-1],candidate[i],sb))
+                    {
+                        clear=false;
+                        break;
+                    }
                 }
                 if(clear&&length<shortest){shortest=length;best=candidate;}
             }
@@ -230,7 +235,8 @@ namespace CultivationGame.Systems
                 var center=from+Vector3.Cross(axis,incoming)*radius;
                 result.Add(from);
                 int steps=Mathf.Max(4,Mathf.CeilToInt(angle*Mathf.Rad2Deg/7.5f));
-                for(int k=1;k<=steps;k++)result.Add(k==steps?to:center+Quaternion.AngleAxis(angle*Mathf.Rad2Deg*k/steps,axis)*(from-center));
+                for(int k=1;k<=steps;k++)
+                    result.Add(k==steps?to:center+Quaternion.AngleAxis(angle*Mathf.Rad2Deg*k/steps,axis)*(from-center));
             }
             result.Add(clean[^1]);return result;
         }

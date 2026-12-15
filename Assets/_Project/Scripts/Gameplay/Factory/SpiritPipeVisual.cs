@@ -152,7 +152,10 @@ namespace CultivationGame.Systems
             }
             if(pulse<=0)return;
             pulse=Mathf.Max(0,pulse-delta*.8f);
-            block??=new MaterialPropertyBlock();surface.GetPropertyBlock(block);block.SetFloat(FlowId,pulse);surface.SetPropertyBlock(block);
+            block??=new MaterialPropertyBlock();
+            surface.GetPropertyBlock(block);
+            block.SetFloat(FlowId,pulse);
+            surface.SetPropertyBlock(block);
         }
         int FittingMask()
         {
@@ -203,7 +206,10 @@ namespace CultivationGame.Systems
         static Material Fallback(string name,Color color,float metal)
         {
             var material=new Material(Shader.Find("Universal Render Pipeline/Lit")){name=name};
-            material.SetColor(ShaderIds.BaseColor,color);material.SetFloat(ShaderIds.Metallic,metal);material.SetFloat(ShaderIds.Smoothness,.6f);return material;
+            material.SetColor(ShaderIds.BaseColor,color);
+            material.SetFloat(ShaderIds.Metallic,metal);
+            material.SetFloat(ShaderIds.Smoothness,.6f);
+            return material;
         }
         void StripPlaceholder()
         {
@@ -220,11 +226,14 @@ namespace CultivationGame.Systems
             {
                 if(i==colliders.Count)
                 {
-                    var go=new GameObject("Pipe_PickSegment");go.layer=CultivationGame.Core.PhysicsLayers.Interactable;go.transform.SetParent(transform,false);
+                    var go=new GameObject("Pipe_PickSegment");
+                    go.layer=CultivationGame.Core.PhysicsLayers.Interactable;
+                    go.transform.SetParent(transform,false);
                     var col=go.AddComponent<CapsuleCollider>();col.isTrigger=true;col.direction=1;colliders.Add(col);
                 }
                 var c=colliders[i];var direction=points[i+1]-points[i];
-                c.transform.localPosition=(points[i+1]+points[i])*.5f;c.transform.localRotation=Quaternion.FromToRotation(Vector3.up,direction.normalized);
+                c.transform.localPosition=(points[i+1]+points[i])*.5f;
+                c.transform.localRotation=Quaternion.FromToRotation(Vector3.up,direction.normalized);
                 c.radius=.18f;c.height=direction.magnitude+c.radius*2;c.enabled=true;
             }
             for(int i=points.Count-1;i<colliders.Count;i++)colliders[i].enabled=false;
@@ -239,9 +248,18 @@ namespace CultivationGame.Systems
             for(int i=0;i<points.Count;i++)
             {
                 if(i>0)distance+=Vector3.Distance(points[i-1],points[i]);
-                Vector3 tangent=(i==0?points[1]-points[0]:i==points.Count-1?points[i]-points[i-1]:(points[i]-points[i-1]).normalized+(points[i+1]-points[i]).normalized).normalized;
+                Vector3 tangent=(i==0?points[1]-points[0]:i==points.Count-1?points[i]-points[i-1]
+                    :(points[i]-points[i-1]).normalized+(points[i+1]-points[i]).normalized).normalized;
                 Frame(tangent,out var x,out var z);
-                if(i>0){var projected=Vector3.ProjectOnPlane(previousX,tangent);if(projected.sqrMagnitude>.001f){x=projected.normalized;z=Vector3.Cross(tangent,x).normalized;}}
+                if(i>0)
+                {
+                    var projected=Vector3.ProjectOnPlane(previousX,tangent);
+                    if(projected.sqrMagnitude>.001f)
+                    {
+                        x=projected.normalized;
+                        z=Vector3.Cross(tangent,x).normalized;
+                    }
+                }
                 previousX=x;Ring(points[i],x,z,radius,distance/Mathf.Max(.001f,Length));
                 if(i>0)Join(begin+(i-1)*(Sides+1),begin+i*(Sides+1));
             }

@@ -98,7 +98,8 @@ namespace CultivationGame.UI
 
             if (realm == null || realm.nextRealm == null || system == null)
             {
-                _descriptionLabel.text = realm != null && realm.nextRealm == null ? "You have reached the final realm." : "Cultivation information is not available yet.";
+                _descriptionLabel.text = realm != null && realm.nextRealm == null ? "You have reached the final realm."
+                    : "Cultivation information is not available yet.";
                 _overlay?.Q<Button>("ConfirmBtn")?.SetEnabled(false);
                 if (_titleLabel != null) _titleLabel.text = "BREAKTHROUGH";
                 return;

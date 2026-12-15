@@ -7,10 +7,18 @@ namespace CultivationGame.Core
     [ExecuteAlways]
     public sealed class WaterVolume : MonoBehaviour
     {
-        public Vector2 size = new Vector2(80, 60);
-        public float depth = 8f;
-        public bool elliptical = true;
-        [Range(0, .15f)] public float shorelineVariation;
+        [UnityEngine.Serialization.FormerlySerializedAs("size")]
+        [SerializeField] private Vector2 _size = new Vector2(80, 60);
+        public Vector2 size { get => _size; set => _size = value; }
+        [UnityEngine.Serialization.FormerlySerializedAs("depth")]
+        [SerializeField] private float _depth = 8f;
+        public float depth { get => _depth; set => _depth = value; }
+        [UnityEngine.Serialization.FormerlySerializedAs("elliptical")]
+        [SerializeField] private bool _elliptical = true;
+        public bool elliptical { get => _elliptical; set => _elliptical = value; }
+        [Range(0, .15f)] [UnityEngine.Serialization.FormerlySerializedAs("shorelineVariation")]
+        [SerializeField] private float _shorelineVariation;
+        public float shorelineVariation { get => _shorelineVariation; set => _shorelineVariation = value; }
         static readonly List<WaterVolume> volumes = new List<WaterVolume>();
         public float SurfaceHeight => transform.position.y;
 

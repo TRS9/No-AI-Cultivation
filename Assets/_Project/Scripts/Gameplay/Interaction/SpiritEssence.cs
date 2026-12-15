@@ -7,8 +7,12 @@ namespace CultivationGame.Systems
     [RequireComponent(typeof(MeshRenderer))]
     public class SpiritEssence : MonoBehaviour, IAutoCollectable, ISaveable
     {
-        public EssenceData essenceData;
-        [SerializeField] [Tooltip("Unique identifier for this essence node, used to persist collection state across sessions.")] private string uniqueId;
+        [UnityEngine.Serialization.FormerlySerializedAs("essenceData")]
+        [SerializeField] private EssenceData _essenceData;
+        public EssenceData essenceData { get => _essenceData; set => _essenceData = value; }
+        [SerializeField]
+        [Tooltip("Unique identifier for this essence node, used to persist collection state across sessions.")]
+        private string uniqueId;
 
         private MeshRenderer meshRenderer;
         private static MaterialPropertyBlock propertyBlock;

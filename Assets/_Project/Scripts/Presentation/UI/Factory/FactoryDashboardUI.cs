@@ -60,7 +60,8 @@ namespace CultivationGame.UI
                 button.AddToClassList("dashboard-tab"); _tabs.Add(button); _tabButtons.Add(button);
             }
             _qiLabel = AddLabel(_pages[0], "", "dashboard-readout", "FactoryQiBalance");
-            AddLabel(_pages[0], "Exploring uses passive regeneration. Meditation adds its bonus. Only working machines draw Qi.", "dashboard-note");
+            AddLabel(_pages[0], "Exploring uses passive regeneration. Meditation adds its bonus. Only working machines draw Qi.",
+                "dashboard-note");
             AddLabel(_pages[1], "MADE IN THE LAST 60 SECONDS", "dashboard-section");
             actual = new VisualElement { name = "ActualProduction" };
             _pages[1].Add(actual);
@@ -153,7 +154,8 @@ namespace CultivationGame.UI
             _openPanels.Clear();
         }
         private void ChangeScene(UnityEngine.SceneManagement.Scene from, UnityEngine.SceneManagement.Scene to) => history.Clear();
-        private void ReceiveMachineProcessingCompleted(MachineProcessingCompletedEvent value) => RecordBatch(value.Machine.Resolve<UnityEngine.MonoBehaviour>(), value.Recipe);
+        private void ReceiveMachineProcessingCompleted(MachineProcessingCompletedEvent value) =>
+            RecordBatch(value.Machine.Resolve<UnityEngine.MonoBehaviour>(), value.Recipe);
 
         private void RecordBatch(MonoBehaviour source, RecipeData recipe) => history.Record(Time.time, recipe);
         private void ReceiveMeditationToggled(MeditationToggledEvent value) => HandleMeditationToggled(value.IsMeditating);
@@ -161,7 +163,13 @@ namespace CultivationGame.UI
         private void HandleMeditationToggled(bool active) { _isSpiritSense = active; ApplyVisibility(); }
         private void ReceivePanelStateChanged(PanelStateChangedEvent value) => HandlePanelState(value.PanelId, value.IsOpen);
 
-        private void HandlePanelState(string id, bool open) { if (open) _openPanels.Add(id); else _openPanels.Remove(id); ApplyVisibility(); }
+        private void HandlePanelState(string id, bool open)
+        {
+            if (open)
+                _openPanels.Add(id);
+            else _openPanels.Remove(id);
+            ApplyVisibility();
+        }
         private void ReceivePauseStateChanged(PauseStateChangedEvent value) => HandlePauseState(value.IsPaused);
 
         private void HandlePauseState(bool paused) => ApplyVisibility();
@@ -187,13 +195,17 @@ namespace CultivationGame.UI
         {
             var network = Services.Get<QiNetwork>();
             var machines = network != null ? network.RegisteredMachines : null;
-            var stats = PlayerPersistence.Current != null ? PlayerPersistence.Current.GetComponent<IPlayerVitals>() : Services.Get<IPlayerVitals>();
+            var stats = PlayerPersistence.Current != null ? PlayerPersistence.Current.GetComponent<IPlayerVitals>()
+                : Services.Get<IPlayerVitals>();
             double demand = network != null ? network.TotalDemand : 0;
             if (stats != null)
             {
                 double exploring = stats.PassiveQiRate - demand;
                 double balance = stats.CurrentQiRegenRate - demand;
-                _qiLabel.text = $"Qi reserve: {stats.currentQi:0.#} / {stats.MaxQi:0.#}\n\nPassive gain: +{stats.PassiveQiRate:0.##} Qi/s\nMachine draw: {demand:0.##} Qi/s\n\nExploring balance: {exploring:+0.##;-0.##;0} Qi/s\nMeditating balance: {stats.PassiveQiRate + stats.MeditationBonusRate - demand:+0.##;-0.##;0} Qi/s";
+                _qiLabel.text = $"Qi reserve: {stats.currentQi:0.#} / {stats.MaxQi:0.#}\n\nPassive gain: " +
+                    $"+{stats.PassiveQiRate:0.##} Qi/s\nMachine draw: " +
+                    $"{demand:0.##} Qi/s\n\nExploring balance: {exploring:+0.##;-0.##;0} Qi/s\nMeditating balance: " +
+                    $"{stats.PassiveQiRate + stats.MeditationBonusRate - demand:+0.##;-0.##;0} Qi/s";
                 if (balance < -.001)
                     _qiLabel.text += $"\n\nReserve lasts about {stats.currentQi / -balance:0} s at this load.";
             }
@@ -235,13 +247,15 @@ namespace CultivationGame.UI
                 string reason = MachineView.Describe(status, machine);
                 if (status == MachineView.Status.OutputFull) reason += " — collect output or connect storage";
                 if (status == MachineView.Status.NoInput) reason += " — supply ingredients or check incoming pipes";
-                _issues.Add(($"{machineName} ({machine.transform.position.x:0}, {machine.transform.position.z:0})\n{reason}", status == MachineView.Status.Unpowered, machine));
+                _issues.Add(($"{machineName} ({machine.transform.position.x:0}, {machine.transform.position.z:0})\n{reason}",
+                    status == MachineView.Status.Unpowered, machine));
             }
             foreach (var pair in _rates)
                 _outputLines.Add($"{(pair.Key != null ? pair.Key.DisplayName : "?")}: {pair.Value:0.#}/min");
             _outputLines.Sort(System.StringComparer.CurrentCulture);
             if (_rates.Count == 0) _outputLines.Add("No batches running.");
-            _statusLabel.text = count == 0 ? "No production machines placed." : $"{running} running  ·  {blocked} blocked  ·  {standby} standby\n{waiting} waiting for input  ·  {ready} ready";
+            _statusLabel.text = count == 0 ? "No production machines placed."
+                : $"{running} running  ·  {blocked} blocked  ·  {standby} standby\n{waiting} waiting for input  ·  {ready} ready";
             _tabButtons[2].text = $"Issues ({count - running - standby})";
             if (_issues.Count == 0) _issues.Add((count == 0 ? "Place and supply a production machine to begin." : running == 0
                 ? "Machines are on standby. Open a machine to resume it." : "All enabled production machines are running.", false, null));

@@ -99,7 +99,8 @@ namespace CultivationGame.Player
         private void HandleDodgeInput(InputAction.CallbackContext context)
         {
             if (_building) return;
-            if (IsDead || IsDodging || (_playerMovement != null && (_playerMovement.IsControlBlocked || !_playerMovement.IsGrounded()))) return;
+            if (IsDead || IsDodging || (_playerMovement != null && (_playerMovement.IsControlBlocked || !_playerMovement.IsGrounded())))
+                return;
             if (_dodgeTimer > 0f) return;
 
             // Check stamina

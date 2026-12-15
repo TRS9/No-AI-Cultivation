@@ -79,7 +79,8 @@ namespace CultivationGame.UI
             EventBus<ObjectiveCompletedEvent>.Unsubscribe(ReceiveObjectiveCompleted);
         }
 
-        private void ReceiveObjectiveChanged(ObjectiveChangedEvent value) => HandleChanged(value.Title, value.Hint, value.Index, value.Total);
+        private void ReceiveObjectiveChanged(ObjectiveChangedEvent value) =>
+            HandleChanged(value.Title, value.Hint, value.Index, value.Total);
 
         private void HandleChanged(string title, string hint, int index, int total)
         {
@@ -87,7 +88,8 @@ namespace CultivationGame.UI
             DisplayObjective(title, hint, index, total, false);
         }
 
-        private void ReceiveWorkshopObjectiveChanged(WorkshopObjectiveChangedEvent value) => HandleWorkshop(value.Title, value.Hint, value.Index, value.Total);
+        private void ReceiveWorkshopObjectiveChanged(WorkshopObjectiveChangedEvent value) =>
+            HandleWorkshop(value.Title, value.Hint, value.Index, value.Total);
 
         private void HandleWorkshop(string title, string hint, int index, int total)
         {
@@ -111,7 +113,11 @@ namespace CultivationGame.UI
             if (_counter != null) _counter.text = done ? (workshop ? "WORKSHOP COMPLETE" : "OBJECTIVES COMPLETE")
                 : $"{(workshop ? "WORKSHOP" : "OBJECTIVE")} {index + 1} / {total}";
             if (_title != null) _title.text = title;
-            if (_hint != null) { _hint.text = hint; _hint.style.display = string.IsNullOrEmpty(hint) ? DisplayStyle.None : DisplayStyle.Flex; }
+            if (_hint != null)
+            {
+                _hint.text = hint;
+                _hint.style.display = string.IsNullOrEmpty(hint) ? DisplayStyle.None : DisplayStyle.Flex;
+            }
             if (done) _completionHide = _panel.schedule.Execute(() => _panel.style.display = DisplayStyle.None).StartingIn(5000);
         }
 

@@ -46,7 +46,8 @@ namespace CultivationGame.Systems
                     if (prefab != null)
                     {
                         var col = prefab.GetComponentInChildren<Collider>();
-                        if (col is CapsuleCollider cap) r = cap.radius * Mathf.Max(prefab.transform.localScale.x, prefab.transform.localScale.z);
+                        if (col is CapsuleCollider cap)
+                            r = cap.radius * Mathf.Max(prefab.transform.localScale.x, prefab.transform.localScale.z);
                         else if (col is BoxCollider box) r = Mathf.Max(box.size.x, box.size.z) * 0.5f;
                         else if (col != null) r = Mathf.Max(col.bounds.extents.x, col.bounds.extents.z);
                     }

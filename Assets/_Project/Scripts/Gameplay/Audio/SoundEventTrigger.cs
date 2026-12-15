@@ -23,7 +23,8 @@ namespace CultivationGame.Systems
         [SerializeField] [Tooltip("Sound played when a pill is consumed.")] private SoundClip pillClip;
 
         [Header("Cultivation Sounds")]
-        [SerializeField] [Tooltip("Sound played when the player successfully breaks through to the next realm.")] private SoundClip breakthroughClip;
+        [SerializeField] [Tooltip("Sound played when the player successfully breaks through to the next realm.")]
+        private SoundClip breakthroughClip;
         [SerializeField] [Tooltip("Sound played when meditation starts.")] private SoundClip meditateClip;
         [SerializeField] [Tooltip("Sound played on a Qi Leap.")] private SoundClip qiLeapClip;
         [SerializeField] [Tooltip("Sound played when an objective completes.")] private SoundClip objectiveClip;
@@ -102,10 +103,13 @@ namespace CultivationGame.Systems
         private void ReceiveCraftingStarted(CraftingStartedEvent value) => HandleCraftingStarted(value.Recipe);
 
         private void HandleCraftingStarted(RecipeData recipe) => Play2D(machineStartClip);
-        private void ReceiveMachineProcessingCompleted(MachineProcessingCompletedEvent value) => HandleMachineCompleted(value.Machine.Resolve<UnityEngine.MonoBehaviour>(), value.Recipe);
+        private void ReceiveMachineProcessingCompleted(MachineProcessingCompletedEvent value) =>
+            HandleMachineCompleted(value.Machine.Resolve<UnityEngine.MonoBehaviour>(), value.Recipe);
 
-        private void HandleMachineCompleted(MonoBehaviour machine, RecipeData recipe) => Play3D(machineCompleteClip, machine.transform.position);
-        private void ReceiveMachineStalled(MachineStalledEvent value) => HandleMachineStalled(value.Machine.Resolve<UnityEngine.MonoBehaviour>());
+        private void HandleMachineCompleted(MonoBehaviour machine, RecipeData recipe) =>
+            Play3D(machineCompleteClip, machine.transform.position);
+        private void ReceiveMachineStalled(MachineStalledEvent value) =>
+            HandleMachineStalled(value.Machine.Resolve<UnityEngine.MonoBehaviour>());
 
         private void HandleMachineStalled(MonoBehaviour machine) => Play3D(machineStalledClip, machine.transform.position);
         private void ReceiveMachinePlaced(MachinePlacedEvent value) => HandleMachinePlaced(value.Machine, value.Position, value.Rotation);
@@ -168,7 +172,10 @@ namespace CultivationGame.Systems
         // --- UI ---
         private void ReceiveNotification(NotificationEvent value) => HandleNotification(value.Message, value.Kind);
 
-        private void HandleNotification(string message, NotificationKind kind) { if (kind == NotificationKind.Warning) Play2D(uiWarningClip); }
+        private void HandleNotification(string message, NotificationKind kind)
+        {
+            if (kind == NotificationKind.Warning) Play2D(uiWarningClip);
+        }
         public void PlayUIClick() => Play2D(uiClickClip);
         public void PlayDialogueType() => Play2D(dialogueTypeClip);
         public void PlayPlacementDenied() => Play2D(placementDeniedClip);

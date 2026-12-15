@@ -123,7 +123,8 @@ namespace CultivationGame.UI
         //  Open / close
         // ------------------------------------------------------------------ //
 
-        private void ReceiveMachineInteracted(MachineInteractedEvent value) => OnMachineInteracted(value.Machine.Resolve<UnityEngine.MonoBehaviour>());
+        private void ReceiveMachineInteracted(MachineInteractedEvent value) =>
+            OnMachineInteracted(value.Machine.Resolve<UnityEngine.MonoBehaviour>());
 
         private void OnMachineInteracted(MonoBehaviour machine)
         {
@@ -270,7 +271,9 @@ namespace CultivationGame.UI
 
         private void ShowItem(ItemData item, int count)
         {
-            if (_itemLabel != null) _itemLabel.text = item == null ? "Hover over an item to see its name" : $"{item.DisplayName} · {count} items · {item.StackSize} per chest slot";
+            if (_itemLabel != null)
+                _itemLabel.text = item == null ? "Hover over an item to see its name"
+                : $"{item.DisplayName} · {count} items · {item.StackSize} per chest slot";
         }
 
         private static VisualElement BuildSlotTile(ItemData item, int count)

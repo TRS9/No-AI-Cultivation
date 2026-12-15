@@ -8,10 +8,16 @@ namespace CultivationGame.Systems
     [RequireComponent(typeof(MeshRenderer), typeof(Collider))]
     public class EssenceSpawner : MonoBehaviour, IInteractable, ISaveable
     {
-        public EssenceData essenceData;
-        public float respawnTimeSeconds = 300f;
+        [UnityEngine.Serialization.FormerlySerializedAs("essenceData")]
+        [SerializeField] private EssenceData _essenceData;
+        public EssenceData essenceData { get => _essenceData; set => _essenceData = value; }
+        [UnityEngine.Serialization.FormerlySerializedAs("respawnTimeSeconds")]
+        [SerializeField] private float _respawnTimeSeconds = 300f;
+        public float respawnTimeSeconds { get => _respawnTimeSeconds; set => _respawnTimeSeconds = value; }
 
-        [SerializeField] [Tooltip("Unique identifier for this spawner, used to persist collection and respawn state across sessions.")] private string uniqueId;
+        [SerializeField]
+        [Tooltip("Unique identifier for this spawner, used to persist collection and respawn state across sessions.")]
+        private string uniqueId;
 
         private MeshRenderer meshRenderer;
         private Collider col;

@@ -19,12 +19,96 @@ namespace CultivationGame.Core
         private static float _sfxVolume = 1f;
         private static float _musicVolume = 1f;
 
-        public static bool SprintToggle { get { EnsureLoaded(); return _sprintToggle; } set { EnsureLoaded(); _sprintToggle = value; Save(); } }
-        public static bool FirstPerson { get { EnsureLoaded(); return _firstPerson; } set { EnsureLoaded(); _firstPerson = value; Save(); } }
-        public static bool ControlsOnStartup { get { EnsureLoaded(); return _controlsOnStartup; } set { EnsureLoaded(); _controlsOnStartup = value; Save(); } }
-        public static float MasterVolume { get { EnsureLoaded(); return _masterVolume; } set { EnsureLoaded(); _masterVolume = Mathf.Clamp01(value); Save(); } }
-        public static float SfxVolume { get { EnsureLoaded(); return _sfxVolume; } set { EnsureLoaded(); _sfxVolume = Mathf.Clamp01(value); Save(); } }
-        public static float MusicVolume { get { EnsureLoaded(); return _musicVolume; } set { EnsureLoaded(); _musicVolume = Mathf.Clamp01(value); Save(); } }
+        public static bool SprintToggle
+        {
+            get
+            {
+                EnsureLoaded();
+                return _sprintToggle;
+            }
+            set
+            {
+                EnsureLoaded();
+                _sprintToggle = value;
+                Save();
+            }
+        }
+
+        public static bool FirstPerson
+        {
+            get
+            {
+                EnsureLoaded();
+                return _firstPerson;
+            }
+            set
+            {
+                EnsureLoaded();
+                _firstPerson = value;
+                Save();
+            }
+        }
+
+        public static bool ControlsOnStartup
+        {
+            get
+            {
+                EnsureLoaded();
+                return _controlsOnStartup;
+            }
+            set
+            {
+                EnsureLoaded();
+                _controlsOnStartup = value;
+                Save();
+            }
+        }
+
+        public static float MasterVolume
+        {
+            get
+            {
+                EnsureLoaded();
+                return _masterVolume;
+            }
+            set
+            {
+                EnsureLoaded();
+                _masterVolume = Mathf.Clamp01(value);
+                Save();
+            }
+        }
+
+        public static float SfxVolume
+        {
+            get
+            {
+                EnsureLoaded();
+                return _sfxVolume;
+            }
+            set
+            {
+                EnsureLoaded();
+                _sfxVolume = Mathf.Clamp01(value);
+                Save();
+            }
+        }
+
+        public static float MusicVolume
+        {
+            get
+            {
+                EnsureLoaded();
+                return _musicVolume;
+            }
+            set
+            {
+                EnsureLoaded();
+                _musicVolume = Mathf.Clamp01(value);
+                Save();
+            }
+        }
+
 
         public static void Load()
         {

@@ -113,9 +113,14 @@ namespace CultivationGame.Systems
                     }
                     Record(i, count, false);
                 }
-                else if (step.condition == ObjectiveConditionType.MachinePowered && step.machine != null && Services.Get<QiNetwork>() != null)
+                else if (step.condition == ObjectiveConditionType.MachinePowered && step.machine != null &&
+                    Services.Get<QiNetwork>() != null)
                     foreach (var machine in Services.Get<QiNetwork>().RegisteredMachines)
-                        if (machine != null && machine.MachineData == step.machine && machine.IsPowered) { Record(i, Need(i), false); break; }
+                        if (machine != null && machine.MachineData == step.machine && machine.IsPowered)
+                        {
+                            Record(i, Need(i), false);
+                            break;
+                        }
             }
             AdvanceReady();
         }
@@ -142,7 +147,9 @@ namespace CultivationGame.Systems
             _counts.Clear();
             _index = 0;
             if (entries == null || entries.Count == 0) { SetIndex(0); return; }
-            foreach (var entry in entries) if (entry != null && !string.IsNullOrEmpty(entry.id)) _counts[entry.id] = Mathf.Max(0, entry.count);
+            foreach (var entry in entries)
+                if (entry != null && !string.IsNullOrEmpty(entry.id))
+                _counts[entry.id] = Mathf.Max(0, entry.count);
             while (CurrentStep != null && Count(_index) >= Need(_index)) _index++;
             Announce();
         }
@@ -161,7 +168,9 @@ namespace CultivationGame.Systems
         }
         private void RecordMatching(System.Func<ObjectiveStep, bool> matches, System.Func<ObjectiveStep, int> amount)
         {
-            for (int i = _index; i < StepCount; i++) if (Count(i) < Need(i) && matches(sequence.steps[i])) Record(i, amount(sequence.steps[i]), true);
+            for (int i = _index; i < StepCount; i++)
+                if (Count(i) < Need(i) && matches(sequence.steps[i]))
+                Record(i, amount(sequence.steps[i]), true);
             AdvanceReady();
         }
         private void ReceiveMachinePlaced(MachinePlacedEvent value) => HandleMachinePlaced(value.Machine, value.Position, value.Rotation);
@@ -208,7 +217,8 @@ namespace CultivationGame.Systems
         private void ReceiveWorldTriggerReached(WorldTriggerReachedEvent value) => HandleTrigger(value.TriggerId);
 
         private void HandleTrigger(string id) =>
-            RecordMatching(s => s.condition == ObjectiveConditionType.WorldTrigger && (string.IsNullOrEmpty(s.triggerId) || s.triggerId == id), s => 1);
+            RecordMatching(s => s.condition == ObjectiveConditionType.WorldTrigger && (string.IsNullOrEmpty(s.triggerId) ||
+                s.triggerId == id), s => 1);
         private void ReceiveMeditationToggled(MeditationToggledEvent value) => HandleMeditation(value.IsMeditating);
 
         private void HandleMeditation(bool meditating)

@@ -258,7 +258,8 @@ namespace CultivationGame.UI
                 if (!canAfford) costLabel.AddToClassList("catalogue-slot__cost--missing");
                 slot.Add(costLabel);
                 slot.tooltip = (string.IsNullOrEmpty(machine.description) ? "" : machine.description + "\n") +
-                    "Cost: " + costText + (machine.qiConsumptionRate > 0f ? $"\nDraws {machine.qiConsumptionRate:0.#} Qi/s while working" : "\nNeeds no Qi") +
+                    "Cost: " + costText + (machine.qiConsumptionRate > 0f ? $"\nDraws {machine.qiConsumptionRate:0.#} Qi/s while working"
+                        : "\nNeeds no Qi") +
                     "\nClick to place · drag to a hotbar slot";
 
                 // Drag start

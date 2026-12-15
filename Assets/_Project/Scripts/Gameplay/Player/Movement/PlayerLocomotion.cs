@@ -323,7 +323,8 @@ namespace CultivationGame.Player
             _steppedThisFrame = false;
             WaterImmersion = 0f;
             float surface = 0f;
-            if (_capsule != null && WaterVolume.TryGetSurface(new Vector3(_capsule.bounds.center.x, _capsule.bounds.min.y, _capsule.bounds.center.z), out surface))
+            if (_capsule != null && WaterVolume.TryGetSurface(new Vector3(_capsule.bounds.center.x, _capsule.bounds.min.y,
+                _capsule.bounds.center.z), out surface))
                 WaterImmersion = Mathf.Clamp01((surface - _capsule.bounds.min.y) / Mathf.Max(.1f, _capsule.bounds.size.y));
             IsSwimming = WaterImmersion > .58f;
             if (IsSwimming)

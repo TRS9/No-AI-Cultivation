@@ -62,7 +62,8 @@ namespace CultivationGame.UI
             _detailDesc = root.Q<Label>("DetailItemDesc");
             _detailUseBtn = root.Q<Button>("DetailUseBtn");
             _detailRecipesBtn = root.Q<Button>("DetailRecipesBtn");
-            if (_detailRecipesBtn != null) _detailRecipesBtn.clicked += () => Services.Get<RecipeBookController>()?.Show(_selectedItem.Item);
+            if (_detailRecipesBtn != null)
+                _detailRecipesBtn.clicked += () => Services.Get<RecipeBookController>()?.Show(_selectedItem.Item);
 
             var closeBtn = _panel?.Q<Button>("CloseInventoryBtn");
             if (closeBtn != null)
@@ -216,7 +217,10 @@ namespace CultivationGame.UI
             Row("Passive", "Passive regeneration"); Row("Meditation", "Meditation bonus");
             Row("Demand", "Active machine consumption"); Row("NetPassive", "Balance while exploring");
             Row("NetCurrent", "Balance right now"); Row("Reserve", "Qi reserve at current draw");
-            var note = new Label("Crafted pills are the main source of permanent cultivation. Meditation adds slow progress and restores usable Qi. Machine power, healing and combat spend Qi without consuming cultivation. Passive Qi begins at Qi Refinement and grows with your realm.");
+            var note = new Label("Crafted pills are the main source of permanent cultivation. " +
+                "Meditation adds slow progress and restores usable Qi. Machine " +
+                "power, healing and combat spend Qi without consuming cultivation. " +
+                "Passive Qi begins at Qi Refinement and grows with your realm.");
             note.AddToClassList("player-stat-note"); _statsPage.Add(note);
             Heading("Body & abilities");
             Row("Health", "Health"); Row("Stamina", "Stamina"); Row("Damage", "Base attack damage (with buffs)");
@@ -305,7 +309,8 @@ namespace CultivationGame.UI
 
             if (_filteredItems.Count == 0)
             {
-                var empty = new Label(_activeFilter == null ? "Your inventory is empty. Gather resources with E." : "No items in this category.");
+                var empty = new Label(_activeFilter == null ? "Your inventory is empty. Gather resources with E."
+                    : "No items in this category.");
                 empty.name = "InventoryEmptyState";
                 empty.AddToClassList("inventory-empty-state");
                 _grid.contentContainer.Add(empty);
@@ -387,7 +392,9 @@ namespace CultivationGame.UI
 
             if (_detailName != null) _detailName.text = displayName;
             if (_detailType != null) _detailType.text = data.ItemType.ToString();
-            if (_detailQi != null) _detailQi.text = data.Item is PillData dose ? $"{dose.qiBoost:N0} restored" : data.Item != null ? data.Item.qiValue.ToString() : "0";
+            if (_detailQi != null)
+                _detailQi.text = data.Item is PillData dose ? $"{dose.qiBoost:N0} restored" : data.Item != null
+                ? data.Item.qiValue.ToString() : "0";
 
             // Description
             if (_detailDesc != null)

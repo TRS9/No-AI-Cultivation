@@ -25,7 +25,8 @@ namespace CultivationGame.Data
         [Tooltip("How sharp terrace edges are. 0 = smooth ramps, 1 = hard cliff steps.")]
         [Range(0f, 1f)] public float terraceSharpness;
 
-        [Tooltip("Amplifies height variation around midpoint. >1 = deeper valleys + taller peaks. <1 = flatter, more uniform. 0 = treated as 1.")]
+        [Tooltip("Amplifies height variation around midpoint. >1 = deeper valleys + taller peaks. " +
+            "<1 = flatter, more uniform. 0 = treated as 1.")]
         [Range(0.2f, 4f)] public float heightContrast;
 
         [Tooltip("Normalized height floor. Everything below is clamped up.")]

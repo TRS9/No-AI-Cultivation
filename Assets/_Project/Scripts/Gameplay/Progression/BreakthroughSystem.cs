@@ -26,11 +26,14 @@ namespace CultivationGame.Systems
 
         [Header("Bottlenecks")]
         [SerializeField]
-        [Tooltip("Fraction of the realm's own success rate removed when the next realm starts a new realm family rather than another sub-stage. " +
-                 "Proportional, not flat: the authored rates already fall to 5% in the deepest realms, and subtracting a flat amount there " +
+        [Tooltip("Fraction of the realm's own success rate removed when " +
+            "the next realm starts a new realm family rather than another sub-stage. " +
+                 "Proportional, not flat: the authored rates already fall to 5% in the deepest realms, " +
+                     "and subtracting a flat amount there " +
                  "would pin those gates at a literal 0% and flatten the whole late-game curve.")]
         [Range(0f, 1f)] private float majorBoundaryPenalty = 0.3f;
-        [SerializeField] [Tooltip("Fraction of maximum Qi lost when a bottleneck attempt fails. Rebuilding it is the real cost of failure.")]
+        [SerializeField]
+        [Tooltip("Fraction of maximum Qi lost when a bottleneck attempt fails. Rebuilding it is the real cost of failure.")]
         [Range(0f, 1f)] private float majorBoundaryQiLoss = 0.4f;
 
         [Header("Insight")]
@@ -129,12 +132,16 @@ namespace CultivationGame.Systems
             // Cultivation is permanent; usable Qi only pays for stabilising the attempt.
             if (!playerStats.CultivationReady)
             {
-                NotificationEvent.Publish($"Cultivation {playerStats.cultivationProgress:N0}/{playerStats.CultivationRequired:N0} — refine and consume cultivation pills", NotificationKind.Warning);
+                NotificationEvent.Publish(
+                    $"Cultivation {playerStats.cultivationProgress:N0}/{playerStats.CultivationRequired:N0} — refine and " +
+                    $"consume cultivation pills", NotificationKind.Warning);
                 return;
             }
             if (playerStats.currentQi < playerStats.BreakthroughQiCost)
             {
-                NotificationEvent.Publish($"Recover {playerStats.BreakthroughQiCost:N0} Qi to attempt a breakthrough. Your cultivation is preserved.", NotificationKind.Warning);
+                NotificationEvent.Publish(
+                    $"Recover {playerStats.BreakthroughQiCost:N0} Qi to attempt a breakthrough. Your cultivation is preserved.",
+                    NotificationKind.Warning);
                 return;
             }
 

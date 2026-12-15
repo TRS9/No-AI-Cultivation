@@ -27,7 +27,8 @@ namespace CultivationGame.Systems
             EventBus<CraftingCompletedEvent>.Unsubscribe(ReceiveCraftingCompleted);
         }
         private void Start() => Announce();
-        private void ReceiveMachineProcessingCompleted(MachineProcessingCompletedEvent value) => Produced(value.Machine.Resolve<UnityEngine.MonoBehaviour>(), value.Recipe);
+        private void ReceiveMachineProcessingCompleted(MachineProcessingCompletedEvent value) =>
+            Produced(value.Machine.Resolve<UnityEngine.MonoBehaviour>(), value.Recipe);
 
         private void Produced(MonoBehaviour machine, RecipeData recipe)
         {
@@ -51,7 +52,8 @@ namespace CultivationGame.Systems
                 if (ironOre == null || spiritHerb == null) return;
                 WorkshopProgress.State.suppliesClaimed = true;
                 inventory.AddItem(ironOre, 80); inventory.AddItem(spiritHerb, 3);
-                NotificationEvent.Publish("Workshop supplies: 80 Iron Ore + 3 Spirit Herbs. Build a crusher and furnace, then connect their Qi.");
+                NotificationEvent.Publish(
+                    "Workshop supplies: 80 Iron Ore + 3 Spirit Herbs. Build a crusher and furnace, then connect their Qi.");
             }
             else if (Step == 3)
             {
@@ -60,16 +62,20 @@ namespace CultivationGame.Systems
                 inventory.AddItem(copperOre, 24);
                 NotificationEvent.Publish("Workshop commission complete: +24 Copper Ore. Your machines remain here when you leave.");
             }
-            else NotificationEvent.Publish(Step == 4 ? "Commission completed. Expand the workshop or take the jade gate back to the prison." : "Smelt 3 Iron Ingots here, then refine an Iron Marrow Pill at the alchemy table.");
+            else NotificationEvent.Publish(Step == 4
+                ? "Commission completed. Expand the workshop or take the jade gate back to the prison."
+                : "Smelt 3 Iron Ingots here, then refine an Iron Marrow Pill at the alchemy table.");
             Announce();
         }
         public void Announce()
         {
-            string[] titles = { "Claim workshop supplies", $"Smelt Iron Ingots ({WorkshopProgress.State.ingotsProduced}/3)", "Refine an Iron Marrow Pill", "Collect your workshop reward", "Workshop established" };
+            string[] titles = { "Claim workshop supplies", $"Smelt Iron Ingots ({WorkshopProgress.State.ingotsProduced}/3)",
+                "Refine an Iron Marrow Pill", "Collect your workshop reward", "Workshop established" };
             string[] hints = { "Press E at the copper ledger beside the alchemy table. Starter supplies are available once.",
                 "Build a Crusher and Furnace. Place a Qi Conduit near the table; feed Iron Ore, then transfer powder to the furnace.",
                 "Take 2 ingots and 1 Spirit Herb to the alchemy table. Keep 5 Qi for refining.",
-                "Return to the copper ledger for 24 Copper Ore. The jade arch leads back to the prison.", "Return through the jade arch whenever you are ready." };
+                "Return to the copper ledger for 24 Copper Ore. The jade arch leads back to the prison.",
+                    "Return through the jade arch whenever you are ready." };
             WorkshopObjectiveChangedEvent.Publish(titles[Step], hints[Step], Step, 4);
         }
     }

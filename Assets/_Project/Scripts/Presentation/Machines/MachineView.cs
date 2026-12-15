@@ -152,7 +152,8 @@ namespace CultivationGame.Systems
 
         public static string PowerProblem(BaseMachine machine)
         {
-            bool connected = machine != null && Services.Get<QiNetwork>() != null && Services.Get<QiNetwork>().IsPositionPowered(machine.transform.position);
+            bool connected = machine != null && Services.Get<QiNetwork>() != null &&
+                Services.Get<QiNetwork>().IsPositionPowered(machine.transform.position);
             return connected ? "Qi supply insufficient — recover Qi or reduce machine demand"
                 : "Outside Qi network — connect a conduit to the source";
         }

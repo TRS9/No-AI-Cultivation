@@ -274,7 +274,8 @@ namespace CultivationGame.UI
             RefreshCraftableState();
         }
 
-        private void ReceiveCraftingProgressChanged(CraftingProgressChangedEvent value) => HandleCraftingProgress(value.Recipe, value.Progress);
+        private void ReceiveCraftingProgressChanged(CraftingProgressChangedEvent value) =>
+            HandleCraftingProgress(value.Recipe, value.Progress);
 
         private void HandleCraftingProgress(RecipeData recipe, float normalizedProgress)
         {

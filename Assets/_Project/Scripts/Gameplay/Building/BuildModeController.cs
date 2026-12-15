@@ -21,36 +21,67 @@ namespace CultivationGame.Systems
     {
         string IPlacementCommands.CostText(MachineData machine) => CostText(machine);
         [Header("References")]
-        [SerializeField] [Tooltip("Reference to the build grid that snaps machine positions and tracks occupied cells.")] internal BuildGrid buildGrid;
-        [SerializeField] [Tooltip("Player inventory used to check and deduct machine build costs.")] internal PlayerInventory playerInventory;
-        [SerializeField] [Tooltip("Layer mask for terrain raycasts to determine valid placement positions.")] internal LayerMask terrainLayer;
-        [SerializeField] [Tooltip("Camera used for placement raycasts; falls back to Camera.main if unassigned.")] private Camera buildCamera;
+        [SerializeField]
+        [Tooltip("Reference to the build grid that snaps machine positions and tracks occupied cells.")]
+        internal BuildGrid buildGrid;
+        [SerializeField]
+        [Tooltip("Player inventory used to check and deduct machine build costs.")]
+        internal PlayerInventory playerInventory;
+        [SerializeField]
+        [Tooltip("Layer mask for terrain raycasts to determine valid placement positions.")]
+        internal LayerMask terrainLayer;
+        [SerializeField]
+        [Tooltip("Camera used for placement raycasts; falls back to Camera.main if unassigned.")]
+        private Camera buildCamera;
 
         [Header("Rules")]
-        [SerializeField] [Tooltip("Layers that block placement when any collider on them intersects the footprint (rocks, the player, enemies, other machines).")]
+        [SerializeField]
+        [Tooltip(
+            "Layers that block placement when any collider on them intersects the footprint (rocks, the player, enemies, other machines).")]
         internal LayerMask obstructionLayers = ~0;
         [SerializeField] [Tooltip("Steepest terrain angle (degrees) a machine can stand on.")] internal float maxSlopeAngle = 14f;
         [SerializeField] [Tooltip("Largest height difference (m) between footprint corners.")] internal float maxHeightSpread = 0.6f;
         [SerializeField] [Tooltip("Furthest distance from the player a machine can be placed.")] private float maxBuildDistance = 14f;
-        [SerializeField] [Tooltip("Build distance while the Spirit Sense camera is active (the view is not tied to the body).")] private float spiritSenseBuildDistance = 40f;
-        [SerializeField] [Tooltip("Vertical size of the obstruction check volume above the ground.")] internal float obstructionHeight = 2.2f;
-        [SerializeField] [Tooltip("Fraction of the build cost refunded when a machine is dismantled.")] [Range(0f, 1f)] internal float dismantleRefund = 1f;
+        [SerializeField]
+        [Tooltip("Build distance while the Spirit Sense camera is active (the view is not tied to the body).")]
+        private float spiritSenseBuildDistance = 40f;
+        [SerializeField]
+        [Tooltip("Vertical size of the obstruction check volume above the ground.")]
+        internal float obstructionHeight = 2.2f;
+        [SerializeField]
+        [Tooltip("Fraction of the build cost refunded when a machine is dismantled.")]
+        [Range(0f, 1f)]
+        internal float dismantleRefund = 1f;
 
         [Header("Spirit Pipes")]
         [SerializeField] [Tooltip("Longest run a single Spirit Pipe may span.")] internal float maxPipeLength = 24f;
-        [SerializeField] [Tooltip("The pipe's build cost is paid once per started segment of this length.")] internal float pipeCostSegment = 4f;
-        [SerializeField] [Tooltip("Initial route shape for a newly selected Spirit Pipe. Press R while laying pipes to cycle it.")] internal PipeRoutingMode defaultPipeRoutingMode = PipeRoutingMode.Rounded;
+        [SerializeField]
+        [Tooltip("The pipe's build cost is paid once per started segment of this length.")]
+        internal float pipeCostSegment = 4f;
+        [SerializeField]
+        [Tooltip("Initial route shape for a newly selected Spirit Pipe. Press R while laying pipes to cycle it.")]
+        internal PipeRoutingMode defaultPipeRoutingMode = PipeRoutingMode.Rounded;
 
         [Header("Ghost Settings")]
-        [SerializeField] [Tooltip("Material applied to the placement ghost when the current position is valid.")] internal Material ghostValidMaterial;
-        [SerializeField] [Tooltip("Material applied to the placement ghost when the current position is invalid.")] internal Material ghostInvalidMaterial;
+        [SerializeField]
+        [Tooltip("Material applied to the placement ghost when the current position is valid.")]
+        internal Material ghostValidMaterial;
+        [SerializeField]
+        [Tooltip("Material applied to the placement ghost when the current position is invalid.")]
+        internal Material ghostInvalidMaterial;
 
         [Header("World Grid")]
-        [SerializeField] [Tooltip("Show a world-aligned placement grid while a machine ghost is active.")] private bool showGridOnPlacement = true;
+        [SerializeField]
+        [Tooltip("Show a world-aligned placement grid while a machine ghost is active.")]
+        private bool showGridOnPlacement = true;
 
         [Header("Input")]
-        [SerializeField] [Tooltip("Input action that confirms machine placement (left mouse button).")] private InputActionReference placeAction;
-        [SerializeField] [Tooltip("Input action that cancels the current placement (right mouse button; Escape is routed by the game state manager).")] private InputActionReference cancelAction;
+        [SerializeField]
+        [Tooltip("Input action that confirms machine placement (left mouse button).")]
+        private InputActionReference placeAction;
+        [SerializeField]
+        [Tooltip("Input action that cancels the current placement (right mouse button; Escape is routed by the game state manager).")]
+        private InputActionReference cancelAction;
         [SerializeField] [Tooltip("Input action that rotates the ghost 90° clockwise (R key).")] private InputActionReference rotateAction;
         [SerializeField] [Tooltip("Input action that removes the machine under the aim point.")] private InputActionReference removeAction;
 
@@ -82,7 +113,8 @@ namespace CultivationGame.Systems
         private static Vector3 ScreenCenter => new Vector3(Screen.width * 0.5f, Screen.height * 0.5f, 0f);
 
         /// <summary>Build range from the player: wider while the Spirit Sense camera is active.</summary>
-        internal float BuildRange => GameStateMachine.FreeCursorMode ? Mathf.Max(maxBuildDistance, spiritSenseBuildDistance) : maxBuildDistance;
+        internal float BuildRange => GameStateMachine.FreeCursorMode ? Mathf.Max(maxBuildDistance, spiritSenseBuildDistance)
+            : maxBuildDistance;
 
         // ------------------------------------------------------------------ //
         //  Initialization
@@ -113,7 +145,8 @@ namespace CultivationGame.Systems
             => Placer.TryPlaceAt(machine, position, rotationIndex, rotation, endPlacement);
         public void CyclePipeRoutingMode() => Pipes.CyclePipeRoutingMode();
         public int CostUnitsFor(float length) => Pipes.CostUnitsFor(length);
-        public SpiritPipe TryPlacePipe(MachineData pipeData, IMachineConnectable source, IMachineConnectable destination, bool endPlacement = false)
+        public SpiritPipe TryPlacePipe(MachineData pipeData, IMachineConnectable source, IMachineConnectable destination,
+            bool endPlacement = false)
             => Pipes.TryPlacePipe(pipeData, source, destination, endPlacement);
         public SpiritPipe TryPlacePipeToOpenEnd(MachineData pipeData, IMachineConnectable source, Vector3 endPoint)
             => Pipes.TryPlacePipeToOpenEnd(pipeData, source, endPoint);

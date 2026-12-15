@@ -39,13 +39,15 @@ namespace CultivationGame.Systems
             if (build._player != null)
             {
                 float range = build.BuildRange;
-                float dist = Vector3.Distance(new Vector3(build._player.position.x, 0, build._player.position.z), new Vector3(snappedGround.x, 0, snappedGround.z));
+                float dist = Vector3.Distance(new Vector3(build._player.position.x, 0, build._player.position.z),
+                    new Vector3(snappedGround.x, 0, snappedGround.z));
                 if (dist > range) { block = PlacementBlock.TooFar; detail = $"Too far away ({dist:F0} m, max {range:F0} m)"; return; }
             }
 
             // Realm requirement
             if (machine.requiredCultivationRealm != null && build._playerStats != null &&
-                (build._playerStats.currentRealm == null || build._playerStats.currentRealm.realmIndex < machine.requiredCultivationRealm.realmIndex))
+                (build._playerStats.currentRealm == null ||
+                    build._playerStats.currentRealm.realmIndex < machine.requiredCultivationRealm.realmIndex))
             {
                 block = PlacementBlock.RealmTooLow;
                 detail = $"Requires {machine.requiredCultivationRealm.realmName}";
@@ -59,7 +61,8 @@ namespace CultivationGame.Systems
             }
 
             // Terrain slope / height spread under the footprint
-            float slope = build.buildGrid.GetFootprintSlope(snappedGround, machine.gridSize, rotation, out float spread, out bool submerged);
+            float slope = build.buildGrid.GetFootprintSlope(snappedGround, machine.gridSize, rotation, out float spread,
+                out bool submerged);
             if (submerged)
             {
                 block = PlacementBlock.Obstructed; detail = "Requires dry ground — the footprint is underwater"; return;
@@ -79,7 +82,8 @@ namespace CultivationGame.Systems
             }
             Vector3 center = new Vector3(fp.center.x, snappedGround.y + build.obstructionHeight * 0.5f + 0.05f, fp.center.z);
             Vector3 half = new Vector3(fp.extents.x - 0.05f, build.obstructionHeight * 0.5f, fp.extents.z - 0.05f);
-            int mask = (build.obstructionLayers | (1 << PhysicsLayers.Machine) | (1 << PhysicsLayers.Player) | (1 << PhysicsLayers.Environment)) & ~build.terrainLayer.value & ~(1 << LayerMask.NameToLayer("Ignore Raycast"));
+            int mask = (build.obstructionLayers | (1 << PhysicsLayers.Machine) | (1 << PhysicsLayers.Player) | (1 << PhysicsLayers
+                .Environment)) & ~build.terrainLayer.value & ~(1 << LayerMask.NameToLayer("Ignore Raycast"));
             int count = Physics.OverlapBoxNonAlloc(center, half, _overlapBuffer, Quaternion.identity, mask, QueryTriggerInteraction.Ignore);
             for (int i = 0; i < count; i++)
             {
@@ -108,7 +112,9 @@ namespace CultivationGame.Systems
                 else
                 {
                     block = PlacementBlock.Warning;
-                    detail = $"No link here — place within {network.SourceRadius:F0} m of the Alchemy Table or {build.ConduitConnectionRadius(machine):F0} m of a linked conduit";
+                    detail = $"No link here — place within " +
+                        $"{network.SourceRadius:F0} m of the Alchemy Table or " +
+                        $"{build.ConduitConnectionRadius(machine):F0} m of a linked conduit";
                 }
             }
             else if (machine.qiConsumptionRate > 0f)

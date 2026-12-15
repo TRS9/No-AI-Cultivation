@@ -191,7 +191,8 @@ namespace CultivationGame.Systems
         public void Step(SoundClip fallback, Vector3 pos)
         {
             AudioClip surface = null;
-            if (bank && Physics.Raycast(pos + Vector3.up * .32f, Vector3.down, out var hit, 1.65f, floorMask, QueryTriggerInteraction.Ignore))
+            if (bank && Physics.Raycast(pos + Vector3.up * .32f, Vector3.down, out var hit, 1.65f, floorMask,
+                QueryTriggerInteraction.Ignore))
             {
                 var material = hit.collider.sharedMaterial;
                 surface = bank.Surface(material ? material.name : hit.collider.name);

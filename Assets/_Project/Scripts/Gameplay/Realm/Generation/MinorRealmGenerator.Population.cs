@@ -52,7 +52,8 @@ namespace CultivationGame.Systems
                 {
                     // Loud rather than silent: an unmodelled enemy would otherwise just
                     // quietly never appear, and the biome would look intentionally empty.
-                    Debug.LogWarning($"[MinorRealm] '{entry.enemyData.name}' has no prefab and no override — no spawn points placed for it.");
+                    Debug.LogWarning(
+                        $"[MinorRealm] '{entry.enemyData.name}' has no prefab and no override — no spawn points placed for it.");
                     continue;
                 }
 
@@ -71,7 +72,8 @@ namespace CultivationGame.Systems
                     float groundY = SampleY(candidate.x, candidate.y);
                     if (groundY <= waterHeight) continue;
                     if (SampleSlope(candidate.x, candidate.y) > config.maxVeinSlopeDegrees) continue;
-                    if (!NavMesh.SamplePosition(new Vector3(candidate.x, groundY, candidate.y), out var navHit, 2f, NavMesh.AllAreas)) continue;
+                    if (!NavMesh.SamplePosition(new Vector3(candidate.x, groundY, candidate.y), out var navHit, 2f, NavMesh.AllAreas))
+                        continue;
 
                     if (Physics.CheckSphere(new Vector3(candidate.x, groundY + 1.6f, candidate.y), 0.9f,
                             Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))

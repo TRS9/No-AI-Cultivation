@@ -29,7 +29,8 @@ namespace CultivationGame.Systems
         private bool[] _colliderEnabled;
 
         public bool IsOpen => _open;
-        public string InteractPrompt => _open ? $"{gateName} — Open" : $"{gateName} — Requires {(requiredRealm != null ? requiredRealm.realmName : "?")}";
+        public string InteractPrompt =>
+            _open ? $"{gateName} — Open" : $"{gateName} — Requires {(requiredRealm != null ? requiredRealm.realmName : "?")}";
 
         public string SaveKey => "RealmGate/" + gateName;
         public int Order => 33;
@@ -121,7 +122,8 @@ namespace CultivationGame.Systems
         {
             if (_open) return;
             if (Meets()) { if (!_opening) StartCoroutine(OpenRoutine()); return; }
-            NotificationEvent.Publish($"{gateName}: only {requiredRealm.realmName} cultivators may pass. Break through first.", NotificationKind.Warning);
+            NotificationEvent.Publish($"{gateName}: only {requiredRealm.realmName} cultivators may pass. Break through first.",
+                NotificationKind.Warning);
         }
 
         private void SetOpenImmediate()

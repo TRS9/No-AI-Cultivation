@@ -192,14 +192,18 @@ namespace CultivationGame.Systems
             ResetSession();
             if (tolerance != null) foreach (var entry in tolerance)
             {
-                if (entry == null || string.IsNullOrEmpty(entry.pillId) || System.DateTime.UtcNow.Ticks - entry.windowStartUtcTicks >= System.TimeSpan.TicksPerDay) continue;
+                if (entry == null || string.IsNullOrEmpty(entry.pillId) ||
+                    System.DateTime.UtcNow.Ticks - entry.windowStartUtcTicks >= System.TimeSpan.TicksPerDay)
+                    continue;
                 _useCount[entry.pillId] = Mathf.Max(0, entry.count);
                 _toleranceWindows[entry.pillId] = entry.windowStartUtcTicks;
             }
             if (buffs != null) foreach (var entry in buffs)
             {
                 if (entry == null || entry.remaining <= 0 || float.IsNaN(entry.remaining) || float.IsInfinity(entry.remaining) ||
-                    entry.delta <= 0 || float.IsNaN(entry.delta) || float.IsInfinity(entry.delta) || !System.Enum.TryParse(entry.type, out BuffType type)) continue;
+                    entry.delta <= 0 || float.IsNaN(entry.delta) || float.IsInfinity(entry.delta) ||
+                        !System.Enum.TryParse(entry.type, out BuffType type))
+                        continue;
                 ApplyDelta(type, entry.delta);
                 _activeBuffs.Add(new ActiveBuff { Type = type, Delta = entry.delta, EndTime = Time.time + entry.remaining,
                     BuffName = entry.buffName, PillName = entry.pillName });

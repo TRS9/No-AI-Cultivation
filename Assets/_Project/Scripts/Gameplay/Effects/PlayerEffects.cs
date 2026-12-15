@@ -24,7 +24,8 @@ namespace CultivationGame.Systems
         private static readonly Color RuneDust = new Color(0.8f, 0.7f, 0.5f);
         private static readonly Color RuneFail = new Color(1.3f, 0.3f, 0.22f);
 
-        private Vector3 Feet => _capsule != null ? new Vector3(_capsule.bounds.center.x, _capsule.bounds.min.y, _capsule.bounds.center.z) : transform.position;
+        private Vector3 Feet => _capsule != null ? new Vector3(_capsule.bounds.center.x, _capsule.bounds.min.y, _capsule.bounds.center.z)
+            : transform.position;
 
         private void Awake()
         {
@@ -104,7 +105,8 @@ namespace CultivationGame.Systems
         private void HandleLanded(Vector3 pos, float strength)
         {
             if (strength < 0.15f) return;
-            ParticleEffects.Burst("LandingDust", new Vector3(transform.position.x, transform.position.y - 0.95f, transform.position.z), Mathf.RoundToInt(Mathf.Lerp(6f, 26f, strength)));
+            ParticleEffects.Burst("LandingDust", new Vector3(transform.position.x, transform.position.y - 0.95f, transform.position.z),
+                Mathf.RoundToInt(Mathf.Lerp(6f, 26f, strength)));
             // Only a real impact earns a shockwave; everyday hops stay quiet.
             if (strength > 0.6f) GroundRune.Pulse(Feet, RuneDust * strength, 0.8f, 3.2f, 0.4f, 5f);
         }
@@ -156,7 +158,8 @@ namespace CultivationGame.Systems
         private void HandleAttackHit(Vector3 point, int hits) { if (hits > 0) ParticleEffects.Burst("HitSpark", point); }
         private void ReceivePlayerDamaged(PlayerDamagedEvent value) => HandleDamaged(value.Damage, value.SourcePosition);
 
-        private void HandleDamaged(float damage, Vector3 source) => ParticleEffects.Burst("HurtBurst", transform.position + Vector3.up * 0.3f);
+        private void HandleDamaged(float damage, Vector3 source) =>
+            ParticleEffects.Burst("HurtBurst", transform.position + Vector3.up * 0.3f);
         private void ReceivePillConsumed(PillConsumedEvent value) => HandlePill(value.Pill);
 
         private void HandlePill(PillData pill)
@@ -166,8 +169,10 @@ namespace CultivationGame.Systems
         }
         private void ReceiveCraftingCompleted(CraftingCompletedEvent value) => HandleCrafted(value.Recipe);
 
-        private void HandleCrafted(RecipeData recipe) => ParticleEffects.Burst("Sparkle", transform.position + transform.forward * 0.6f + Vector3.up * 0.3f);
-        private void ReceiveEnemyDamaged(EnemyDamagedEvent value) => HandleEnemyDamaged(value.Enemy.Resolve<UnityEngine.MonoBehaviour>(), value.Damage);
+        private void HandleCrafted(RecipeData recipe) =>
+            ParticleEffects.Burst("Sparkle", transform.position + transform.forward * 0.6f + Vector3.up * 0.3f);
+        private void ReceiveEnemyDamaged(EnemyDamagedEvent value) =>
+            HandleEnemyDamaged(value.Enemy.Resolve<UnityEngine.MonoBehaviour>(), value.Damage);
 
         private void HandleEnemyDamaged(MonoBehaviour enemy, float damage)
         {

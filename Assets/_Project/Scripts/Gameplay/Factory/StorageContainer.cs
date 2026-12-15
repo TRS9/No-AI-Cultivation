@@ -22,7 +22,9 @@ namespace CultivationGame.Systems
         [SerializeField] private MachineData machineData;
 
         [Header("Storage Settings")]
-        [SerializeField] [Min(1)] [Tooltip("How many stacks the container holds. Each slot takes one item type, up to that item's stack size.")]
+        [SerializeField]
+        [Min(1)]
+        [Tooltip("How many stacks the container holds. Each slot takes one item type, up to that item's stack size.")]
         private int slotCount = 30;
 
         private SlotInventory _slots;

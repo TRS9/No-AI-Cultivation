@@ -11,7 +11,9 @@ namespace CultivationGame.Systems
     public class EnemyLoot : MonoBehaviour
     {
         [Header("References")]
-        public EnemyData enemyData;
+        [UnityEngine.Serialization.FormerlySerializedAs("enemyData")]
+        [SerializeField] private EnemyData _enemyData;
+        public EnemyData enemyData { get => _enemyData; set => _enemyData = value; }
 
         [Header("Qi Absorption")]
         [Tooltip("Qi reward that counts as one realm of enemy tier. The reward itself is the tier " +

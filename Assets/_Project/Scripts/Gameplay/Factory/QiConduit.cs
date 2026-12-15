@@ -20,13 +20,18 @@ namespace CultivationGame.Systems
     public class QiConduit : MonoBehaviour, IFactoryNode, IInteractable, IMachineConnectable, IMachineDataReceiver, IInteractPrompt
     {
         public string InteractPrompt =>
-            $"{(machineData != null ? machineData.machineName : "Qi Conduit")} — {(IsConnected ? $"Connected, powers machines within {machineRadius:F0} m" : $"NOT connected — needs the Qi source or a linked conduit within {connectionRadius:F0} m")}";
+            $"{(machineData != null ? machineData.machineName : "Qi Conduit")} — " +
+            (IsConnected
+                ? $"Connected, powers machines within {machineRadius:F0} m"
+                : $"NOT connected — needs the Qi source or a linked conduit within {connectionRadius:F0} m");
 
         [Header("Machine Configuration")]
         [SerializeField] [Tooltip("ScriptableObject containing the conduit's name, icon, and build cost.")] private MachineData machineData;
 
         [Header("Conduit Settings")]
-        [SerializeField] [Tooltip("Maximum distance to another conduit (or the Qi source) for Qi network chaining.")] private float connectionRadius = 12f;
+        [SerializeField]
+        [Tooltip("Maximum distance to another conduit (or the Qi source) for Qi network chaining.")]
+        private float connectionRadius = 12f;
         [SerializeField] [Tooltip("Maximum distance to power nearby machines from this conduit.")] private float machineRadius = 8f;
 
         private static readonly Color ConnectedRing = new Color(0.35f, 1f, 0.6f, 0.75f);

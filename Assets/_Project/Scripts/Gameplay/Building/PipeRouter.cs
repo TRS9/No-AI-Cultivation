@@ -120,7 +120,8 @@ namespace CultivationGame.Systems
             if (hoveringOther) b = SpiritPipeVisual.AnchorFor(targetMono, a);
             else b = new Vector3(aimPoint.x, a.y, aimPoint.z);
             var route = hoveringOther ? SpiritPipeRoute.Between(_pipeSourceMono, targetMono, _pipeRoutingMode) :
-                SpiritPipeRoute.Build(SpiritPipeRoute.Endpoint(_pipeSourceMono, b, true),new SpiritPipeRoute.Socket(b,(a-b).normalized),SpiritPipeVisual.MachineBounds(_pipeSourceMono),null,_pipeRoutingMode);
+                SpiritPipeRoute.Build(SpiritPipeRoute.Endpoint(_pipeSourceMono, b, true),new SpiritPipeRoute.Socket(b,(a-b).normalized),
+                    SpiritPipeVisual.MachineBounds(_pipeSourceMono),null,_pipeRoutingMode);
             _pipeLength = SpiritPipeRoute.Length(route);
             _pipeUnits = CostUnitsFor(_pipeLength);
             _pipePreview.gameObject.SetActive(true);
@@ -136,20 +137,60 @@ namespace CultivationGame.Systems
                 _pipeOpenEnd = b;
                 _pipeOpenEndValid = _pipeLength <= build.maxPipeLength;
                 _pipePreview.SetPreviewValid(_pipeOpenEndValid);
-                if (!_pipeOpenEndValid) { build.SetValidity(false, PlacementBlock.TooLong, $"Too long ({_pipeLength:F0} m, max {build.maxPipeLength:F0} m)"); return; }
+                if (!_pipeOpenEndValid)
+                {
+                    build.SetValidity(false, PlacementBlock.TooLong, $"Too long ({_pipeLength:F0} m, max {build.maxPipeLength:F0} m)");
+                    return;
+                }
                 string shortfall = build.DescribeMissingResources(build._selectedMachine, _pipeUnits);
-                if (shortfall != null) { _pipePreview.SetPreviewValid(false); build.SetValidity(false, PlacementBlock.MissingResources, $"Need {shortfall}"); return; }
-                build.SetValidity(true, PlacementBlock.None, $"{CurrentPipeRoutingModeLabel} · {Name(_pipeSource)} → open end · {run} · continue from here or click a machine");
+                if (shortfall != null)
+                {
+                    _pipePreview.SetPreviewValid(false);
+                    build.SetValidity(false, PlacementBlock.MissingResources, $"Need {shortfall}");
+                    return;
+                }
+                build.SetValidity(true, PlacementBlock.None,
+                    $"{CurrentPipeRoutingModeLabel} · {Name(_pipeSource)} → open end · {run} · continue from here or click a machine");
                 return;
             }
             _pipeOpenEndValid = false;
-            if (!hoveringOther) { _pipePreview.SetPreviewValid(false); build.SetValidity(false, PlacementBlock.Obstructed, "Pick a different machine as the destination"); return; }
-            if (target is SpiritPipe) { _pipePreview.SetPreviewValid(false); build.SetValidity(false, PlacementBlock.Obstructed, "Pipes join end to end — start the next run from that pipe's open end"); return; }
-            if (target.InputInventory == null) { _pipePreview.SetPreviewValid(false); build.SetValidity(false, PlacementBlock.Obstructed, $"{Name(target)} takes no input — pick a Crusher, Furnace or Storage"); return; }
-            if (_pipeLength > build.maxPipeLength) { _pipePreview.SetPreviewValid(false); build.SetValidity(false, PlacementBlock.TooLong, $"Too long ({_pipeLength:F0} m, max {build.maxPipeLength:F0} m)"); return; }
-            if (IsAlreadyConnected(_pipeSource, target)) { _pipePreview.SetPreviewValid(false); build.SetValidity(false, PlacementBlock.Obstructed, $"{Name(_pipeSource)} already feeds {Name(target)}"); return; }
+            if (!hoveringOther)
+            {
+                _pipePreview.SetPreviewValid(false);
+                build.SetValidity(false, PlacementBlock.Obstructed, "Pick a different machine as the destination");
+                return;
+            }
+            if (target is SpiritPipe)
+            {
+                _pipePreview.SetPreviewValid(false);
+                build.SetValidity(false, PlacementBlock.Obstructed, "Pipes join end to end — start the next run from that pipe's open end");
+                return;
+            }
+            if (target.InputInventory == null)
+            {
+                _pipePreview.SetPreviewValid(false);
+                build.SetValidity(false, PlacementBlock.Obstructed, $"{Name(target)} takes no input — pick a Crusher, Furnace or Storage");
+                return;
+            }
+            if (_pipeLength > build.maxPipeLength)
+            {
+                _pipePreview.SetPreviewValid(false);
+                build.SetValidity(false, PlacementBlock.TooLong, $"Too long ({_pipeLength:F0} m, max {build.maxPipeLength:F0} m)");
+                return;
+            }
+            if (IsAlreadyConnected(_pipeSource, target))
+            {
+                _pipePreview.SetPreviewValid(false);
+                build.SetValidity(false, PlacementBlock.Obstructed, $"{Name(_pipeSource)} already feeds {Name(target)}");
+                return;
+            }
             string missing = build.DescribeMissingResources(build._selectedMachine, _pipeUnits);
-            if (missing != null) { _pipePreview.SetPreviewValid(false); build.SetValidity(false, PlacementBlock.MissingResources, $"Need {missing}"); return; }
+            if (missing != null)
+            {
+                _pipePreview.SetPreviewValid(false);
+                build.SetValidity(false, PlacementBlock.MissingResources, $"Need {missing}");
+                return;
+            }
 
             _pipePreview.SetPreviewValid(true);
             build.SetValidity(true, PlacementBlock.None, $"{CurrentPipeRoutingModeLabel} · {Name(_pipeSource)} → {Name(target)} · {run}");
@@ -162,7 +203,8 @@ namespace CultivationGame.Systems
             {
                 if (_pipeHover == null || !build._canPlace)
                 {
-                    NotificationEvent.Publish(string.IsNullOrEmpty(build._blockDetail) ? "Click a machine or an open pipe end first" : build._blockDetail, NotificationKind.Warning);
+                    NotificationEvent.Publish(string.IsNullOrEmpty(build._blockDetail) ? "Click a machine or an open pipe end first"
+                        : build._blockDetail, NotificationKind.Warning);
                     return;
                 }
                 build.State = BuildModeState.PlacingPipeEnd;
@@ -173,7 +215,8 @@ namespace CultivationGame.Systems
             }
             if (!build._canPlace)
             {
-                NotificationEvent.Publish(string.IsNullOrEmpty(build._blockDetail) ? "Cannot lay the pipe here" : build._blockDetail, NotificationKind.Warning);
+                NotificationEvent.Publish(string.IsNullOrEmpty(build._blockDetail) ? "Cannot lay the pipe here"
+                    : build._blockDetail, NotificationKind.Warning);
                 return;
             }
             var pipe = _pipeHover == null && _pipeOpenEndValid
@@ -187,7 +230,8 @@ namespace CultivationGame.Systems
         /// input, charging the build cost per started segment. Shared by the pipe tool and
         /// scripted playtests. Returns the pipe or null (with a toast saying why).
         /// </summary>
-        public SpiritPipe TryPlacePipe(MachineData pipeData, IMachineConnectable source, IMachineConnectable destination, bool endPlacement = false)
+        public SpiritPipe TryPlacePipe(MachineData pipeData, IMachineConnectable source, IMachineConnectable destination,
+            bool endPlacement = false)
         {
             if (pipeData == null || source == null || destination == null) return null;
             var sm = source as MonoBehaviour;
@@ -195,9 +239,21 @@ namespace CultivationGame.Systems
             if (sm == null || dm == null || sm == dm) return null;
             string refusal = DescribeUnusableSource(source);
             if (refusal != null) { NotificationEvent.Publish(refusal, NotificationKind.Warning); return null; }
-            if (destination is SpiritPipe) { NotificationEvent.Publish("Pipes join end to end — start the next run from that pipe's open end", NotificationKind.Warning); return null; }
-            if (destination.InputInventory == null) { NotificationEvent.Publish($"{Name(destination)} takes no input", NotificationKind.Warning); return null; }
-            if (IsAlreadyConnected(source, destination)) { NotificationEvent.Publish($"{Name(source)} already feeds {Name(destination)}", NotificationKind.Warning); return null; }
+            if (destination is SpiritPipe)
+            {
+                NotificationEvent.Publish("Pipes join end to end — start the next run from that pipe's open end", NotificationKind.Warning);
+                return null;
+            }
+            if (destination.InputInventory == null)
+            {
+                NotificationEvent.Publish($"{Name(destination)} takes no input", NotificationKind.Warning);
+                return null;
+            }
+            if (IsAlreadyConnected(source, destination))
+            {
+                NotificationEvent.Publish($"{Name(source)} already feeds {Name(destination)}", NotificationKind.Warning);
+                return null;
+            }
 
             var route = SpiritPipeRoute.Between(sm, dm, _pipeRoutingMode);
             return BuildPipe(pipeData, source, destination, route, endPlacement);
@@ -243,10 +299,18 @@ namespace CultivationGame.Systems
             var sm = source as MonoBehaviour;
             Vector3 a = route[0], b = route[route.Count - 1];
             float length = SpiritPipeRoute.Length(route);
-            if (length > build.maxPipeLength) { NotificationEvent.Publish($"Too long ({length:F0} m, max {build.maxPipeLength:F0} m)", NotificationKind.Warning); return null; }
+            if (length > build.maxPipeLength)
+            {
+                NotificationEvent.Publish($"Too long ({length:F0} m, max {build.maxPipeLength:F0} m)", NotificationKind.Warning);
+                return null;
+            }
             int units = CostUnitsFor(length);
             string missing = build.DescribeMissingResources(pipeData, units);
-            if (missing != null) { NotificationEvent.Publish($"{pipeData.machineName}: need {missing}", NotificationKind.Warning); return null; }
+            if (missing != null)
+            {
+                NotificationEvent.Publish($"{pipeData.machineName}: need {missing}", NotificationKind.Warning);
+                return null;
+            }
 
             var placed = MachineBehaviour.Spawn(pipeData, (a + b) * .5f, Quaternion.identity);
             if (!placed) return null;
@@ -264,7 +328,9 @@ namespace CultivationGame.Systems
 
             MachinePlacedEvent.Publish(pipeData, placed.transform.position, Quaternion.identity);
             string ending = destination != null ? Name(destination) : "open end";
-            NotificationEvent.Publish($"{pipeData.machineName} laid: {Name(source)} → {ending} ({length:F0} m, {BuildCostService.CostText(pipeData, units)})", NotificationKind.Success);
+            NotificationEvent.Publish(
+                $"{pipeData.machineName} laid: {Name(source)} → {ending} ({length:F0} m, {BuildCostService.CostText(pipeData, units)})",
+                NotificationKind.Success);
 
             if (endPlacement) build.CancelPlacement();
             return pipe;

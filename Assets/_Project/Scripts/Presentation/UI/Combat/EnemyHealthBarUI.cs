@@ -21,11 +21,17 @@ namespace CultivationGame.UI
 
         [Header("Settings")]
         [Tooltip("Offset above the enemy to display the health bar")]
-        public Vector3 offset = new Vector3(0f, 2.2f, 0f);
+        [UnityEngine.Serialization.FormerlySerializedAs("offset")]
+        [SerializeField] private Vector3 _offset = new Vector3(0f, 2.2f, 0f);
+        public Vector3 offset { get => _offset; set => _offset = value; }
         [Tooltip("Hide after this many seconds of no damage")]
-        public float hideDelay = 3f;
+        [UnityEngine.Serialization.FormerlySerializedAs("hideDelay")]
+        [SerializeField] private float _hideDelay = 3f;
+        public float hideDelay { get => _hideDelay; set => _hideDelay = value; }
         [Tooltip("World-space width and height of the generated bar.")]
-        public Vector2 size = new Vector2(1.1f, 0.12f);
+        [UnityEngine.Serialization.FormerlySerializedAs("size")]
+        [SerializeField] private Vector2 _size = new Vector2(1.1f, 0.12f);
+        public Vector2 size { get => _size; set => _size = value; }
 
         private HealthSystem _healthSystem;
         private Camera _camera;

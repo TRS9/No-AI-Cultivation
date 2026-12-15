@@ -130,7 +130,8 @@ namespace CultivationGame.UI
                     RoundedRect(p, gloss, gloss.height * 0.5f);
                     p.Fill();
                 }
-                var band = new Rect(filled.x + 1f, filled.yMax - filled.height * 0.3f, Mathf.Max(0f, filled.width - 2f), filled.height * 0.3f - 1f);
+                var band = new Rect(filled.x + 1f, filled.yMax - filled.height * 0.3f, Mathf.Max(0f, filled.width - 2f),
+                    filled.height * 0.3f - 1f);
                 if (band.width > 1f && band.height > 0.5f)
                 {
                     p.fillColor = new Color(shade.r, shade.g, shade.b, 0.35f);

@@ -148,7 +148,8 @@ namespace CultivationGame.Systems
 
             // Footprint-centred snap: a 2x2 machine lands on a cell corner, centred on its cells.
             Vector3 snapped = build.buildGrid.SnapToGrid(hit.point, build._selectedMachine.gridSize, build._rotation);
-            if (build._selectedMachine.machineType == MachineType.ResourceExtractor && OreVeinMount.TrySnap(hit.point, build.buildGrid, out var anchor))
+            if (build._selectedMachine.machineType == MachineType.ResourceExtractor && OreVeinMount.TrySnap(hit.point, build.buildGrid,
+                out var anchor))
                 snapped = anchor;
             Vector3 ghostPos = snapped;
             ghostPos.y += _pivotYOffset;
@@ -197,7 +198,8 @@ namespace CultivationGame.Systems
             if (_ghostInstance != null) UpdateGhostPosition();
             if (!build._canPlace)
             {
-                NotificationEvent.Publish(string.IsNullOrEmpty(build._blockDetail) ? "Cannot build here" : build._blockDetail, NotificationKind.Warning);
+                NotificationEvent.Publish(string.IsNullOrEmpty(build._blockDetail) ? "Cannot build here"
+                    : build._blockDetail, NotificationKind.Warning);
                 return;
             }
             if (_ghostInstance == null || !_ghostInstance.activeSelf) return;
@@ -250,13 +252,17 @@ namespace CultivationGame.Systems
             if (machine.machineType == MachineType.QiConduit)
             {
                 if (network.WouldConduitConnect(position, ConduitConnectionRadius(machine)))
-                    NotificationEvent.Publish($"{machine.machineName} linked — machines within {ConduitMachineRadius(machine):F0} m get Qi", NotificationKind.Success);
+                    NotificationEvent.Publish($"{machine.machineName} linked — machines within {ConduitMachineRadius(machine):F0} m get Qi",
+                        NotificationKind.Success);
                 else
-                    NotificationEvent.Publish($"{machine.machineName} is NOT linked: place it within {network.SourceRadius:F0} m of the Alchemy Table or {ConduitConnectionRadius(machine):F0} m of a linked conduit", NotificationKind.Warning);
+                    NotificationEvent.Publish($"{machine.machineName} is NOT linked: " +
+                        $"place it within {network.SourceRadius:F0} m of the Alchemy Table or " +
+                        $"{ConduitConnectionRadius(machine):F0} m of a linked conduit", NotificationKind.Warning);
             }
             else if (machine.qiConsumptionRate > 0f && !network.IsPositionPowered(position))
             {
-                NotificationEvent.Publish($"{machine.machineName} has no Qi here — build a Qi Conduit so its ring covers the machine", NotificationKind.Warning);
+                NotificationEvent.Publish($"{machine.machineName} has no Qi here — build a Qi Conduit so its ring covers the machine",
+                    NotificationKind.Warning);
             }
         }
         internal void SetGhostMaterial(Material mat)

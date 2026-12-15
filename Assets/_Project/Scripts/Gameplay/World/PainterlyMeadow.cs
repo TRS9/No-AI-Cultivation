@@ -122,7 +122,8 @@ namespace CultivationGame.Systems
             var data = terrain.terrainData;
             var origin = terrain.transform.position;
             float startX=cell.x*ChunkSize, startZ=cell.y*ChunkSize;
-            if(startX+ChunkSize<origin.x || startZ+ChunkSize<origin.z || startX>origin.x+data.size.x || startZ>origin.z+data.size.z) return null;
+            if(startX+ChunkSize<origin.x || startZ+ChunkSize<origin.z || startX>origin.x+data.size.x || startZ>origin.z+data.size.z)
+                return null;
             var random = new System.Random(unchecked(seed ^ cell.x*73856093 ^ cell.y*19349663));
             float R() => (float)random.NextDouble();
             var vertices = new List<Vector3>(8000);
@@ -148,7 +149,8 @@ namespace CultivationGame.Systems
             }
             var dryCorners=Weights(BiomeType.BarrenWastes);
             var coldCorners=Weights(BiomeType.CelestialPeak);
-            float Blend(Vector4 weights,float x,float z) => Mathf.Lerp(Mathf.Lerp(weights.x,weights.y,x),Mathf.Lerp(weights.z,weights.w,x),z);
+            float Blend(Vector4 weights,float x,float z) => Mathf.Lerp(Mathf.Lerp(weights.x,weights.y,x),Mathf.Lerp(weights.z,weights.w,x),
+                z);
             void Add(Vector3 p,Color color,float height,float bend)
             { vertices.Add(p-chunkOrigin);colors.Add(color);uv.Add(new Vector2(height,bend)); }
             for (float z=startZ; z<startZ+ChunkSize; z+=.46f)
@@ -158,7 +160,8 @@ namespace CultivationGame.Systems
                     float nx=(px-origin.x)/data.size.x,nz=(pz-origin.z)/data.size.z;
                     if(nx<0 || nz<0 || nx>1 || nz>1 || data.GetSteepness(nx,nz)>34)continue;
                     float path = trails == null ? 20f : trails.DistanceAt(new Vector2(px,pz));
-                    if(authoredTrails && authoredTrails.WithinShoulder(new Vector2(px,pz), .3f + Mathf.PerlinNoise(px*.3f,pz*.3f)*.5f)) continue;
+                    if(authoredTrails && authoredTrails.WithinShoulder(new Vector2(px,pz), .3f + Mathf.PerlinNoise(px*.3f,pz*.3f)*.5f))
+                        continue;
                     if(path<2.5f+Mathf.PerlinNoise(px*.3f,pz*.3f)*1.3f)continue;
                     float patch = Mathf.PerlinNoise(px*.045f+13,pz*.045f+31);
                     float dry=Blend(dryCorners,(px-startX)/ChunkSize,(pz-startZ)/ChunkSize);
