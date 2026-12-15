@@ -32,7 +32,7 @@ Check sun and shade, the workshop interior, the lake shore, the grotto entrance 
 | Environment | LandscapeSurface, WeatheredStone, OreCrystal, OreVeinSurface | Terrain, stone, mineral surfaces and crystals |
 | Foliage | LivingFoliage, MeadowWind | Canopy movement and ground cover |
 | Water | JadeLake, RealmWater | Valley shores and generated realm water |
-| Machine | WorkshopSurface, WorkshopQi, MachineGlow | Workshop solids, powered inlays and pipe nodes |
+| Machine | WorkshopSurface, WorkshopQi, WorkshopPacked, MachineGlow | Workshop solids, powered inlays and pipe nodes |
 | Qi flow | QiFlow, FlowLine | Tubes and connections |
 | Hologram | PlacementHologram, MachineHover | Construction preview and selection |
 | Sky | Realm Sky | Outdoor atmosphere |

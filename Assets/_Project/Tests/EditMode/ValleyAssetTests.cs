@@ -73,6 +73,13 @@ namespace CultivationGame.Tests
             {
                 var shader = AssetDatabase.LoadAssetAtPath<Shader>(file.Replace('\\', '/'));
                 Assert.IsTrue(shader != null, file);
+                // A cold Shader Graph reports "Not initialized" until a pass is compiled.
+                if ((int)check.Invoke(null, new object[] { shader, 0 }) == 1)
+                {
+                    var material = new Material(shader);
+                    try { ShaderUtil.CompilePass(material, 0, true); }
+                    finally { Object.DestroyImmediate(material); }
+                }
                 Assert.IsFalse(ShaderUtil.ShaderHasError(shader), file);
                 Assert.AreEqual(0, (int)check.Invoke(null, new object[] { shader, 0 }), file);
             }
