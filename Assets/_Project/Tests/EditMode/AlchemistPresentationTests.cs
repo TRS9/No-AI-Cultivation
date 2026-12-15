@@ -32,6 +32,9 @@ namespace CultivationGame.Tests
                 Assert.That(mesh.colors.Any(c => c.a > .99f) && mesh.colors.Any(c => c.a < .01f), Is.True);
                 Assert.That(mesh.boneWeights.All(w => Mathf.Abs(w.weight0 + w.weight1 + w.weight2 + w.weight3 - 1) < .002f), Is.True);
                 Assert.That(skin.bones.All(b => b != null), Is.True);
+                var skeleton = skin.bones;
+                Assert.That(mesh.boneWeights.Count(w => skeleton[w.boneIndex0].name == "Root"), Is.Zero,
+                    "Unbound hair tips stretch back to the character origin as the head moves.");
                 Assert.That(mesh.GetBlendShapeIndex("Blink"), Is.GreaterThanOrEqualTo(0));
                 Assert.That(mesh.subMeshCount, Is.EqualTo(3));
                 Assert.That(skin.sharedMaterials[1].renderQueue, Is.GreaterThanOrEqualTo(3000));
@@ -56,6 +59,14 @@ namespace CultivationGame.Tests
                 Assert.That(surface.capsuleColliders.All(c => c != null), Is.True);
                 Assert.That(mesh.uv4.All(u => u.x > .5f), Is.True, "A face or accessory must never be part of the fabric simulation.");
                 Assert.That(surface.clothSolverFrequency, Is.GreaterThanOrEqualTo(120));
+                var bones = surface.GetComponent<SkinnedMeshRenderer>().bones;
+                var bindings = mesh.boneWeights.Select(w => bones[w.boneIndex0].name).Distinct().ToList();
+                foreach (string panel in new[] { "FrontL", "FrontR", "BackL", "BackR" })
+                {
+                    // The far mesh simplifies the middle row. Root and hem must still articulate.
+                    Assert.That(bindings, Does.Contain($"Spring_Coat{panel}_0"), surface.name);
+                    Assert.That(bindings, Does.Contain($"Spring_Coat{panel}_2"), surface.name);
+                }
             }
             var lods = root.GetComponentInChildren<LODGroup>().GetLODs();
             Assert.That(lods.Length, Is.EqualTo(3));
@@ -65,13 +76,13 @@ namespace CultivationGame.Tests
         [Test]
         public void IdleVariationsAndFingerMusclesRemainUsableAfterRetargeting()
         {
-            var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>("Assets/_Project/Art/Characters/Animations/PlayerAnimator.controller");
+            var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>("Assets/_Project/Art/Characters/Animations/AC_Player.controller");
             var tree = controller.layers[0].stateMachine.states.First(s => s.state.name == "IdleFidget").state.motion as BlendTree;
             Assert.That(tree, Is.Not.Null);
             Assert.That(tree.children.Select(c => c.motion.name), Is.EquivalentTo(new[]{"IdleFidget","IdleLook","IdleStretch"}));
             foreach (string name in new[]{"Idle","Walk","Run"})
             {
-                var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>($"Assets/_Project/Art/Characters/StyleCast/Refined{name}.anim");
+                var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>($"Assets/_Project/Art/Characters/Animations/A_{name}.anim");
                 var bindings = AnimationUtility.GetCurveBindings(clip).Where(b => b.type == typeof(Animator) && b.propertyName.Contains("Hand.") && b.propertyName.EndsWith(".Spread")).ToArray();
                 Assert.That(bindings.Length, Is.GreaterThanOrEqualTo(8));
                 foreach (var binding in bindings) Assert.That(AnimationUtility.GetEditorCurve(clip,binding).keys.All(k => k.value >= -1 && k.value <= 1), Is.True, name + ": " + binding.propertyName);
@@ -80,6 +91,7 @@ namespace CultivationGame.Tests
 
         [TestCase("Walk")]
         [TestCase("Run")]
+        [TestCase("Sprint")]
         public void LocomotionActuallyAnimatesTheTorso(string name)
         {
             var root = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(Prefab));
@@ -87,7 +99,7 @@ namespace CultivationGame.Tests
             try
             {
                 var animator=root.GetComponent<Animator>();animator.cullingMode=AnimatorCullingMode.AlwaysAnimate;
-                var clip=AssetDatabase.LoadAssetAtPath<AnimationClip>($"Assets/_Project/Art/Characters/StyleCast/Refined{name}.anim");
+                var clip=AssetDatabase.LoadAssetAtPath<AnimationClip>($"Assets/_Project/Art/Characters/Animations/A_{name}.anim");
                 var playable=AnimationClipPlayable.Create(graph,clip);var output=AnimationPlayableOutput.Create(graph,"Torso review",animator);output.SetSourcePlayable(playable);graph.Play();
                 var chest=animator.GetBoneTransform(HumanBodyBones.Chest);playable.SetTime(clip.length*.15);graph.Evaluate(0);var before=chest.localRotation;
                 playable.SetTime(clip.length*.65);graph.Evaluate(0);

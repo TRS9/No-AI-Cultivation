@@ -17,6 +17,8 @@ namespace CultivationGame.Systems
             public Vector3 tip, velocity;
             public bool cloth;
             public float variation;
+            public float phase;
+            public float rootSide;
             public int segment;
             public bool fringe;
         }
@@ -57,9 +59,17 @@ namespace CultivationGame.Systems
                 float length = child != null ? child.localPosition.magnitude : bone.localPosition.magnitude;
                 if (length < .001f) continue;
                 int hash = 17;
-                foreach (char c in bone.name) hash = unchecked(hash * 31 + c);
+                // Adjacent Blender suffixes previously changed stiffness by only
+                // 1/1023. Hash the entire lock once so tips lag their own roots.
+                int last = bone.name.LastIndexOf('_');
+                string strand = last > 0 ? bone.name.Substring(0, last) : bone.name;
+                foreach (char c in strand) hash = unchecked(hash * 31 + c);
+                hash = unchecked((hash ^ (hash >> 16)) * 0x45d9f3b);
+                hash ^= hash >> 16;
                 joints.Add(new Joint { bone = bone, rest = bone.localRotation, length = length,
                     variation = (hash & 1023) / 1023f,
+                    phase = ((hash >> 10) & 1023) * .006136f,
+                    rootSide = Mathf.Clamp(transform.InverseTransformPoint(bone.position).x / .11f, -1, 1),
                     segment = int.TryParse(bone.name.Substring(bone.name.LastIndexOf('_') + 1), out int segment) ? segment : 0,
                     fringe = bone.name.Contains("Fringe"),
                     cloth = bone.name.Contains("Coat") || bone.name.Contains("Sash") });
@@ -182,14 +192,23 @@ namespace CultivationGame.Systems
                 float length = WorldLength(joint);
                 Vector3 target = anchor + restDirection * length;
                 float flexibility = Mathf.Clamp01(joint.segment / 4f);
-                float stiffness = joint.cloth ? 105 : joint.fringe ? 220 : Mathf.Lerp(150, 24, flexibility) * Mathf.Lerp(.82f, 1.18f, joint.variation);
+                float stiffness = joint.cloth ? 105 : joint.fringe ? 220 :
+                    Mathf.Lerp(170, 48, flexibility) * Mathf.Lerp(.78f, 1.26f, joint.variation);
+                float airflow = Mathf.Clamp01(rootVelocity.magnitude / 6.5f);
+                float phase = Time.time * (1.3f + joint.variation * 1.55f) + joint.phase - joint.segment * .78f;
+                float wave = Mathf.Sin(phase) + airflow * .45f * Mathf.Sin(phase * 2.3f + joint.phase);
+                float spread = joint.cloth || joint.fringe ? 0f : joint.rootSide * airflow * (.25f + flexibility * .4f);
+                Vector3 breeze = transform.right * (wave * (joint.cloth ? .11f : .15f + flexibility * .32f) + spread);
+                Vector3 gravity = Vector3.down * (joint.cloth ? 1.4f : .38f);
+                // Limit wind load relative to segment length and restoring force.
+                // Long locks used to hit the same hard stop throughout a sprint.
+                float dragScale = joint.cloth ? .25f : joint.fringe ? .035f :
+                    Mathf.Min(Mathf.Lerp(.12f, .52f, flexibility), stiffness * length * .09f) *
+                    Mathf.Lerp(.66f, 1.2f, joint.variation);
+                Vector3 drag = -rootVelocity * dragScale;
                 for (int i = 0; i < steps; i++)
                 {
                     Vector3 before = joint.tip;
-                    float wave = Mathf.Sin(Time.time * (1.1f + joint.variation * 1.7f) + joint.variation * 6.28f - joint.segment * .8f);
-                    Vector3 breeze = transform.right * wave * (joint.cloth ? .11f : .16f + flexibility * .25f);
-                    Vector3 gravity = Vector3.down * (joint.cloth ? 1.4f : .38f);
-                    Vector3 drag = -rootVelocity * (joint.cloth ? .25f : joint.fringe ? .035f : Mathf.Lerp(.14f, .60f, flexibility) * Mathf.Lerp(.7f, 1.3f, joint.variation));
                     joint.velocity += ((target - joint.tip) * stiffness + gravity + breeze + drag - inertia * (joint.cloth ? .15f : .12f + flexibility * .25f)) * step;
                     joint.velocity *= Mathf.Exp(-(joint.cloth ? 8 : joint.fringe ? 11 : Mathf.Lerp(8, 3.4f, flexibility)) * step);
                     joint.tip += joint.velocity * step;
