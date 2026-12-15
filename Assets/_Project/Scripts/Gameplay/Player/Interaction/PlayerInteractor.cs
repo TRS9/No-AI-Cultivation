@@ -44,7 +44,8 @@ namespace CultivationGame.Player
             if (Time.time < _nextCheckTime) return;
             _nextCheckTime = Time.time + checkInterval;
 
-            _nearbyCount = Physics.OverlapSphereNonAlloc(transform.position, interactionRadius, _nearbyColliders, interactableLayer, QueryTriggerInteraction.Collide);
+            _nearbyCount = Physics.OverlapSphereNonAlloc(transform.position, interactionRadius, _nearbyColliders,
+                interactableLayer | PhysicsLayers.InteractionMask, QueryTriggerInteraction.Collide);
             _best = FindClosest();
             bool visible = _best != null;
 

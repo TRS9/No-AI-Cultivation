@@ -170,7 +170,7 @@ namespace CultivationGame.Systems
             {
                 if(i==colliders.Count)
                 {
-                    var go=new GameObject("Pipe_PickSegment");go.layer=gameObject.layer;go.transform.SetParent(transform,false);
+                    var go=new GameObject("Pipe_PickSegment");go.layer=CultivationGame.Core.PhysicsLayers.Interactable;go.transform.SetParent(transform,false);
                     var col=go.AddComponent<CapsuleCollider>();col.isTrigger=true;col.direction=1;colliders.Add(col);
                 }
                 var c=colliders[i];var direction=points[i+1]-points[i];

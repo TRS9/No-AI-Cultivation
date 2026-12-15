@@ -20,6 +20,7 @@ namespace CultivationGame.Systems
 
         private void Start()
         {
+            gameObject.layer = PhysicsLayers.Pickup;
             RestoreWorldState();
             ApplyVisuals();
         }

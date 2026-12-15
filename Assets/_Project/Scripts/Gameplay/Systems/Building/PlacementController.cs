@@ -555,7 +555,7 @@ namespace CultivationGame.Systems
             }
             Vector3 center = new Vector3(fp.center.x, snappedGround.y + obstructionHeight * 0.5f + 0.05f, fp.center.z);
             Vector3 half = new Vector3(fp.extents.x - 0.05f, obstructionHeight * 0.5f, fp.extents.z - 0.05f);
-            int mask = obstructionLayers & ~terrainLayer.value & ~(1 << LayerMask.NameToLayer("Ignore Raycast"));
+            int mask = (obstructionLayers | (1 << PhysicsLayers.Machine) | (1 << PhysicsLayers.Player)) & ~terrainLayer.value & ~(1 << LayerMask.NameToLayer("Ignore Raycast"));
             int count = Physics.OverlapBoxNonAlloc(center, half, _overlapBuffer, Quaternion.identity, mask, QueryTriggerInteraction.Ignore);
             for (int i = 0; i < count; i++)
             {
@@ -768,7 +768,7 @@ namespace CultivationGame.Systems
             if (cam == null) return;
 
             // Raycast from the aim point — check both Interactable and Machine layers
-            int removalMask = machineLayer | (1 << _interactableLayerIndex);
+            int removalMask = machineLayer | (1 << _interactableLayerIndex) | (1 << PhysicsLayers.Machine);
             Ray ray = AimRay(cam);
             if (!Physics.Raycast(ray, out RaycastHit hit, 500f, removalMask, QueryTriggerInteraction.Collide)) return;
             if (_player != null && Vector3.Distance(_player.position, hit.point) > BuildRange + 4f)

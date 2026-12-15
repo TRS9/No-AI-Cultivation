@@ -20,30 +20,8 @@ namespace CultivationGame.Player
         public float rotationSpeed = 600f;
         public LayerMask groundLayer;
 
-        /// <summary>
-        /// Everything the character can stand on: <see cref="groundLayer"/> plus placed machines,
-        /// interactables and default-layer props. A machine's roof or a boulder is a floor too;
-        /// probing only the Terrain layer left the player "airborne" on top of them, unable to jump.
-        /// Enemies and water are never ground. Casts start inside the player's own capsule, which
-        /// physics queries ignore, so including the Default layer cannot hit the player itself.
-        /// </summary>
-        public int GroundMask => groundLayer.value | ExtraGroundLayers;
+        public int GroundMask => PhysicsLayers.WalkableMask;
 
-        private static int _extraGroundLayers = -1;
-        private static int ExtraGroundLayers
-        {
-            get
-            {
-                if (_extraGroundLayers >= 0) return _extraGroundLayers;
-                int mask = 1 << 0; // Default
-                foreach (var name in new[] { "Interactable", "Machine" })
-                {
-                    int layer = LayerMask.NameToLayer(name);
-                    if (layer >= 0) mask |= 1 << layer;
-                }
-                return _extraGroundLayers = mask;
-            }
-        }
         public float maxDistanceRay = 1.1f;
         [Tooltip("Radius of the sphere used for ground detection — handles slopes and uneven terrain")]
         public float groundCheckRadius = 0.3f;
@@ -211,6 +189,7 @@ namespace CultivationGame.Player
 
         private void Awake()
         {
+            gameObject.layer = PhysicsLayers.Player;
             _capsule = GetComponent<CapsuleCollider>();
             _combat = GetComponent<PlayerCombatController>();
             _stats = GetComponent<PlayerStats>();

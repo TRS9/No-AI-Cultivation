@@ -50,6 +50,7 @@ namespace CultivationGame.Systems
 
         private void Start()
         {
+            gameObject.layer = PhysicsLayers.Pickup;
             // A faint glimmer marks gatherable nodes from a distance and stops with the node.
             _glimmer = EffectFactory.Create(transform, Vector3.up * 0.25f, new EffectFactory.Spec
             {

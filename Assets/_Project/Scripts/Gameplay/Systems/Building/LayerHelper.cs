@@ -12,7 +12,11 @@ namespace CultivationGame.Systems
         /// </summary>
         public static void SetLayerRecursive(GameObject obj, int layer)
         {
-            obj.layer = layer;
+            if (layer == CultivationGame.Core.PhysicsLayers.Interactable && obj.TryGetComponent<MachineGuid>(out _))
+                layer = CultivationGame.Core.PhysicsLayers.Machine;
+            bool sensor = layer == CultivationGame.Core.PhysicsLayers.Machine &&
+                (obj.name == "Interaction" || (obj.TryGetComponent<Collider>(out var c) && c.isTrigger));
+            obj.layer = sensor ? CultivationGame.Core.PhysicsLayers.Interactable : layer;
             foreach (Transform child in obj.transform)
                 SetLayerRecursive(child.gameObject, layer);
         }

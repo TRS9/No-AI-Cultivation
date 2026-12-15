@@ -36,7 +36,7 @@ namespace CultivationGame.Systems
             go.transform.localScale = Vector3.one * (Radius * 2f);
             // The bolt does its own sweeping; a physical collider would shove the player.
             Object.Destroy(go.GetComponent<Collider>());
-            go.layer = LayerMask.NameToLayer("Ignore Raycast");
+            go.layer = CultivationGame.Core.PhysicsLayers.Projectile;
 
             var bolt = go.AddComponent<EnemyProjectile>();
             bolt._direction = dir;
@@ -46,7 +46,7 @@ namespace CultivationGame.Systems
             bolt._owner = owner;
 
             int terrain = LayerMask.NameToLayer("Terrain");
-            bolt._mask = ~(1 << LayerMask.NameToLayer("Ignore Raycast"));
+            bolt._mask = ~((1 << 2) | (1 << CultivationGame.Core.PhysicsLayers.Projectile) | (1 << CultivationGame.Core.PhysicsLayers.Pickup));
             if (terrain >= 0) bolt._mask |= 1 << terrain;   // terrain should stop a bolt
 
             bolt.Paint(color);
