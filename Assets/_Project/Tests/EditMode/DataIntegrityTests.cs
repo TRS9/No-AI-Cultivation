@@ -14,6 +14,24 @@ namespace CultivationGame.Tests
                 .Select(guid => AssetDatabase.LoadAssetAtPath<T>(AssetDatabase.GUIDToAssetPath(guid)));
 
         [Test]
+        public void LiveCatalogueExcludesFixturesAndInstantRecipes()
+        {
+            var db = All<RecipeDatabase>().Single();
+            Assert.IsNotEmpty(db.allRecipes);
+            foreach (var recipe in db.allRecipes)
+            {
+                Assert.IsNotNull(recipe);
+                StringAssert.StartsWith("Assets/_Project/Data/Recipes/", AssetDatabase.GetAssetPath(recipe));
+                Assert.IsTrue(float.IsFinite(recipe.craftingDuration) && recipe.craftingDuration > 0, recipe.name);
+                // Older machines can still restore this alternate Qi Gathering formula by ID.
+                if (recipe.hideFromPlayerMenu)
+                    Assert.AreEqual("3291197f94bdf004584c2bcb0374ae35", recipe.RecipeId, recipe.name);
+            }
+            Assert.AreEqual("61f5032f560871c4588e730b4e7b49c0",
+                db.allRecipes.Single(r => r.name == "RefineSpiritPill").RecipeId);
+        }
+
+        [Test]
         public void RecipesHaveUsableIngredientsOutputsAndStations()
         {
             var stations = All<MachineData>().Select(m => m.machineType).ToHashSet();
