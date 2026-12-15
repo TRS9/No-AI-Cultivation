@@ -41,6 +41,7 @@ namespace CultivationGame.Systems
             EventBus<InventoryChangedEvent>.Subscribe(ReceiveInventoryChanged);
             EventBus<MachinePlacedEvent>.Subscribe(ReceiveMachinePlaced);
             EventBus<MachineProcessingCompletedEvent>.Subscribe(ReceiveMachineProcessingCompleted);
+            EventBus<RemoteBatchEvent>.Subscribe(RemoteBatch);
             EventBus<CraftingCompletedEvent>.Subscribe(ReceiveCraftingCompleted);
             EventBus<PillConsumedEvent>.Subscribe(ReceivePillConsumed);
             EventBus<RealmBreakthroughEvent>.Subscribe(ReceiveRealmBreakthrough);
@@ -52,6 +53,7 @@ namespace CultivationGame.Systems
             EventBus<InventoryChangedEvent>.Unsubscribe(ReceiveInventoryChanged);
             EventBus<MachinePlacedEvent>.Unsubscribe(ReceiveMachinePlaced);
             EventBus<MachineProcessingCompletedEvent>.Unsubscribe(ReceiveMachineProcessingCompleted);
+            EventBus<RemoteBatchEvent>.Unsubscribe(RemoteBatch);
             EventBus<CraftingCompletedEvent>.Unsubscribe(ReceiveCraftingCompleted);
             EventBus<PillConsumedEvent>.Unsubscribe(ReceivePillConsumed);
             EventBus<RealmBreakthroughEvent>.Unsubscribe(ReceiveRealmBreakthrough);
@@ -166,14 +168,26 @@ namespace CultivationGame.Systems
 
         private void HandleMachinePlaced(MachineData machine, Vector3 position, Quaternion rotation) =>
             RecordMatching(s => s.condition == ObjectiveConditionType.MachinePlaced && (s.machine == null || s.machine == machine), s => 1);
-        private void ReceiveMachineProcessingCompleted(MachineProcessingCompletedEvent value) => HandleProcessingCompleted(value.Machine.Resolve<UnityEngine.MonoBehaviour>(), value.Recipe);
-
-        private void HandleProcessingCompleted(MonoBehaviour machine, RecipeData recipe)
+        private void ReceiveMachineProcessingCompleted(MachineProcessingCompletedEvent value)
         {
-            if (recipe?.outputs == null) return;
-            RecordMatching(s => s.condition == ObjectiveConditionType.MachineProduced &&
-                (s.machine == null || machine.GetComponent<IMachineConnectable>()?.MachineData == s.machine),
-                s => { int n = 0; foreach (var o in recipe.outputs) if (s.item == null || s.item == o.item) n += o.amount; return n; });
+            var owner = value.Machine.Resolve<MonoBehaviour>();
+            RecordProducts(owner ? owner.GetComponent<IMachineConnectable>()?.MachineData : null, value.Recipe);
+        }
+
+        private void RemoteBatch(RemoteBatchEvent value) => RecordProducts(value.Machine, value.Recipe);
+
+        private void RecordProducts(MachineData machine, RecipeData recipe)
+        {
+            if (!recipe || recipe.outputs == null || IsComplete) return;
+            for (int i = _index; i < StepCount; i++)
+            {
+                var step = sequence.steps[i];
+                if (step.condition != ObjectiveConditionType.MachineProduced || Count(i) >= Need(i) ||
+                    (step.machine && step.machine != machine)) continue;
+                foreach (var row in recipe.outputs)
+                    if (!step.item || step.item == row.item) Record(i, row.amount, true);
+            }
+            AdvanceReady();
         }
         private void ReceiveCraftingCompleted(CraftingCompletedEvent value) => HandleCraftingCompleted(value.Recipe);
 

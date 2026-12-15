@@ -37,7 +37,6 @@ namespace CultivationGame.Systems
         private readonly HashSet<QiConduit> _connectedConduits = new();
         private readonly Dictionary<QiConduit, QiConduit> _linkParent = new(); // conduit → conduit it draws from (null = the source)
         private readonly QiGridModel _grid = new();
-        private readonly List<(Vector3 center, float radiusSq)> _coverage = new();
         private ReadOnlyCollection<BaseMachine> _registeredMachines;
 
         private bool _networkDirty = true;
@@ -77,16 +76,7 @@ namespace CultivationGame.Systems
         /// <summary>Is this world position inside the machine radius of a connected conduit?</summary>
         public void PrepareForSave() => RefreshPower(0);
 
-        public bool IsPositionPowered(Vector3 position)
-        {
-            foreach (var c in _connectedConduits)
-            {
-                if (c == null) continue;
-                float r2 = c.MachineRadius * c.MachineRadius;
-                if ((c.transform.position - position).sqrMagnitude <= r2) return true;
-            }
-            return false;
-        }
+        public bool IsPositionPowered(Vector3 position) => _grid.Covers(position);
 
         /// <summary>The point a connected conduit draws its Qi from (source or parent conduit).</summary>
         public bool TryGetLink(QiConduit conduit, out Vector3 point)
@@ -267,7 +257,6 @@ namespace CultivationGame.Systems
         private void RebuildConnectivity()
         {
             _connectedConduits.Clear();
-            _coverage.Clear();
             _linkParent.Clear();
 
             Vector3 sourcePos = qiSourcePoint != null
@@ -276,7 +265,7 @@ namespace CultivationGame.Systems
 
             _conduits.RemoveAll(c => c == null);
             for (int i = 0; i < _conduits.Count; i++)
-                _grid.Set(i, _conduits[i].transform.position, _conduits[i].ConnectionRadius);
+                _grid.Set(i, _conduits[i].transform.position, _conduits[i].ConnectionRadius, _conduits[i].MachineRadius);
 
             _grid.Connect(_conduits.Count, sourcePos, qiSourceRadius);
             for (int i = 0; i < _conduits.Count; i++)
@@ -285,7 +274,6 @@ namespace CultivationGame.Systems
                 conduit.IsConnected = _grid.Connected(i);
                 if (!conduit.IsConnected) continue;
                 _connectedConduits.Add(conduit);
-                _coverage.Add((conduit.transform.position, conduit.MachineRadius * conduit.MachineRadius));
                 int parent = _grid.Link(i);
                 _linkParent[conduit] = parent < 0 ? null : _conduits[parent];
             }
@@ -322,14 +310,7 @@ namespace CultivationGame.Systems
             if (!_playerHasQi)
                 return false;
 
-            Vector3 machinePos = machine.transform.position;
-            // Never cross the engine boundary once for each machine/conduit pair.
-            for (int i = 0; i < _coverage.Count; i++)
-            {
-                var cell = _coverage[i];
-                if ((machinePos - cell.center).sqrMagnitude <= cell.radiusSq) return true;
-            }
-            return false;
+            return _grid.Covers(machine.transform.position);
         }
 
         // ------------------------------------------------------------------ //

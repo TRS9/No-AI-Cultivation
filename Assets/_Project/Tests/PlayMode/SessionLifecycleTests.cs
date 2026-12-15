@@ -610,6 +610,43 @@ namespace CultivationGame.Tests
         }
 
         [UnityTest]
+        public IEnumerator UnloadedFurnaceCreditsOnlyItsOwnCommissionOnce()
+        {
+            var player = PlayerPersistence.Current;
+            Object.FindObjectsByType<Portal>(FindObjectsSortMode.None)
+                .First(p => Field<string>(p, "destinationScene") == "Grotto").Interact(player.gameObject);
+            yield return null;
+            yield return new WaitForSeconds(.6f);
+            var workshop = Object.FindFirstObjectByType<GrottoWorkshop>();
+            workshop.Interact(player.gameObject);
+            var save = Services.Get<SaveService>();
+            var stats = player.GetComponent<PlayerStats>();
+            stats.currentRealm = save.allRealms.First(r => r.realmIndex == 1);
+            stats.AddQi(1000);
+            var table = Object.FindFirstObjectByType<CraftingStation>().transform.position;
+            var furnace = MachineBehaviour.Spawn(save.allMachines.First(m => m.name == "Furnace"),
+                table + Vector3.right * 4, Quaternion.identity).GetComponent<BaseMachine>();
+            MachineBehaviour.Spawn(save.allMachines.First(m => m.machineType == MachineType.QiConduit),
+                table + Vector3.right * 2, Quaternion.identity);
+            yield return new WaitForSeconds(.4f);
+            Assert.IsTrue(furnace.IsPowered);
+            var recipe = furnace.CurrentRecipe;
+            var amount = recipe.outputs.Single(o => o.item.MatchesSaveId("iron_ingot")).amount;
+            foreach (var row in recipe.inputs) furnace.AddInput(row.item, row.amount);
+            int before = ValleyJourney.State.batches;
+            Object.FindObjectsByType<Portal>(FindObjectsSortMode.None).First(p => p.IsExitPortal).Interact(player.gameObject);
+            yield return null;
+            yield return WaitForValley();
+            yield return new WaitForSeconds(recipe.craftingDuration + 1f);
+            Assert.AreEqual(amount, WorkshopProgress.State.ingotsProduced);
+            Assert.AreEqual(before + 1, ValleyJourney.State.batches);
+            save.Save();
+            save.Save();
+            Assert.AreEqual(amount, SaveSystem.LoadGame().workshop.ingotsProduced);
+            Assert.AreEqual(before + 1, ValleyJourney.State.batches);
+        }
+
+        [UnityTest]
         public IEnumerator Workshop_CommissionSurvivesTravelAndRewardsOnlyOnce()
         {
             Object.FindObjectsByType<Portal>(FindObjectsSortMode.None).First(p=>Field<string>(p,"destinationScene")=="Grotto")

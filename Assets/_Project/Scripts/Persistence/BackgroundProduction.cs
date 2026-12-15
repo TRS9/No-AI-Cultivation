@@ -52,6 +52,20 @@ namespace CultivationGame.UI
                     var grid = Services.Get<QiNetwork>();
                     profile.connected = grid && grid.IsPositionPowered(processor.transform.position);
                     break;
+                case QiConduit conduit:
+                    var source = Services.Get<QiNetwork>();
+                    if (source)
+                    {
+                        var pointOfSupply = source.SourcePosition;
+                        profile.hasSource = true;
+                        profile.sourceX = pointOfSupply.x;
+                        profile.sourceY = pointOfSupply.y;
+                        profile.sourceZ = pointOfSupply.z;
+                        profile.sourceRadius = source.SourceRadius;
+                        profile.connectionRadius = conduit.ConnectionRadius;
+                        profile.machineRadius = conduit.MachineRadius;
+                    }
+                    break;
                 case SpiritPipe pipe:
                     profile.interval = pipe.Interval;
                     profile.amount = pipe.TransferCount;
@@ -115,6 +129,9 @@ namespace CultivationGame.UI
                 // Older saves have no profile for unseen sites. Preserve every record until the next visit.
                 var site = new FactorySite();
                 site.DepositExhausted += WorldState.RecordSpawnerCollection;
+                var key = group.Key;
+                site.Completed += (machine, recipe) =>
+                    EventBus<RemoteBatchEvent>.Raise(new RemoteBatchEvent(key, machine, recipe));
                 bool valid = true;
                 var ids = new HashSet<string>();
                 foreach (var b in group)

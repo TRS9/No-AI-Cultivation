@@ -149,6 +149,20 @@ namespace CultivationGame.Data
             EventBus<MachineInteractedEvent>.Raise(new MachineInteractedEvent(machine));
     }
 
+    // A remote batch has no scene component. Audio, effects and local UI should not play in the player's room.
+    public readonly struct RemoteBatchEvent : IGameEvent
+    {
+        public readonly string Site;
+        public readonly MachineData Machine;
+        public readonly RecipeData Recipe;
+        public RemoteBatchEvent(string site, MachineData machine, RecipeData recipe)
+        {
+            Site = site;
+            Machine = machine;
+            Recipe = recipe;
+        }
+    }
+
     public readonly struct MachineProcessingCompletedEvent : IGameEvent
     {
         public ComponentId Machine { get; }

@@ -68,17 +68,7 @@ namespace CultivationGame.Systems
         /// Moves whatever currently fits from the landing buffer into the barrel.
         /// Anything that does not fit stays put and back-pressures the pipes feeding it.
         /// </summary>
-        private void Drain()
-        {
-            if (_inputInventory.TotalCount() == 0 || !_store.HasSpace()) return;
-
-            foreach (var entry in _inputInventory.GetSnapshot())
-            {
-                int accepted = _store.TryAdd(entry.Key, entry.Value);
-                if (accepted > 0) _inputInventory.TryRemove(entry.Key, accepted);
-                if (!_store.HasSpace()) return;
-            }
-        }
+        private void Drain() => TransportRules.Drain(_inputInventory, _store);
 
         public void SetMachineData(MachineData data)
         {

@@ -19,7 +19,7 @@ namespace CultivationGame.Systems
     /// (splitting and merging stay the Splitter's and Merger's job): the upstream pipe hands
     /// its cargo to the downstream pipe's transit buffer, which that pipe then empties.
     /// </summary>
-    public class SpiritPipe : MonoBehaviour, IFactoryNode, IInteractable, IMachineDataReceiver, IInteractPrompt, IMachineConnectable
+    public class SpiritPipe : MonoBehaviour, IFactoryNode, IInteractable, IMachineDataReceiver, IInteractPrompt, IMachineConnectable, ITransportRoute
     {
         public string InteractPrompt
         {
@@ -285,18 +285,11 @@ namespace CultivationGame.Systems
                 return;
             }
 
-            var sourceOutput = SourceBuffer;
-            var destInput = _destination.InputInventory;
-
-            if (sourceOutput == null || destInput == null) return;
-
             for (int i = 0; i < itemsPerTransfer; i++)
             {
                 if (_source is Splitter splitter && !splitter.IsOutputTurn(this)) return;
-                var itemToTransfer = FindTransferableItem();
-                if (itemToTransfer == null) return;
-
-                if (TransportModel.Transfer(sourceOutput, destInput, itemToTransfer, 1) == 0) return;
+                var itemToTransfer = TransportRules.TransferOne(this);
+                if (!itemToTransfer) return;
                 if (_source is Splitter routedSource) routedSource.RecordOutput(this);
                 _recentTransfers++;
                 _lastItemName = itemToTransfer.DisplayName;
@@ -314,43 +307,20 @@ namespace CultivationGame.Systems
                                           : _source != null ? _source.OutputInventory : null;
 
         /// <summary>Checks availability without moving items or advancing routing priority.</summary>
-        internal ItemData FindTransferableItem()
+        internal ItemData FindTransferableItem() => TransportRules.Candidate(this);
+
+        bool ITransportRoute.Connected => _isConnected && this && isActiveAndEnabled &&
+            _source is MonoBehaviour from && from && _destination is MonoBehaviour to && to;
+        IItemBuffer ITransportRoute.Feed => SourceBuffer;
+        IItemBuffer ITransportRoute.Target => _destination.InputInventory;
+        ItemData ITransportRoute.Filter => filterItem;
+        ITransportRoute ITransportRoute.Next => _destination as SpiritPipe;
+        bool ITransportRoute.AcceptsAtEnd(ItemData item) => _destination switch
         {
-            if (!_isConnected || (_source as MonoBehaviour) == null || (_destination as MonoBehaviour) == null)
-                return null;
-            var source = SourceBuffer;
-            var destination = _destination.InputInventory;
-            if (source == null || destination == null || ReferenceEquals(source, destination)) return null;
-            if (filterItem != null)
-                return source.HasItem(filterItem) && Accepts(filterItem, destination) ? filterItem : null;
-
-            // A blocked first stack must not stall other deliverable items.
-            foreach (var entry in source.Items)
-                if (entry.Key != null && entry.Value > 0 && Accepts(entry.Key, destination)) return entry.Key;
-            return null;
-        }
-
-        private bool Accepts(ItemData item, IItemBuffer destination) =>
-            destination.HasSpaceFor(item) && AcceptsAtDestination(item);
-
-        // Check the destination of the whole run, so unwanted items cannot clog
-        // intermediate pipe buffers before the last segment reaches a machine.
-        private bool AcceptsAtDestination(ItemData item)
-        {
-            IMachineConnectable endpoint = _destination;
-            for (int depth = 0; depth < 512; depth++)
-            {
-                if (endpoint is not SpiritPipe pipe)
-                {
-                    if (endpoint is BaseMachine machine)
-                        return machine.CanReceiveAutomatically(item);
-                    return endpoint != null && (endpoint is not ItemBarrel barrel || barrel.AcceptsItem(item));
-                }
-                if (!pipe.IsConnected || (pipe.FilterItem != null && pipe.FilterItem != item)) return false;
-                endpoint = pipe.Destination;
-            }
-            return false; // Invalid cyclic plumbing must never consume source stock.
-        }
+            BaseMachine machine => machine.CanReceiveAutomatically(item),
+            ItemBarrel barrel => barrel.AcceptsItem(item),
+            _ => true
+        };
 
         private string DescribeFlow()
         {

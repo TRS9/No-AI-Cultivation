@@ -8,6 +8,7 @@ namespace CultivationGame.Systems
     public sealed class QiGridModel
     {
         private readonly List<Vector3> _points = new();
+        private readonly List<float> _radii = new();
         private readonly List<float> _ranges = new();
         private readonly List<List<int>> _edges = new();
         private int[] _parents = Array.Empty<int>();
@@ -18,11 +19,12 @@ namespace CultivationGame.Systems
         private int _count;
         public int Rebuilds { get; private set; }
 
-        public void Set(int index, Vector3 point, float range)
+        public void Set(int index, Vector3 point, float range, float machineRadius = 0)
         {
             if (index == _points.Count)
             {
                 _points.Add(point);
+                _radii.Add(0);
                 _ranges.Add(range);
                 _edges.Add(new List<int>());
                 _dirty = true;
@@ -33,6 +35,14 @@ namespace CultivationGame.Systems
                 _ranges[index] = range;
                 _dirty = true;
             }
+            _radii[index] = machineRadius * machineRadius;
+        }
+
+        public bool Covers(Vector3 point)
+        {
+            for (int i = 0; i < _count; i++)
+                if (_links[i] != -2 && (_points[i] - point).sqrMagnitude <= _radii[i]) return true;
+            return false;
         }
 
         public void Connect(int count, Vector3 source, float range)

@@ -14,6 +14,8 @@ namespace CultivationGame.Data
         public float interval;
         public int amount;
         public string deposit, resource, lastOutput;
+        public bool hasSource;
+        public float sourceX, sourceY, sourceZ, sourceRadius, connectionRadius, machineRadius;
         public int renewableYield;
         public float respawnSeconds;
         public string[] allowed;
@@ -52,7 +54,7 @@ namespace CultivationGame.Systems
     /// <summary>One fixed topology between visits. Rebuilt on departure after any placement, rewiring or demolition.</summary>
     public sealed class FactorySite
     {
-        private sealed class Station
+        private sealed class Station : ITransportRoute
         {
             public BuildingSaveEntry Placement;
             public MachineData Data;
@@ -71,32 +73,14 @@ namespace CultivationGame.Systems
             public bool Connected => Source != null && Destination != null && !Blocked;
             public IItemBuffer Feed => Source.Kind == MachineType.SpiritPipe ? Input : Source.Output;
 
-            public ItemData Candidate()
+            public IItemBuffer Target => Destination.Input;
+            public ITransportRoute Next => Destination.Kind == MachineType.SpiritPipe ? Destination : null;
+            ItemData ITransportRoute.Filter => Filter;
+            public bool AcceptsAtEnd(ItemData item)
             {
-                if (!Connected || Feed == null || Destination.Input == null || ReferenceEquals(Feed, Destination.Input))
-                    return null;
-                if (Filter) return Feed.HasItem(Filter) && Accepts(Filter) ? Filter : null;
-                foreach (var row in Feed.Items)
-                    if (row.Value > 0 && Accepts(row.Key)) return row.Key;
-                return null;
-            }
-
-            private bool Accepts(ItemData item)
-            {
-                if (!Destination.Input.HasSpaceFor(item)) return false;
-                var end = Destination;
-                for (int i = 0; i < 512; i++)
-                {
-                    if (end.Kind != MachineType.SpiritPipe)
-                    {
-                        if (end.Processor != null) return end.Processor.CanReceiveAutomatically(item);
-                        var allowed = end.Profile.allowed;
-                        return allowed == null || allowed.Length == 0 || Array.IndexOf(allowed, item.ItemId) >= 0;
-                    }
-                    if (!end.Connected || (end.Filter && end.Filter != item)) return false;
-                    end = end.Destination;
-                }
-                return false;
+                if (Destination.Processor != null) return Destination.Processor.CanReceiveAutomatically(item);
+                var allowed = Destination.Profile.allowed;
+                return allowed == null || allowed.Length == 0 || Array.IndexOf(allowed, item.ItemId) >= 0;
             }
 
             private bool IsTurn()
@@ -109,7 +93,7 @@ namespace CultivationGame.Systems
                 for (int i = 0; i < ports.Count; i++)
                 {
                     var next = ports[(start + i) % ports.Count];
-                    if (next.Candidate()) return next == this;
+                    if (TransportRules.Candidate(next)) return next == this;
                 }
                 return false;
             }
@@ -119,8 +103,7 @@ namespace CultivationGame.Systems
                 if (!Connected || !Timer.Due(FactorySimulation.Step, Profile.interval)) return;
                 for (int i = 0; i < Profile.amount && IsTurn(); i++)
                 {
-                    var item = Candidate();
-                    if (!item || TransportModel.Transfer(Feed, Destination.Input, item, 1) == 0) return;
+                    if (!TransportRules.TransferOne(this)) return;
                     if (Source.Kind == MachineType.Splitter) Source.Profile.lastOutput = Id;
                 }
             }
@@ -149,7 +132,7 @@ namespace CultivationGame.Systems
                 }
             }
 
-            public double Process(double budget, RealmDefinition realm)
+            public double Process(double budget, RealmDefinition realm, Action<MachineData, RecipeData> completed)
             {
                 double rate = Math.Max(0, Data.qiConsumptionRate);
                 bool powered = rate == 0 || (Profile.connected && budget > 0);
@@ -157,7 +140,8 @@ namespace CultivationGame.Systems
                     Processor.TryStart(powered, Processor.Recipe && Processor.Recipe.IsUnlockedAt(realm));
                 if (!Processor.Batch.Running || Processor.Standby) return 0;
                 double charge = Processor.WorkWithinBudget(FactorySimulation.Step, powered, budget);
-                if (Processor.Batch.Ready) Processor.Complete();
+                if (Processor.Batch.Ready && Processor.Complete() is RecipeData product)
+                    completed?.Invoke(Data, product);
                 return charge;
             }
         }
@@ -166,6 +150,30 @@ namespace CultivationGame.Systems
         private readonly List<Station> order = new();
         private readonly FactorySimulation clock = new();
         public event Action<string> DepositExhausted;
+        public event Action<MachineData, RecipeData> Completed;
+        private readonly QiGridModel grid = new();
+        private readonly List<Station> conduits = new();
+        private bool topologyDirty;
+
+        // A site retains its own source, including its position when the player left.
+        // Old profiles have only a coverage bit. Leave it intact until the first visit.
+        private void RebuildGrid()
+        {
+            topologyDirty = false;
+            if (conduits.Count == 0 || !conduits[0].Profile.hasSource) return;
+            var source = conduits[0].Profile;
+            for (int i = 0; i < conduits.Count; i++)
+            {
+                var c = conduits[i];
+                grid.Set(i, Point(c.Placement), c.Profile.connectionRadius, c.Profile.machineRadius);
+            }
+            grid.Connect(conduits.Count, new UnityEngine.Vector3(source.sourceX, source.sourceY, source.sourceZ),
+                source.sourceRadius);
+            foreach (var machine in order)
+                if (machine.Processor != null) machine.Profile.connected = grid.Covers(Point(machine.Placement));
+        }
+
+        private static UnityEngine.Vector3 Point(BuildingSaveEntry b) => new(b.posX, b.posY, b.posZ);
 
         public void Add(BuildingSaveEntry placement, MachineData data, IItemBuffer input, IItemBuffer output,
             Processor processor = null, ItemData resource = null, OreVeinSaveEntry deposit = null,
@@ -180,6 +188,8 @@ namespace CultivationGame.Systems
             node.Timer.Elapsed = node.Profile.elapsed;
             nodes.Add(node.Id, node);
             order.Add(node);
+            if (node.Kind == MachineType.QiConduit) conduits.Add(node);
+            topologyDirty = true;
         }
 
         public void Connect(PipeConnectionSaveEntry link, ItemData filter)
@@ -196,15 +206,14 @@ namespace CultivationGame.Systems
 
         public double Tick(double available, RealmDefinition realm)
         {
+            if (topologyDirty) RebuildGrid();
             double cost = 0;
             foreach (var node in order)
             {
-                if (node.Processor != null) cost += node.Process(Math.Max(0, available - cost), realm);
+                if (node.Processor != null) cost += node.Process(Math.Max(0, available - cost), realm, Completed);
                 else if (node.Kind == MachineType.ResourceExtractor) node.Extract(DepositExhausted);
                 else if (node.Kind == MachineType.SpiritPipe) node.Transfer();
-                else if (node.Kind == MachineType.ItemBarrel && node.Input.TotalCount() > 0 && node.Output.HasSpace())
-                    foreach (var entry in node.Input.GetSnapshot())
-                        TransportModel.Transfer(node.Input, node.Output, entry.Key, entry.Value);
+                else if (node.Kind == MachineType.ItemBarrel) TransportRules.Drain(node.Input, node.Output);
             }
             return cost;
         }

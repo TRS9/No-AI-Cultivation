@@ -12,6 +12,7 @@ namespace CultivationGame.Systems
             EventBus<WorldTriggerReachedEvent>.Subscribe(ReceiveWorldTriggerReached);
             EventBus<EnemyDiedEvent>.Subscribe(ReceiveEnemyDied);
             EventBus<MachineProcessingCompletedEvent>.Subscribe(ReceiveMachineProcessingCompleted);
+            EventBus<RemoteBatchEvent>.Subscribe(RemoteBatch);
         }
 
         void OnDisable()
@@ -19,6 +20,7 @@ namespace CultivationGame.Systems
             EventBus<WorldTriggerReachedEvent>.Unsubscribe(ReceiveWorldTriggerReached);
             EventBus<EnemyDiedEvent>.Unsubscribe(ReceiveEnemyDied);
             EventBus<MachineProcessingCompletedEvent>.Unsubscribe(ReceiveMachineProcessingCompleted);
+            EventBus<RemoteBatchEvent>.Unsubscribe(RemoteBatch);
         }
 
         private void ReceiveWorldTriggerReached(WorldTriggerReachedEvent value) => Visit(value.TriggerId);
@@ -40,9 +42,15 @@ namespace CultivationGame.Systems
                 Announce("Five Seals   /   Trial of courage complete");
         }
 
-        private void ReceiveMachineProcessingCompleted(MachineProcessingCompletedEvent value) => Batch(value.Machine.Resolve<UnityEngine.MonoBehaviour>(), value.Recipe);
+        private void RemoteBatch(RemoteBatchEvent value)
+        {
+            if (value.Site == "Grotto") WorkshopProgress.Produced(value.Recipe);
+            Batch(value.Recipe);
+        }
 
-        void Batch(MonoBehaviour machine, RecipeData recipe)
+        private void ReceiveMachineProcessingCompleted(MachineProcessingCompletedEvent value) => Batch(value.Recipe);
+
+        private void Batch(RecipeData recipe)
         {
             var progress = ValleyJourney.State;
             if (recipe && progress.batches < ValleyJourney.BatchGoal && ++progress.batches == ValleyJourney.BatchGoal)

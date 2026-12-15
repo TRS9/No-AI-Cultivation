@@ -32,10 +32,7 @@ namespace CultivationGame.Systems
         private void Produced(MonoBehaviour machine, RecipeData recipe)
         {
             if (machine == null || machine.gameObject.scene != gameObject.scene || recipe == null || recipe.outputs == null) return;
-            int before = WorkshopProgress.State.ingotsProduced;
-            foreach (var output in recipe.outputs)
-                if (output.item == ironIngot) WorkshopProgress.State.ingotsProduced = (int)System.Math.Min(3L, (long)WorkshopProgress.State.ingotsProduced + output.amount);
-            if (before != WorkshopProgress.State.ingotsProduced) Announce();
+            if (WorkshopProgress.Produced(recipe, ironIngot)) Announce();
         }
         private void ReceiveCraftingCompleted(CraftingCompletedEvent value) => Crafted(value.Recipe);
 
