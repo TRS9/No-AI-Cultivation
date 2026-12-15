@@ -199,6 +199,7 @@ namespace CultivationGame.Systems
                 float wave = Mathf.Sin(phase) + airflow * .45f * Mathf.Sin(phase * 2.3f + joint.phase);
                 float spread = joint.cloth || joint.fringe ? 0f : joint.rootSide * airflow * (.25f + flexibility * .4f);
                 Vector3 breeze = transform.right * (wave * (joint.cloth ? .11f : .15f + flexibility * .32f) + spread);
+                breeze += DayNightCycle.Breeze * (joint.cloth ? .08f : joint.fringe ? .02f : .07f + flexibility * .14f);
                 Vector3 gravity = Vector3.down * (joint.cloth ? 1.4f : .38f);
                 // Limit wind load relative to segment length and restoring force.
                 // Long locks used to hit the same hard stop throughout a sprint.

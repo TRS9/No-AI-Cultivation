@@ -11,6 +11,10 @@ namespace CultivationGame.Systems
     public sealed class DayNightCycle : MonoBehaviour
     {
         [SerializeField] private DayNightPreset preset;
+        private static readonly int ValleyWind = Shader.PropertyToID("_ValleyWind");
+        private static readonly int GrassContact = Shader.PropertyToID("_GrassContact");
+        public static Vector3 Breeze { get; private set; }
+        private ParticleSystem pollen;
         Light sun;
         Material sky, original;
         Color noon, haze, ambient, equator, ground;
@@ -73,10 +77,10 @@ namespace CultivationGame.Systems
                 sky = new Material(original);
                 RenderSettings.skybox = sky;
             }
-            Motes(transform, false);
+            pollen = Motes(transform, false);
         }
 
-        public static void Motes(Transform parent, bool sparks)
+        public static ParticleSystem Motes(Transform parent, bool sparks)
         {
             var system = ParticleEffects.Attach(parent, Vector3.up * (sparks ? .6f : 0), sparks ? "Furnace embers" : "Drifting pollen");
             var drift = system.velocityOverLifetime;
@@ -84,6 +88,7 @@ namespace CultivationGame.Systems
             drift.space = ParticleSystemSimulationSpace.World;
             drift.x = sparks ? .08f : .38f;
             system.Play();
+            return system;
         }
 
         void Update()
@@ -91,7 +96,13 @@ namespace CultivationGame.Systems
             if (SceneManager.GetActiveScene() != gameObject.scene) return;
             var state = ValleyJourney.State;
             state.daylight = Mathf.Repeat(state.daylight + Time.deltaTime, ValleyJourney.CycleSeconds);
+            var player = CultivationGame.Player.PlayerPersistence.Current;
+            Vector3 foot = player ? player.transform.position - Vector3.up : Vector3.zero;
+            Shader.SetGlobalVector(GrassContact, new Vector4(foot.x, foot.y, foot.z, player ? 1 : 0));
             if (Time.time < nextTick) return;
+            float gust = .9f + .18f * Mathf.Sin(Time.time * .52f) + .11f * Mathf.Sin(Time.time * .87f);
+            Breeze = new Vector3(.78f, 0, .37f + .22f * Mathf.Sin(Time.time * .13f)) * gust;
+            Shader.SetGlobalVector(ValleyWind, new Vector4(Breeze.x, Breeze.z, 0, 1));
             nextTick = Time.time + .1f;
             var camera = Camera.main;
             if (camera) transform.position = camera.transform.position - Vector3.up * 2;
@@ -102,7 +113,16 @@ namespace CultivationGame.Systems
             float amber = 1 - Mathf.SmoothStep(0, 1, Mathf.Abs(altitude) / .64f);
             float noonWeight = Mathf.Clamp01(altitude);
             float lightLevel = Mathf.Clamp01(night + amber * .6f);
-            var player = CultivationGame.Player.PlayerPersistence.Current;
+            if (pollen)
+            {
+                var main = pollen.main;
+                var drift = pollen.velocityOverLifetime;
+                drift.x = Breeze.x * .45f;
+                drift.z = Breeze.z * .45f;
+                main.startColor = new ParticleSystem.MinMaxGradient(
+                    Color.Lerp(new Color(1.7f, 1.3f, .48f), new Color(1.6f, 2.4f, .64f), night),
+                    Color.Lerp(new Color(.54f, 1, .85f), new Color(.22f, 2.1f, 1.65f), night));
+            }
             if (player && camera)
             {
                 Vector3 target = player.transform.position;
@@ -143,6 +163,12 @@ namespace CultivationGame.Systems
 
         void OnDestroy()
         {
+            if (valley)
+            {
+                Breeze = Vector3.zero;
+                Shader.SetGlobalVector(GrassContact, Vector4.zero);
+                Shader.SetGlobalVector(ValleyWind, Vector4.zero);
+            }
             if (!sky) return;
             if (RenderSettings.skybox == sky) RenderSettings.skybox = original;
             Destroy(sky);

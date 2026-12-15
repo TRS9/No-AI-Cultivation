@@ -32,13 +32,14 @@ Shader "Cultivation/Painterly Surface"
     float4 _BaseMap_ST; half4 _BaseColor,_ShadowColor,_RimColor;
     float _Wrap,_Wind,_VertexColor,_Moss;
    CBUFFER_END
+   float4 _ValleyWind;
    struct A { float4 p:POSITION; float3 n:NORMAL; float2 uv:TEXCOORD0; half4 color:COLOR; };
    struct V { float4 p:SV_POSITION; float3 world:TEXCOORD0; half3 n:TEXCOORD1; float2 uv:TEXCOORD2; half4 color:COLOR; half fog:TEXCOORD3; };
    V Vert(A i)
    {
     V o; float3 p=TransformObjectToWorld(i.p.xyz);
     float wave=sin(p.x*.65+p.z*.38+_Time.y*1.3)+.4*sin(p.z*1.6-_Time.y*2.1);
-    p.xz+=float2(.75,.35)*wave*_Wind*i.color.a;
+    p.xz+=lerp(float2(.75,.35),_ValleyWind.xy,_ValleyWind.w)*wave*_Wind*i.color.a;
     o.p=TransformWorldToHClip(p);o.world=p;o.n=TransformObjectToWorldNormal(i.n);
     o.uv=TRANSFORM_TEX(i.uv,_BaseMap);o.color=i.color;o.fog=ComputeFogFactor(o.p.z);return o;
    }

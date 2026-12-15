@@ -80,6 +80,14 @@ namespace CultivationGame.Tests
             SceneLoader.Load("Universe");
             yield return WaitFor("Universe");
             AssertRig();
+            var residents = Object.FindObjectsByType<WorkshopResident>(FindObjectsSortMode.None);
+            Assert.AreEqual(3, residents.Length);
+            Assert.AreEqual(3, residents.Select(r => r.Duty).Distinct().Count());
+            foreach (var unit in residents)
+            {
+                Assert.IsTrue(unit.GetComponent<UnityEngine.AI.NavMeshAgent>().isOnNavMesh, unit.name);
+                Assert.IsTrue(unit.visual.isHuman && unit.visual.runtimeAnimatorController, unit.name);
+            }
             var player = PlayerPersistence.Current;
             var camera = Camera.main;
             foreach (string world in new[] { "Grotto", "MinorRealm" })
