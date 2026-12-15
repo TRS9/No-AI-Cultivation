@@ -91,6 +91,8 @@ namespace CultivationGame.UI
         void BindScene()
         {
             var scene = SceneManager.GetActiveScene();
+            // A partial map must never be cached while additive scenery is arriving.
+            if (scene.name == "Universe" && UniverseLayers.Loading) return;
             if (sceneHandle == scene.handle) return;
             sceneHandle = scene.handle;
             positions.Clear();
@@ -158,6 +160,7 @@ namespace CultivationGame.UI
             var player = PlayerPersistence.Current;
             if (game.IsPanelOpen(Panel))
             {
+                if (positions.Count > 0 && !relief && !UniverseLayers.Loading) BuildChart();
                 if (cursor != null && player) Place(cursor, player.transform.position);
                 RefreshLog();
             }

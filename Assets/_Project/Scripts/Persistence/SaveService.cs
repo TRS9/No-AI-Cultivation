@@ -228,7 +228,7 @@ namespace CultivationGame.UI
         }
         public void Load()
         {
-            if (session == null || !session.Active) return;
+            if (UniverseLayers.Loading || session == null || !session.Active) return;
             var fresh = SaveSystem.LoadGame();
             if (fresh == null) return;
             if (Services.Get<CraftingSystem>() != null) Services.Get<CraftingSystem>().CancelCrafting();
@@ -258,7 +258,7 @@ namespace CultivationGame.UI
 
         public void NewGame()
         {
-            if (session == null || !session.Active) return;
+            if (UniverseLayers.Loading || session == null || !session.Active) return;
             _startupRedirect = null;
             _production.Clear();
             _data = null;

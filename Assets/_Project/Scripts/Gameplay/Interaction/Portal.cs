@@ -27,6 +27,7 @@ namespace CultivationGame.Systems
 
         public void Interact(GameObject user)
         {
+            if (CultivationGame.Core.UniverseLayers.Loading) return;
             if (isExitPortal)
             {
                 if (!SceneTransitionData.HasPendingReturn || string.IsNullOrEmpty(SceneTransitionData.ReturnScene) ||

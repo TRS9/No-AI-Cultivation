@@ -20,6 +20,7 @@ namespace CultivationGame.Systems
         public static Material Surface(Material source, int level)
         {
             if (!source || !source.HasProperty("_Activity")) return source;
+            if (level == 0 && source.GetFloat("_Activity") == 0f) return source;
             if (Variants.TryGetValue((source, level), out var cached) && cached) return cached;
             var variant = Copy(source);
             variant.SetFloat("_Activity", level == 2 ? 1f : level == 1 ? .35f : 0f);

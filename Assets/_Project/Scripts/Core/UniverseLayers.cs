@@ -31,10 +31,18 @@ namespace CultivationGame.Core
             foreach (var operation in pending)
                 if (operation != null && !operation.isDone) yield return operation;
 
+            var destination = gameObject.scene;
+            if (!destination.isLoaded) yield break;
             foreach (var layer in Names)
             {
                 var scene = SceneManager.GetSceneByName(layer);
-                if (scene.isLoaded) SceneManager.MergeScenes(scene, gameObject.scene);
+                if (!destination.isLoaded) yield break;
+                if (!scene.isLoaded)
+                {
+                    Debug.LogError($"Missing valley layer {layer}");
+                    yield break;
+                }
+                SceneManager.MergeScenes(scene, destination);
             }
             Ready = true;
             Loaded?.Invoke();

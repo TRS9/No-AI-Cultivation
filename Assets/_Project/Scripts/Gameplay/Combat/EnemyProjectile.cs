@@ -83,7 +83,7 @@ namespace CultivationGame.Systems
             renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
 
             // A short fading streak makes the bolt's path readable, so it can be dodged.
-            var trail = GetComponent<TrailRenderer>() ?? gameObject.AddComponent<TrailRenderer>();
+            if (!TryGetComponent<TrailRenderer>(out var trail)) trail = gameObject.AddComponent<TrailRenderer>();
             trail.Clear();
             trail.sharedMaterial = ParticleEffects.AdditiveMaterial;
             trail.time = 0.22f;

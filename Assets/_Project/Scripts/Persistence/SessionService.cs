@@ -29,7 +29,7 @@ namespace CultivationGame.UI
 
         public void Restart(string mainSceneName)
         {
-            if (!Active) return;
+            if (!Active || UniverseLayers.Loading) return;
             if (Services.Get<GameStateMachine>() != null) Services.Get<GameStateMachine>().Resume();
             if (Services.Get<GameStateMachine>() != null) Services.Get<GameStateMachine>().CloseAllPanels();
             PlayerPersistence.RetireCurrentPlayer();
@@ -62,7 +62,7 @@ namespace CultivationGame.UI
 
         public void Exit(string titleSceneName)
         {
-            if (!Active) return;
+            if (!Active || UniverseLayers.Loading) return;
             owner.Save();
             End();
             if (Services.Get<GameStateMachine>() != null) Services.Get<GameStateMachine>().Resume();

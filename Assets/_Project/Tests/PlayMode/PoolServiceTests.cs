@@ -10,6 +10,39 @@ namespace CultivationGame.Tests
     public sealed class PoolServiceTests
     {
         [UnityTest]
+        public IEnumerator ReusedPreviewKeepsNewPositionAndMaterial()
+        {
+            var owner = new GameObject("Preview pool");
+            var shader = Shader.Find("Universal Render Pipeline/Unlit");
+            var old = new Material(shader);
+            var fresh = new Material(shader);
+            try
+            {
+                owner.AddComponent<PoolService>();
+                static GameObject Template() => new GameObject("Preview", typeof(CultivationGame.Systems.SpiritPipeVisual));
+                var pipe = PoolService.Rent<CultivationGame.Systems.SpiritPipeVisual>(Template, Vector3.zero);
+                pipe.SetPreviewMaterials(old, old);
+                pipe.Layout(Vector3.right * 5, Vector3.right * 9);
+                var center = pipe.transform.position;
+                PoolService.Return(pipe.gameObject);
+                var reused = PoolService.Rent<CultivationGame.Systems.SpiritPipeVisual>(Template, Vector3.zero);
+                Assert.AreSame(pipe, reused);
+                reused.SetPreviewMaterials(fresh, fresh);
+                reused.Layout(Vector3.right * 5, Vector3.right * 9);
+                Assert.AreEqual(center, reused.transform.position);
+                Assert.AreSame(fresh, reused.GetComponentInChildren<MeshRenderer>().sharedMaterial);
+                PoolService.Return(reused.gameObject);
+            }
+            finally
+            {
+                Object.Destroy(owner);
+                Object.Destroy(old);
+                Object.Destroy(fresh);
+            }
+            yield return null;
+        }
+
+        [UnityTest]
         public IEnumerator ThousandCyclesReusePrewarmedInstances()
         {
             var owner = new GameObject("Pool test");

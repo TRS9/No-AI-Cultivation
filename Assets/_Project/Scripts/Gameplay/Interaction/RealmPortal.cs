@@ -43,6 +43,7 @@ namespace CultivationGame.Systems
 
         public void Interact(GameObject user)
         {
+            if (CultivationGame.Core.UniverseLayers.Loading) return;
             var config = PickConfig();
             BiomeType biome;
 

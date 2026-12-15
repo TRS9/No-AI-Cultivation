@@ -170,7 +170,7 @@ namespace CultivationGame.Systems
                 var dm = destination as MonoBehaviour;
                 if (sm != null && dm != null)
                 {
-                    _visual ??= GetComponent<SpiritPipeVisual>() ?? gameObject.AddComponent<SpiritPipeVisual>();
+                    if (!_visual && !TryGetComponent(out _visual)) _visual = gameObject.AddComponent<SpiritPipeVisual>();
                     _visual.Layout(sm, dm, routingMode);
                     RememberLayout(sm, dm);
                 }
@@ -198,7 +198,7 @@ namespace CultivationGame.Systems
             InvalidateLayout();
             if (_source is MonoBehaviour sm && sm != null)
             {
-                _visual ??= GetComponent<SpiritPipeVisual>() ?? gameObject.AddComponent<SpiritPipeVisual>();
+                if (!_visual && !TryGetComponent(out _visual)) _visual = gameObject.AddComponent<SpiritPipeVisual>();
                 _visual.LayoutToPoint(sm, endPoint, routingMode);
                 RememberLayout(sm, sm);
             }

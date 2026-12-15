@@ -66,6 +66,7 @@ namespace CultivationGame.Tests
             InputSystem.settings.editorInputBehaviorInPlayMode = _previousRouting;
 #endif
             Time.timeScale = 1;
+            yield return WaitForValley();
             foreach (var root in Object.FindObjectsByType<GameObject>(FindObjectsSortMode.None))
                 if (root.transform.parent == null && root.scene.name == "DontDestroyOnLoad" &&
                     !originalRoots.Contains(root.GetInstanceID())) Object.Destroy(root);
@@ -224,6 +225,7 @@ namespace CultivationGame.Tests
             stats=PlayerPersistence.Current.GetComponent<PlayerStats>();
             Assert.That(stats.cultivationProgress,Is.EqualTo(expected).Within(.001),"Reload must restore cultivation exactly, never recompute it from Qi.");
             save.NewGame();yield return null;yield return null;yield return null;
+            yield return WaitForValley();
             stats=PlayerPersistence.Current.GetComponent<PlayerStats>();
             Assert.That(stats.currentRealm.realmIndex,Is.Zero);
             Assert.That(stats.cultivationProgress,Is.Zero);
@@ -516,6 +518,7 @@ namespace CultivationGame.Tests
             finally { InputSystem.RemoveDevice(keyboard); }
             Object.FindObjectsByType<Portal>(FindObjectsSortMode.None).First(p=>Field<bool>(p,"isExitPortal")).Interact(player.gameObject);
             yield return null; yield return new WaitForSeconds(.8f);
+            yield return WaitForValley();
             Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo("Universe"));
             AssertPlayableTravelScene();
             Assert.That(Services.Get<UIManager>(), Is.SameAs(ui));
@@ -525,6 +528,7 @@ namespace CultivationGame.Tests
             yield return null; yield return new WaitForSeconds(.5f);
             state.Pause(); Click(ui.Root.Q<Button>("NewGameBtn"));
             yield return null; yield return new WaitForSecondsRealtime(.8f);
+            yield return WaitForValley();
             Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo("Universe"));
             AssertPlayableTravelScene();
             Assert.That(Services.Get<GameStateMachine>().IsPaused, Is.False);
@@ -561,6 +565,7 @@ namespace CultivationGame.Tests
             Object.FindObjectsByType<Portal>(FindObjectsSortMode.None).First(p=>Field<bool>(p,"isExitPortal"))
                 .Interact(PlayerPersistence.Current.gameObject);
             yield return null; yield return new WaitForSeconds(.8f);
+            yield return WaitForValley();
             Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo("Universe"));
             AssertPlayableTravelScene();
             Assert.That(Services.Get<ObjectiveSystem>().IsComplete, Is.True, "The workshop must not overwrite the completed hub tutorial.");
@@ -598,6 +603,7 @@ namespace CultivationGame.Tests
                 .Interact(PlayerPersistence.Current.gameObject);
             yield return null;
             yield return new WaitForSeconds(.6f);
+            yield return WaitForValley();
             var returned = MachineGuid.Active.Single(g => g.Guid == id).GetComponent<BaseMachine>();
             Assert.AreEqual(recipe.outputs[0].amount, returned.OutputInventory.TotalCount());
             Assert.IsFalse(returned.IsProcessing);
@@ -654,7 +660,9 @@ namespace CultivationGame.Tests
             Object.FindObjectsByType<Portal>(FindObjectsSortMode.None).First(p=>Field<bool>(p,"isExitPortal")).Interact(PlayerPersistence.Current.gameObject);
             yield return null;yield return new WaitForSeconds(.6f);
             Assert.That(WorkshopProgress.State.rewardClaimed, Is.True);
+            yield return WaitForValley();
             save.NewGame();yield return null;yield return new WaitForSeconds(.6f);
+            yield return WaitForValley();
             Assert.That(WorkshopProgress.State.suppliesClaimed, Is.False);
             Assert.That(WorkshopProgress.State.rewardClaimed, Is.False);
         }
@@ -708,6 +716,7 @@ namespace CultivationGame.Tests
             SceneTransitionData.ClearReturn();
             Object.FindObjectsByType<Portal>(FindObjectsSortMode.None).First(p=>Field<bool>(p,"isExitPortal")).Interact(PlayerPersistence.Current.gameObject);
             yield return null;yield return new WaitForSeconds(.8f);
+            yield return WaitForValley();
             Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo("Universe"));
             AssertPlayableTravelScene();
         }
@@ -813,6 +822,7 @@ namespace CultivationGame.Tests
             Assert.That(Services.Get<UIManager>().Root.Q<VisualElement>("ObjectivePanel").style.display.value, Is.EqualTo(DisplayStyle.None));
             Object.FindObjectsByType<Portal>(FindObjectsSortMode.None).First(p => p.IsExitPortal).Interact(player.gameObject);
             yield return null; yield return new WaitForSeconds(.8f);
+            yield return WaitForValley();
             Assert.That(Services.Get<ObjectiveSystem>().IsComplete, Is.True);
         }
 
@@ -1070,6 +1080,7 @@ namespace CultivationGame.Tests
             var exit = Object.FindObjectsByType<Portal>(FindObjectsSortMode.None).First(p => Field<bool>(p, "isExitPortal"));
             exit.Interact(player.gameObject);
             yield return null; yield return new WaitForSeconds(.6f);
+            yield return WaitForValley();
             Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo("Universe"));
             Assert.That(CultivationBuffs.MeditationRateMultiplier, Is.EqualTo(multiplier).Within(.001));
             Assert.That(Services.Get<PillBuffSystem>().UseCount(pill), Is.EqualTo(1));
@@ -1114,6 +1125,7 @@ namespace CultivationGame.Tests
                 yield return null;
                 yield return null;
                 yield return new WaitForSecondsRealtime(.7f);
+                yield return WaitForValley();
 
                 var player = PlayerPersistence.Current.GetComponent<PlayerStats>();
                 Assert.That(old == null, Is.True, "Old player must be destroyed after the transition.");
@@ -1200,6 +1212,7 @@ namespace CultivationGame.Tests
             var exit = Object.FindObjectsByType<Portal>(FindObjectsSortMode.None).First(p => Field<bool>(p, "isExitPortal"));
             exit.Interact(player.gameObject);
             yield return null; yield return new WaitForSeconds(.6f);
+            yield return WaitForValley();
             Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo(returnScene));
             Assert.That(PlayerPersistence.Current, Is.SameAs(player));
             Assert.That(SceneTransitionData.IsMinorRealm, Is.False);
@@ -1409,6 +1422,10 @@ namespace CultivationGame.Tests
             var data=Services.Get<SaveService>().allMachines.First(m=>m.name=="Crusher");
             var go=MachineBehaviour.Spawn(data,new Vector3(350,100,270),Quaternion.identity);
             var machine=go.GetComponent<BaseMachine>();
+            // Establish the normal, unpowered lamp state before hovering. The
+            // selection overlay must leave every resulting material untouched.
+            yield return null;
+            yield return new WaitForSecondsRealtime(.2f);
             var sources=go.GetComponentsInChildren<MeshRenderer>();
             var materials=sources.Select(r=>r.sharedMaterials).ToArray();
             var bounds=sources[0].bounds;foreach(var renderer in sources)bounds.Encapsulate(renderer.bounds);
