@@ -418,7 +418,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2930623360313891154}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -508,8 +508,8 @@ LODGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3079153008355308190}
   serializedVersion: 2
-  m_LocalReferencePoint: {x: 0.045526206, y: 1.7126061, z: 1.0000002}
-  m_Size: 5.18061
+  m_LocalReferencePoint: {x: 0.045526147, y: 1.712605, z: 1.0000005}
+  m_Size: 5.1805973
   m_FadeMode: 0
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
@@ -520,8 +520,6 @@ LODGroup:
     - renderer: {fileID: 6882937452777870720}
     - renderer: {fileID: 1900795341847786847}
     - renderer: {fileID: 2489009743946156211}
-    - renderer: {fileID: 4498474200625533642}
-    - renderer: {fileID: 193288214449893800}
   - screenRelativeHeight: 0.042
     fadeTransitionWidth: 0
     renderers:
@@ -809,7 +807,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5000778674875321256}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -1323,6 +1321,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -6036580005539877650, guid: a5c21e02c990f1949a66d4cdae5102b7, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: -6036580005539877650, guid: a5c21e02c990f1949a66d4cdae5102b7, type: 3}
+      propertyPath: 'm_Materials.Array.data[4]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 48590d5f358182a47ba962b3723123c2, type: 2}
+    - target: {fileID: -19488203095812750, guid: a5c21e02c990f1949a66d4cdae5102b7, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: dddb56e0ebb68ab4f8e53bb0e51ee7ce, type: 2}
     - target: {fileID: 158771242128024802, guid: a5c21e02c990f1949a66d4cdae5102b7, type: 3}
       propertyPath: m_Layer
       value: 8

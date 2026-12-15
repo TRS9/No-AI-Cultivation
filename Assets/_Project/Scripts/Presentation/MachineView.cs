@@ -14,9 +14,6 @@ namespace CultivationGame.Systems
         private static readonly Color OutputFullColor = new Color(1f, 0.7f, 0.2f);
         private static readonly Color IdleColor = new Color(0.45f, 0.55f, 0.5f);
         private static readonly Color PassiveColor = new Color(0.55f, 0.8f, 1f);
-        private static readonly int EmissionId = Shader.PropertyToID("_EmissionColor");
-        private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
-
         private BaseMachine _machine;
         private ResourceExtractor _extractor;
         private StorageContainer _storage;
@@ -24,9 +21,8 @@ namespace CultivationGame.Systems
         private QiConduit _conduit;
         private Renderer _lamp;
         private ParticleSystem _particles;
-        private MaterialPropertyBlock _block;
+        private Material _lens;
         private Status _status = Status.Idle;
-        private float _pulse;
         [SerializeField] private VfxLibrary library;
         private MachineMechanism[] mechanisms;
         private PoolService pool;
@@ -45,12 +41,12 @@ namespace CultivationGame.Systems
             _storage = GetComponent<StorageContainer>();
             _barrel = GetComponent<ItemBarrel>();
             _conduit = GetComponent<QiConduit>();
-            _block = new MaterialPropertyBlock();
         }
 
         private void Start()
         {
             BuildLamp();
+            if (_lamp) _lens = _lamp.sharedMaterial;
             mechanisms = GetComponentsInChildren<MachineMechanism>();
             var b = ComputeBounds();
             outlet = new Vector3(b.center.x, b.max.y - .06f, b.center.z);
@@ -96,10 +92,6 @@ namespace CultivationGame.Systems
             if (nearby && _status == Status.Running && _machine && library)
                 AcquireEffect();
             else ReleaseEffect();
-            if (distance > 60 * 60) return;
-            if (_status != Status.Running && _status != Status.Unpowered) return;
-            _pulse += delta * (_status == Status.Running ? 3f : 1f);
-            ApplyLamp(_status);
         }
 
         private void AcquireEffect()
@@ -186,7 +178,7 @@ namespace CultivationGame.Systems
         {
             bool changed = status != _status;
             _status = status;
-            ApplyLamp(status);
+            if (changed || force) ApplyLamp(status);
             if (changed || force)
                 foreach (var m in mechanisms)
                     if (m) m.SetActivity(status);
@@ -203,14 +195,14 @@ namespace CultivationGame.Systems
                 Status.Passive => PassiveColor,
                 _ => IdleColor
             };
-            float glow = status == Status.Running ? 1.6f + 0.8f * Mathf.Sin(_pulse)
-                : status == Status.Unpowered ? 1.4f + 0.6f * Mathf.Sin(_pulse * 2f)
-                : status == Status.OutputFull ? 1.2f : 0.5f;
-            _lamp.GetPropertyBlock(_block);
-            _block.SetColor(BaseColorId, c);
-            _block.SetColor(ShaderIds.AccentColor, c);
-            _block.SetColor(EmissionId, c * glow);
-            _lamp.SetPropertyBlock(_block);
+            float glow = status switch
+            {
+                Status.Running => 1.6f,
+                Status.Unpowered => 1.4f,
+                Status.OutputFull => 1.2f,
+                _ => .5f
+            };
+            _lamp.sharedMaterial = WorkshopMaterials.Lamp(_lens, status, c, glow);
         }
 
         private void BuildLamp()

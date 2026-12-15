@@ -325,8 +325,8 @@ LODGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2262974519606332227}
   serializedVersion: 2
-  m_LocalReferencePoint: {x: 0, y: 0.686993, z: -0.00000011920929}
-  m_Size: 1.7279999
+  m_LocalReferencePoint: {x: 0.00000011920929, y: 0.68699414, z: -0.00000047683716}
+  m_Size: 1.7279961
   m_FadeMode: 0
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
@@ -337,9 +337,6 @@ LODGroup:
     - renderer: {fileID: 7487494554634906023}
     - renderer: {fileID: 7573269150666299652}
     - renderer: {fileID: 693980875499113077}
-    - renderer: {fileID: 6741082627874713705}
-    - renderer: {fileID: 6207236271008931393}
-    - renderer: {fileID: 633233656074080465}
   - screenRelativeHeight: 0.042
     fadeTransitionWidth: 0
     renderers:
@@ -398,7 +395,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2873152539076460538}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -680,7 +677,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6600784036016012920}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -1247,7 +1244,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8868746198489543908}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -1489,6 +1486,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: -67005444552540949, guid: 8f9e88f40564fe048bccc17bda00723c, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: 3dd4bacd2c299d94e9aec9f2b28ba418, type: 2}
     - target: {fileID: 919132149155446097, guid: 8f9e88f40564fe048bccc17bda00723c, type: 3}
       propertyPath: m_Name
       value: Splitter
@@ -1501,6 +1502,18 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 3288379367537314131, guid: 8f9e88f40564fe048bccc17bda00723c, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3288379367537314131, guid: 8f9e88f40564fe048bccc17bda00723c, type: 3}
+      propertyPath: 'm_Materials.Array.data[3]'
+      value: 
+      objectReference: {fileID: 2100000, guid: c34624423929e8e47a38330aa01ad32f, type: 2}
+    - target: {fileID: 3288379367537314131, guid: 8f9e88f40564fe048bccc17bda00723c, type: 3}
+      propertyPath: 'm_Materials.Array.data[4]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 48590d5f358182a47ba962b3723123c2, type: 2}
     - target: {fileID: 4624421148498827161, guid: 8f9e88f40564fe048bccc17bda00723c, type: 3}
       propertyPath: m_Layer
       value: 8

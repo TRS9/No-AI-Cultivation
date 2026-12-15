@@ -20,11 +20,9 @@ namespace CultivationGame.Systems
         [SerializeField] bool reverseSpin;
 
         readonly List<Part> parts = new List<Part>();
-        Renderer[] surfaces;
+        readonly List<(Renderer renderer, Material[] original, Material[] active)> surfaces = new();
         MachineView feedback;
-        MaterialPropertyBlock block;
         float phase, previousActivity = -1, motionSpeed;
-        static readonly int ActivityId = Shader.PropertyToID("_Activity");
         public int AnimatedPartCount => parts.Count;
         public float MotionPhase => phase;
         Transform footprintOwner;
@@ -42,8 +40,7 @@ namespace CultivationGame.Systems
 
         void Awake()
         {
-            block = new MaterialPropertyBlock();
-            surfaces = GetComponentsInChildren<Renderer>();
+            BindSurfaces();
             foreach (var t in GetComponentsInChildren<Transform>())
             {
                 bool piston = t.name.StartsWith("Piston_"), orbit = t.name.StartsWith("Orbit_");
@@ -62,24 +59,32 @@ namespace CultivationGame.Systems
 
         private bool working, connected;
 
+        private void BindSurfaces()
+        {
+            surfaces.Clear();
+            foreach (var renderer in GetComponentsInChildren<MeshRenderer>())
+            {
+                if (!renderer.enabled || renderer.name.StartsWith("StatusLens")) continue;
+                var original = renderer.sharedMaterials;
+                surfaces.Add((renderer, original, new Material[original.Length]));
+            }
+        }
+
         internal void SetActivity(MachineView.Status state)
         {
             working = state == MachineView.Status.Running;
             connected = state == MachineView.Status.Passive;
-            float activity = working ? 1 : connected ? .35f : 0;
-            if (activity != previousActivity)
+            int level = working ? 2 : connected ? 1 : 0;
+            if (level == previousActivity) return;
+            if (surfaces.Count == 0) BindSurfaces();
+            foreach (var surface in surfaces)
             {
-                // A script reload during Play Mode keeps the component but not these
-                // non-serialized fields, and Awake does not run again.
-                block ??= new MaterialPropertyBlock();
-                surfaces ??= GetComponentsInChildren<Renderer>();
-                foreach (var surface in surfaces)
-                {
-                    if(surface == null) continue;
-                    surface.GetPropertyBlock(block); block.SetFloat(ActivityId,activity); surface.SetPropertyBlock(block);
-                }
-                previousActivity = activity;
+                if (!surface.renderer) continue;
+                for (int i = 0; i < surface.original.Length; i++)
+                    surface.active[i] = WorkshopMaterials.Surface(surface.original[i], level);
+                surface.renderer.sharedMaterials = surface.active;
             }
+            previousActivity = level;
         }
 
         internal void Animate(float dt)
