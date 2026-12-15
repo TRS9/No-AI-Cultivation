@@ -119,6 +119,29 @@ namespace CultivationGame.Tests
         // ------------------------------------------------------------------ //
 
         [UnityTest]
+        public IEnumerator LateQuitFromAnExpiredTestCannotOverwriteAnotherSlot()
+        {
+            string next = Path.Combine(Application.temporaryCachePath, System.Guid.NewGuid() + ".json");
+            try
+            {
+                SaveSystem.ValidationSavePath = null;
+                Assert.AreNotEqual(Application.persistentDataPath, Path.GetDirectoryName(SaveSystem.SlotPath(0)));
+                SaveSystem.ValidationSavePath = next;
+                Assert.AreEqual(next, SaveSystem.SlotPath(0));
+                File.WriteAllText(next, "protected");
+                _save.SendMessage("OnApplicationQuit");
+                _save.Save();
+                _save.NewGame();
+                yield return null;
+                Assert.AreEqual("protected", File.ReadAllText(next));
+            }
+            finally
+            {
+                File.Delete(next);
+            }
+        }
+
+        [UnityTest]
         public IEnumerator VeinValidation_DefersParticleCreationAndRefreshesOnlyOnce()
         {
             var vein = _vein.GetComponent<OreVein>();

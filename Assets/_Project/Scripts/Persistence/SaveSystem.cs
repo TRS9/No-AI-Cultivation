@@ -28,11 +28,26 @@ namespace CultivationGame.Systems
 
 #if UNITY_EDITOR
         public static string ValidationSlotDirectory { private get; set; }
-        private static string SlotDirectory => ValidationSlotDirectory ?? Application.persistentDataPath;
+        public const string TestDirectoryKey = "CultivationGame.TestSlots";
+        private static string SlotDirectory => ValidationSlotDirectory ??
+            UnityEditor.SessionState.GetString(TestDirectoryKey, Application.persistentDataPath);
 #else
         private static string SlotDirectory => Application.persistentDataPath;
 #endif
-        public static string ValidationSavePath { private get; set; }
+        private static string validationSavePath;
+        // A service may outlive its fixture if a test aborts during a scene change.
+        // Invalidate it on teardown, even if the next fixture reuses the same path.
+        internal static uint SaveContext { get; private set; }
+        public static string ValidationSavePath
+        {
+            private get => validationSavePath;
+            set
+            {
+                validationSavePath = value;
+                SaveContext++;
+                _writeBlocked = false;
+            }
+        }
         private static int _activeSlot;
         private static bool _writeBlocked;
 
@@ -46,10 +61,16 @@ namespace CultivationGame.Systems
             set { _activeSlot = Mathf.Clamp(value, 0, SlotCount - 1); _writeBlocked = false; }
         }
 
-        public static string SlotPath(int slot) => Path.Combine(SlotDirectory,
-            slot <= 0 ? "cultivator_save.json" : $"cultivator_save_{slot + 1}.json");
+        public static string SlotPath(int slot)
+        {
+            if (ValidationSavePath != null)
+                return slot <= 0 ? ValidationSavePath : ValidationSavePath + ".slot" + (slot + 1);
+            return Path.Combine(SlotDirectory,
+                slot <= 0 ? "cultivator_save.json" : $"cultivator_save_{slot + 1}.json");
+        }
 
         private static string SavePath => ValidationSavePath ?? SlotPath(_activeSlot);
+        internal static bool UsesPlayerFiles => ValidationSavePath == null && SlotDirectory == Application.persistentDataPath;
 
         public static void SaveGame(SaveData data)
         {
@@ -76,7 +97,12 @@ namespace CultivationGame.Systems
             try
             {
                 File.WriteAllText(tempPath, json);
-                if (File.Exists(path)) File.Replace(tempPath, path, null);
+                if (File.Exists(path))
+                {
+                    // Retain the last successful save even if the next snapshot is unusable.
+                    string previous = UsesPlayerFiles ? path + ".previous" : null;
+                    File.Replace(tempPath, path, previous);
+                }
                 else File.Move(tempPath, path);
             }
             finally
@@ -107,6 +133,7 @@ namespace CultivationGame.Systems
         {
             _writeBlocked = false;
             if (File.Exists(SavePath)) File.Delete(SavePath);
+            if (File.Exists(SavePath + ".previous")) File.Delete(SavePath + ".previous");
         }
 
         public static void DeleteSlot(int slot)
@@ -114,6 +141,7 @@ namespace CultivationGame.Systems
             if (slot == _activeSlot) _writeBlocked = false;
             string path = SlotPath(slot);
             if (File.Exists(path)) File.Delete(path);
+            if (File.Exists(path + ".previous")) File.Delete(path + ".previous");
         }
 
         /// <summary>Summarises one slot for the title screen. Never throws: a damaged file reads as Corrupt.</summary>

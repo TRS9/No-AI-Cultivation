@@ -62,6 +62,7 @@ namespace CultivationGame.UI
         private SaveData _data;               // in-memory save state (carries all scenes)
         private bool _pendingPlayerRestore;   // apply player block on next scene restore
         private string _startupRedirect;
+        private uint _saveContext;
 
         private static SaveService CurrentService => Services.Get<SaveService>();
 
@@ -73,6 +74,7 @@ namespace CultivationGame.UI
 
         private void Awake()
         {
+            _saveContext = SaveSystem.SaveContext;
             if (CurrentService != null && CurrentService != this)
             {
                 Destroy(gameObject);
@@ -247,6 +249,10 @@ namespace CultivationGame.UI
 
         public void Save()
         {
+            if (_saveContext != SaveSystem.SaveContext || CurrentService != this) return;
+            var scene = SceneManager.GetActiveScene();
+            if (!scene.isLoaded || (SaveSystem.UsesPlayerFiles &&
+                (scene.buildIndex < 0 || scene.name == titleSceneName || scene.name == "Boot"))) return;
             DeferAutosave();
             if (_data == null) _data = new SaveData();
             CaptureSession(_data);
@@ -425,6 +431,7 @@ namespace CultivationGame.UI
         /// </summary>
         public void Load()
         {
+            if (_saveContext != SaveSystem.SaveContext || CurrentService != this) return;
             var fresh = SaveSystem.LoadGame();
             if (fresh == null) return;
             if (CraftingSystem.Instance != null) CraftingSystem.Instance.CancelCrafting();
@@ -461,6 +468,7 @@ namespace CultivationGame.UI
         /// </summary>
         public void NewGame()
         {
+            if (_saveContext != SaveSystem.SaveContext || CurrentService != this) return;
             _startupRedirect = null;
             if (GameStateMachine.Instance != null) GameStateMachine.Instance.Resume();
             if (GameStateMachine.Instance != null) GameStateMachine.Instance.CloseAllPanels();
