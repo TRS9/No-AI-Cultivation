@@ -30,7 +30,7 @@ namespace CultivationGame.UI
         private bool _blinkState;
         private bool _buildMode;
         private string _interactionLabel;
-        private CultivationGame.Systems.PlacementController _placementController;
+        private CultivationGame.Systems.BuildModeController _placementController;
         private VisualElement _root;
 
         // Track buff UI elements by key
@@ -336,7 +336,7 @@ namespace CultivationGame.UI
             bool visible;
             if (_buildMode)
             {
-                if (!_placementController) _placementController = FindFirstObjectByType<CultivationGame.Systems.PlacementController>();
+                if (!_placementController) _placementController = FindFirstObjectByType<CultivationGame.Systems.BuildModeController>();
                 var machine = _placementController ? _placementController.HoveredMachine : null;
                 visible = machine && !_placementController.IsPlacing;
                 _interactPrompt.text = machine is IInteractPrompt prompt ? prompt.InteractPrompt : machine ? machine.name : "";

@@ -87,9 +87,9 @@ namespace CultivationGame.UI
             _pipeTool = machine.machineType == MachineType.SpiritPipe;
             if (_machineLabel != null)
             {
-                string cost = CultivationGame.Systems.PlacementController.CostText(machine);
+                string cost = CultivationGame.Systems.BuildModeController.CostText(machine);
                 string power = machine.qiConsumptionRate > 0f ? $"  ·  {machine.qiConsumptionRate:0.#} Qi/s" : "";
-                var placement = FindFirstObjectByType<CultivationGame.Systems.PlacementController>();
+                var placement = FindFirstObjectByType<CultivationGame.Systems.BuildModeController>();
                 _machineLabel.text = _pipeTool
                     ? $"Laying {machine.machineName}  ·  {cost} per 4 m  ·  {placement?.CurrentPipeRoutingModeLabel ?? "Rounded bends"}  ·  R cycles"
                     : $"Placing {machine.machineName}  ·  {cost}{power}";

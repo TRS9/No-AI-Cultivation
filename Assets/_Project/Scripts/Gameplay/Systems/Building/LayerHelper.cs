@@ -3,7 +3,7 @@ using UnityEngine;
 namespace CultivationGame.Systems
 {
     /// <summary>
-    /// Small utility for layer operations shared by PlacementController and SaveService.
+    /// Small utility for layer operations shared by BuildModeController and SaveService.
     /// </summary>
     public static class LayerHelper
     {

@@ -4,7 +4,7 @@ namespace CultivationGame.Systems
 {
     /// <summary>
     /// Persistent unique identifier for a placed machine instance.
-    /// Added at runtime by PlacementController (new machines) or SaveService (loaded machines).
+    /// Added at runtime by BuildModeController (new machines) or SaveService (loaded machines).
     /// </summary>
     public partial class MachineGuid : MonoBehaviour
     {

@@ -41,7 +41,7 @@ namespace CultivationGame.UI
         private int _dragOverSlotIndex = -1;
         private Vector2 _dragStart;
         private int _pointerId = -1;
-        private PlacementController _placement;
+        private BuildModeController _placement;
 
         private const string PanelId = "MachineCatalogue";
 
@@ -52,7 +52,7 @@ namespace CultivationGame.UI
         public void InitializeUI(VisualElement root)
         {
             _root = root;
-            _placement = FindFirstObjectByType<PlacementController>();
+            _placement = FindFirstObjectByType<BuildModeController>();
 
             // Prefer elements defined in UXML; fall back to programmatic creation
             _panel = root.Q<VisualElement>("MachineCataloguePanel");
@@ -156,7 +156,7 @@ namespace CultivationGame.UI
         /// <summary>New Game reloads the scene under this persistent UI: re-resolve scene objects.</summary>
         private void OnPlayerSpawned(GameObject player)
         {
-            _placement = FindFirstObjectByType<PlacementController>();
+            _placement = FindFirstObjectByType<BuildModeController>();
             playerInventory = player != null ? player.GetComponent<PlayerInventory>() : FindFirstObjectByType<PlayerInventory>();
             if (_isOpen) RebuildGrid();
         }
@@ -312,7 +312,7 @@ namespace CultivationGame.UI
             {
                 var machine = _dragPayload;
                 Close();
-                if (_placement == null) _placement = FindFirstObjectByType<PlacementController>();
+                if (_placement == null) _placement = FindFirstObjectByType<BuildModeController>();
                 if (_placement != null) _placement.StartPlacement(machine);
                 return;
             }

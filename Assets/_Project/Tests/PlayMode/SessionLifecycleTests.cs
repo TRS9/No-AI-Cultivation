@@ -258,7 +258,7 @@ namespace CultivationGame.Tests
             var movement = player.GetComponent<PlayerLocomotion>();
             var stats = player.GetComponent<PlayerStats>();
             var animator = movement.animator;
-            var driver = animator.GetComponent<PlayerAnimationDriver>();
+            var driver = animator.GetComponent<PlayerAnimator>();
             var controls = Object.FindFirstObjectByType<ControlsOverlayUI>();
             if (controls) controls.SetVisible(false);
             GameStateMachine.Instance.CloseAllPanels(); GameStateMachine.Instance.Resume();
@@ -565,7 +565,7 @@ namespace CultivationGame.Tests
             yield return null; yield return new WaitForSeconds(.6f);
             var workshop = Object.FindFirstObjectByType<GrottoWorkshop>();
             Assert.That(workshop, Is.Not.Null);
-            Assert.That(Object.FindFirstObjectByType<PlacementController>(), Is.Not.Null);
+            Assert.That(Object.FindFirstObjectByType<BuildModeController>(), Is.Not.Null);
             Assert.That(Object.FindFirstObjectByType<BuildGrid>(), Is.Not.Null);
             var table = Object.FindFirstObjectByType<CraftingStation>();
             Assert.That(Vector3.Distance(QiNetwork.Instance.SourcePosition,table.transform.position), Is.LessThan(.1f));
@@ -1113,7 +1113,7 @@ namespace CultivationGame.Tests
                 "Scene-local crafting must bind to the persistent player.");
             Assert.That(Field<PlayerStats>(Object.FindFirstObjectByType<BreakthroughSystem>(), "playerStats"),
                 Is.SameAs(persistentPlayer.GetComponent<PlayerStats>()), "Breakthrough must retain the live player after travel.");
-            Assert.That(Field<PlayerInventory>(Object.FindFirstObjectByType<PlacementController>(), "playerInventory"),
+            Assert.That(Field<PlayerInventory>(Object.FindFirstObjectByType<BuildModeController>(), "playerInventory"),
                 Is.SameAs(persistentPlayer.GetComponent<PlayerInventory>()), "Building must retain the live player after travel.");
         }
 
@@ -1358,7 +1358,7 @@ namespace CultivationGame.Tests
         public IEnumerator BuildUi_MachineHoverUsesGraphRespectsOcclusionAndClears()
         {
             UIManager.Instance.GetComponent<ControlsOverlayUI>().SetVisible(false);
-            var placement=Object.FindFirstObjectByType<PlacementController>();
+            var placement=Object.FindFirstObjectByType<BuildModeController>();
             var data=SaveService.Instance.allMachines.First(m=>m.name=="Crusher");
             var go=MachineBehaviour.Spawn(data,new Vector3(350,100,270),Quaternion.identity);
             var machine=go.GetComponent<BaseMachine>();
@@ -1367,7 +1367,7 @@ namespace CultivationGame.Tests
             var bounds=sources[0].bounds;foreach(var renderer in sources)bounds.Encapsulate(renderer.bounds);
             var cameraObject=new GameObject("Hover ray test camera");var cam=cameraObject.AddComponent<Camera>();cam.enabled=false;
             cam.transform.position=bounds.center+Vector3.back*7;cam.transform.LookAt(bounds.center);
-            typeof(PlacementController).GetField("buildCamera",BindingFlags.NonPublic|BindingFlags.Instance).SetValue(placement,cam);
+            typeof(BuildModeController).GetField("buildCamera",BindingFlags.NonPublic|BindingFlags.Instance).SetValue(placement,cam);
             var player=PlayerPersistence.Current;var rb=player.GetComponent<Rigidbody>();
             rb.useGravity=false;rb.constraints=RigidbodyConstraints.FreezeAll;rb.position=bounds.center+Vector3.right*5;
             var hitTest=UiPointerGuard.HitTest;UiPointerGuard.HitTest=()=>false;

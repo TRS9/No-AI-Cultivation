@@ -27,7 +27,7 @@ namespace CultivationGame.Tests
         private GameObject _floor, _player, _rig, _vein;
         private PlayerInventory _inventory;
         private PlayerStats _stats;
-        private PlacementController _placement;
+        private BuildModeController _placement;
         private BuildGrid _grid;
         private SaveService _save;
         private RawMaterialData _ore, _dust, _ingot;
@@ -73,7 +73,7 @@ namespace CultivationGame.Tests
             _rig = Track(new GameObject("BuildRig"));
             _grid = _rig.AddComponent<BuildGrid>();
             Set(_grid, "cellSize", 2f); Set(_grid, "terrainLayer", (LayerMask)1);
-            _placement = _rig.AddComponent<PlacementController>();
+            _placement = _rig.AddComponent<BuildModeController>();
             Set(_placement, "buildGrid", _grid); Set(_placement, "playerInventory", _inventory);
             Set(_placement, "terrainLayer", (LayerMask)1); Set(_placement, "obstructionLayers", (LayerMask)~0);
             Set(_placement, "maxBuildDistance", 14f); Set(_placement, "maxSlopeAngle", 14f); Set(_placement, "maxHeightSpread", .6f);
@@ -779,6 +779,7 @@ namespace CultivationGame.Tests
             _player.transform.position = new Vector3(6, 1, -6);
 
             _placement.StartPlacement(_crusherData);
+            Assert.That(_placement.State, Is.EqualTo(BuildModeState.PlacingMachine));
             yield return null; yield return null;
             Assert.That(_placement.IsPlacing, Is.True);
             Assert.That(_placement.CurrentBlock, Is.EqualTo(PlacementBlock.None).Or.EqualTo(PlacementBlock.Warning), "Ghost at the aim point should be buildable: " + _placement.CurrentBlockDetail);
@@ -801,9 +802,11 @@ namespace CultivationGame.Tests
             _placement.StartPlacement(_pipeData);
             yield return null; yield return null;
             Assert.That(_placement.IsPipeMode, Is.True);
+            Assert.That(_placement.State, Is.EqualTo(BuildModeState.PlacingPipeStart));
             Assert.That(_placement.PipeHoverTarget, Is.SameAs(crusher), "Aiming at a machine in pipe mode must hover it: " + _placement.CurrentBlockDetail);
             _placement.ConfirmPlacement();
             yield return null;
+            Assert.That(_placement.State, Is.EqualTo(BuildModeState.PlacingPipeEnd));
             Assert.That(_placement.PipeSource, Is.SameAs(crusher), "Clicking the hovered machine picks it as the source.");
             _placement.CancelPlacement();
             Assert.That(_placement.IsPlacing, Is.False);
@@ -817,6 +820,7 @@ namespace CultivationGame.Tests
             camera.transform.LookAt(new Vector3(6, 0, 0));
             Set(_placement, "buildCamera", camera);
             _placement.StartPlacement(_crusherData);
+            Assert.That(_placement.State, Is.EqualTo(BuildModeState.PlacingMachine));
             yield return null;
             int before = _inventory.GetItems()[_ore];
             _placement.ConfirmPlacement(true);

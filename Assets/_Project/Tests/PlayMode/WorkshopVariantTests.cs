@@ -24,7 +24,7 @@ namespace CultivationGame.Tests
             var tool = new GameObject("Test workshop");
             tool.SetActive(false);
             var grid = tool.AddComponent<BuildGrid>();
-            var placement = tool.AddComponent<PlacementController>();
+            var placement = tool.AddComponent<BuildModeController>();
             var serialized = new SerializedObject(placement);
             serialized.FindProperty("buildGrid").objectReferenceValue = grid;
             serialized.ApplyModifiedPropertiesWithoutUndo();

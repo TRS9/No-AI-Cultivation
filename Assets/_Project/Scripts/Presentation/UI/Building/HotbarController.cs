@@ -10,7 +10,7 @@ namespace CultivationGame.UI
     public class HotbarController : MonoBehaviour
     {
         [SerializeField] private HotbarDataSource dataSource;
-        [SerializeField] private PlacementController placementController;
+        [SerializeField] private BuildModeController placementController;
 
         private VisualElement _panel;
         private VisualElement[] _slotElements = new VisualElement[10];
@@ -89,7 +89,7 @@ namespace CultivationGame.UI
             if (dataSource == null) return;
 
             var machineData = dataSource.GetSlot(index);
-            if (placementController == null) placementController = FindFirstObjectByType<PlacementController>();
+            if (placementController == null) placementController = FindFirstObjectByType<BuildModeController>();
             if (machineData != null && placementController != null)
                 placementController.StartPlacement(machineData);
         }
@@ -119,7 +119,7 @@ namespace CultivationGame.UI
         /// <summary>The UI outlives scene loads; the placement controller does not.</summary>
         private void OnPlayerSpawned(GameObject player)
         {
-            placementController = FindFirstObjectByType<PlacementController>();
+            placementController = FindFirstObjectByType<BuildModeController>();
         }
 
         private void OnSlotDataChanged(int index)

@@ -364,7 +364,7 @@ namespace CultivationGame.Editor
             oso2.ApplyModifiedProperties();
 
             // Placement rules + remove action + QiConduit ghost
-            var placement = Object.FindFirstObjectByType<PlacementController>();
+            var placement = Object.FindFirstObjectByType<BuildModeController>();
             if (placement != null)
             {
                 var so = new SerializedObject(placement);

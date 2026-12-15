@@ -48,7 +48,7 @@ namespace CultivationGame.Editor
         private static PlayerStats _stats;
         private static PlayerCombatController _combat;
         private static PlayerInteractor _interactor;
-        private static PlacementController _placement;
+        private static BuildModeController _placement;
         private static Transform _player;
         private static Keyboard _keyboard;
         private static readonly List<GameObject> _placed = new();
@@ -112,7 +112,7 @@ namespace CultivationGame.Editor
                 if (Time.time < 1.5f) return;
                 _player = GameObject.FindWithTag("Player")?.transform;
                 _objectives = UnityEngine.Object.FindFirstObjectByType<ObjectiveSystem>();
-                _placement = UnityEngine.Object.FindFirstObjectByType<PlacementController>();
+                _placement = UnityEngine.Object.FindFirstObjectByType<BuildModeController>();
                 _keyboard = Keyboard.current;
                 if (_player == null || _objectives == null || _placement == null || _keyboard == null) return;
                 _movement = _player.GetComponent<PlayerLocomotion>();

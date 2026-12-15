@@ -60,7 +60,7 @@ namespace CultivationGame.Editor
             InputActionReference uiInventoryRef = GetOrCreateActionRef(inputAsset, "UI", "Inventory", fix);
 
             BuildGrid buildGrid = Object.FindFirstObjectByType<BuildGrid>();
-            PlacementController placement = Object.FindFirstObjectByType<PlacementController>();
+            BuildModeController placement = Object.FindFirstObjectByType<BuildModeController>();
             PlayerInventory playerInventory = Object.FindFirstObjectByType<PlayerInventory>();
             PlayerStats playerStats = Object.FindFirstObjectByType<PlayerStats>();
             Camera anyCamera = Camera.main != null ? Camera.main : Object.FindFirstObjectByType<Camera>();

@@ -49,8 +49,7 @@ namespace CultivationGame.Editor
             combat.dodgeAction = ActionReference(input.actions.FindAction("Player/Crouch"), "Dodge");
             PrisonAlchemistSetup.InstallVisual();
             var visual = player.animator.gameObject;
-            combat.animator = player.animator;
-            if (visual.GetComponent<PlayerAnimationDriver>() == null) Undo.AddComponent<PlayerAnimationDriver>(visual);
+            if (visual.GetComponent<PlayerAnimator>() == null) Undo.AddComponent<PlayerAnimator>(visual);
             ConfigureController((AnimatorController)player.animator.runtimeAnimatorController, player);
             var skins = visual.GetComponentsInChildren<SkinnedMeshRenderer>(true);
             var lod = visual.GetComponent<LODGroup>();
@@ -155,7 +154,7 @@ namespace CultivationGame.Editor
 
         private static void ConfigureBuildingPreview()
         {
-            var placement = UnityEngine.Object.FindFirstObjectByType<CultivationGame.Systems.PlacementController>();
+            var placement = UnityEngine.Object.FindFirstObjectByType<CultivationGame.Systems.BuildModeController>();
             if (placement == null) return;
             var settings = new SerializedObject(placement);
             foreach (bool valid in new[] { true, false })
