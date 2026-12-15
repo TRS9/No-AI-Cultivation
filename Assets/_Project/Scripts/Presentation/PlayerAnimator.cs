@@ -11,8 +11,22 @@ namespace CultivationGame.Player
     /// landing). Lives on the visual child that owns the Animator.
     /// </summary>
     [RequireComponent(typeof(Animator))]
-    public class PlayerAnimationDriver : MonoBehaviour
+    public sealed class PlayerAnimator : MonoBehaviour
     {
+        private static readonly int SpeedHash = Animator.StringToHash("Speed");
+        private static readonly int GroundedHash = Animator.StringToHash("IsGrounded");
+        private static readonly int JumpHash = Animator.StringToHash("Jump");
+        private static readonly int TurnHash = Animator.StringToHash("Turn");
+        private static readonly int PivotHash = Animator.StringToHash("Pivot");
+        private static readonly int TurnDirectionHash = Animator.StringToHash("TurnDirection");
+        private static readonly int LandStrengthHash = Animator.StringToHash("LandStrength");
+        private static readonly int QiLeapHash = Animator.StringToHash("QiLeap");
+
+        private static readonly int DodgeId = Animator.StringToHash("Dodge");
+        private static readonly int Primary = Animator.StringToHash("Attack");
+        private static readonly int FollowUp = Animator.StringToHash("Attack2");
+        private static readonly int Charged = Animator.StringToHash("HeavyAttack");
+        private readonly Dictionary<int, (float delay, float duration)> impacts = new();
         private Animator animator;
         private PlayerLocomotion movement;
         private PlayerStats stats;
@@ -85,11 +99,35 @@ namespace CultivationGame.Player
             interactor = GetComponentInParent<PlayerInteractor>();
             capsule = GetComponentInParent<CapsuleCollider>();
             foreach (var parameter in animator.parameters) parameters.Add(parameter.nameHash);
+            if (animator.runtimeAnimatorController)
+            {
+                foreach (var clip in animator.runtimeAnimatorController.animationClips)
+                {
+                    int hash = Animator.StringToHash(clip.name);
+                    if (hash != Primary && hash != FollowUp && hash != Charged) continue;
+                    foreach (var marker in clip.events)
+                        if (marker.functionName == nameof(OnAttackImpact))
+                        {
+                            impacts[hash] = (marker.time + .12f, clip.length * .82f + .045f);
+                            break;
+                        }
+                }
+            }
             nextFidget = Random.Range(9f, 15f);
         }
 
         private void OnEnable()
         {
+            if (movement)
+            {
+                movement.Launched += Launch;
+                movement.TurnStarted += Turn;
+            }
+            if (combat)
+            {
+                combat.SwingStarted += Swing;
+                combat.DodgeStarted += Dodge;
+            }
             EventBus<MeditationToggledEvent>.Subscribe(ReceiveMeditationToggled);
             EventBus<PlayerDiedEvent>.Subscribe(Die);
             EventBus<PlayerRespawnedEvent>.Subscribe(Revive);
@@ -110,6 +148,16 @@ namespace CultivationGame.Player
         private void OnDisable()
         {
             ResetHover();
+            if (movement)
+            {
+                movement.Launched -= Launch;
+                movement.TurnStarted -= Turn;
+            }
+            if (combat)
+            {
+                combat.SwingStarted -= Swing;
+                combat.DodgeStarted -= Dodge;
+            }
             EventBus<MeditationToggledEvent>.Unsubscribe(ReceiveMeditationToggled);
             EventBus<PlayerDiedEvent>.Unsubscribe(Die);
             EventBus<PlayerRespawnedEvent>.Unsubscribe(Revive);
@@ -134,6 +182,9 @@ namespace CultivationGame.Player
             if (movement == null || movement.rb == null) return;
             animator.SetFloat(VerticalSpeed, movement.Velocity.y);
             float speed = new Vector2(movement.Velocity.x, movement.Velocity.z).magnitude;
+            if (movement.IsControlBlocked) animator.SetFloat(SpeedHash, 0);
+            else animator.SetFloat(SpeedHash, speed, .085f, Time.deltaTime);
+            animator.SetBool(GroundedHash, movement.IsGrounded() || movement.State == LocomotionState.Swimming);
             // Walk, jog, run and sprint are already retimed in AC_Player. Only
             // extrapolate beyond its final threshold when a movement buff is active.
             animator.SetFloat(LocomotionRate, Mathf.Max(1f, speed / 6.5f));
@@ -142,6 +193,7 @@ namespace CultivationGame.Player
             if (movement.LastLandingTime > lastLandingHandled)
             {
                 lastLandingHandled = movement.LastLandingTime;
+                animator.SetFloat(LandStrengthHash, movement.LastLandingStrength);
                 animator.SetFloat(LandRate, Mathf.Lerp(1.35f, 0.7f, movement.LastLandingStrength));
                 PlayerLandedEvent.Publish(transform.position, movement.LastLandingStrength);
             }
@@ -238,13 +290,33 @@ namespace CultivationGame.Player
             triggerExpiry[hash] = Time.time + TriggerLifetime;
         }
 
-        /// <summary>True when the controller defines the parameter (tests and NPC controllers may not).</summary>
-        public static bool HasParameter(Animator target, string name)
+        private void Launch(bool leap)
         {
-            if (target == null || target.runtimeAnimatorController == null) return false;
-            foreach (var parameter in target.parameters)
-                if (parameter.name == name) return true;
-            return false;
+            animator.ResetTrigger(TurnHash);
+            animator.ResetTrigger(PivotHash);
+            animator.SetTrigger(leap && parameters.Contains(QiLeapHash) ? QiLeapHash : JumpHash);
+        }
+
+        private void Turn(float direction, bool pivot)
+        {
+            animator.SetFloat(TurnDirectionHash, direction);
+            animator.SetTrigger(pivot ? PivotHash : TurnHash);
+        }
+
+        private void Dodge() => animator.SetTrigger(DodgeId);
+
+        private void Swing(PlayerCombatController.Swing swing, ref float delay, ref float duration)
+        {
+            int hash = swing switch
+            {
+                PlayerCombatController.Swing.Charged when parameters.Contains(Charged) => Charged,
+                PlayerCombatController.Swing.FollowUp when parameters.Contains(FollowUp) => FollowUp,
+                _ => Primary
+            };
+            animator.SetTrigger(hash);
+            if (!impacts.TryGetValue(hash, out var timing)) return;
+            delay = Mathf.Max(delay, timing.delay);
+            duration = Mathf.Max(duration, timing.duration);
         }
 
         private void ReceiveMeditationToggled(MeditationToggledEvent value) => Meditate(value.IsMeditating);

@@ -28,7 +28,6 @@ namespace CultivationGame.Player
         public float attackArc = 110f;
         public LayerMask enemyLayer;
 
-        private static readonly int DodgeId = Animator.StringToHash("Dodge");
 
         [Header("Dodge Roll")]
         [Tooltip("Distance covered during a dodge roll")]
@@ -98,8 +97,10 @@ namespace CultivationGame.Player
         public InputActionReference attackAction;
         public InputActionReference dodgeAction;
 
-        [Header("Animation")]
-        public Animator animator;
+        public enum Swing { Primary, FollowUp, Charged }
+        public delegate void SwingHandler(Swing swing, ref float delay, ref float duration);
+        public event SwingHandler SwingStarted;
+        public event System.Action DodgeStarted;
 
         [Header("Respawn")]
         [Tooltip("Seconds after death before the player respawns at the scene entry point.")]
@@ -384,25 +385,9 @@ namespace CultivationGame.Player
 
             PlayerAttackEvent.Publish();
 
-            string swing = animator != null ? NextSwingTrigger() : "Attack";
-            if (animator != null) animator.SetTrigger(swing);
-
             float fallbackDelay = attackImpactDelay, duration = attackDuration;
-            if (animator != null && animator.runtimeAnimatorController != null)
-                foreach (var clip in animator.runtimeAnimatorController.animationClips)
-                {
-                    if (clip.name != swing) continue;
-                    foreach (var contact in clip.events)
-                        if (contact.functionName == "OnAttackImpact")
-                        {
-                            // Give the authored event time to arrive through the
-                            // entry blend. The old fallback routinely hit before it.
-                            fallbackDelay = Mathf.Max(fallbackDelay, contact.time + .12f);
-                            duration = Mathf.Max(duration, clip.length * .82f + .045f);
-                            break;
-                        }
-                    break;
-                }
+            Swing swing = NextSwing();
+            SwingStarted?.Invoke(swing, ref fallbackDelay, ref duration);
 
             if (_attackRoutine != null) StopCoroutine(_attackRoutine);
             _attackRoutine = StartCoroutine(AttackRoutine(fallbackDelay, duration));
@@ -413,22 +398,18 @@ namespace CultivationGame.Player
         private float _lastSwingTime = float.NegativeInfinity;
         private bool _followUpNext;
 
-        /// <summary>
-        /// Which clip sells this swing: the charged release, or alternating punch / palm strike
-        /// while taps keep coming. Falls back to plain "Attack" on controllers without the clips.
-        /// </summary>
-        private string NextSwingTrigger()
+        private Swing NextSwing()
         {
             bool chained = Time.time - _lastSwingTime <= comboWindow;
             _lastSwingTime = Time.time;
-            if (_chargeScale > 1.001f && PlayerAnimationDriver.HasParameter(animator, "HeavyAttack"))
+            if (_chargeScale > 1.001f)
             {
                 _followUpNext = false;
-                return "HeavyAttack";
+                return Swing.Charged;
             }
-            bool followUp = chained && _followUpNext && PlayerAnimationDriver.HasParameter(animator, "Attack2");
+            bool followUp = chained && _followUpNext;
             _followUpNext = !followUp;
-            return followUp ? "Attack2" : "Attack";
+            return followUp ? Swing.FollowUp : Swing.Primary;
         }
 
         private IEnumerator AttackRoutine(float fallbackDelay, float duration)
@@ -587,8 +568,7 @@ namespace CultivationGame.Player
 
             PlayerDodgeEvent.Publish();
 
-            if (animator != null)
-                animator.SetTrigger(DodgeId);
+            DodgeStarted?.Invoke();
         }
 
         private void UpdateDodge()

@@ -195,8 +195,8 @@ namespace CultivationGame.Player
 
         private Camera _camera;
 
-        [Header("Animation")]
-        public Animator animator;
+        // Retained for scene authoring tools and the serialized rig reference.
+        [HideInInspector] public Animator animator;
 
         [Header("Input References")]
         public InputActionReference move;
@@ -206,14 +206,8 @@ namespace CultivationGame.Player
         private bool isControlBlocked;
         private bool _sprintToggled;
 
-        private static readonly int SpeedHash = Animator.StringToHash("Speed");
-        private static readonly int GroundedHash = Animator.StringToHash("IsGrounded");
-        private static readonly int JumpHash = Animator.StringToHash("Jump");
-        private static readonly int TurnHash = Animator.StringToHash("Turn");
-        private static readonly int PivotHash = Animator.StringToHash("Pivot");
-        private static readonly int TurnDirectionHash = Animator.StringToHash("TurnDirection");
-        private static readonly int LandStrengthHash = Animator.StringToHash("LandStrength");
-        private static readonly int QiLeapHash = Animator.StringToHash("QiLeap");
+        public event System.Action<bool> Launched;
+        public event System.Action<float, bool> TurnStarted;
 
         private void Awake()
         {
@@ -268,7 +262,6 @@ namespace CultivationGame.Player
             }
             else _sprintToggled = false;
             if (!isControlBlocked) ReadInput();
-            UpdateAnimation();
         }
 
         private void FixedUpdate()
@@ -311,13 +304,13 @@ namespace CultivationGame.Player
             bool wantsJump = !isControlBlocked && Time.time <= _jumpBufferedUntil;
             if (wantsJump && !_jumpConsumed && (_isGrounded || Time.time - _lastGroundedTime <= CoyoteTime))
             {
-                Launch(jumpForce, JumpHash);
+                Launch(jumpForce, false);
             }
             else if (wantsJump && !_qiLeapConsumed && HasQiLeap && !_isGrounded && CanAffordQiLeap())
             {
                 _qiLeapConsumed = true;
                 if (qiLeapCost > 0f) AddQiEvent.Publish(-qiLeapCost);
-                Launch(qiLeapForce, QiLeapHash);
+                Launch(qiLeapForce, true);
             }
 
             _lastVerticalVelocity = _isGrounded ? 0f : Velocity.y;
@@ -376,7 +369,7 @@ namespace CultivationGame.Player
             if (!isControlBlocked) ApplyRotation();
         }
 
-        private void Launch(float force, int trigger)
+        private void Launch(float force, bool qiLeap)
         {
             _jumpConsumed = true;
             _isGrounded = false;
@@ -388,19 +381,8 @@ namespace CultivationGame.Player
             velocity.y = 0;
             Velocity = velocity;
             Velocity += Vector3.up * force;
-            if (trigger == QiLeapHash) QiLeapEvent.Publish(transform.position);
-            if (animator != null)
-            {
-                animator.ResetTrigger(TurnHash);
-                animator.ResetTrigger(PivotHash);
-                animator.SetTrigger(trigger == QiLeapHash && !HasParameter(animator, QiLeapHash) ? JumpHash : trigger);
-            }
-        }
-
-        private static bool HasParameter(Animator anim, int hash)
-        {
-            foreach (var p in anim.parameters) if (p.nameHash == hash) return true;
-            return false;
+            if (qiLeap) QiLeapEvent.Publish(transform.position);
+            Launched?.Invoke(qiLeap);
         }
 
         private void HandleLanding(float verticalVelocity)
@@ -414,7 +396,6 @@ namespace CultivationGame.Player
                 _lockoutUntil = Time.time + hardLandingLockout * Mathf.Lerp(0.6f, 1.4f, strength);
                 Velocity = new Vector3(0f, Velocity.y, 0f);
             }
-            if (animator != null) animator.SetFloat(LandStrengthHash, strength);
         }
 
         private void ReadInput()
@@ -473,13 +454,13 @@ namespace CultivationGame.Player
             {
                 _turnUntil = Time.time + 0.3f;
                 _turnStanding = false;
-                if (animator != null) { animator.SetFloat(TurnDirectionHash, sign); animator.SetTrigger(PivotHash); }
+                TurnStarted?.Invoke(sign, true);
             }
             else if (speed < 0.6f && angle >= turnInPlaceAngle)
             {
                 _turnUntil = Time.time + 0.33f;
                 _turnStanding = true; // feet stay planted until the body faces the new direction
-                if (animator != null) { animator.SetFloat(TurnDirectionHash, sign); animator.SetTrigger(TurnHash); }
+                TurnStarted?.Invoke(sign, false);
             }
         }
 
@@ -678,15 +659,6 @@ namespace CultivationGame.Player
             if (v.y > 1f) { v.y *= jumpCutMultiplier; Velocity = v; }
         }
 
-        private void UpdateAnimation()
-        {
-            if (animator == null) return;
-
-            Vector3 horizontalVelocity = new Vector3(Velocity.x, 0, Velocity.z);
-            animator.SetFloat(SpeedHash, horizontalVelocity.magnitude, .085f, Time.fixedDeltaTime);
-            animator.SetBool(GroundedHash, _isGrounded || IsSwimming); // Water uses locomotion without ground IK or fall poses.
-        }
-
         public bool IsGrounded() => _isGrounded;
 
         private bool ProbeGround()
@@ -728,11 +700,6 @@ namespace CultivationGame.Player
                 _moveDirection    = Vector2.zero;
                 _targetMoveVector = Vector3.zero;
                 Velocity = new Vector3(0, Velocity.y, 0);
-
-                // Update is skipped while blocked — freeze the locomotion animation
-                // explicitly so the character doesn't keep walking in place.
-                if (animator != null)
-                    animator.SetFloat(SpeedHash, 0f);
             }
         }
     }
