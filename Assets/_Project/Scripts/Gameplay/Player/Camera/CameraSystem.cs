@@ -134,6 +134,7 @@ namespace CultivationGame.Player
 
         private void OnSceneLoaded(UnityEngine.SceneManagement.Scene scene, UnityEngine.SceneManagement.LoadSceneMode mode)
         {
+            if (CultivationGame.Core.UniverseLayers.IsLayer(scene)) return;
             if (CurrentService != this) return;
             StopAllCoroutines();
             _firstPersonView?.Deactivate();

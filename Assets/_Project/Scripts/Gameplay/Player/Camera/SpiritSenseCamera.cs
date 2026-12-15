@@ -24,10 +24,10 @@ namespace CultivationGame.Player
         [SerializeField] [Tooltip("Initial pitch angle in degrees when entering Spirit Sense mode.")] private float initialPitch = 60f;
 
         [Header("Input")]
-        public InputActionReference panAction;
-        public InputActionReference orbitAction;
-        public InputActionReference orbitActivateAction;
-        public InputActionReference zoomAction;
+        [SerializeField] private InputActionReference panAction;
+        [SerializeField] private InputActionReference orbitAction;
+        [SerializeField] private InputActionReference orbitActivateAction;
+        [SerializeField] private InputActionReference zoomAction;
 
         private Vector3 _focalPoint;
         private float _yaw;

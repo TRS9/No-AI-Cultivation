@@ -7,7 +7,7 @@ namespace CultivationGame.Player
     public enum LocomotionState { Grounded, Airborne, Landing, QiLeap, Meditating, Dodging, Swimming, Dead }
 
     [RequireComponent(typeof(CharacterMotor), typeof(Stamina))]
-    public sealed class PlayerLocomotion : MonoBehaviour
+    public sealed partial class PlayerLocomotion : MonoBehaviour
     {
         private CharacterMotor _motor;
         private Stamina _stamina;
@@ -29,57 +29,97 @@ namespace CultivationGame.Player
         }
 
         [Header("Physics & Movement")]
-        public Rigidbody rb;
-        public float moveSpeed = 1.8f;
-        public float sprintSpeed = 4.8f;
-        public float acceleration = 22f;
-        public float braking = 45f;
-        public float airAcceleration = 7f;
-        public float fallGravityMultiplier = 2f;
-        public float jumpForce = 6f;
+        [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("rb")]
+        private Rigidbody _serializedRb;
+        public Rigidbody rb { get => _serializedRb; set => _serializedRb = value; }
+        [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("moveSpeed")]
+        private float _serializedMoveSpeed = 1.8f;
+        public float moveSpeed { get => _serializedMoveSpeed; set => _serializedMoveSpeed = value; }
+        [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("sprintSpeed")]
+        private float _serializedSprintSpeed = 4.8f;
+        public float sprintSpeed { get => _serializedSprintSpeed; set => _serializedSprintSpeed = value; }
+        [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("acceleration")]
+        private float _serializedAcceleration = 22f;
+        public float acceleration { get => _serializedAcceleration; set => _serializedAcceleration = value; }
+        [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("braking")]
+        private float _serializedBraking = 45f;
+        public float braking { get => _serializedBraking; set => _serializedBraking = value; }
+        [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("airAcceleration")]
+        private float _serializedAirAcceleration = 7f;
+        public float airAcceleration { get => _serializedAirAcceleration; set => _serializedAirAcceleration = value; }
+        [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("fallGravityMultiplier")]
+        private float _serializedFallGravityMultiplier = 2f;
+        public float fallGravityMultiplier { get => _serializedFallGravityMultiplier; set => _serializedFallGravityMultiplier = value; }
+        [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("jumpForce")]
+        private float _serializedJumpForce = 6f;
+        public float jumpForce { get => _serializedJumpForce; set => _serializedJumpForce = value; }
         [Tooltip("Releasing Jump while still rising scales the upward velocity by this factor (variable jump height).")]
-        [Range(0f, 1f)] public float jumpCutMultiplier = 0.55f;
-        public float rotationSpeed = 600f;
-        public LayerMask groundLayer;
+        [Range(0f, 1f)] [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("jumpCutMultiplier")]
+        private float _serializedJumpCutMultiplier = 0.55f;
+        public float jumpCutMultiplier { get => _serializedJumpCutMultiplier; set => _serializedJumpCutMultiplier = value; }
+        [SerializeField] private float rotationSpeed = 600f;
+        [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("groundLayer")]
+        private LayerMask _serializedGroundLayer;
+        public LayerMask groundLayer { get => _serializedGroundLayer; set => _serializedGroundLayer = value; }
 
         public int GroundMask => PhysicsLayers.WalkableMask;
 
-        public float maxDistanceRay = 1.1f;
+        [SerializeField] private float maxDistanceRay = 1.1f;
         [Tooltip("Radius of the sphere used for ground detection — handles slopes and uneven terrain")]
-        public float groundCheckRadius = 0.3f;
+        [SerializeField] private float groundCheckRadius = 0.3f;
 
         [Header("Steps & Slopes")]
         [Tooltip("Highest ledge the character walks up without jumping (stair steps).")]
-        public float stepHeight = .35f;
+        [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("stepHeight")]
+        private float _serializedStepHeight = .35f;
+        public float stepHeight { get => _serializedStepHeight; set => _serializedStepHeight = value; }
         [Tooltip("Vertical speed at which the body is lifted onto a step (m/s). Walking speed is unaffected.")]
-        public float stepClimbSpeed = 4.5f;
+        [SerializeField] private float stepClimbSpeed = 4.5f;
         [Tooltip("How far below the feet the character snaps back to ground when walking downhill or down stairs.")]
-        public float groundSnapDistance = .25f;
+        [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("groundSnapDistance")]
+        private float _serializedGroundSnapDistance = .25f;
+        public float groundSnapDistance { get => _serializedGroundSnapDistance; set => _serializedGroundSnapDistance = value; }
         [Tooltip("Cosine of the steepest walkable slope. 0.65 ≈ 49°. Steeper surfaces count as walls.")]
-        [Range(0.3f, 0.95f)] public float walkableSlopeCos = .643f;
+        [Range(0.3f, 0.95f)] [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("walkableSlopeCos")]
+        private float _serializedWalkableSlopeCos = .643f;
+        public float walkableSlopeCos { get => _serializedWalkableSlopeCos; set => _serializedWalkableSlopeCos = value; }
 
         [Header("Landing")]
         [Tooltip("Downward speed (m/s) at which a landing counts as hard and briefly locks movement.")]
-        public float hardLandingSpeed = 9f;
+        [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("hardLandingSpeed")]
+        private float _serializedHardLandingSpeed = 9f;
+        public float hardLandingSpeed { get => _serializedHardLandingSpeed; set => _serializedHardLandingSpeed = value; }
         [Tooltip("Seconds of reduced control after a hard landing.")]
-        public float hardLandingLockout = 0.22f;
+        [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("hardLandingLockout")]
+        private float _serializedHardLandingLockout = 0.22f;
+        public float hardLandingLockout { get => _serializedHardLandingLockout; set => _serializedHardLandingLockout = value; }
         [Tooltip("Downward speed at which the landing animation reaches full strength.")]
-        public float maxLandingSpeed = 14f;
+        [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("maxLandingSpeed")]
+        private float _serializedMaxLandingSpeed = 14f;
+        public float maxLandingSpeed { get => _serializedMaxLandingSpeed; set => _serializedMaxLandingSpeed = value; }
 
         [Header("Turning")]
         [Tooltip("Angle (degrees) between facing and input beyond which a standing character plays a turn-in-place step.")]
-        public float turnInPlaceAngle = 100f;
+        [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("turnInPlaceAngle")]
+        private float _serializedTurnInPlaceAngle = 100f;
+        public float turnInPlaceAngle { get => _serializedTurnInPlaceAngle; set => _serializedTurnInPlaceAngle = value; }
         [Tooltip("Angle (degrees) between velocity and input beyond which a moving character plants and pivots.")]
-        public float pivotAngle = 130f;
+        [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("pivotAngle")]
+        private float _serializedPivotAngle = 130f;
+        public float pivotAngle { get => _serializedPivotAngle; set => _serializedPivotAngle = value; }
         [Tooltip("Horizontal speed above which a direction reversal triggers a pivot instead of a turn-in-place.")]
-        public float pivotMinSpeed = 2.5f;
+        [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("pivotMinSpeed")]
+        private float _serializedPivotMinSpeed = 2.5f;
+        public float pivotMinSpeed { get => _serializedPivotMinSpeed; set => _serializedPivotMinSpeed = value; }
 
         [Header("Qi Leap (unlocked by realm)")]
         [Tooltip("Impulse of the mid-air second jump granted once the current realm allows it.")]
-        public float qiLeapForce = 6.5f;
+        [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("qiLeapForce")]
+        private float _serializedQiLeapForce = 6.5f;
+        public float qiLeapForce { get => _serializedQiLeapForce; set => _serializedQiLeapForce = value; }
         [Tooltip("Qi spent per leap. Makes the second jump a resource decision rather than a free double jump, " +
                  "and gives the Qi pool a use outside cultivation and crafting.")]
-        public float qiLeapCost = 4f;
+        [SerializeField] private float qiLeapCost = 4f;
 
         /// <summary>A leap you cannot pay for simply does not fire, leaving the fall intact.</summary>
         private bool CanAffordQiLeap()
@@ -93,7 +133,9 @@ namespace CultivationGame.Player
         }
 
         [Header("Stamina System")]
-        public float maxStamina = 100f;
+        [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("maxStamina")]
+        private float _serializedMaxStamina = 100f;
+        public float maxStamina { get => _serializedMaxStamina; set => _serializedMaxStamina = value; }
 
         /// <summary>
         /// The pool actually in play: the body's base plus whatever the current realm adds.
@@ -109,9 +151,11 @@ namespace CultivationGame.Player
                 return realm != null ? maxStamina + Mathf.Max(0f, realm.staminaBonus) : maxStamina;
             }
         }
-        public float staminaDrainRate = 20f;
-        public float staminaRegenRate = 15f;
-        public float staminaRegenDelay = 1.0f;
+        [SerializeField] private float staminaDrainRate = 20f;
+        [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("staminaRegenRate")]
+        private float _serializedStaminaRegenRate = 15f;
+        public float staminaRegenRate { get => _serializedStaminaRegenRate; set => _serializedStaminaRegenRate = value; }
+        [SerializeField] private float staminaRegenDelay = 1.0f;
         [UnityEngine.Serialization.FormerlySerializedAs("currentStamina")]
         [SerializeField] private float _initialStamina;
 
@@ -196,12 +240,20 @@ namespace CultivationGame.Player
         private Camera _camera;
 
         // Retained for scene authoring tools and the serialized rig reference.
-        [HideInInspector] public Animator animator;
+        [HideInInspector] [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("animator")]
+        private Animator _serializedAnimator;
+        public Animator animator { get => _serializedAnimator; set => _serializedAnimator = value; }
 
         [Header("Input References")]
-        public InputActionReference move;
-        public InputActionReference jump;
-        public InputActionReference sprint;
+        [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("move")]
+        private InputActionReference _serializedMove;
+        public InputActionReference move { get => _serializedMove; set => _serializedMove = value; }
+        [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("jump")]
+        private InputActionReference _serializedJump;
+        public InputActionReference jump { get => _serializedJump; set => _serializedJump = value; }
+        [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("sprint")]
+        private InputActionReference _serializedSprint;
+        public InputActionReference sprint { get => _serializedSprint; set => _serializedSprint = value; }
 
         private bool isControlBlocked;
         private bool _sprintToggled;
@@ -348,359 +400,6 @@ namespace CultivationGame.Player
                 Velocity += Physics.gravity * (Time.fixedDeltaTime * gravityScale);
             }
             _motor.Move(Time.fixedDeltaTime, _isGrounded, walkableSlopeCos);
-        }
-
-        private void Swim(float surface)
-        {
-            _isGrounded = _wasGrounded = _stepping = false;
-            _fallDistance = 0;
-            _lastVerticalVelocity = 0;
-            _jumpConsumed = _qiLeapConsumed = false;
-            _jumpBufferedUntil = float.NegativeInfinity;
-            ComputeMoveVector();
-            Vector3 velocity = Velocity;
-            Vector3 target = isControlBlocked ? Vector3.zero : _targetMoveVector * moveSpeed * .8f;
-            velocity.x = Mathf.MoveTowards(velocity.x, target.x, acceleration * .45f * Time.fixedDeltaTime);
-            velocity.z = Mathf.MoveTowards(velocity.z, target.z, acceleration * .45f * Time.fixedDeltaTime);
-            Velocity = velocity;
-            float chest = _capsule.bounds.min.y + _capsule.bounds.size.y * .68f;
-            float rise = !isControlBlocked && jump != null && jump.action.IsPressed() ? 3f : 0f;
-            Velocity += Vector3.up * (((surface - chest) * 18f - velocity.y * 6f + rise) * Time.fixedDeltaTime);
-            if (!isControlBlocked) ApplyRotation();
-        }
-
-        private void Launch(float force, bool qiLeap)
-        {
-            _jumpConsumed = true;
-            _isGrounded = false;
-            _wasGrounded = false;
-            _jumpBufferedUntil = float.NegativeInfinity;
-            _lastGroundedTime = float.NegativeInfinity;
-            _turnUntil = float.NegativeInfinity;
-            Vector3 velocity = Velocity;
-            velocity.y = 0;
-            Velocity = velocity;
-            Velocity += Vector3.up * force;
-            if (qiLeap) QiLeapEvent.Publish(transform.position);
-            Launched?.Invoke(qiLeap);
-        }
-
-        private void HandleLanding(float verticalVelocity)
-        {
-            float fallSpeed = Mathf.Max(0f, -verticalVelocity);
-            float strength = Mathf.Clamp01(Mathf.InverseLerp(hardLandingSpeed * 0.45f, maxLandingSpeed, fallSpeed));
-            _lastLandingStrength = strength;
-            _lastLandingTime = Time.time;
-            if (fallSpeed >= hardLandingSpeed)
-            {
-                _lockoutUntil = Time.time + hardLandingLockout * Mathf.Lerp(0.6f, 1.4f, strength);
-                Velocity = new Vector3(0f, Velocity.y, 0f);
-            }
-        }
-
-        private void ReadInput()
-        {
-            _moveDirection = move != null ? Vector2.ClampMagnitude(move.action.ReadValue<Vector2>(), 1) : Vector2.zero;
-        }
-
-        // Runs in FixedUpdate so direction is computed once per physics tick,
-        // preventing camera-feedback oscillation that occurs at variable Update rate.
-        private void ComputeMoveVector()
-        {
-            if (_moveDirection.sqrMagnitude > 0.01f)
-            {
-                if (_camera == null) _camera = Camera.main;
-                if (_camera == null) return;
-
-                Vector3 forward = _camera.transform.forward;
-                Vector3 right   = _camera.transform.right;
-
-                forward.y = 0;
-                right.y   = 0;
-                forward.Normalize();
-                right.Normalize();
-
-                Vector3 desired = (forward * _moveDirection.y + right * _moveDirection.x).normalized;
-
-                // Slerp to absorb camera-follow micro-oscillations that cause rotation jitter
-                _smoothedDirection = (_smoothedDirection.sqrMagnitude > 0.01f)
-                    ? Vector3.Slerp(_smoothedDirection, desired, 15f * Time.fixedDeltaTime)
-                    : desired;
-                _targetMoveVector = _smoothedDirection;
-            }
-            else
-            {
-                _targetMoveVector = Vector3.zero;
-                _smoothedDirection = Vector3.zero;
-            }
-        }
-
-        /// <summary>
-        /// Turn-in-place: standing still and asked to face far away → short stepping clip
-        /// while the root rotates. Pivot: running and reversing → plant-and-turn clip with
-        /// strong braking. Both are cosmetic; movement itself keeps its responsiveness.
-        /// </summary>
-        private void DetectTurns()
-        {
-            if (CameraSystem.IsFirstPersonActive) return;
-            if (!_isGrounded || _targetMoveVector.sqrMagnitude < 0.01f || IsTurning) return;
-            Vector3 facing = transform.forward; facing.y = 0;
-            float angle = Vector3.Angle(facing, _targetMoveVector);
-            Vector3 horizontal = new Vector3(Velocity.x, 0, Velocity.z);
-            float speed = horizontal.magnitude;
-            float sign = Mathf.Sign(Vector3.Cross(facing, _targetMoveVector).y);
-
-            if (speed >= pivotMinSpeed && Vector3.Angle(horizontal, _targetMoveVector) >= pivotAngle)
-            {
-                _turnUntil = Time.time + 0.3f;
-                _turnStanding = false;
-                TurnStarted?.Invoke(sign, true);
-            }
-            else if (speed < 0.6f && angle >= turnInPlaceAngle)
-            {
-                _turnUntil = Time.time + 0.33f;
-                _turnStanding = true; // feet stay planted until the body faces the new direction
-                TurnStarted?.Invoke(sign, false);
-            }
-        }
-
-        /// <summary>
-        /// Looks one step ahead at foot height. A walkable slope in front becomes the
-        /// projection normal so the velocity already points up the ramp before the
-        /// capsule's bottom is on it — otherwise a 30°+ ramp stops a capsule dead.
-        /// </summary>
-        private void ProbeSlopeAhead()
-        {
-            if (!_isGrounded || _jumpConsumed || _capsule == null || _targetMoveVector.sqrMagnitude < 0.01f) return;
-            Bounds b = _capsule.bounds;
-            float radius = Mathf.Min(b.extents.x, b.extents.z);
-            const float probeRadius = 0.12f;
-            Vector3 footOrigin = new Vector3(b.center.x, b.min.y + probeRadius + 0.03f, b.center.z);
-            if (!Physics.SphereCast(footOrigin, probeRadius, _targetMoveVector, out RaycastHit hit, radius + 0.2f, GroundMask, QueryTriggerInteraction.Ignore)) return;
-            float up = Vector3.Dot(hit.normal, Vector3.up);
-            if (up < walkableSlopeCos || up > Vector3.Dot(_groundNormal, Vector3.up) - 0.01f) return;
-            _groundNormal = hit.normal;
-        }
-
-        private void ApplyRotation()
-        {
-            if (CameraSystem.IsFirstPersonActive)
-            {
-                if (_camera == null) _camera = Camera.main;
-                if (_camera != null)
-                    rb.MoveRotation(Quaternion.Euler(0f, _camera.transform.eulerAngles.y, 0f));
-                return;
-            }
-            if (_targetMoveVector.sqrMagnitude > 0.01f)
-            {
-                Quaternion target = Quaternion.LookRotation(_targetMoveVector);
-                rb.MoveRotation(Quaternion.RotateTowards(rb.rotation, target, rotationSpeed * Time.fixedDeltaTime));
-            }
-        }
-
-        private void HandleStaminaAndSpeed(bool isGrounded)
-        {
-            bool isMoving    = _moveDirection.sqrMagnitude > 0.01f;
-            bool sprintRequested = sprint != null && (GameSettings.SprintToggle ? _sprintToggled : sprint.action.IsPressed());
-            bool isSprinting = sprintRequested && currentStamina > 0 && isMoving && isGrounded && !IsLandingLocked;
-
-            if (isSprinting) _currentSpeed = sprintSpeed;
-            else _currentSpeed = isGrounded ? moveSpeed : Mathf.Max(_currentSpeed, moveSpeed);
-            _stamina.Advance(Time.fixedDeltaTime, EffectiveMaxStamina,
-                isSprinting ? staminaDrainRate : 0f, staminaRegenRate, staminaRegenDelay);
-        }
-
-        private void ApplyMovement()
-        {
-            Vector3 velocity = Velocity;
-            Vector3 horizontal = new Vector3(velocity.x, 0, velocity.z);
-            float speedScale = _currentSpeed * _moveDirection.magnitude * CultivationBuffs.SpeedMultiplier;
-            Vector3 desired = _targetMoveVector * speedScale;
-            float rate = _isGrounded ? (_moveDirection.sqrMagnitude > .01f ? acceleration : braking) : airAcceleration;
-            // A pivot plants the feet: brake hard, then accelerate into the new direction.
-            if (_isGrounded && IsTurning && Vector3.Dot(horizontal, desired) < 0f) { desired = Vector3.zero; rate = braking * 1.5f; }
-            // Turn-in-place: no travel until the body faces where the input points.
-            if (_turnStanding)
-            {
-                Vector3 facing = transform.forward; facing.y = 0f;
-                if (!IsTurning || _targetMoveVector.sqrMagnitude < 0.01f || Vector3.Angle(facing, _targetMoveVector) < 35f) _turnStanding = false;
-                else { desired = Vector3.zero; rate = braking; }
-            }
-            // Keep planted feet still through impact recovery; resume input when it ends.
-            if (IsLandingLocked) { desired = Vector3.zero; rate = braking; }
-            if (_isGrounded && !_jumpConsumed)
-            {
-                // Accelerate along the ground plane, not in world XZ: projecting the XZ
-                // speed onto a slope afterwards throws away cos²(slope) of it every frame
-                // and a 40° ramp becomes unclimbable.
-                Vector3 desiredOnGround = Vector3.ProjectOnPlane(desired, _groundNormal);
-                if (desiredOnGround.sqrMagnitude > 1e-4f) desiredOnGround = desiredOnGround.normalized * desired.magnitude;
-                Vector3 next = Vector3.MoveTowards(velocity, desiredOnGround, rate * Time.fixedDeltaTime);
-                if (isControlBlocked) next = Vector3.zero;
-                // Pin idle motion after braking. Let external impulses settle first.
-                bool noInput = _moveDirection.sqrMagnitude <= .01f && !_stepping;
-                if (noInput && new Vector2(next.x, next.z).sqrMagnitude < .3f * .3f && next.y < .5f)
-                {
-                    Velocity = Vector3.zero;
-                    return;
-                }
-                // The ground probe handles snapping. A downward bias would accumulate on a kinematic body.
-                // Follow the supporting plane over a crest. A jump has already left this branch.
-                next.y = -(next.x * _groundNormal.x + next.z * _groundNormal.z) / Mathf.Max(.01f, _groundNormal.y);
-                Velocity = next;
-                return;
-            }
-            horizontal = Vector3.MoveTowards(horizontal, desired, rate * Time.fixedDeltaTime);
-            if (isControlBlocked) horizontal = Vector3.zero;
-            Velocity = new Vector3(horizontal.x, velocity.y, horizontal.z);
-        }
-
-        /// <summary>
-        /// Stair stepping. A capsule slides over tiny bumps on its own but stops dead at
-        /// a 0.3 m step. When the feet are blocked at ankle height, there is clear space at
-        /// step height and walkable ground on top of the obstacle, a climb begins: the body
-        /// is lifted a little every physics tick (stepClimbSpeed) while the input keeps
-        /// pushing, and the normal horizontal velocity carries it onto the tread. Nothing is
-        /// teleported forward, so stairs are walked at walking speed with no stutter.
-        /// </summary>
-        private void TryStepUp()
-        {
-            if (_stepping) { ContinueStep(); return; }
-            if (!_isGrounded || _jumpConsumed || _capsule == null) { Step("not grounded"); return; }
-            Vector3 horizontal = new Vector3(Velocity.x, 0, Velocity.z);
-            if (horizontal.sqrMagnitude < 0.04f) { Step("not moving"); return; }
-            Vector3 dir = horizontal.normalized;
-            Bounds b = _capsule.bounds;
-            float radius = Mathf.Min(b.extents.x, b.extents.z);
-            const float probeRadius = 0.12f;
-            float castDist = radius + 0.25f;
-            Vector3 footOrigin = new Vector3(b.center.x, b.min.y + probeRadius + 0.03f, b.center.z);
-
-            // 1. Is something blocking the feet? Only act once the capsule is actually
-            //    against the obstacle (the probe is thinner than the capsule).
-            if (!Physics.SphereCast(footOrigin, probeRadius, dir, out RaycastHit low, castDist, GroundMask, QueryTriggerInteraction.Ignore)) { Step("no obstacle"); return; }
-            if (low.distance > radius - probeRadius + 0.08f) { Step($"obstacle {low.collider.name} at {low.distance:F2} not yet in contact"); return; }
-            // A walkable slope in front is not a step — the ground normal handles it.
-            if (Vector3.Dot(low.normal, Vector3.up) >= walkableSlopeCos) { Step($"slope ahead {low.collider.name}"); return; }
-
-            // 2. Is the space above the step clear? Only as far as the body needs to get onto
-            //    the tread edge: probing the full cast distance found the NEXT riser of a steep
-            //    flight (0.4 m treads) and refused the climb, wedging a sprinting player.
-            Vector3 stepOrigin = footOrigin + Vector3.up * stepHeight;
-            float clearance = low.distance + probeRadius * 2f + 0.05f;
-            if (Physics.SphereCast(new Ray(stepOrigin, dir), probeRadius, clearance, GroundMask, QueryTriggerInteraction.Ignore)) { Step($"wall above step ({low.collider.name})"); return; }
-
-            // 3. Find the step's top surface just past its edge.
-            Vector3 topOrigin = stepOrigin + dir * (low.distance + probeRadius + 0.08f);
-            if (!Physics.Raycast(topOrigin, Vector3.down, out RaycastHit top, stepHeight + probeRadius + 0.02f, GroundMask, QueryTriggerInteraction.Ignore)) { Step("no top surface"); return; }
-            if (Vector3.Dot(top.normal, Vector3.up) < walkableSlopeCos) { Step("top not walkable"); return; }
-            float rise = top.point.y - b.min.y;
-            if (rise < 0.03f || rise > stepHeight + .002f) { Step($"rise {rise:F2} outside range (min.y {b.min.y:F2}, top {top.point.y:F2})"); return; }
-
-            // 4. Begin the climb.
-            _stepping = true;
-            _stepTargetY = top.point.y + 0.02f;
-            _stepStartTime = Time.time;
-            Step($"step {rise:F2} begun at x {rb.position.x:F2}");
-            ContinueStep();
-        }
-
-        /// <summary>One tick of a climb: lift toward the tread, hold height, finish once the tread is underfoot.</summary>
-        private void ContinueStep()
-        {
-            bool inputGone = _targetMoveVector.sqrMagnitude < 0.01f && _moveDirection.sqrMagnitude < 0.01f;
-            if (inputGone || isControlBlocked) { _stepping = false; Step("step abandoned (no input)"); return; }
-
-            Bounds b = _capsule.bounds;
-            float bottom = b.min.y;
-            float remaining = _stepTargetY - bottom;
-            float lift = 0f;
-            if (remaining > 0.005f)
-            {
-                lift = Mathf.Min(remaining, stepClimbSpeed * Time.fixedDeltaTime);
-                if (!_motor.CanLift(lift))
-                {
-                    _stepping = false;
-                    Step("overhead clearance");
-                    return;
-                }
-                rb.position += Vector3.up * lift;
-                _steppedThisFrame = true;
-            }
-            Vector3 v = Velocity; v.y = Mathf.Max(0f, v.y);
-            Velocity = v;
-            _groundNormal = Vector3.up;
-
-            // Finished once walkable ground at (about) the tread height is under the body.
-            float radius = Mathf.Min(b.extents.x, b.extents.z) * 0.9f;
-            Vector3 origin = new Vector3(b.center.x, bottom + lift + radius + 0.05f, b.center.z);
-            if (remaining <= 0.06f &&
-                Physics.SphereCast(origin, radius, Vector3.down, out RaycastHit hit, 0.14f, GroundMask, QueryTriggerInteraction.Ignore) &&
-                Vector3.Dot(hit.normal, Vector3.up) >= walkableSlopeCos && hit.point.y >= _stepTargetY - 0.08f)
-            {
-                _stepping = false;
-                _groundNormal = hit.normal;
-                Step($"step done at x {rb.position.x:F2}");
-            }
-            else Step($"stepping: {remaining:F2} m to go");
-        }
-
-        private void HandleJump(InputAction.CallbackContext context)
-        {
-            if (isControlBlocked || (_combat != null && _combat.IsDodging)) return;
-            _jumpBufferedUntil = Time.time + .12f;
-        }
-
-        private void HandleJumpReleased(InputAction.CallbackContext context)
-        {
-            // Variable jump height: a tap gives a hop, a hold gives the full arc.
-            if (_isGrounded || !_jumpConsumed) return;
-            Vector3 v = Velocity;
-            if (v.y > 1f) { v.y *= jumpCutMultiplier; Velocity = v; }
-        }
-
-        public bool IsGrounded() => _isGrounded;
-
-        private bool ProbeGround()
-        {
-            if (_capsule == null || (Velocity.y > .1f && (!_isGrounded || _jumpConsumed))) return false;
-            bool canSnap = _wasGrounded && !_jumpConsumed;
-            bool hit = _motor.ProbeGround(canSnap ? groundSnapDistance : .032f, walkableSlopeCos);
-            _groundNormal = _motor.GroundNormal;
-            return hit;
-        }
-
-        private void ReceiveMeditationToggled(MeditationToggledEvent value) => HandleMeditationBlock(value.IsMeditating);
-
-        private void HandleMeditationBlock(bool meditating)
-        {
-            _meditating = meditating;
-            if (meditating) _sprintToggled = false;
-            SetControlBlocked(_dead || _meditating);
-        }
-
-        private void HandlePlayerDied(PlayerDiedEvent _)
-        {
-            _dead = true;
-            SetControlBlocked(true);
-        }
-
-        private void HandlePlayerRespawned(PlayerRespawnedEvent _)
-        {
-            _dead = false;
-            SetControlBlocked(_meditating);
-        }
-
-        private void SetControlBlocked(bool blocked)
-        {
-            isControlBlocked = blocked;
-            if (blocked)
-            {
-                _jumpBufferedUntil = float.NegativeInfinity;
-                _moveDirection    = Vector2.zero;
-                _targetMoveVector = Vector3.zero;
-                Velocity = new Vector3(0, Velocity.y, 0);
-            }
         }
     }
 }

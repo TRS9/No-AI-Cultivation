@@ -13,30 +13,48 @@ namespace CultivationGame.Player
         bool IPlayerVitals.isMeditating => isMeditating;
         RealmDefinition IPlayerVitals.currentRealm => currentRealm;
         [Header("Current Status")]
-        public RealmDefinition currentRealm;
-        public double currentQi;
-        public double cultivationProgress;
+        [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("currentRealm")]
+        private RealmDefinition _serializedCurrentRealm;
+        public RealmDefinition currentRealm { get => _serializedCurrentRealm; set => _serializedCurrentRealm = value; }
+        [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("currentQi")]
+        private double _serializedCurrentQi;
+        public double currentQi { get => _serializedCurrentQi; set => _serializedCurrentQi = value; }
+        [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("cultivationProgress")]
+        private double _serializedCultivationProgress;
+        public double cultivationProgress { get => _serializedCultivationProgress; set => _serializedCultivationProgress = value; }
 
         [Header("Cultivation")]
-        public bool isMeditating;
+        [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("isMeditating")]
+        private bool _serializedIsMeditating;
+        public bool isMeditating { get => _serializedIsMeditating; set => _serializedIsMeditating = value; }
         [Tooltip("Bonus usable Qi recovery as a multiple of passive regeneration. Permanent cultivation uses the realm's separate meditation rate.")]
-        public float meditationQiRate = 1f;
+        [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("meditationQiRate")]
+        private float _serializedMeditationQiRate = 1f;
+        public float meditationQiRate { get => _serializedMeditationQiRate; set => _serializedMeditationQiRate = value; }
         [Tooltip("Floor on meditation's Qi/s. Mortals have no passive regen at all, so without " +
                  "this the very first breakthrough would be unreachable.")]
-        public float meditationFloorRate = 1f;
-        public float meditationEssenceMultiplier = 1.2f;
+        [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("meditationFloorRate")]
+        private float _serializedMeditationFloorRate = 1f;
+        public float meditationFloorRate { get => _serializedMeditationFloorRate; set => _serializedMeditationFloorRate = value; }
+        [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("meditationEssenceMultiplier")]
+        private float _serializedMeditationEssenceMultiplier = 1.2f;
+        public float meditationEssenceMultiplier { get => _serializedMeditationEssenceMultiplier; set => _serializedMeditationEssenceMultiplier = value; }
 
         [Header("Meditation Healing")]
         [Tooltip("Health restored per second while meditating. Nothing else in the game heals, " +
                  "so without this the only way back to full is to die.")]
-        public float meditationHealRate = 8f;
+        [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("meditationHealRate")]
+        private float _serializedMeditationHealRate = 8f;
+        public float meditationHealRate { get => _serializedMeditationHealRate; set => _serializedMeditationHealRate = value; }
         [Tooltip("Qi burned per point of health mended. Must stay well under the death penalty " +
                  "(deathQiLossFraction), or dying is the cheaper way to heal and the whole " +
                  "mechanic backfires.")]
-        public float qiPerHealth = 0.15f;
+        [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("qiPerHealth")]
+        private float _serializedQiPerHealth = 0.15f;
+        public float qiPerHealth { get => _serializedQiPerHealth; set => _serializedQiPerHealth = value; }
 
         [Header("Input References")]
-        public InputActionReference meditate;
+        [SerializeField] private InputActionReference meditate;
 
         public double MaxQi => currentRealm != null ? currentRealm.qiCapacity : 10;
         public double CultivationRequired => currentRealm != null ? System.Math.Max(1, currentRealm.cultivationRequired) : 300;

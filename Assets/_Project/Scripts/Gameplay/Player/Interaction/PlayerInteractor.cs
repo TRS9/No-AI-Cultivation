@@ -6,15 +6,15 @@ namespace CultivationGame.Player
 {
     public class PlayerInteractor : MonoBehaviour
     {
-        public float interactionRadius = 2f;
-        public LayerMask interactableLayer;
-        public InputActionReference interactAction;
+        [SerializeField] private float interactionRadius = 2f;
+        [SerializeField] private LayerMask interactableLayer;
+        [SerializeField] private InputActionReference interactAction;
 
         [Tooltip("How often (in seconds) the nearby-interactable check runs. Lower = more responsive, higher = cheaper.")]
-        public float checkInterval = 0.15f;
+        [SerializeField] private float checkInterval = 0.15f;
 
         [Tooltip("Loose items this close are picked up automatically. 0 disables it.")]
-        public float autoCollectRadius = 1.6f;
+        [SerializeField] private float autoCollectRadius = 1.6f;
 
         private const int MaxNearby = 10;
         private readonly Collider[] _nearbyColliders = new Collider[MaxNearby];
