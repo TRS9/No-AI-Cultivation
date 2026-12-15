@@ -117,6 +117,7 @@ namespace CultivationGame.UI
         private System.Collections.IEnumerator Start()
         {
             if (string.IsNullOrEmpty(_startupRedirect)) yield break;
+            while (UniverseLayers.Loading) yield return null;
             yield return null;
             if (Services.Get<ObjectiveSystem>() != null)
                 Services.Get<ObjectiveSystem>().RestoreProgress(_data.objectiveProgress);
@@ -158,11 +159,17 @@ namespace CultivationGame.UI
 
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
+            if (CultivationGame.Core.UniverseLayers.IsLayer(scene)) return;
             WorkshopArchive.RegisterAuthoredMachines(scene);
             RefreshSceneRefs();
             PillBuffSystem.EnsureInstance(transform);
             if (!string.IsNullOrEmpty(_startupRedirect)) return;
             if (_data == null) return;
+            if (UniverseLayers.Loading)
+            {
+                Services.Get<UniverseLayers>().Loaded += RestoreCurrentScene;
+                return;
+            }
             RestoreCurrentScene();
         }
         private void BindPlayer(PlayerSpawnedEvent spawn)
@@ -190,7 +197,7 @@ namespace CultivationGame.UI
 
         public void Save()
         {
-            if (session == null || !session.Active) return;
+            if (UniverseLayers.Loading || session == null || !session.Active) return;
             var scene = SceneManager.GetActiveScene();
             if (!scene.isLoaded || (SaveSystem.UsesPlayerFiles &&
                 (scene.buildIndex < 0 || scene.name == titleSceneName || scene.name == "Boot"))) return;
@@ -264,6 +271,7 @@ namespace CultivationGame.UI
 
         private void RestoreCurrentScene()
         {
+            if (!this || session == null || !session.Active || _data == null) return;
             _production.Activate(_data, WorkshopArchive.CurrentSceneKey());
             workshop.Restore(_data);
             hotbar.Read(_data);

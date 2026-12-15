@@ -47,16 +47,9 @@ namespace CultivationGame.Systems
                 enabled = false;
                 return;
             }
-            if (valley)
-            {
-                foreach (var root in scene.GetRootGameObjects())
-                    foreach (var prop in root.GetComponentsInChildren<Transform>())
-                        if (prop.name == "WayLantern")
-                            lanterns.Add(LocalLight(prop, 2.45f, 9.5f, new Color(1,.52f,.16f)));
-            }
+            if (valley) StartCoroutine(AttachValleyLights(scene));
             fill = LocalLight(transform, 0, 7, new Color(.56f,.81f,1));
-            foreach (var mark in SceneRegistry<WorldTrigger>.All)
-                    if (ValleyJourney.IndexOf(mark.TriggerId) >= 0) mark.gameObject.AddComponent<SealBeacon>();
+            if (!valley) AttachBeacons();
             if (!sun) sun = RenderSettings.sun;
             if (!sun) { enabled = false; return; }
             intensity = sun.intensity;
@@ -76,6 +69,23 @@ namespace CultivationGame.Systems
                 RenderSettings.skybox = sky;
             }
             pollen = Motes(transform, false);
+        }
+
+        private System.Collections.IEnumerator AttachValleyLights(Scene scene)
+        {
+            while (UniverseLayers.Loading) yield return null;
+            foreach (var root in scene.GetRootGameObjects())
+                foreach (var prop in root.GetComponentsInChildren<Transform>())
+                    if (prop.name == "WayLantern")
+                        lanterns.Add(LocalLight(prop, 2.45f, 9.5f, new Color(1, .52f, .16f)));
+            AttachBeacons();
+        }
+
+        private static void AttachBeacons()
+        {
+            foreach (var mark in SceneRegistry<WorldTrigger>.All)
+                if (ValleyJourney.IndexOf(mark.TriggerId) >= 0 && !mark.TryGetComponent<SealBeacon>(out _))
+                    mark.gameObject.AddComponent<SealBeacon>();
         }
 
         public static ParticleSystem Motes(Transform parent, bool sparks)

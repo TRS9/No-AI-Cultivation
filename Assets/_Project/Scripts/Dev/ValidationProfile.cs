@@ -52,7 +52,7 @@ namespace CultivationGame.UI
             yield return null;
             SceneLoader.Load("Universe");
             while ((!PlayerPersistence.Current || SceneManager.GetActiveScene().name != "Universe" ||
-                    !Camera.main || !Services.Get<SaveService>()) && Time.realtimeSinceStartup < timeout)
+                    UniverseLayers.Loading || !Camera.main || !Services.Get<SaveService>()) && Time.realtimeSinceStartup < timeout)
                 yield return null;
             if (Time.realtimeSinceStartup >= timeout)
             {
@@ -61,7 +61,7 @@ namespace CultivationGame.UI
                 yield break;
             }
             yield return new WaitForSecondsRealtime(3);
-            var origin = FindFirstObjectByType<CraftingStation>().transform.position;
+            var origin = SceneRegistry<CraftingStation>.First.transform.position;
             var camera = Camera.main;
             foreach (var behaviour in camera.GetComponents<MonoBehaviour>())
                 if (behaviour.GetType().Name == "CinemachineBrain") behaviour.enabled = false;

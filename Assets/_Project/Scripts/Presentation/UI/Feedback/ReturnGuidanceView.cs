@@ -32,6 +32,7 @@ namespace CultivationGame.UI
 
         private void SceneLoaded(Scene scene, LoadSceneMode mode)
         {
+            if (CultivationGame.Core.UniverseLayers.IsLayer(scene)) return;
             _exit = null; _camera = null; _nextSearch = 0;
             _card.style.display = DisplayStyle.None;
         }

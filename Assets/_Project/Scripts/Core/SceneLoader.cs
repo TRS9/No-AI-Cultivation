@@ -12,7 +12,7 @@ namespace CultivationGame.Core
         [SerializeField] private string _firstScene = "TitleScreen";
         private string _destination;
         private Transform _session;
-        public bool IsLoading => !string.IsNullOrEmpty(_destination);
+        public bool IsLoading => UniverseLayers.Loading || !string.IsNullOrEmpty(_destination);
 
         private void Awake()
         {
@@ -32,6 +32,7 @@ namespace CultivationGame.Core
         {
             if (string.IsNullOrEmpty(destination) || !Application.CanStreamedLevelBeLoaded(destination))
                 throw new System.ArgumentException("Unknown content scene " + destination);
+            if (UniverseLayers.Loading) return;
             var loader = Services.Get<SceneLoader>();
             if (loader == null)
             {

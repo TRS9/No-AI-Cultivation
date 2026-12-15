@@ -47,8 +47,16 @@ namespace CultivationGame.Tests
             SaveSystem.DeleteSave();
             WorkshopProgress.Reset();
             yield return SceneManager.LoadSceneAsync("Universe");
+            yield return WaitForValley();
             yield return null;
             yield return null;
+        }
+
+        private static IEnumerator WaitForValley()
+        {
+            float timeout = Time.realtimeSinceStartup + 40;
+            while (UniverseLayers.Loading && Time.realtimeSinceStartup < timeout) yield return null;
+            Assert.IsFalse(UniverseLayers.Loading);
         }
 
         [UnityTearDown]
@@ -539,6 +547,7 @@ namespace CultivationGame.Tests
             yield return null;
             SceneTransitionData.ResetAll();
             yield return SceneManager.LoadSceneAsync("Universe");
+            yield return WaitForValley();
             yield return null; yield return new WaitForSecondsRealtime(1.2f);
             Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo("Grotto"));
             AssertPlayableTravelScene();
@@ -1142,6 +1151,7 @@ namespace CultivationGame.Tests
             Services.Get<SaveService>().Save();
             CraftingStartedEvent.Publish(Services.Get<SaveService>().recipeDatabase.allRecipes.First(r => r != null));
             yield return SceneManager.LoadSceneAsync("Universe");
+            yield return WaitForValley();
             yield return new WaitForSecondsRealtime(.7f);
             Assert.That(PlayerPersistence.Current, Is.SameAs(persistentPlayer));
             Assert.That(craftingData.IsCrafting, Is.False, "Scene travel must clear interrupted hand-crafting UI state.");

@@ -128,6 +128,7 @@ namespace CultivationGame.UI
 
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
+            if (CultivationGame.Core.UniverseLayers.IsLayer(scene)) return;
             // Hand crafting is scene-local; a cancelled old coroutine must not leave
             // the persistent panel stuck in its "crafting" state after a restart/travel.
             if (mode == LoadSceneMode.Single) craftingData?.ResetState();

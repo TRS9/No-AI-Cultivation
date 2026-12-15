@@ -48,7 +48,7 @@ namespace CultivationGame.Tests
         private static IEnumerator WaitFor(string target)
         {
             float until = Time.realtimeSinceStartup + 40;
-            while (SceneManager.GetActiveScene().name != target && Time.realtimeSinceStartup < until) yield return null;
+            while ((UniverseLayers.Loading || SceneManager.GetActiveScene().name != target) && Time.realtimeSinceStartup < until) yield return null;
             yield return null;
             yield return null;
             Assert.AreEqual(target, SceneManager.GetActiveScene().name);
