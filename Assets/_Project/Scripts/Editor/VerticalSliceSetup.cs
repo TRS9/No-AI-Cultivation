@@ -30,6 +30,7 @@ namespace CultivationGame.Editor
         [MenuItem("Tools/Cultivation/Slice/Build Vertical Slice (all steps)")]
         public static void BuildAll()
         {
+            ValleyAuthoring.RequireUniverse();
             if (Application.isPlaying) { Debug.LogWarning("Stop Play Mode first."); return; }
             MachineArtBuilder.BuildAll();
             MachineIconBaker.BakeAll();
@@ -54,6 +55,7 @@ namespace CultivationGame.Editor
         [MenuItem("Tools/Cultivation/Slice/Build Hub Only")]
         public static void BuildHub()
         {
+            ValleyAuthoring.RequireUniverse();
             var old = GameObject.Find(HubName);
             if (old != null) Undo.DestroyObjectImmediate(old);
             var hub = new GameObject(HubName);
@@ -485,6 +487,9 @@ namespace CultivationGame.Editor
         [MenuItem("Tools/Cultivation/Slice/Bake NavMesh")]
         public static void BakeNavMesh()
         {
+            ValleyAuthoring.RequireUniverse();
+            foreach (var layer in UniverseLayers.Names)
+                ValleyAuthoring.EnsureLayer(ValleyAuthoring.LayerPath(layer));
             var surfaceGo = GameObject.Find("NavMeshSurface");
             if (surfaceGo == null) { surfaceGo = new GameObject("NavMeshSurface"); Undo.RegisterCreatedObjectUndo(surfaceGo, "NavMesh"); }
             var surface = surfaceGo.GetComponent<NavMeshSurface>() ?? surfaceGo.AddComponent<NavMeshSurface>();

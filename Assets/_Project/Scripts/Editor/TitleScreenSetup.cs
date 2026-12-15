@@ -15,7 +15,7 @@ using UnityEngine.UIElements;
 namespace CultivationGame.Editor
 {
     /// <summary>
-    /// Builds the title screen scene and makes it the first scene in the build, so a player
+    /// Rebuilds the title scene directly after Boot, so a player
     /// lands on the menu instead of directly in the world. Re-runnable: it regenerates the
     /// scene from the assets it references.
     /// </summary>
@@ -31,14 +31,36 @@ namespace CultivationGame.Editor
         [MenuItem("Tools/Cultivation/Build Title Screen")]
         public static void Build()
         {
-            // Keep open edits rather than discarding them (no dialog: this also runs from the CLI).
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new System.InvalidOperationException("Stop Play Mode before rebuilding the title screen.");
+            var previous = EditorSceneManager.GetSceneManagerSetup();
             for (int i = 0; i < SceneManager.sceneCount; i++)
+                if (SceneManager.GetSceneAt(i).isDirty)
+                    throw new System.InvalidOperationException("Save your scene changes before rebuilding the title screen.");
+            var scenes = BuildOrder(EditorBuildSettings.scenes);
+            try { WriteScene(); }
+            finally
             {
-                var open = SceneManager.GetSceneAt(i);
-                if (open.isDirty && !string.IsNullOrEmpty(open.path)) EditorSceneManager.SaveScene(open);
+                if (previous.All(s => !string.IsNullOrEmpty(s.path))) EditorSceneManager.RestoreSceneManagerSetup(previous);
             }
-            string previous = SceneManager.GetActiveScene().path;
+            EditorBuildSettings.scenes = scenes;
+        }
 
+        public static EditorBuildSettingsScene[] BuildOrder(EditorBuildSettingsScene[] current)
+        {
+            const string boot = "Assets/_Project/Scenes/Boot.unity";
+            if (!AssetDatabase.LoadAssetAtPath<SceneAsset>(boot))
+                throw new System.InvalidOperationException("Boot scene missing.");
+            var scenes = new List<EditorBuildSettingsScene>
+            {
+                new(boot, true), new(ScenePath, true)
+            };
+            scenes.AddRange(current.Where(s => s.path != boot && s.path != ScenePath));
+            return scenes.ToArray();
+        }
+
+        private static void WriteScene()
+        {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
             var cameraGo = new GameObject("Main Camera") { tag = "MainCamera" };
@@ -79,14 +101,9 @@ namespace CultivationGame.Editor
             for (int i = 0; i < realms.Count; i++) realmList.GetArrayElementAtIndex(i).objectReferenceValue = realms[i];
             so.ApplyModifiedPropertiesWithoutUndo();
 
-            EditorSceneManager.SaveScene(scene, ScenePath);
-
-            var scenes = new List<EditorBuildSettingsScene>(EditorBuildSettings.scenes.Where(s => s.path != ScenePath));
-            scenes.Insert(0, new EditorBuildSettingsScene(ScenePath, true));
-            EditorBuildSettings.scenes = scenes.ToArray();
-
-            Debug.Log($"[TitleScreenSetup] Built {ScenePath} and placed it first in the build ({realms.Count} realms linked).");
-            if (!string.IsNullOrEmpty(previous) && previous != ScenePath) EditorSceneManager.OpenScene(previous);
+            if (!EditorSceneManager.SaveScene(scene, ScenePath))
+                throw new System.InvalidOperationException("Could not save title screen.");
+            Debug.Log($"[TitleScreenSetup] Built {ScenePath} after Boot ({realms.Count} realms linked).");
         }
     }
 }

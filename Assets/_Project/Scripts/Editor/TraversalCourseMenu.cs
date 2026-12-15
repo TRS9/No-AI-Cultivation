@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using CultivationGame.Systems;
 
 namespace CultivationGame.Editor
@@ -19,8 +20,9 @@ namespace CultivationGame.Editor
         public static void Build()
         {
             if (Application.isPlaying) { Debug.LogWarning("Stop Play Mode first."); return; }
-            var existing = GameObject.Find("TraversalCourse");
-            if (existing != null) Undo.DestroyObjectImmediate(existing);
+            var workshop = ValleyAuthoring.EnsureLayer(ValleyAuthoring.Workshop);
+            foreach (var existing in workshop.GetRootGameObjects())
+                if (existing.name == "TraversalCourse") Undo.DestroyObjectImmediate(existing);
 
             int layer = LayerMask.NameToLayer("Terrain");
             if (layer < 0) layer = 0;
@@ -29,6 +31,7 @@ namespace CultivationGame.Editor
 
             // No floating measurement labels in the shipped world; tests build their own course.
             var course = TraversalCourseBuilder.Build(CourseOrigin, layer, stone, accent, false);
+            SceneManager.MoveGameObjectToScene(course, workshop);
             Undo.RegisterCreatedObjectUndo(course, "Build traversal course");
             // Terrain colliders are static; keep the course static for batching.
             foreach (var t in course.GetComponentsInChildren<Transform>(true))
@@ -79,12 +82,13 @@ namespace CultivationGame.Editor
         {
             if (!AssetDatabase.IsValidFolder(Folder))
                 AssetDatabase.CreateFolder("Assets/_Project/Art/Materials", "Slice");
-            string path = $"{Folder}/{name}.mat";
+            string assetName = name.StartsWith("Guard") || name.StartsWith("M_") ? name : "M_" + name;
+            string path = $"{Folder}/{assetName}.mat";
             var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
             if (mat == null)
             {
                 var shader = Shader.Find("Universal Render Pipeline/Lit");
-                mat = new Material(shader) { name = name };
+                mat = new Material(shader) { name = assetName };
                 AssetDatabase.CreateAsset(mat, path);
             }
             mat.SetColor("_BaseColor", color);
