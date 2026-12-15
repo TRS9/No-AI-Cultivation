@@ -23,3 +23,14 @@ Unity asset GUIDs are retained. Scene names and save keys are unchanged.
 - `Assets/_Project/Input` → `Assets/_Project/Settings/Input`
 - `Assets/Settings` → `Assets/_Project/Settings/Rendering`
 - `Assets/New Terrain 1.asset` → `Assets/_Project/Art/Environment/Grotto/GrottoTerrain.asset`
+
+## AP-1.4
+
+- `Assets/_Project/Data/Biomes/SpiritForrest.asset` → `Assets/_Project/Data/Biomes/Biome_SpiritForest.asset`
+- `Assets/_Project/Prefabs/CraftingStations/GostProto.prefab` → `Assets/_Project/Prefabs/CraftingStations/P_MachineGhost.prefab`
+- `Assets/_Project/Prefabs/World/Iron Ore Vein.prefab` → `Assets/_Project/Prefabs/World/P_IronOreVein.prefab`
+- `Assets/_Project/Art/Shaders/New Shader Sub Graph.shadersubgraph` → `Assets/_Project/Art/Shaders/SurfaceDetail.shadersubgraph`
+- `Assets/_Project/Tests/EditMode/Game.Tests.asmdef` → `Assets/_Project/Tests/EditMode/Game.Tests.EditMode.asmdef`
+- `Assets/_Project/Tests/PlayMode/Game.Movement.Tests.asmdef` → `Assets/_Project/Tests/PlayMode/Game.Tests.PlayMode.asmdef`
+- `Assets/_Project/Scripts/Ui` → `Assets/_Project/Scripts/Presentation/UI`
+- `Assets/_Project/Ui` → `Assets/_Project/UI`

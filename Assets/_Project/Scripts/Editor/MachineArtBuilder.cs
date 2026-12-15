@@ -54,7 +54,7 @@ namespace CultivationGame.Editor
                 {
                     data.prefab = prefab;
                     if (data.ghostPrefab == null)
-                        data.ghostPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/CraftingStations/GostProto.prefab");
+                        data.ghostPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/CraftingStations/P_MachineGhost.prefab");
                     EditorUtility.SetDirty(data);
                 }
             }

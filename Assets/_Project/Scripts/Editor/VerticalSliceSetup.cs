@@ -100,7 +100,7 @@ namespace CultivationGame.Editor
             }
 
             // --- Extra iron veins so the extractor and manual mining don't fight over one node ---
-            var veinPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/World/Iron Ore Vein.prefab");
+            var veinPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/World/P_IronOreVein.prefab");
             var ironVein = AssetDatabase.LoadAssetAtPath<OreVeinData>("Assets/_Project/Data/Items/OreVeins/IronVein.asset");
             if (ironVein != null) { ironVein.requiredRealm = null; ironVein.yieldPerExtraction = 3; ironVein.totalYield = 240; EditorUtility.SetDirty(ironVein); }
             if (veinPrefab != null)
@@ -385,7 +385,7 @@ namespace CultivationGame.Editor
             var conduit = AssetDatabase.LoadAssetAtPath<MachineData>("Assets/_Project/Data/Machines/QiConduit.asset");
             if (conduit != null && conduit.ghostPrefab == null)
             {
-                conduit.ghostPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/CraftingStations/GostProto.prefab");
+                conduit.ghostPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/CraftingStations/P_MachineGhost.prefab");
                 EditorUtility.SetDirty(conduit);
             }
             // SaveManager machine list includes every MachineData

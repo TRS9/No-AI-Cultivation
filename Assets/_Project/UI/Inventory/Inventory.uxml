@@ -1,6 +1,6 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <Style src="project://database/Assets/_Project/Ui/Global.uss?fileID=7433441132597879392&amp;guid=66663ddfe2286c0489fa5da53cc122c8&amp;type=3#Global"/>
-    <Style src="project://database/Assets/_Project/Ui/Inventory/Inventory.uss?fileID=7433441132597879392&amp;guid=72c60613e79d92a40a9871bd10c86b47&amp;type=3#Inventory"/>
+    <Style src="project://database/Assets/_Project/UI/Global.uss?fileID=7433441132597879392&amp;guid=66663ddfe2286c0489fa5da53cc122c8&amp;type=3#Global"/>
+    <Style src="project://database/Assets/_Project/UI/Inventory/Inventory.uss?fileID=7433441132597879392&amp;guid=72c60613e79d92a40a9871bd10c86b47&amp;type=3#Inventory"/>
     <ui:VisualElement name="InventoryLayout" class="inventory-layout" picking-mode="Ignore">
     <ui:VisualElement name="InventoryPanel" class="panel inventory-panel" style="display: none;">
         <ui:VisualElement class="panel-header">

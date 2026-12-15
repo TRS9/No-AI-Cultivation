@@ -1,6 +1,6 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="../Global.uss"/>
-    <Style src="project://database/Assets/_Project/Ui/Pause/PauseMenu.uss?fileID=7433441132597879392&amp;guid=e1e91b092bf99b540811746d177ae22a&amp;type=3#PauseMenu"/>
+    <Style src="project://database/Assets/_Project/UI/Pause/PauseMenu.uss?fileID=7433441132597879392&amp;guid=e1e91b092bf99b540811746d177ae22a&amp;type=3#PauseMenu"/>
     <!-- The scrim is a child of the panel, sized to the whole screen and painted
          behind it, so one display toggle in PauseMenuController shows and hides both. -->
     <ui:VisualElement name="PausePanel" class="panel pause-panel" style="display: none;">

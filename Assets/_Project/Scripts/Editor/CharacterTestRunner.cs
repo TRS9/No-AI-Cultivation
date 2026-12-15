@@ -26,7 +26,7 @@ namespace CultivationGame.Editor
             if (File.Exists(path)) File.Delete(path);
             api.Execute(new ExecutionSettings(new Filter {
                 testMode = playMode ? TestMode.PlayMode : TestMode.EditMode,
-                assemblyNames = new[] { playMode ? "Game.Movement.Tests" : "Game.Tests" }
+                assemblyNames = new[] { playMode ? "Game.Tests.PlayMode" : "Game.Tests.EditMode" }
             }));
         }
         private class Results : ICallbacks
