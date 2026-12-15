@@ -8,7 +8,10 @@ namespace CultivationGame.Data
     {
         [SerializeField, HideInInspector] private string machineId;
         public string MachineId => string.IsNullOrEmpty(machineId) ? name : machineId;
-        public bool MatchesSaveId(string value) => value == MachineId;
+        [SerializeField, HideInInspector] private string[] _previousMachineIds = System.Array.Empty<string>();
+        public System.Collections.Generic.IReadOnlyList<string> PreviousMachineIds => _previousMachineIds;
+        public bool MatchesSaveId(string value) => !string.IsNullOrEmpty(value) &&
+            (value == MachineId || System.Array.IndexOf(_previousMachineIds, value) >= 0);
 #if UNITY_EDITOR
         private void OnValidate() => SaveIdentity.Assign(this, ref machineId);
 #endif

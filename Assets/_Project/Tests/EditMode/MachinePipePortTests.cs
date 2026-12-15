@@ -44,7 +44,7 @@ namespace CultivationGame.Tests
         [Test]
         public void WorkshopPrefabsHaveExclusiveSpatiallySeparatedPorts()
         {
-            int machines=0;
+            var machines = new System.Collections.Generic.List<MachineType>();
             foreach(var guid in AssetDatabase.FindAssets("t:MachineData",new[]{"Assets/_Project/Data/Machines"}))
             {
                 var data=AssetDatabase.LoadAssetAtPath<MachineData>(AssetDatabase.GUIDToAssetPath(guid));
@@ -65,9 +65,11 @@ namespace CultivationGame.Tests
                     var a=SpiritPipeRoute.Endpoint(machine,target,false);var b=SpiritPipeRoute.Endpoint(machine,target,true);
                     Assert.That(Vector3.Distance(a.point,b.point),Is.GreaterThan(.35f),"Same-side neighbours must still use distinct ports: "+data.name);
                 }
-                machines++;
+                machines.Add(data.machineType);
             }
-            Assert.That(machines,Is.GreaterThanOrEqualTo(12));
+            var expected = System.Enum.GetValues(typeof(MachineType)).Cast<MachineType>()
+                .Where(type => type != MachineType.None && type != MachineType.SpiritPipe && type != MachineType.QiConduit);
+            CollectionAssert.AreEquivalent(expected, machines, "Every station with material ports must occur exactly once.");
         }
 
         [Test]

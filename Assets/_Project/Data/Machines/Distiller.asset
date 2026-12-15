@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Distiller
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.MachineData
   machineId: b615ef5d928340ca9ad2cc584d40bd65
+  _previousMachineIds:
+  - 4f4fe18b26eaa7f468113e07e1fc69a3
   machineName: Distiller
   description: Distils essences into purer forms.
   icon: {fileID: 21300000, guid: fae89e0af35c76a44abdc192fb918e88, type: 3}
