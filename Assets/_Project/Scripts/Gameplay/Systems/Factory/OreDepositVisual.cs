@@ -1,3 +1,4 @@
+using CultivationGame.Core;
 using UnityEngine;
 
 namespace CultivationGame.Systems
@@ -71,7 +72,7 @@ namespace CultivationGame.Systems
         {
             tint=color;glow=emission;if(!crown)return;
             if(block==null)block=new MaterialPropertyBlock();
-            block.SetColor("_BaseColor",tint);block.SetColor("_EmissionColor",glow);crown.SetPropertyBlock(block);
+            block.SetColor(ShaderIds.BaseColor,tint);block.SetColor(ShaderIds.EmissionColor,glow);crown.SetPropertyBlock(block);
         }
     }
 }

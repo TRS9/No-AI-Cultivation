@@ -94,8 +94,8 @@ namespace CultivationGame.UI
             if (renderer == null) return null;
             var material = new Material(shader);
             // URP Unlit uses _BaseColor; the built-in fallback uses _Color.
-            if (material.HasProperty("_BaseColor")) material.SetColor("_BaseColor", color);
-            if (material.HasProperty("_Color")) material.SetColor("_Color", color);
+            if (material.HasProperty(ShaderIds.BaseColor)) material.SetColor(ShaderIds.BaseColor, color);
+            if (material.HasProperty(ShaderIds.Color)) material.SetColor(ShaderIds.Color, color);
             renderer.sharedMaterial = material;
             renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             renderer.receiveShadows = false;
@@ -149,10 +149,10 @@ namespace CultivationGame.UI
             if (_fillRenderer != null && _fillRenderer.sharedMaterial != null)
             {
                 Color tint = Color.Lerp(new Color(1f, 0.77f, 0.35f), HealthColor, normalized);
-                if (_fillRenderer.sharedMaterial.HasProperty("_BaseColor"))
-                    _fillRenderer.sharedMaterial.SetColor("_BaseColor", tint);
-                if (_fillRenderer.sharedMaterial.HasProperty("_Color"))
-                    _fillRenderer.sharedMaterial.SetColor("_Color", tint);
+                if (_fillRenderer.sharedMaterial.HasProperty(ShaderIds.BaseColor))
+                    _fillRenderer.sharedMaterial.SetColor(ShaderIds.BaseColor, tint);
+                if (_fillRenderer.sharedMaterial.HasProperty(ShaderIds.Color))
+                    _fillRenderer.sharedMaterial.SetColor(ShaderIds.Color, tint);
             }
 
             SetVisible(true);

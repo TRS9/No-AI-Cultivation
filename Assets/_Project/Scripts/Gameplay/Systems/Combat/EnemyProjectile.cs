@@ -56,20 +56,20 @@ namespace CultivationGame.Systems
         {
             var renderer = GetComponent<Renderer>();
             if (renderer == null) return;
-            // The QiBolt graph (hot core, flickering halo) lives in Resources so it is not
+            // The QiBolt graph (hot core, flickering halo) lives in the visual library so it is not
             // stripped from builds; plain Unlit is the fallback.
-            var template = Resources.Load<Material>("Effects/QiBolt");
+            var template = VisualLibrary.Current.QiBolt;
             if (template != null)
             {
                 _ownedMaterial = new Material(template);
-                _ownedMaterial.SetColor("_BaseColor", color * 1.8f); // authored colours are LDR; push into bloom
+                _ownedMaterial.SetColor(ShaderIds.BaseColor, color * 1.8f); // authored colours are LDR; push into bloom
             }
             else
             {
                 var shader = Shader.Find("Universal Render Pipeline/Unlit");
                 if (shader == null) return;
                 _ownedMaterial = new Material(shader);
-                _ownedMaterial.SetColor("_BaseColor", color);
+                _ownedMaterial.SetColor(ShaderIds.BaseColor, color);
             }
             renderer.sharedMaterial = _ownedMaterial;
             renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;

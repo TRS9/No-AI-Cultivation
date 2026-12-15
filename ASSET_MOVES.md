@@ -53,3 +53,10 @@ Unity asset GUIDs are retained. Scene names and save keys are unchanged.
 - `Assets/_Project/Scripts/Systems/Factory/IMachineConnectable.cs` → `Assets/_Project/Scripts/Simulation/Factory/IMachineConnectable.cs`
 - `Assets/_Project/Scripts/Player` → `Assets/_Project/Scripts/Gameplay/Player`
 - `Assets/_Project/Scripts/Systems` → `Assets/_Project/Scripts/Gameplay/Systems`
+
+## AP-2.7 — VisualLibrary
+
+- Assets/_Project/Resources/Effects -> Assets/_Project/Art/VFX/Materials
+- Assets/_Project/Resources/JadeWorkshop -> Assets/_Project/Art/Materials/JadeWorkshop
+- Assets/_Project/Resources/RealmVisuals -> Assets/_Project/Art/Environment/RealmVisuals
+- Assets/_Project/Resources/StyleCast -> Assets/_Project/Prefabs/Characters/StyleCast

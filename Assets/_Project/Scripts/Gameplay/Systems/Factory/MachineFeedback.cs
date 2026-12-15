@@ -185,7 +185,7 @@ namespace CultivationGame.Systems
                 : status == Status.OutputFull ? 1.2f : 0.5f;
             _lamp.GetPropertyBlock(_block);
             _block.SetColor(BaseColorId, c);
-            _block.SetColor("_AccentColor", c);
+            _block.SetColor(ShaderIds.AccentColor, c);
             _block.SetColor(EmissionId, c * glow);
             _lamp.SetPropertyBlock(_block);
         }
@@ -215,7 +215,7 @@ namespace CultivationGame.Systems
                 var mat = new Material(shader);
                 _ownedLampMaterial = mat;
                 mat.EnableKeyword("_EMISSION");
-                mat.SetFloat("_Smoothness", 0.7f);
+                mat.SetFloat(ShaderIds.Smoothness, 0.7f);
                 _lamp.sharedMaterial = mat;
             }
         }

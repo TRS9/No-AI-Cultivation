@@ -1,3 +1,4 @@
+using CultivationGame.Core;
 using CultivationGame.Data;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -81,7 +82,7 @@ namespace CultivationGame.Systems
             equator = RenderSettings.ambientEquatorColor;
             ground = RenderSettings.ambientGroundColor;
             original = RenderSettings.skybox;
-            if (original && original.HasProperty("_Twilight"))
+            if (original && original.HasProperty(ShaderIds.Twilight))
             {
                 sky = new Material(original);
                 RenderSettings.skybox = sky;
@@ -149,8 +150,8 @@ namespace CultivationGame.Systems
             RenderSettings.fogDensity = density * (1 + amber * .24f + night * .12f);
             if (sky)
             {
-                sky.SetFloat("_Twilight", amber);
-                sky.SetFloat("_Night", night);
+                sky.SetFloat(ShaderIds.Twilight, amber);
+                sky.SetFloat(ShaderIds.Night, night);
             }
         }
 

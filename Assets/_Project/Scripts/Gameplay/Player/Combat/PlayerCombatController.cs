@@ -28,6 +28,8 @@ namespace CultivationGame.Player
         public float attackArc = 110f;
         public LayerMask enemyLayer;
 
+        private static readonly int DodgeId = Animator.StringToHash("Dodge");
+
         [Header("Dodge Roll")]
         [Tooltip("Distance covered during a dodge roll")]
         public float dodgeDistance = 2.8f;
@@ -577,7 +579,7 @@ namespace CultivationGame.Player
             PlayerDodgeEvent.Publish();
 
             if (animator != null)
-                animator.SetTrigger("Dodge");
+                animator.SetTrigger(DodgeId);
         }
 
         private void UpdateDodge()

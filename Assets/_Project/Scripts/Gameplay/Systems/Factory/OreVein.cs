@@ -305,8 +305,8 @@ namespace CultivationGame.Systems
             Color glow = !_isDepleted && IsUnlimited && veinData != null ? veinData.veinColor * 0.45f : Color.black;
 
             _meshRenderer.GetPropertyBlock(_propertyBlock);
-            _propertyBlock.SetColor("_BaseColor", color);
-            _propertyBlock.SetColor("_EmissionColor", glow);
+            _propertyBlock.SetColor(ShaderIds.BaseColor, color);
+            _propertyBlock.SetColor(ShaderIds.EmissionColor, glow);
             _meshRenderer.SetPropertyBlock(_propertyBlock);
             if(TryGetComponent<OreDepositVisual>(out var deposit))deposit.SetTint(color,glow);
 

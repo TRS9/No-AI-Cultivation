@@ -78,7 +78,7 @@ namespace CultivationGame.Systems
             liveMeadows.Add(this);
             terrain = GetComponent<Terrain>();
             authoredTrails = GetComponent<AuthoredTrailNetwork>();
-            material = Resources.Load<Material>("RealmVisuals/Meadow");
+            material = VisualLibrary.Current.Meadow;
             generator = GetComponentInParent<MinorRealmGenerator>();
             trails = generator ? generator.Trails : null;
             seed = generator ? SceneTransitionData.RealmSeed : 7319;

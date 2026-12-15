@@ -416,9 +416,9 @@ namespace CultivationGame.Systems
                     for (int z = 0; z < res; z++)
                     for (int x = 0; x < res; x++) colors[z * res + x] = new Color(heights[z, x] * data.size.y, 0, 0, 1);
                     texture.SetPixels(colors); texture.Apply(false, true);
-                    material.SetTexture("_RealmHeightmap", texture);
-                    material.SetFloat("_RealmSize", terrainSize);
-                    material.SetFloat("_WaterHeight", waterY);
+                    material.SetTexture(ShaderIds.RealmHeightmap, texture);
+                    material.SetFloat(ShaderIds.RealmSize, terrainSize);
+                    material.SetFloat(ShaderIds.WaterHeight, waterY);
                     foreach (var surface in renderers) surface.sharedMaterial = material;
                     _ownedAssets.Add(material); _ownedAssets.Add(texture);
                 }
@@ -919,7 +919,8 @@ namespace CultivationGame.Systems
 
         private void PlaceExitPortal()
         {
-            var prefab = Resources.Load<GameObject>("RealmVisuals/ReturnGate") ?? exitPortalPrefab;
+            var prefab = VisualLibrary.Current.ReturnGate;
+            if (!prefab) prefab = exitPortalPrefab;
             if (prefab == null) return;
 
             Vector2 exit = _trails.Exit;
@@ -1040,7 +1041,7 @@ namespace CultivationGame.Systems
         private void CreateTrailLandmarks(MinorRealmConfig config)
         {
             // Distinct, low silhouettes leave sightlines open and mark the four loop clearings.
-            var material = Resources.Load<Material>("RealmVisuals/Waystone");
+            var material = VisualLibrary.Current.Waystone;
             if (material == null) return;
             for (int i = 0; i < _trails.Landmarks.Count; i++)
             {

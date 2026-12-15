@@ -1,3 +1,4 @@
+using CultivationGame.Core;
 using UnityEngine;
 using CultivationGame.Data;
 
@@ -36,16 +37,16 @@ namespace CultivationGame.Systems
             get
             {
                 if (_additive != null) return _additive;
-                // A Resources material keeps the runtime shader and its transparent
+                // A preloaded material keeps the runtime shader and its transparent
                 // variant in builds. Shader.Find alone is stripped when no scene uses it.
-                var template = Resources.Load<Material>("Effects/AdditiveParticles");
+                var template = VisualLibrary.Current.AdditiveParticles;
                 _additive = template != null ? new Material(template) :
                     new Material(Shader.Find("Universal Render Pipeline/Particles/Unlit"));
                 _additive.name = "Slice Additive Particles";
-                _additive.SetFloat("_Surface", 1); _additive.SetFloat("_Blend", 1);
-                _additive.SetFloat("_SrcBlend", (float)UnityEngine.Rendering.BlendMode.SrcAlpha);
-                _additive.SetFloat("_DstBlend", (float)UnityEngine.Rendering.BlendMode.One);
-                _additive.SetFloat("_ZWrite", 0);
+                _additive.SetFloat(ShaderIds.Surface, 1); _additive.SetFloat(ShaderIds.Blend, 1);
+                _additive.SetFloat(ShaderIds.SrcBlend, (float)UnityEngine.Rendering.BlendMode.SrcAlpha);
+                _additive.SetFloat(ShaderIds.DstBlend, (float)UnityEngine.Rendering.BlendMode.One);
+                _additive.SetFloat(ShaderIds.ZWrite, 0);
                 _additive.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
                 _additive.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent;
                 _additive.mainTexture = SoftDot;

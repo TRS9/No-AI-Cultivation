@@ -1,3 +1,4 @@
+using CultivationGame.Core;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -140,9 +141,9 @@ namespace CultivationGame.Systems
             if(preview){var mat=valid?previewValid:previewInvalid;surface.sharedMaterials=new[]{mat,mat,mat};}
             else
             {
-                tubeMaterial=tubeMaterial?tubeMaterial:Resources.Load<Material>("JadeWorkshop/QiFlow");
-                bronzeMaterial=bronzeMaterial?bronzeMaterial:Resources.Load<Material>("JadeWorkshop/Bronze");
-                ironMaterial=ironMaterial?ironMaterial:Resources.Load<Material>("JadeWorkshop/Iron");
+                tubeMaterial=tubeMaterial?tubeMaterial:VisualLibrary.Current.QiFlow;
+                bronzeMaterial=bronzeMaterial?bronzeMaterial:VisualLibrary.Current.Bronze;
+                ironMaterial=ironMaterial?ironMaterial:VisualLibrary.Current.Iron;
                 if(!tubeMaterial)tubeMaterial=Fallback("Pipe jade",new Color(.06f,.25f,.18f),.3f);
                 if(!bronzeMaterial)bronzeMaterial=Fallback("Pipe bronze",new Color(.5f,.28f,.1f),.7f);
                 if(!ironMaterial)ironMaterial=Fallback("Pipe gasket",new Color(.025f,.04f,.038f),.3f);
@@ -152,7 +153,7 @@ namespace CultivationGame.Systems
         static Material Fallback(string name,Color color,float metal)
         {
             var material=new Material(Shader.Find("Universal Render Pipeline/Lit")){name=name};
-            material.SetColor("_BaseColor",color);material.SetFloat("_Metallic",metal);material.SetFloat("_Smoothness",.6f);return material;
+            material.SetColor(ShaderIds.BaseColor,color);material.SetFloat(ShaderIds.Metallic,metal);material.SetFloat(ShaderIds.Smoothness,.6f);return material;
         }
         void StripPlaceholder()
         {

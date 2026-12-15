@@ -19,7 +19,7 @@ namespace CultivationGame.Systems
             if (Target != target)
             {
                 Clear();
-                if (!material) material = Resources.Load<Material>("JadeWorkshop/BuildHover");
+                if (!material) material = VisualLibrary.Current.BuildHover;
                 if (!material) return;
                 Target = target;
                 foreach (var source in target.GetComponentsInChildren<Renderer>())

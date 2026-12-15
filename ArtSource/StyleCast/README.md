@@ -24,7 +24,7 @@ Open a `.shadergraph` in Unity to edit it. Exposed controls include palette/base
 - `SpiritBeasts.blend`: spirit wolf and coiled stone serpent with separate animated parts.
 - `build_cast.py` and `build_beasts.py`: reproducible Blender authoring/export scripts.
 - Runtime FBXs and palette textures: `Assets/_Project/Characters/StyleCast`.
-- Runtime enemy/NPC visuals: `Assets/_Project/Resources/StyleCast`.
+- Runtime enemy/NPC visuals: `Assets/_Project/Prefabs/Characters/StyleCast`.
 - Player: the original visual prefab/controller/avatar retains its gameplay setup; its three skin meshes and palette material were replaced.
 
 The humanoid cast has three mesh detail levels. The NPC prefabs share the original calibrated Humanoid avatar so existing clips retain the correct arm reference pose. Cast animation copies omit player-only events; EnemyAI remains responsible for attack timing and damage. Enemy locomotion uses actual movement, while windup/strike/hurt/death follow AI events. Beasts use distance-driven articulated legs/head/tail.

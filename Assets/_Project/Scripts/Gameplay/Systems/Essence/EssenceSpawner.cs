@@ -66,7 +66,7 @@ namespace CultivationGame.Systems
             if (propertyBlock == null) propertyBlock = new MaterialPropertyBlock();
 
             meshRenderer.GetPropertyBlock(propertyBlock);
-            propertyBlock.SetColor("_BaseColor", essenceData.essenceColor);
+            propertyBlock.SetColor(ShaderIds.BaseColor, essenceData.essenceColor);
             meshRenderer.SetPropertyBlock(propertyBlock);
         }
 

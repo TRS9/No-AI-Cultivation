@@ -18,7 +18,7 @@ namespace CultivationGame.Systems
                 if (_lineMaterial != null) return _lineMaterial;
                 // Dashes travel along conduit rings and links so the network reads as live.
                 // Tinting still comes from LineRenderer vertex colours.
-                var template = Resources.Load<Material>("Effects/FlowLine");
+                var template = VisualLibrary.Current.FlowLine;
                 if (template != null)
                 {
                     _lineMaterial = new Material(template) { name = "RangeRingLine" };

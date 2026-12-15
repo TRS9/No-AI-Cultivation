@@ -1,3 +1,4 @@
+using CultivationGame.Core;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -75,14 +76,14 @@ namespace CultivationGame.Systems
         {
             if (_root != null) return;
             // Existing transparent vertex-colour Shader Graph, with travelling dashes
-            // disabled. Its Resources asset also retains the shader in player builds.
-            var template = Resources.Load<Material>("Effects/FlowLine");
+            // disabled. Its preloaded asset also retains the shader in player builds.
+            var template = VisualLibrary.Current.FlowLine;
             _material = template != null ? new Material(template) : new Material(Shader.Find("Sprites/Default"));
             _material.name = "Placement grid (static FlowLine)";
             _material.hideFlags = HideFlags.DontSave;
-            if (_material.HasProperty("_MinAlpha")) _material.SetFloat("_MinAlpha", 1f);
-            if (_material.HasProperty("_DashSpeed")) _material.SetFloat("_DashSpeed", 0f);
-            if (_material.HasProperty("_BaseColor")) _material.SetColor("_BaseColor", Color.white);
+            if (_material.HasProperty(ShaderIds.MinAlpha)) _material.SetFloat(ShaderIds.MinAlpha, 1f);
+            if (_material.HasProperty(ShaderIds.DashSpeed)) _material.SetFloat(ShaderIds.DashSpeed, 0f);
+            if (_material.HasProperty(ShaderIds.BaseColor)) _material.SetColor(ShaderIds.BaseColor, Color.white);
             _root = new GameObject("PlacementWorldGrid") { hideFlags = HideFlags.DontSave };
             // Vertices are world coordinates; leave this root at world identity.
             _gridMesh = CreateMesh("Terrain grid");

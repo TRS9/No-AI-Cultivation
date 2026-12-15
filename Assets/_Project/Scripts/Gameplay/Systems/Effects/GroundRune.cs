@@ -33,12 +33,12 @@ namespace CultivationGame.Systems
         private float _intensity, _target;
         private const float FadeSpeed = 2.5f;
 
-        /// <summary>Loaded from Resources so the graph shader survives build stripping.</summary>
+        /// <summary>Preloaded so the graph shader survives build stripping.</summary>
         public static Material Template
         {
             get
             {
-                if (_template == null) _template = Resources.Load<Material>("Effects/QiRune");
+                if (_template == null) _template = VisualLibrary.Current.QiRune;
                 return _template;
             }
         }

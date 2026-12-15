@@ -8,7 +8,7 @@ The playable character, prison guards, cultivator casters, and elder now use the
 - `build_characters.py`: builds the revised faces, fitted tunics, layered hair, continuous boots, connected palms/fingers, and secondary skin weights in Blender; exports the three distance meshes per character. Knuckles blend across the original finger bones.
 - `bake_contact_occlusion.py`: real Cycles contact-occlusion bake into the surface maps.
 - `Before/`: first-pass asset backups.
-- Game assets: `Assets/_Project/Characters/StyleCast/` and `Assets/_Project/Resources/StyleCast/`.
+- Game assets: `Assets/_Project/Art/Characters/StyleCast/` and `Assets/_Project/Prefabs/Characters/StyleCast/`.
 
 UV0 contains packed surface islands, with padding and texture-edge dilation for mipmaps. UV1 retains semantic region information for further art work. Each character has 2048-pixel albedo, tangent-space detail normal, and surface-mask textures. Surface RGBA stores skin fill, metallic response, contact occlusion, and smoothness. The normal textures describe surface detail; they are not high-poly sculpt bakes. The native `AnimeCharacter.shadergraph` consumes these maps and retains combat hit-flash properties.
 

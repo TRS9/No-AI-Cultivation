@@ -1,3 +1,4 @@
+using CultivationGame.Core;
 using UnityEngine;
 using CultivationGame.Player;
 
@@ -23,7 +24,7 @@ namespace CultivationGame.Systems
                 ripple = new Vector4(p.x, p.z, Time.time, Mathf.Clamp01(player.rb.linearVelocity.magnitude / 2));
                 nextRipple = Time.time + .8f;
             }
-            block.SetVector("_Ripple", ripple); surface.SetPropertyBlock(block);
+            block.SetVector(ShaderIds.Ripple, ripple); surface.SetPropertyBlock(block);
         }
     }
 }
