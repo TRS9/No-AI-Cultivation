@@ -70,6 +70,7 @@ namespace CultivationGame.UI
             _target = new RenderTexture(1920, 1080, 24, RenderTextureFormat.ARGB32);
             _target.Create();
             _camera = new GameObject("Validation camera").AddComponent<Camera>();
+            _camera.transform.SetParent(transform, true);
             _camera.enabled = false;
             _camera.CopyFrom(camera);
             _camera.enabled = false;
@@ -83,6 +84,8 @@ namespace CultivationGame.UI
             BuildFactory(origin);
             yield return new WaitForSecondsRealtime(5);
             yield return Sample("factory-300-machines");
+            if (Environment.GetCommandLineArgs().Contains("--review-lighting"))
+                yield return ReviewLighting(origin);
             File.WriteAllText(Path.Combine(_output, "complete.txt"), DateTime.UtcNow.ToString("O"));
             yield return new WaitForSecondsRealtime(2);
             Application.Quit();
@@ -127,13 +130,42 @@ namespace CultivationGame.UI
             calls.Sort(); simulation.Sort(); tickFrames.Sort();
             frames.Sort(); cpu.Sort(); gc.Sort();
             string Stats(List<double> v) => v.Count == 0 ? "unavailable" : $"median={v[v.Count/2]:F2}, p95={v[(int)((v.Count-1)*.95)]:F2}";
-            string text = $"# {label}\n\nOffscreen game camera: {_target.width}x{_target.height}; vSync off; uncapped; Development build.\n" +
+            string text =
+                $"# {label}\n\nOffscreen game camera: {_target.width}x{_target.height}; vSync off; uncapped; Development build.\n" +
                 $"CPU: {SystemInfo.processorType}\nGPU: {SystemInfo.graphicsDeviceName}\nSamples: {frames.Count}\n" +
                 $"Frame time ms: {Stats(frames)}\nMain thread ms: {Stats(cpu)}\nGC allocated bytes/frame: {Stats(gc)}\n" +
                 $"Batches/frame: {Stats(calls)}\nFactory ms/frame: {Stats(simulation)}\nFactory ms/tick frame: {Stats(tickFrames)}\n" +
                 $"Used memory MiB: {(memory.Valid ? memory.LastValue/1048576.0 : -1):F1}\n" +
-                $"Machines: {_machines.Count}; currently processing: {_machines.Count(m=>m.IsProcessing)}; powered: {_machines.Count(m=>m.IsPowered)}\n";
+                $"Machines: {_machines.Count}; currently processing: " +
+                    $"{_machines.Count(m=>m.IsProcessing)}; powered: {_machines.Count(m=>m.IsPowered)}\n";
             File.WriteAllText(Path.Combine(_output, label + ".md"), text);
+            Capture(label);
+        }
+
+        // Opt-in captures happen after the profiler samples, using only the isolated test slot.
+        private IEnumerator ReviewLighting(Vector3 origin)
+        {
+            _camera.transform.position = origin + new Vector3(6, 3.2f, -3);
+            _camera.transform.LookAt(origin + new Vector3(2, 1, 2));
+            yield return new WaitForSecondsRealtime(1);
+            Capture("workshop-day");
+            ValleyJourney.State.daylight = ValleyJourney.CycleSeconds * (Mathf.PI + .65f) / (Mathf.PI * 2);
+            yield return new WaitForSecondsRealtime(3);
+            Capture("workshop-night");
+            SceneTransitionData.SetReturn("Universe", origin, 0);
+            SceneTransitionData.SetDestination(new Vector3(390, 1, 406), 0);
+            SceneLoader.Load("Grotto");
+            float deadline = Time.realtimeSinceStartup + 40;
+            while (SceneManager.GetActiveScene().name != "Grotto" && Time.realtimeSinceStartup < deadline) yield return null;
+            if (SceneManager.GetActiveScene().name != "Grotto") yield break;
+            _camera.transform.position = new Vector3(383, 5, 397);
+            _camera.transform.LookAt(new Vector3(391, 1.4f, 409));
+            yield return new WaitForSecondsRealtime(3);
+            Capture("grotto");
+        }
+
+        private void Capture(string label)
+        {
             var last = RenderTexture.active;
             RenderTexture.active = _target;
             var image = new Texture2D(_target.width, _target.height, TextureFormat.RGB24, false);
