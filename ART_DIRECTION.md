@@ -23,3 +23,19 @@ Keep water edges translucent and the deep channel cool. Ore should read as a vei
 ## Acceptance checks
 
 Check sun and shade, the workshop interior, the lake shore, the grotto entrance and a fully loaded factory. Compare idle, walk, sprint, a sharp turn and a jump side by side. Record waist openings, limb intersections, floating accessories, synchronized hair movement, popping outlines, foot sliding and camera clipping. Keep the current art until a replacement has passed these checks.
+
+
+## World shader families
+
+| Family | Active project shaders | Role |
+| --- | --- | --- |
+| Environment | LandscapeSurface, WeatheredStone, OreCrystal, OreVeinSurface | Terrain, stone, mineral surfaces and crystals |
+| Foliage | LivingFoliage, MeadowWind | Canopy movement and ground cover |
+| Water | JadeLake, RealmWater | Valley shores and generated realm water |
+| Machine | WorkshopSurface, WorkshopQi, MachineGlow | Workshop solids, powered inlays and pipe nodes |
+| Qi flow | QiFlow, FlowLine | Tubes and connections |
+| Hologram | PlacementHologram, MachineHover | Construction preview and selection |
+| Sky | Realm Sky | Outdoor atmosphere |
+| VFX | QiBolt, QiRune, RealmPortal, SpiritOrb | Gameplay cues |
+
+These are authoring families. Distinct passes and vertex streams still require separate shaders. Character, eye, outline and enemy shaders remain independent. Imported foliage packs retain their own materials. Rebuild machine bodies with **Tools → Cultivation → Rebuild workshop meshes** after an FBX update. Keep the original socket transforms and all motion pivots.
