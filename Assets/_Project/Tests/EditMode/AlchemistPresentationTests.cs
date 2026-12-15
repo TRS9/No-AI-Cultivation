@@ -92,6 +92,40 @@ namespace CultivationGame.Tests
         [TestCase("Walk")]
         [TestCase("Run")]
         [TestCase("Sprint")]
+        public void FrontHemsKeepDrapingAcrossTheStride(string name)
+        {
+            var root = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(Prefab));
+            var graph = PlayableGraph.Create();
+            graph.SetTimeUpdateMode(DirectorUpdateMode.Manual);
+            try
+            {
+                var animator = root.GetComponent<Animator>();
+                animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>($"Assets/_Project/Art/Characters/Animations/A_{name}.anim");
+                var output = AnimationPlayableOutput.Create(graph, "Drape", animator);
+                output.SetSourcePlayable(AnimationClipPlayable.Create(graph, clip));
+                var motion = root.GetComponent<CharacterSecondaryMotion>();
+                motion.Configure();
+                var hems = root.GetComponentsInChildren<Transform>().Where(t =>
+                    t.name.StartsWith("Spring_CoatFront") && t.name.EndsWith("_2")).ToArray();
+                Assert.That(hems.Length, Is.EqualTo(2));
+                graph.Play();
+                for (int i = 0; i < 75; i++)
+                {
+                    root.transform.position += Vector3.forward * (name == "Sprint" ? 6.5f : name == "Run" ? 4.8f : 1.6f) / 30;
+                    graph.Evaluate(1f / 30);
+                    motion.Simulate(1f / 30);
+                    if (i < 5) continue;
+                    foreach (var hem in hems)
+                        Assert.Less(Vector3.Angle(hem.up, Vector3.down), 24, hem.name + " frame " + i);
+                }
+            }
+            finally { graph.Destroy(); Object.DestroyImmediate(root); }
+        }
+
+        [TestCase("Walk")]
+        [TestCase("Run")]
+        [TestCase("Sprint")]
         public void LocomotionActuallyAnimatesTheTorso(string name)
         {
             var root = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(Prefab));

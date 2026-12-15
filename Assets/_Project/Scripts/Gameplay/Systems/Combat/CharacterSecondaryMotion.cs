@@ -21,15 +21,17 @@ namespace CultivationGame.Systems
             public float rootSide;
             public int segment;
             public bool fringe;
+            public bool apron, front, left, longHair;
         }
 
         private readonly List<Joint> joints = new List<Joint>();
         private Animator animator;
-        private Transform leftThigh, leftShin, rightThigh, rightShin, hips, chest;
+        private Transform leftThigh, leftShin, rightThigh, rightShin, leftFoot, rightFoot, hips, chest;
         private Vector3 previousAnchor;
         private Vector3 previousRootVelocity;
         private Vector3 modelForwardLocal = Vector3.forward;
         private bool initialized;
+        private float simulationTime;
         public int JointCount => joints.Count;
         public int ResetCount { get; private set; }
         public float MaximumDeflection { get; private set; }
@@ -72,6 +74,10 @@ namespace CultivationGame.Systems
                     rootSide = Mathf.Clamp(transform.InverseTransformPoint(bone.position).x / .11f, -1, 1),
                     segment = int.TryParse(bone.name.Substring(bone.name.LastIndexOf('_') + 1), out int segment) ? segment : 0,
                     fringe = bone.name.Contains("Fringe"),
+                    apron = bone.name.Contains("Sash"),
+                    front = bone.name.Contains("Front") || bone.name.Contains("Sash"),
+                    left = bone.name.Contains("L_"),
+                    longHair = bone.name.Contains("Lock") || bone.name.Contains("Tail"),
                     cloth = bone.name.Contains("Coat") || bone.name.Contains("Sash") });
             }
             // Parents must be solved before their children, independently of FBX traversal order.
@@ -82,6 +88,8 @@ namespace CultivationGame.Systems
                 leftShin = animator.GetBoneTransform(HumanBodyBones.LeftLowerLeg);
                 rightThigh = animator.GetBoneTransform(HumanBodyBones.RightUpperLeg);
                 rightShin = animator.GetBoneTransform(HumanBodyBones.RightLowerLeg);
+                leftFoot = animator.GetBoneTransform(HumanBodyBones.LeftFoot);
+                rightFoot = animator.GetBoneTransform(HumanBodyBones.RightFoot);
                 hips = animator.GetBoneTransform(HumanBodyBones.Hips);
                 chest = animator.GetBoneTransform(HumanBodyBones.Chest);
             }
@@ -117,6 +125,7 @@ namespace CultivationGame.Systems
             }
             previousAnchor = transform.position;
             previousRootVelocity = Vector3.zero;
+            simulationTime = 0;
             MaximumDeflection = 0;
             MaximumLegFollow = 0;
             MaximumHairDeflection = 0;
@@ -143,6 +152,7 @@ namespace CultivationGame.Systems
             previousRootVelocity = rootVelocity;
             previousAnchor = transform.position;
             float dt = Mathf.Min(deltaTime, 1f / 15f);
+            simulationTime += dt;
             int steps = Mathf.CeilToInt(dt * 120);
             float step = dt / steps;
             MaximumDeflection = 0;
@@ -160,42 +170,61 @@ namespace CultivationGame.Systems
                 // The upper cloth follows the advancing thigh before inertial
                 // motion is solved. A long robe needs this animation response:
                 // tip-only collision cannot prevent a knee crossing its middle.
-                if (joint.cloth && joint.bone.name.EndsWith("_0", StringComparison.Ordinal))
+                if (joint.cloth && hips != null)
                 {
-                    bool left = joint.bone.name.Contains("L_0");
-                    var thigh = left ? leftThigh : rightThigh;
-                    var shin = left ? leftShin : rightShin;
+                    var thigh = joint.left ? leftThigh : rightThigh;
+                    var shin = joint.left ? leftShin : rightShin;
                     if (thigh != null && shin != null)
                     {
                         Vector3 forward = transform.TransformDirection(modelForwardLocal).normalized;
                         Vector3 leg = (shin.position - thigh.position).normalized;
                         float swing = Mathf.Atan2(Vector3.Dot(leg, forward), Mathf.Max(.001f, -Vector3.Dot(leg, transform.up))) * Mathf.Rad2Deg;
-                        bool apron = joint.bone.name.Contains("Sash");
+                        bool apron = joint.apron;
                         if (apron && leftThigh != null && leftShin != null && rightThigh != null && rightShin != null)
                         {
                             Vector3 other = (leftShin.position - leftThigh.position).normalized;
                             swing = Mathf.Max(swing, Mathf.Atan2(Vector3.Dot(other, forward), Mathf.Max(.001f, -Vector3.Dot(other, transform.up))) * Mathf.Rad2Deg);
                         }
-                        bool front = apron || joint.bone.name.Contains("Front");
-                        float follow = Mathf.Clamp(front ? swing : -swing, 0, 82) * (apron ? .55f : .88f);
-                        if (follow > 0)
+                        // Solve in gravity space. Inheriting every parent angle used to
+                        // lift the entire hem horizontally when the knee came forward.
+                        Vector3 outward = joint.front ? forward : -forward;
+                        float lift = Mathf.Max(0, joint.front ? swing : -swing);
+                        float follow = apron ? Mathf.Min(lift * .65f, 35) :
+                            joint.segment == 0 ? Mathf.Min(lift * .84f, 46) :
+                            joint.segment == 1 ? Mathf.Min(lift * .65f, 33) : 0;
+                        var foot = joint.left ? leftFoot : rightFoot;
+                        if (!joint.front && foot != null && joint.segment > 0)
                         {
-                            Vector3 outward = front ? forward : -forward;
-                            Vector3 down = restWorld * Vector3.up;
-                            Vector3 desired = Vector3.RotateTowards(down, outward, follow * Mathf.Deg2Rad, 0);
-                            restWorld = Quaternion.FromToRotation(down, desired) * restWorld;
-                            MaximumLegFollow = Mathf.Max(MaximumLegFollow, follow);
+                            Vector3 calf = (foot.position - shin.position).normalized;
+                            float bend = Mathf.Atan2(Vector3.Dot(calf, outward), Mathf.Max(.001f, -calf.y)) * Mathf.Rad2Deg;
+                            float support = Mathf.InverseLerp(.08f, .32f, Vector3.Dot(foot.position - thigh.position, outward));
+                            float sweep = Mathf.Clamp(bend, 0, 80) * support;
+                            follow = Mathf.Max(follow, sweep * (joint.segment == 1 ? .68f : .89f));
                         }
+                        Vector3 desired = Vector3.RotateTowards(Vector3.down, outward, follow * Mathf.Deg2Rad, 0);
+                        restWorld = Quaternion.FromToRotation(restWorld * Vector3.up, desired) * restWorld;
+                        MaximumLegFollow = Mathf.Max(MaximumLegFollow, follow);
                     }
+                }
+                float flexibility = Mathf.Clamp01(joint.segment / 4f);
+                float airflow = Mathf.Clamp01(rootVelocity.magnitude / 6.5f);
+                if (joint.longHair && chest != null && joint.segment > 0)
+                {
+                    // Bound accumulated curl, while preserving the original head attachment.
+                    Vector3 backward = -transform.TransformDirection(modelForwardLocal);
+                    float angle = 12 + airflow * Mathf.Lerp(29, 49, joint.variation);
+                    Vector3 guide = Vector3.RotateTowards(Vector3.down, backward, angle * Mathf.Deg2Rad, 0);
+                    guide += transform.right * joint.rootSide * (.19f - flexibility * .26f);
+                    Vector3 original = restWorld * Vector3.up;
+                    Vector3 desired = Vector3.Slerp(original, guide.normalized, .64f);
+                    restWorld = Quaternion.FromToRotation(original, desired) * restWorld;
                 }
                 Vector3 restDirection = restWorld * Vector3.up;
                 float length = WorldLength(joint);
                 Vector3 target = anchor + restDirection * length;
-                float flexibility = Mathf.Clamp01(joint.segment / 4f);
-                float stiffness = joint.cloth ? 105 : joint.fringe ? 220 :
+                float stiffness = joint.cloth ? (joint.segment == 0 ? 230 : 140) : joint.fringe ? 220 :
                     Mathf.Lerp(170, 48, flexibility) * Mathf.Lerp(.78f, 1.26f, joint.variation);
-                float airflow = Mathf.Clamp01(rootVelocity.magnitude / 6.5f);
-                float phase = Time.time * (1.3f + joint.variation * 1.55f) + joint.phase - joint.segment * .78f;
+                float phase = simulationTime * (1.3f + joint.variation * 1.55f) + joint.phase - joint.segment * .78f;
                 float wave = Mathf.Sin(phase) + airflow * .45f * Mathf.Sin(phase * 2.3f + joint.phase);
                 float spread = joint.cloth || joint.fringe ? 0f : joint.rootSide * airflow * (.25f + flexibility * .4f);
                 Vector3 breeze = transform.right * (wave * (joint.cloth ? .11f : .15f + flexibility * .32f) + spread);
@@ -211,11 +240,12 @@ namespace CultivationGame.Systems
                 {
                     Vector3 before = joint.tip;
                     joint.velocity += ((target - joint.tip) * stiffness + gravity + breeze + drag - inertia * (joint.cloth ? .15f : .12f + flexibility * .25f)) * step;
-                    joint.velocity *= Mathf.Exp(-(joint.cloth ? 8 : joint.fringe ? 11 : Mathf.Lerp(8, 3.4f, flexibility)) * step);
+                    joint.velocity *= Mathf.Exp(-(joint.cloth ? 15 : joint.fringe ? 11 : Mathf.Lerp(8, 3.4f, flexibility)) * step);
                     joint.tip += joint.velocity * step;
                     Vector3 direction = (joint.tip - anchor).normalized;
                     if (direction.sqrMagnitude < .5f) direction = restDirection;
-                    float limit = joint.cloth ? (joint.bone.name.Contains("Sash") ? 20 : 36) : joint.fringe ? 5 : Mathf.Lerp(9, 42, flexibility);
+                    float limit = joint.cloth ? (joint.apron ? 9 : 9 + joint.segment * 6) :
+                        joint.fringe ? 5 : Mathf.Lerp(9, chest != null ? 25 : 42, flexibility);
                     direction = Vector3.RotateTowards(restDirection, direction, limit * Mathf.Deg2Rad, 0).normalized;
                     joint.tip = anchor + direction * length;
                     if (joint.cloth)
@@ -224,15 +254,25 @@ namespace CultivationGame.Systems
                         // in gameplay physics or interact with the player's collision capsule.
                         AvoidClothSegment(anchor, ref joint.tip, leftThigh, leftShin, .105f);
                         AvoidClothSegment(anchor, ref joint.tip, rightThigh, rightShin, .105f);
+                        if (!joint.front && joint.segment > 0)
+                            AvoidClothSegment(anchor, ref joint.tip, joint.left ? leftShin : rightShin,
+                                joint.left ? leftFoot : rightFoot, .09f);
                         AvoidCapsule(ref joint.tip, hips, chest, .116f);
                         direction = Vector3.RotateTowards(restDirection, (joint.tip - anchor).normalized,
                             limit * Mathf.Deg2Rad, 0).normalized;
                         joint.tip = anchor + direction * length;
                     }
-                    else if (joint.bone.name.Contains("Lock") || joint.bone.name.Contains("Tail"))
+                    else if (joint.longHair)
                     {
                         // Independent long locks must remain outside the animated shoulder/torso volume.
                         AvoidClothSegment(anchor, ref joint.tip, hips, chest, .17f);
+                        // Keep the rear locks behind the shoulders during the head bob.
+                        if (chest != null && joint.segment > 0)
+                        {
+                            Vector3 forward = transform.TransformDirection(modelForwardLocal);
+                            float penetration = Vector3.Dot(joint.tip - chest.position, forward) + .105f;
+                            if (penetration > 0) joint.tip -= forward * penetration;
+                        }
                         direction = Vector3.RotateTowards(restDirection, (joint.tip - anchor).normalized,
                             limit * Mathf.Deg2Rad, 0).normalized;
                         joint.tip = anchor + direction * length;
