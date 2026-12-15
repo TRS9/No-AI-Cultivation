@@ -10,7 +10,7 @@ namespace CultivationGame.Systems
     /// 'item', hides, and regrows after 'respawnSeconds'. Respawn timers persist
     /// through WorldState like essence spawners.
     /// </summary>
-    public class ItemPickup : MonoBehaviour, IAutoCollectable, IInteractPrompt
+    public class ItemPickup : MonoBehaviour, IAutoCollectable, IInteractPrompt, ISaveable
     {
         [SerializeField] private ItemData item;
         [SerializeField] private int amount = 1;
@@ -47,6 +47,20 @@ namespace CultivationGame.Systems
         }
 
         private ParticleSystem _glimmer;
+
+        public string SaveKey => "ItemPickup/" + uniqueId;
+        public int Order => 30;
+        public object Capture() =>
+            !string.IsNullOrEmpty(uniqueId) && WorldState.SpawnerTimestamps.TryGetValue(uniqueId, out long ticks) ? ticks : 0L;
+        public void Restore(object snapshot)
+        {
+            if (string.IsNullOrEmpty(uniqueId)) return;
+            if (snapshot is long ticks && ticks > 0) WorldState.SpawnerTimestamps[uniqueId] = ticks;
+            else WorldState.SpawnerTimestamps.Remove(uniqueId);
+            RestoreWorldState();
+        }
+        private void OnEnable() => SaveRegistry.Register(this);
+        private void OnDisable() => SaveRegistry.Unregister(this);
 
         private void Start()
         {

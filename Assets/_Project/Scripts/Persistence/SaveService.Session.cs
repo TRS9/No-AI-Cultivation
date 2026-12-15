@@ -63,12 +63,12 @@ namespace CultivationGame.UI
 
         private static void CaptureSession(SaveData data)
         {
-            foreach (IGlobal participant in Ordered(Session)) participant.Write(data);
+            foreach (IGlobal participant in WorkshopArchive.Ordered(Session)) participant.Write(data);
         }
 
         private static void RestoreSession(SaveData data)
         {
-            foreach (IGlobal participant in Ordered(Session)) participant.Read(data);
+            foreach (IGlobal participant in WorkshopArchive.Ordered(Session)) participant.Read(data);
         }
     }
 }

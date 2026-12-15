@@ -126,12 +126,14 @@ namespace CultivationGame.Player
 
         private void OnEnable()
         {
+            Services.Register(this);
             EventBus<AddQiEvent>.Subscribe(ReceiveAddQi);
             EventBus<PlayerDamagedEvent>.Subscribe(ReceivePlayerDamaged);
         }
 
         private void OnDisable()
         {
+            Services.Unregister(this);
             EventBus<AddQiEvent>.Unsubscribe(ReceiveAddQi);
             EventBus<PlayerDamagedEvent>.Unsubscribe(ReceivePlayerDamaged);
         }

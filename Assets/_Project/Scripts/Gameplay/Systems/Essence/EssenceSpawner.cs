@@ -6,7 +6,7 @@ using CultivationGame.Data;
 namespace CultivationGame.Systems
 {
     [RequireComponent(typeof(MeshRenderer), typeof(Collider))]
-    public class EssenceSpawner : MonoBehaviour, IInteractable
+    public class EssenceSpawner : MonoBehaviour, IInteractable, ISaveable
     {
         public EssenceData essenceData;
         public float respawnTimeSeconds = 300f;
@@ -23,6 +23,20 @@ namespace CultivationGame.Systems
             meshRenderer = GetComponent<MeshRenderer>();
             col = GetComponent<Collider>();
         }
+
+        public string SaveKey => "EssenceSpawner/" + uniqueId;
+        public int Order => 31;
+        public object Capture() =>
+            !string.IsNullOrEmpty(uniqueId) && WorldState.SpawnerTimestamps.TryGetValue(uniqueId, out long ticks) ? ticks : 0L;
+        public void Restore(object snapshot)
+        {
+            if (string.IsNullOrEmpty(uniqueId)) return;
+            if (snapshot is long ticks && ticks > 0) WorldState.SpawnerTimestamps[uniqueId] = ticks;
+            else WorldState.SpawnerTimestamps.Remove(uniqueId);
+            RestoreWorldState();
+        }
+        private void OnEnable() => SaveRegistry.Register(this);
+        private void OnDisable() => SaveRegistry.Unregister(this);
 
         private void Start()
             => RestoreWorldState();

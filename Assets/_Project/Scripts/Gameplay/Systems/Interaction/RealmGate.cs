@@ -11,7 +11,7 @@ namespace CultivationGame.Systems
     /// (collider off, panels sink) the moment the player's realm satisfies it — the
     /// reward beat of the first breakthrough.
     /// </summary>
-    public class RealmGate : MonoBehaviour, IInteractable, IInteractPrompt
+    public class RealmGate : MonoBehaviour, IInteractable, IInteractPrompt, ISaveable
     {
         [SerializeField] [Tooltip("Realm needed to pass. Null = always open.")] private RealmDefinition requiredRealm;
         [SerializeField] [Tooltip("Renderers/colliders of the barrier that dissolve when the gate opens.")] private GameObject barrier;
@@ -30,6 +30,15 @@ namespace CultivationGame.Systems
 
         public bool IsOpen => _open;
         public string InteractPrompt => _open ? $"{gateName} — Open" : $"{gateName} — Requires {(requiredRealm != null ? requiredRealm.realmName : "?")}";
+
+        public string SaveKey => "RealmGate/" + gateName;
+        public int Order => 33;
+        public object Capture() =>
+            Meets();
+        public void Restore(object snapshot)
+        {
+            RestoreWorldState();
+        }
 
         private void Start()
             => RestoreWorldState();
@@ -65,6 +74,7 @@ namespace CultivationGame.Systems
 
         private void OnEnable()
         {
+            SaveRegistry.Register(this);
             // The only thing that can satisfy the gate is the player's realm changing,
             // which is already broadcast — no need to re-check twice a second forever.
             EventBus<RealmChangedEvent>.Subscribe(ReceiveRealmChanged);
@@ -73,6 +83,7 @@ namespace CultivationGame.Systems
 
         private void OnDisable()
         {
+            SaveRegistry.Unregister(this);
             EventBus<RealmChangedEvent>.Unsubscribe(ReceiveRealmChanged);
             EventBus<PlayerSpawnedEvent>.Unsubscribe(ReceivePlayerSpawned);
         }

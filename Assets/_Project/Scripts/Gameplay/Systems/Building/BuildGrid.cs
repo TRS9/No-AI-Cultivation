@@ -17,6 +17,9 @@ namespace CultivationGame.Systems
 
         private HashSet<Vector2Int> _occupiedCells = new();
 
+        private void OnEnable() => CultivationGame.Core.Services.Register(this);
+        private void OnDisable() => CultivationGame.Core.Services.Unregister(this);
+
         public float CellSize => cellSize;
         public LayerMask TerrainLayer => terrainLayer;
 

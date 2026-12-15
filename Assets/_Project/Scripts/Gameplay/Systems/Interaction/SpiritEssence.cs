@@ -5,7 +5,7 @@ using CultivationGame.Data;
 namespace CultivationGame.Systems
 {
     [RequireComponent(typeof(MeshRenderer))]
-    public class SpiritEssence : MonoBehaviour, IAutoCollectable
+    public class SpiritEssence : MonoBehaviour, IAutoCollectable, ISaveable
     {
         public EssenceData essenceData;
         [SerializeField] [Tooltip("Unique identifier for this essence node, used to persist collection state across sessions.")] private string uniqueId;
@@ -17,6 +17,20 @@ namespace CultivationGame.Systems
         {
             meshRenderer = GetComponent<MeshRenderer>();
         }
+
+        public string SaveKey => "SpiritEssence/" + uniqueId;
+        public int Order => 32;
+        public object Capture() =>
+            WorldState.IsCollected(uniqueId);
+        public void Restore(object snapshot)
+        {
+            if (snapshot is true) WorldState.MarkCollected(uniqueId);
+            else WorldState.CollectedIds.Remove(uniqueId);
+            RestoreWorldState();
+        }
+        // Collected essences deactivate, but must be restorable by an earlier save.
+        private void OnEnable() => SaveRegistry.Register(this);
+        private void OnDestroy() => SaveRegistry.Unregister(this);
 
         private void Start()
         {
