@@ -287,7 +287,7 @@ namespace CultivationGame.Editor
                     vein.name = name;
                     SetLayerRecursive(vein, interactable);
                     var ov = vein.GetComponent<OreVein>();
-                    var vso = new SerializedObject(ov); vso.FindProperty("veinData").objectReferenceValue = data; vso.ApplyModifiedProperties();
+                    var vso = new SerializedObject(ov); vso.FindProperty("_veinData").objectReferenceValue = data; vso.ApplyModifiedProperties();
                     if (data.requiredRealm != null) { data.requiredRealm = null; EditorUtility.SetDirty(data); }
                 }
             }

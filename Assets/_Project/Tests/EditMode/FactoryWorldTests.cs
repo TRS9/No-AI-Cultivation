@@ -26,6 +26,27 @@ namespace CultivationGame.Tests
             owned.Clear();
         }
 
+        [Test]
+        public void LastOreFitsIntoTheLastFreeSlotEvenWithALargerExtractionBatch()
+        {
+            var site = new FactorySite();
+            var ore = Keep(RecipeTestHelper.CreateItem("Ore"));
+            var output = new MachineInventory(2);
+            output.TryAdd(ore, 1);
+            var deposit = new OreVeinSaveEntry { remainingYield = 1 };
+            var drill = new BuildingSaveEntry
+            {
+                guid = "last-ore",
+                factory = new FactoryProfile { interval = .1f, amount = 5 }
+            };
+            site.Add(drill, Machine(MachineType.ResourceExtractor), null, output, resource: ore, deposit: deposit);
+            site.Advance(1, 0, null);
+            Assert.AreEqual(0, deposit.remainingYield);
+            Assert.AreEqual(2, output.TotalCount());
+            Assert.AreEqual(0, ExtractionModel.Available(-1, false, 1));
+            Assert.AreEqual(5, ExtractionModel.Available(5, true, 0));
+        }
+
         [TestCase(30)]
         [TestCase(60)]
         [TestCase(240)]

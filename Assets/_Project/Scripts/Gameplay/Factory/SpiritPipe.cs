@@ -19,7 +19,8 @@ namespace CultivationGame.Systems
     /// (splitting and merging stay the Splitter's and Merger's job): the upstream pipe hands
     /// its cargo to the downstream pipe's transit buffer, which that pipe then empties.
     /// </summary>
-    public class SpiritPipe : MonoBehaviour, IFactoryNode, IInteractable, IMachineDataReceiver, IInteractPrompt, IMachineConnectable, ITransportRoute
+    public class SpiritPipe : MonoBehaviour, IFactoryNode, IInteractable, IMachineDataReceiver, IInteractPrompt, IMachineConnectable,
+        ITransportRoute
     {
         public string InteractPrompt
         {
@@ -29,11 +30,13 @@ namespace CultivationGame.Systems
                 string src = EndpointName(_source);
                 string filter = filterItem != null ? $" · filter: {filterItem.DisplayName}" : "";
                 if (IsOpenEnded)
-                    return $"Spirit Pipe — {src} → open end · {SpiritPipeRoute.ModeLabel(routingMode)}{filter} · lay the next pipe from here (X to dismantle)";
+                    return $"Spirit Pipe — {src} → open end · " +
+                        $"{SpiritPipeRoute.ModeLabel(routingMode)}{filter} · lay the next pipe from here (X to dismantle)";
                 string dst = EndpointName(_destination);
                 string flow = DescribeFlow();
                 int held = Transit.TotalCount();
-                return $"Spirit Pipe — {src} → {dst} · {SpiritPipeRoute.ModeLabel(routingMode)}{filter} · {flow}" + (held > 0 ? $" ({held} inside)" : "");
+                return $"Spirit Pipe — {src} → {dst} · {SpiritPipeRoute.ModeLabel(routingMode)}{filter} · {flow}" + (held > 0
+                    ? $" ({held} inside)" : "");
             }
         }
 
@@ -309,6 +312,7 @@ namespace CultivationGame.Systems
         /// <summary>Checks availability without moving items or advancing routing priority.</summary>
         internal ItemData FindTransferableItem() => TransportRules.Candidate(this);
 
+        object ITransportRoute.Origin => _source;
         bool ITransportRoute.Connected => _isConnected && this && isActiveAndEnabled &&
             _source is MonoBehaviour from && from && _destination is MonoBehaviour to && to;
         IItemBuffer ITransportRoute.Feed => SourceBuffer;

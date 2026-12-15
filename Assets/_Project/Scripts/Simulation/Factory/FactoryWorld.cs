@@ -70,6 +70,7 @@ namespace CultivationGame.Systems
             public Station Source, Destination;
             public bool Blocked;
             public readonly List<Station> Outlets = new();
+            public object Origin => Source;
             public bool Connected => Source != null && Destination != null && !Blocked;
             public IItemBuffer Feed => Source.Kind == MachineType.SpiritPipe ? Input : Source.Output;
 
@@ -86,16 +87,10 @@ namespace CultivationGame.Systems
             private bool IsTurn()
             {
                 if (Source.Kind != MachineType.Splitter) return true;
-                var ports = Source.Outlets;
-                int start = 0;
-                for (int i = 0; i < ports.Count; i++)
-                    if (ports[i].Id == Source.Profile.lastOutput) { start = i + 1; break; }
-                for (int i = 0; i < ports.Count; i++)
-                {
-                    var next = ports[(start + i) % ports.Count];
-                    if (TransportRules.Candidate(next)) return next == this;
-                }
-                return false;
+                Station previous = null;
+                foreach (var port in Source.Outlets)
+                    if (port.Id == Source.Profile.lastOutput) { previous = port; break; }
+                return TransportRules.IsTurn(Source.Outlets, previous, this);
             }
 
             public void Transfer()
@@ -117,8 +112,8 @@ namespace CultivationGame.Systems
                     if (Regrowth <= 1e-7) Deposit.remainingYield = Profile.renewableYield;
                 }
                 if (!Timer.Due(FactorySimulation.Step, Profile.interval)) return;
-                if (!Output.HasSpace(Profile.amount)) return;
-                int count = Profile.unlimited ? Profile.amount : Math.Min(Profile.amount, Deposit.remainingYield);
+                int count = ExtractionModel.Available(Profile.amount, Profile.unlimited, Deposit.remainingYield);
+                if (!Output.HasSpace(count)) return;
                 if (count > 0)
                 {
                     int added = Output.TryAdd(Resource, count);

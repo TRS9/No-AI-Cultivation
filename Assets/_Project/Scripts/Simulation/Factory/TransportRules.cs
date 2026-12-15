@@ -6,6 +6,7 @@ namespace CultivationGame.Systems
     // endpoints only. No scene object is needed to evaluate a whole chain.
     public interface ITransportRoute
     {
+        object Origin { get; }
         bool Connected { get; }
         IItemBuffer Feed { get; }
         IItemBuffer Target { get; }
@@ -16,6 +17,25 @@ namespace CultivationGame.Systems
 
     public static class TransportRules
     {
+        // A live splitter scans the pipe registry. An unloaded one scans just its outgoing
+        // edges. Both skip full or filtered branches and resume after the last successful send.
+        public static bool IsTurn<T>(System.Collections.Generic.IReadOnlyList<T> routes, T previous, T request)
+            where T : class, ITransportRoute
+        {
+            int start = 0;
+            if (previous != null)
+                for (int i = 0; i < routes.Count; ++i)
+                    if (ReferenceEquals(routes[i], previous)) { start = i + 1; break; }
+
+            for (int i = 0; i < routes.Count; ++i)
+            {
+                var route = routes[(start + i) % routes.Count];
+                if (ReferenceEquals(route.Origin, request.Origin) && Candidate(route))
+                    return ReferenceEquals(route, request);
+            }
+            return false;
+        }
+
         public static ItemData Candidate(ITransportRoute route)
         {
             if (!route.Connected) return null;

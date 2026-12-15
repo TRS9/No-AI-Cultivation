@@ -93,9 +93,10 @@ namespace CultivationGame.Systems
         private void TryExtract()
         {
             if (_targetVein == null || _targetVein.VeinData == null) return;
-            if (!_outputInventory.HasSpace(amountPerExtraction)) return;
+            int amount = ExtractionModel.Available(amountPerExtraction, _targetVein.IsUnlimited, _targetVein.RemainingYield);
+            if (amount <= 0 || !_outputInventory.HasSpace(amount)) return;
 
-            int extracted = _targetVein.Extract(amountPerExtraction);
+            int extracted = _targetVein.Extract(amount);
             if (extracted > 0 && _targetVein.VeinData.resource != null)
             {
                 // No ResourceExtracted event: that is the player's "+N item" pickup feedback,

@@ -33,10 +33,14 @@ namespace CultivationGame.Systems
         public bool IsUnlimited => veinData != null && veinData.IsUnlimited;
 
         [Header("Configuration")]
-        public OreVeinData veinData;
+        [UnityEngine.Serialization.FormerlySerializedAs("veinData")]
+        [SerializeField] private OreVeinData _veinData;
+        public OreVeinData veinData { get => _veinData; set => _veinData = value; }
 
         [Header("Persistence")]
-        [SerializeField] [Tooltip("Unique identifier for this vein, used to persist depletion state across sessions.")] private string uniqueId;
+        [SerializeField]
+        [Tooltip("Unique identifier for this vein, used to persist depletion state across sessions.")]
+        private string uniqueId;
 
         private MeshRenderer _meshRenderer;
         private Collider _collider;
@@ -247,7 +251,7 @@ namespace CultivationGame.Systems
                 return Mathf.Max(0, requestedAmount);
             }
 
-            int amount = Mathf.Min(requestedAmount, _remainingYield);
+            int amount = ExtractionModel.Available(requestedAmount, false, _remainingYield);
             _remainingYield -= amount;
             if (amount > 0) SpawnChips(3);
 
@@ -331,7 +335,8 @@ namespace CultivationGame.Systems
             bool want = IsUnlimited && !_isDepleted;
             if (want && _motes == null)
             {
-                _motes = ParticleEffects.Attach(transform, Vector3.up * 0.2f, "InexhaustibleMotes", Color.Lerp(veinData.veinColor, new Color(.5f, 1, .8f), .5f));
+                _motes = ParticleEffects.Attach(transform, Vector3.up * 0.2f, "InexhaustibleMotes", Color.Lerp(veinData.veinColor,
+                    new Color(.5f, 1, .8f), .5f));
             }
             if (_motes == null) return;
             if (want && !_motes.isPlaying) _motes.Play();
