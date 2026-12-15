@@ -52,12 +52,6 @@ namespace CultivationGame.Systems
         {
             gameObject.layer = PhysicsLayers.Pickup;
             // A faint glimmer marks gatherable nodes from a distance and stops with the node.
-            _glimmer = EffectFactory.Create(transform, Vector3.up * 0.25f, new EffectFactory.Spec
-            {
-                name = "PickupGlimmer", colorA = new Color(1f, 0.92f, 0.6f, 0.8f), colorB = new Color(0.6f, 1f, 0.8f, 0.7f),
-                lifetime = 1.8f, speedMin = 0.1f, speedMax = 0.3f, sizeMin = 0.04f, sizeMax = 0.09f, gravity = -0.04f,
-                radius = 0.35f, coneAngle = 20f, rate = 2.5f, maxParticles = 8, loop = true, worldSpace = true, upward = true
-            });
             RestoreWorldState();
         }
 
@@ -99,7 +93,7 @@ namespace CultivationGame.Systems
             if (inventory == null) return;
             inventory.AddItem(item, amount);
             ResourceExtractedEvent.Publish(item, amount);
-            EffectFactory.PlayCollection(item, transform.position);
+            ParticleEffects.PlayCollection(item, transform.position);
             WorldState.RecordSpawnerCollection(uniqueId);
             SetAvailable(false);
             StartCoroutine(Respawn(respawnSeconds));
@@ -116,11 +110,12 @@ namespace CultivationGame.Systems
             _available = value;
             foreach (var r in _renderers) if (r != null) r.enabled = value;
             foreach (var c in _colliders) if (c != null) c.enabled = value;
-            if (_glimmer != null)
+            if (value)
             {
-                if (value) _glimmer.Play();
-                else _glimmer.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                if (!_glimmer) _glimmer = ParticleEffects.Attach(transform, Vector3.up * .25f, "PickupGlimmer");
+                _glimmer.Play();
             }
+            else ParticleEffects.Release(ref _glimmer);
         }
     }
 }

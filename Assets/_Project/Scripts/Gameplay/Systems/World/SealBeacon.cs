@@ -20,7 +20,7 @@ namespace CultivationGame.Systems
             {
                 var line = rings[i] = new GameObject("Seal stroke").AddComponent<LineRenderer>();
                 line.transform.SetParent(glyph, false);
-                line.sharedMaterial = EffectFactory.AdditiveMaterial;
+                line.sharedMaterial = ParticleEffects.AdditiveMaterial;
                 line.useWorldSpace = false;
                 line.loop = true;
                 line.widthMultiplier = .105f;
@@ -29,12 +29,7 @@ namespace CultivationGame.Systems
                 float r = i == 0 ? .7f : .41f;
                 line.SetPositions(new[] { Vector3.up*r, Vector3.right*r*.68f, Vector3.down*r, Vector3.left*r*.68f });
             }
-            stream = EffectFactory.Create(glyph, Vector3.down, new EffectFactory.Spec
-            {
-                name = "Seal dust", colorA = new Color(.2f,1,.82f), colorB = new Color(1,.75f,.28f),
-                loop = true, upward = true, rate = 8, maxParticles = 24, lifetime = 2,
-                speedMin = .6f, speedMax = 1.25f, sizeMin = .05f, sizeMax = .14f, radius = .6f, coneAngle = 6
-            });
+            stream = ParticleEffects.Attach(glyph, Vector3.down, "Seal dust");
         }
 
         void LateUpdate()

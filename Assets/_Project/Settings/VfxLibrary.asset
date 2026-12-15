@@ -12,6 +12,40 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c1c257dc02492043999fb0b5e96e2d2, type: 3}
   m_Name: VfxLibrary
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.VfxLibrary
+  additive: {fileID: 2100000, guid: aa89675058804e24484af38f6e257903, type: 2}
+  particles:
+  - key: StrikeBurst
+    prefab: {fileID: 7829378319040085117, guid: e76eb83c1b211ed47adb5b14df4c913e, type: 3}
+  - key: DeathBurst
+    prefab: {fileID: 830861897957303135, guid: 1f4e67e3fdba6e242862239f7dd5f76e, type: 3}
+  - key: MeditationMotes
+    prefab: {fileID: 6655987302951081991, guid: 7b82f4d35a76a5a4a823bdcd29ce1eed, type: 3}
+  - key: QiLeapRing
+    prefab: {fileID: 5365207191645448823, guid: 648cbf37d2e4b8a40b626664d2b6b669, type: 3}
+  - key: LandingDust
+    prefab: {fileID: 2049823909937449433, guid: d2b05cd92503ed945a8f37ce9f864fa8, type: 3}
+  - key: SprintDust
+    prefab: {fileID: 6175287340036029111, guid: eff4dc53102077445b00b4c17b87d232, type: 3}
+  - key: BreakthroughBurst
+    prefab: {fileID: 170595121832405623, guid: 6dc1ff9282f4ddc4093abb6f0a722834, type: 3}
+  - key: Sparkle
+    prefab: {fileID: 8699865496088788431, guid: d29e788433d42f8429687514601441fb, type: 3}
+  - key: HitSpark
+    prefab: {fileID: 8560172981686691258, guid: 02659ab94b8ff9c4a8b1cf785792de71, type: 3}
+  - key: HurtBurst
+    prefab: {fileID: 6935459897749477342, guid: 13016a4936f938c44b6016557748a123, type: 3}
+  - key: VeinChips
+    prefab: {fileID: 412442335878170904, guid: 13341429b6829cd49a4dfac05bfdf580, type: 3}
+  - key: InexhaustibleMotes
+    prefab: {fileID: 2629792418563747235, guid: 0cbebcd18f23e794097c12f101b372af, type: 3}
+  - key: PickupGlimmer
+    prefab: {fileID: 5099702376134011630, guid: 84604ea74f6849a44841ecdd03a6f624, type: 3}
+  - key: Furnace embers
+    prefab: {fileID: 3569176683317885150, guid: 3330a04488a332144942922e89ddd4e8, type: 3}
+  - key: Drifting pollen
+    prefab: {fileID: 4039149869882370214, guid: ea0a7fa480e30b54792581c483ee0c00, type: 3}
+  - key: Seal dust
+    prefab: {fileID: 1232308965645422680, guid: aa165a95b3b70924e860060620667a0b, type: 3}
   work:
   - type: 1
     prefab: {fileID: 5347074385714216994, guid: d7adc76eae2e8e044860aacbe0ffe19a, type: 3}

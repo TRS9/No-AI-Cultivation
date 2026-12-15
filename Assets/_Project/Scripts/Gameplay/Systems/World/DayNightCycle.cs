@@ -78,15 +78,7 @@ namespace CultivationGame.Systems
 
         public static void Motes(Transform parent, bool sparks)
         {
-            var system = EffectFactory.Create(parent, Vector3.up * (sparks ? .6f : 0), new EffectFactory.Spec
-            {
-                name = sparks ? "Furnace embers" : "Drifting pollen",
-                colorA = new Color(1.7f,1.3f,.48f), colorB = sparks ? new Color(1,.34f,.08f) : new Color(.54f,1,.85f),
-                lifetime = sparks ? 2 : 6, speedMin = .14f, speedMax = sparks ? 1 : .45f,
-                radius = sparks ? .55f : 11, sizeMin = .024f, sizeMax = sparks ? .08f : .115f,
-                upward = true, coneAngle = 24, loop = true, worldSpace = true,
-                rate = sparks ? 6 : 16, maxParticles = sparks ? 20 : 100
-            });
+            var system = ParticleEffects.Attach(parent, Vector3.up * (sparks ? .6f : 0), sparks ? "Furnace embers" : "Drifting pollen");
             var drift = system.velocityOverLifetime;
             drift.enabled = true;
             drift.space = ParticleSystemSimulationSpace.World;

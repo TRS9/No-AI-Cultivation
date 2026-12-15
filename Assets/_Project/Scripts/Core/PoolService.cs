@@ -26,6 +26,7 @@ namespace CultivationGame.Core
             _storage.SetParent(transform, false);
             _storage.gameObject.SetActive(false);
             Services.Register(this);
+            UnityEngine.SceneManagement.SceneManager.sceneUnloaded += Prune;
             if (_config == null) return;
             foreach (var item in _config.Entries)
                 if (item.Prefab != null) Prewarm(item.Prefab, item.Count);
@@ -83,8 +84,23 @@ namespace CultivationGame.Core
             return true;
         }
 
+        // A scene can own long-lived children such as glimmers or ambient emitters.
+        // Unity destroys those with the scene, so drop the dead callback references too.
+        private void Prune(UnityEngine.SceneManagement.Scene scene)
+        {
+            var retired = new List<GameObject>();
+            foreach (var obj in _active.Keys)
+                if (!obj) retired.Add(obj);
+            foreach (var obj in retired)
+            {
+                _active.Remove(obj);
+                _callbacks.Remove(obj);
+            }
+        }
+
         private void OnDestroy()
         {
+            UnityEngine.SceneManagement.SceneManager.sceneUnloaded -= Prune;
             Services.Unregister(this);
             foreach (var pair in _active)
                 if (pair.Key != null && !pair.Key.transform.IsChildOf(transform)) Destroy(pair.Key);

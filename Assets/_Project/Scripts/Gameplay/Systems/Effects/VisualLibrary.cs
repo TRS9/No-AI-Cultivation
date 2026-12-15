@@ -25,6 +25,7 @@ namespace CultivationGame.Systems
             }
         }
 
+        public CultivationGame.Data.VfxLibrary effects;
         [SerializeField] private Material _flowLine;
         public Material FlowLine => _flowLine;
         [SerializeField] private Material _qiBolt;

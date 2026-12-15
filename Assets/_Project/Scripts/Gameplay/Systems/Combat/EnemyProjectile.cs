@@ -76,7 +76,7 @@ namespace CultivationGame.Systems
 
             // A short fading streak makes the bolt's path readable, so it can be dodged.
             var trail = gameObject.AddComponent<TrailRenderer>();
-            trail.sharedMaterial = EffectFactory.AdditiveMaterial;
+            trail.sharedMaterial = ParticleEffects.AdditiveMaterial;
             trail.time = 0.22f;
             trail.startWidth = Radius * 2.2f;
             trail.endWidth = 0f;

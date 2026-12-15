@@ -45,7 +45,7 @@ namespace CultivationGame.Systems
         private bool _loadedFromSave;
         private bool _started;
         private static MaterialPropertyBlock _propertyBlock;
-        private ParticleSystem _chips, _motes;
+        private ParticleSystem _motes;
 
         // --- Public API ---
         public OreVeinData VeinData => veinData;
@@ -317,17 +317,8 @@ namespace CultivationGame.Systems
         private void SpawnChips(int count)
         {
             if (!Application.isPlaying || veinData == null) return;
-            if (_chips == null)
-            {
-                Color c = veinData.veinColor;
-                _chips = EffectFactory.Create(transform, Vector3.up * 0.3f, new EffectFactory.Spec
-                {
-                    name = "VeinChips", colorA = Color.Lerp(c, Color.white, 0.35f), colorB = new Color(1f, 0.85f, 0.5f, 0.9f),
-                    lifetime = 0.55f, speedMin = 1.5f, speedMax = 3.2f, sizeMin = 0.05f, sizeMax = 0.12f, gravity = 1.2f,
-                    radius = 0.25f, maxParticles = 48, worldSpace = true
-                });
-            }
-            EffectFactory.Burst(_chips, transform.position + Vector3.up * 0.35f, count);
+            ParticleEffects.Burst("VeinChips", transform.position + Vector3.up * .35f, count,
+                Color.Lerp(veinData.veinColor, Color.white, .35f));
         }
 
         /// <summary>
@@ -340,17 +331,11 @@ namespace CultivationGame.Systems
             bool want = IsUnlimited && !_isDepleted;
             if (want && _motes == null)
             {
-                _motes = EffectFactory.Create(transform, Vector3.up * 0.2f, new EffectFactory.Spec
-                {
-                    name = "InexhaustibleMotes", colorA = Color.Lerp(veinData.veinColor, new Color(0.5f, 1f, 0.8f), 0.5f),
-                    colorB = new Color(1f, 0.95f, 0.75f, 0.8f), lifetime = 2.6f, speedMin = 0.2f, speedMax = 0.45f,
-                    sizeMin = 0.05f, sizeMax = 0.11f, gravity = -0.03f, radius = 0.6f, coneAngle = 12f, rate = 3f,
-                    maxParticles = 14, loop = true, worldSpace = true, upward = true
-                });
+                _motes = ParticleEffects.Attach(transform, Vector3.up * 0.2f, "InexhaustibleMotes", Color.Lerp(veinData.veinColor, new Color(.5f, 1, .8f), .5f));
             }
             if (_motes == null) return;
             if (want && !_motes.isPlaying) _motes.Play();
-            else if (!want && _motes.isPlaying) _motes.Stop();
+            else if (!want) ParticleEffects.Release(ref _motes);
         }
     }
 }

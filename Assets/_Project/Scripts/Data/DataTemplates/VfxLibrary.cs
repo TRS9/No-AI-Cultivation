@@ -13,6 +13,24 @@ namespace CultivationGame.Data
             public GameObject prefab;
         }
 
+        [System.Serializable]
+        public struct ParticleEntry
+        {
+            public string key;
+            public GameObject prefab;
+        }
+
+        public Material additive;
+        public ParticleEntry[] particles;
+
+        public GameObject Particle(string key)
+        {
+            if (particles != null)
+                foreach (var entry in particles)
+                    if (entry.key == key) return entry.prefab;
+            return null;
+        }
+
         public WorkEntry[] work;
         public GameObject WorkEffect(MachineType type)
         {

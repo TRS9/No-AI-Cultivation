@@ -65,7 +65,7 @@ namespace CultivationGame.Systems
 
             // Essences were the one pickup with no feedback at all: no toast, no effect.
             ResourceExtractedEvent.Publish(essenceData, 1);
-            EffectFactory.PlayCollection(essenceData, transform.position);
+            ParticleEffects.PlayCollection(essenceData, transform.position);
 
             gameObject.SetActive(false);
         }

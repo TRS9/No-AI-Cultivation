@@ -29,7 +29,6 @@ namespace CultivationGame.Systems
         private float _hurtFlash;
         private bool _dead;
         private Animator _authoredAnimator;
-        private ParticleSystem _strikeBurst, _deathBurst;
         private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
         private static readonly int EmissionId = Shader.PropertyToID("_EmissionColor");
         // Read by the EnemySurface shader: 0 solid, 1 fully burned away. Ignored by other shaders.
@@ -48,16 +47,6 @@ namespace CultivationGame.Systems
             _bodyBaseRot = body.localRotation;
             if (weapon != null) _weaponBaseEuler = weapon.localEulerAngles;
 
-            _strikeBurst = EffectFactory.Create(transform, new Vector3(0f, 1f, 0.8f), new EffectFactory.Spec
-            {
-                name = "StrikeBurst", colorA = telegraphColor, colorB = new Color(1f, 0.7f, 0.4f), lifetime = 0.35f,
-                speedMin = 2f, speedMax = 4f, sizeMin = 0.08f, sizeMax = 0.2f, gravity = 0.2f, radius = 0.2f, burst = 14, maxParticles = 30, worldSpace = true
-            });
-            _deathBurst = EffectFactory.Create(transform, new Vector3(0f, 0.8f, 0f), new EffectFactory.Spec
-            {
-                name = "DeathBurst", colorA = new Color(0.5f, 0.3f, 0.6f), colorB = new Color(0.9f, 0.85f, 1f), lifetime = 1.4f,
-                speedMin = 0.8f, speedMax = 2.5f, sizeMin = 0.1f, sizeMax = 0.3f, gravity = -0.15f, radius = 0.6f, burst = 40, maxParticles = 60, worldSpace = true
-            });
         }
 
         private void OnEnable()
@@ -77,7 +66,7 @@ namespace CultivationGame.Systems
             CacheMaterialColors();
             // Enemies condense out of spirit motes rather than popping into existence.
             _materialize = 1f;
-            EffectFactory.Burst(_deathBurst, transform.position + Vector3.up * 0.8f, 18);
+            ParticleEffects.Burst("DeathBurst", transform.position + Vector3.up * 0.8f, 18);
         }
 
         private void CacheMaterialColors()
@@ -100,13 +89,13 @@ namespace CultivationGame.Systems
         {
             _telegraph = 0f;
             _lunge = 1f;
-            EffectFactory.Burst(_strikeBurst, transform.position + transform.forward * 0.9f + Vector3.up);
+            ParticleEffects.Burst("StrikeBurst", transform.position + transform.forward * .9f + Vector3.up, tint: telegraphColor);
         }
         private void HandleHurt(float dmg) { _hurtFlash = 1f; }
         private void HandleDeath()
         {
             _dead = true;
-            EffectFactory.Burst(_deathBurst, transform.position + Vector3.up * 0.8f);
+            ParticleEffects.Burst("DeathBurst", transform.position + Vector3.up * 0.8f);
             StartCoroutine(DeathRoutine());
         }
 
