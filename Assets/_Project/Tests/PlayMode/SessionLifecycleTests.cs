@@ -24,6 +24,9 @@ namespace CultivationGame.Tests
         private string savePath;
         private HashSet<int> originalRoots;
         private bool ranInBackground;
+#if UNITY_EDITOR
+        private InputSettings.EditorInputBehaviorInPlayMode _previousRouting;
+#endif
 
         [UnitySetUp]
         public IEnumerator SetUp()
@@ -34,6 +37,13 @@ namespace CultivationGame.Tests
                 .Where(g => g.transform.parent == null).Select(g => g.GetInstanceID()).ToHashSet();
             ranInBackground = Application.runInBackground;
             Application.runInBackground = true;
+#if UNITY_EDITOR
+            // Queued pointer and key events must reach the game even when the editor
+            // runs the test with the Scene window focused. Restore user settings afterwards.
+            _previousRouting = InputSystem.settings.editorInputBehaviorInPlayMode;
+            InputSystem.settings.editorInputBehaviorInPlayMode =
+                InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+#endif
             SaveSystem.DeleteSave();
             WorkshopProgress.Reset();
             yield return SceneManager.LoadSceneAsync("Universe");
@@ -44,6 +54,9 @@ namespace CultivationGame.Tests
         [UnityTearDown]
         public IEnumerator TearDown()
         {
+#if UNITY_EDITOR
+            InputSystem.settings.editorInputBehaviorInPlayMode = _previousRouting;
+#endif
             Time.timeScale = 1;
             foreach (var root in Object.FindObjectsByType<GameObject>(FindObjectsSortMode.None))
                 if (root.transform.parent == null && root.scene.name == "DontDestroyOnLoad" &&
