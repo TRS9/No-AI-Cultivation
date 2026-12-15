@@ -52,6 +52,14 @@ namespace CultivationGame.Tests
             yield return null;
             yield return null;
             Assert.AreEqual(target, SceneManager.GetActiveScene().name);
+            if (target == "Universe" || target == "Grotto")
+            {
+                var lighting = UnityEngine.Rendering.ProbeReferenceVolume.instance.currentBakingSet;
+                Assert.IsTrue(lighting, "Missing probes in " + target);
+                Assert.AreEqual("APV_" + target, lighting.name);
+                Assert.IsTrue(lighting.HasBakedData("Default"));
+                Assert.AreEqual(target == "Universe", lighting.HasBakedData("Night"));
+            }
             Assert.AreEqual(2, SceneManager.sceneCount);
             Assert.IsNotNull(Services.Get<SceneLoader>());
             Assert.IsNotNull(Services.Get<PoolService>());
@@ -80,6 +88,11 @@ namespace CultivationGame.Tests
             SceneLoader.Load("Universe");
             yield return WaitFor("Universe");
             AssertRig();
+            var spawners = Object.FindObjectsByType<EnemySpawner>(FindObjectsSortMode.None);
+            Assert.GreaterOrEqual(spawners.Length, 4);
+            foreach (var spawn in spawners)
+                Assert.IsTrue(UnityEngine.AI.NavMesh.SamplePosition(spawn.transform.position, out _, 1f,
+                    UnityEngine.AI.NavMesh.AllAreas), spawn.name + " " + spawn.transform.position);
             var residents = Object.FindObjectsByType<WorkshopResident>(FindObjectsSortMode.None);
             Assert.AreEqual(3, residents.Length);
             Assert.AreEqual(3, residents.Select(r => r.Duty).Distinct().Count());

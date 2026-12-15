@@ -84,3 +84,6 @@ NavMesh_*.asset filter=lfs diff=lfs merge=lfs -text
 #*.rtf   diff=astextplain
 #*.RTF   diff=astextplain
 ArtSource/Playtests/Review/*.mp4 filter=lfs diff=lfs merge=lfs -text
+
+Assets/_Project/Scenes/**/*.bytes filter=lfs diff=lfs merge=lfs -text
+OcclusionCullingData.asset filter=lfs diff=lfs merge=lfs -text

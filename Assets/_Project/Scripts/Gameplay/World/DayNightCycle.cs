@@ -118,6 +118,7 @@ namespace CultivationGame.Systems
             float phase = state.daylight / ValleyJourney.CycleSeconds * Mathf.PI * 2 - .65f;
             float altitude = Mathf.Cos(phase);
             float night = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.12f,-.58f,altitude));
+            if (valley) BlendIndirectLight(night);
             float amber = 1 - Mathf.SmoothStep(0, 1, Mathf.Abs(altitude) / .64f);
             float noonWeight = Mathf.Clamp01(altitude);
             float lightLevel = Mathf.Clamp01(night + amber * .6f);
@@ -176,6 +177,17 @@ namespace CultivationGame.Systems
                 sky.SetFloat(ShaderIds.Twilight, amber);
                 sky.SetFloat(ShaderIds.Night, night);
             }
+        }
+
+        // A different baking set is installed when entering the grotto. Resolve it
+        // after the additive layers have loaded, including on the return journey.
+        private static void BlendIndirectLight(float night)
+        {
+            var probes = ProbeReferenceVolume.instance;
+            var set = probes.currentBakingSet;
+            if (!probes.isInitialized || !set || !set.HasBakedData("Default") || !set.HasBakedData("Night")) return;
+            if (probes.lightingScenario != "Default") probes.lightingScenario = "Default";
+            probes.BlendLightingScenario(night > 0 ? "Night" : null, night);
         }
 
         static Color Tint(Color day, Color sunset, Color moon, float warm, float dark) =>

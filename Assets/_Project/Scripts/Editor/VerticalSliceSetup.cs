@@ -495,8 +495,9 @@ namespace CultivationGame.Editor
             if (surfaceGo == null) { surfaceGo = new GameObject("NavMeshSurface"); Undo.RegisterCreatedObjectUndo(surfaceGo, "NavMesh"); }
             var surface = surfaceGo.GetComponent<NavMeshSurface>() ?? surfaceGo.AddComponent<NavMeshSurface>();
             surface.collectObjects = CollectObjects.Volume;
-            surface.center = Spawn + new Vector3(0f, 2f, 30f) - surfaceGo.transform.position;
-            surface.size = new Vector3(120f, 30f, 140f);
+            // Include the east ridge patrols, their patrol radius and the route back to the courtyard.
+            surface.center = new Vector3(425f, 12f, 300f) - surfaceGo.transform.position;
+            surface.size = new Vector3(310f, 48f, 180f);
             surface.layerMask = 1 | (1 << PhysicsLayers.Terrain) | (1 << PhysicsLayers.Environment) |
                     (1 << PhysicsLayers.Interactable);
             surface.useGeometry = NavMeshCollectGeometry.PhysicsColliders;
