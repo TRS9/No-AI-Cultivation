@@ -43,18 +43,22 @@ namespace CultivationGame.Systems
 
         private void Update()
         {
-            if (_nodes.Count == 0) return;
+            if (_nodes.Count == 0 && !QiNetwork.Instance) return;
             _simulation.Advance(Time.deltaTime, _step);
         }
 
         private void Step()
         {
+            var network = QiNetwork.Instance;
+            const float delta = (float)FactorySimulation.Step;
+            if (network && network.isActiveAndEnabled) network.BeginStep(delta);
             // Callbacks can place or dismantle a machine. New nodes join on the next tick.
             _snapshot.Clear();
             _snapshot.AddRange(_nodes);
             foreach (var node in _snapshot)
                 if (node is MonoBehaviour behaviour && behaviour && behaviour.isActiveAndEnabled)
-                    node.FactoryTick((float)FactorySimulation.Step);
+                    node.FactoryTick(delta);
+            if (network && network.isActiveAndEnabled) network.EndStep(delta);
             _snapshot.Clear();
         }
     }

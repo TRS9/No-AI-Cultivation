@@ -16,7 +16,7 @@ namespace CultivationGame.Systems
     /// (green = connected, red = no link to the Qi source) and a beam to whatever it
     /// draws Qi from (the Qi source or the conduit that links it).
     /// </summary>
-    public class QiConduit : MonoBehaviour, IInteractable, IMachineConnectable, IMachineDataReceiver, IInteractPrompt
+    public class QiConduit : MonoBehaviour, IFactoryNode, IInteractable, IMachineConnectable, IMachineDataReceiver, IInteractPrompt
     {
         public string InteractPrompt =>
             $"{(machineData != null ? machineData.machineName : "Qi Conduit")} — {(IsConnected ? $"Connected, powers machines within {machineRadius:F0} m" : $"NOT connected — needs the Qi source or a linked conduit within {connectionRadius:F0} m")}";
@@ -72,9 +72,12 @@ namespace CultivationGame.Systems
                 QiNetwork.Instance.UnregisterConduit(this);
         }
 
-        private void Update()
+        private void OnEnable() => FactoryTicker.Register(this);
+        private void OnDisable() => FactoryTicker.Unregister(this);
+
+        public void FactoryTick(float delta)
         {
-            _refreshTimer -= Time.deltaTime;
+            _refreshTimer -= delta;
             if (_refreshTimer > 0f && _lastConnected == IsConnected) return;
             _refreshTimer = 0.3f;
             RefreshVisuals();

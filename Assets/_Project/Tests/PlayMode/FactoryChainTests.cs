@@ -368,7 +368,7 @@ namespace CultivationGame.Tests
             Assert.That(machine.ProcessingTimer,Is.EqualTo(timer));
             Assert.That(_stats.currentQi,Is.EqualTo(qi).Within(.001));
             Assert.That(QiNetwork.Instance.TotalDemand,Is.Zero);
-            Assert.That(MachineFeedback.EvaluateProduction(machine),Is.EqualTo(MachineFeedback.Status.Standby));
+            Assert.That(MachineView.EvaluateProduction(machine),Is.EqualTo(MachineView.Status.Standby));
             _save.Save();
             Assert.That(SaveSystem.LoadGame().machineInventories.Single().standby,Is.True);
             _save.Load();
@@ -396,8 +396,8 @@ namespace CultivationGame.Tests
             Assert.That(machine.IsPowered,Is.True);
             Assert.That(machine.IsProcessing,Is.False);
             Assert.That(machine.InputInventory.Items[_ore],Is.EqualTo(2));
-            Assert.That(MachineFeedback.EvaluateProduction(machine),Is.EqualTo(MachineFeedback.Status.RealmLocked));
-            Assert.That(MachineFeedback.Describe(MachineFeedback.Status.RealmLocked,machine),Does.Contain("Qi Refinement"));
+            Assert.That(MachineView.EvaluateProduction(machine),Is.EqualTo(MachineView.Status.RealmLocked));
+            Assert.That(MachineView.Describe(MachineView.Status.RealmLocked,machine),Does.Contain("Qi Refinement"));
             _stats.currentRealm=required;
             RealmChangedEvent.Publish(_stats.RealmName,_stats.SubStage);
             yield return null;yield return new WaitForSeconds(.15f);
@@ -476,7 +476,7 @@ namespace CultivationGame.Tests
             MeditationToggledEvent.Publish(true);
             var rates = root.Q<VisualElement>("ProductionRates");
             Assert.That(rates.Q<Label>().text, Is.EqualTo("No batches running."));
-            Assert.That(MachineFeedback.EvaluateProduction(machine), Is.EqualTo(MachineFeedback.Status.NoInput));
+            Assert.That(MachineView.EvaluateProduction(machine), Is.EqualTo(MachineView.Status.NoInput));
 
             machine.AddInput(_ore, 2);
             yield return new WaitForSeconds(.2f);
@@ -489,7 +489,7 @@ namespace CultivationGame.Tests
             machine.OutputInventory.TryAdd(_dust, machine.OutputInventory.MaxCapacity);
             machine.RestoreProcessing(_crush, 5, 5);
             MeditationToggledEvent.Publish(true);
-            Assert.That(MachineFeedback.EvaluateProduction(machine), Is.EqualTo(MachineFeedback.Status.OutputFull));
+            Assert.That(MachineView.EvaluateProduction(machine), Is.EqualTo(MachineView.Status.OutputFull));
             Assert.That(rates.Q<Label>().text, Is.EqualTo("No batches running."));
             Assert.That(root.Q<VisualElement>("Bottlenecks").Q<Label>().text, Does.Contain("collect output"));
 
@@ -497,15 +497,15 @@ namespace CultivationGame.Tests
             machine.RestoreProcessing(_crush, 1, 5);
             _stats.AddQi(-1000);
             yield return new WaitForSeconds(.3f);
-            Assert.That(MachineFeedback.EvaluateProduction(machine), Is.EqualTo(MachineFeedback.Status.Unpowered));
-            Assert.That(MachineFeedback.Describe(MachineFeedback.Status.Unpowered, machine), Does.Contain("Qi supply insufficient"));
+            Assert.That(MachineView.EvaluateProduction(machine), Is.EqualTo(MachineView.Status.Unpowered));
+            Assert.That(MachineView.Describe(MachineView.Status.Unpowered, machine), Does.Contain("Qi supply insufficient"));
             machine.transform.position = new Vector3(70, 0, 70);
-            Assert.That(MachineFeedback.PowerProblem(machine), Does.Contain("Outside Qi network"));
+            Assert.That(MachineView.PowerProblem(machine), Does.Contain("Outside Qi network"));
             MeditationToggledEvent.Publish(false);
         }
 
         [UnityTest]
-        public IEnumerator MachineFeedback_UsesCombinedIngredientsAndDetectsFullOutputBeforeStarting()
+        public IEnumerator MachineView_UsesCombinedIngredientsAndDetectsFullOutputBeforeStarting()
         {
             var machine = Place(_crusherData, new Vector3(6, 0, 0)).GetComponent<BaseMachine>();
             _crush.inputs.Add(new RecipeIngredient { item = _ore, amount = 2 });
@@ -513,11 +513,11 @@ namespace CultivationGame.Tests
             machine.IsPowered = true;
             machine.AddInput(_ore, 2);
             Assert.That(machine.HasRequiredInputs(_crush), Is.False);
-            Assert.That(MachineFeedback.EvaluateProduction(machine), Is.EqualTo(MachineFeedback.Status.NoInput));
+            Assert.That(MachineView.EvaluateProduction(machine), Is.EqualTo(MachineView.Status.NoInput));
             machine.AddInput(_ore, 2);
             machine.OutputInventory.TryAdd(_dust, machine.OutputInventory.MaxCapacity);
             Assert.That(machine.HasRequiredInputs(_crush), Is.True);
-            Assert.That(MachineFeedback.EvaluateProduction(machine), Is.EqualTo(MachineFeedback.Status.OutputFull));
+            Assert.That(MachineView.EvaluateProduction(machine), Is.EqualTo(MachineView.Status.OutputFull));
             yield return null;
         }
 
@@ -573,6 +573,21 @@ namespace CultivationGame.Tests
             Assert.That(vein.RemainingYield, Is.EqualTo(6));
             Assert.That(vein.Extract(999), Is.EqualTo(6), "A limited vein gives only what it has left.");
             Assert.That(vein.IsDepleted, Is.True);
+        }
+
+        [UnityTest]
+        public IEnumerator ShortBatch_IsChargedExactlyOnceEvenWhenItEndsWithinOneTick()
+        {
+            _crush.craftingDuration = .05f;
+            _crusherData.qiConsumptionRate = 2f;
+            var crusher = Place(_crusherData, new Vector3(6, 0, 0)).GetComponent<BaseMachine>();
+            Place(_conduitData, new Vector3(8, 0, -4));
+            crusher.SetRecipe(_crush);
+            crusher.AddInput(_ore, 2);
+            yield return new WaitForSeconds(.65f);
+            Assert.That(crusher.OutputInventory.HasItem(_dust, 3), Is.True);
+            Assert.That(_stats.currentQi, Is.EqualTo(99.9).Within(.0001));
+            Assert.That(QiNetwork.Instance.TotalDemand, Is.Zero);
         }
 
         [UnityTest]
@@ -765,7 +780,7 @@ namespace CultivationGame.Tests
             var restoredExtractor = Object.FindFirstObjectByType<ResourceExtractor>();
             Assert.That(restoredExtractor.OutputInventory.HasItem(_ore, 5), Is.True, "Extractor buffer must be restored.");
             Assert.That(_grid.CanPlace(_grid.SnapToGrid(new Vector3(6, 0, 0)), _crusherData.gridSize, 0), Is.False, "Grid cells must be re-occupied after loading.");
-            foreach (var m in machines) Assert.That(m.GetComponent<MachineFeedback>(), Is.Not.Null, "Loaded machines get status feedback too.");
+            foreach (var m in machines) Assert.That(m.GetComponent<MachineView>(), Is.Not.Null, "Loaded machines get status feedback too.");
         }
 
         [UnityTest]
@@ -1079,7 +1094,7 @@ namespace CultivationGame.Tests
                     break;
                 default: prefab.AddComponent<BaseMachine>(); break;
             }
-            if (type != MachineType.SpiritPipe) prefab.AddComponent<MachineFeedback>();
+            if (type != MachineType.SpiritPipe) prefab.AddComponent<MachineView>();
             data.prefab = prefab;
             return data;
         }

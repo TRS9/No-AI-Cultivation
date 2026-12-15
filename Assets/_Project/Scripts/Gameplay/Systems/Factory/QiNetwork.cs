@@ -43,7 +43,7 @@ namespace CultivationGame.Systems
         private bool _networkDirty = true;
         private float _totalDemand;
         private float _powerUpdateTimer;
-        private float _sinceLastDrain;
+        private double _charge;
         private bool _sourceIsMobile;
         private bool _playerHasQi = true;
 
@@ -179,10 +179,22 @@ namespace CultivationGame.Systems
             }
         }
 
+        internal void BeginStep(float delta)
+        {
+            _charge = 0;
+            RefreshPower(delta);
+        }
+
+        // Placement previews need updated coverage in the frame that a conduit was built.
+        // Never bill here. Work is accounted for only by the simulation clock.
         private void LateUpdate()
         {
-            _sinceLastDrain += Time.deltaTime;
-            _powerUpdateTimer -= Time.deltaTime;
+            if (_networkDirty) RefreshPower(0);
+        }
+
+        private void RefreshPower(float delta)
+        {
+            _powerUpdateTimer -= delta;
             bool powerTick = _powerUpdateTimer <= 0f;
 
             bool rebuilt = false;
@@ -197,11 +209,6 @@ namespace CultivationGame.Systems
             {
                 _powerUpdateTimer = PowerUpdateInterval;
                 UpdatePowerState();
-                // Drain on the same cadence as the power state it depends on. Billing
-                // the accumulated interval keeps the total identical to per-frame
-                // deduction without broadcasting qi changes 60 times a second.
-                ConsumeQi(_sinceLastDrain);
-                _sinceLastDrain = 0f;
             }
         }
 
@@ -326,30 +333,17 @@ namespace CultivationGame.Systems
         //  Qi consumption
         // ------------------------------------------------------------------ //
 
-        /// <summary>
-        /// Sum up Qi demand from all active, powered machines and deduct from player.
-        /// When the player runs dry, HandleQiChanged flips _playerHasQi and the next
-        /// power update stalls all consuming machines.
-        /// </summary>
-        /// <param name="elapsed">Seconds of production to bill for.</param>
-        private void ConsumeQi(float elapsed)
+        // A complete batch may fit inside one step. Charge only the time it worked,
+        // including a partial last step, independently of the connectivity refresh.
+        internal void RecordWork(float rate, double seconds)
         {
-            float demand = 0f;
+            if (rate > 0 && seconds > 0) _charge += rate * seconds;
+        }
 
-            foreach (var machine in _machines)
-            {
-                if (machine == null || !machine.IsPowered || machine.IsStandby) continue;
-                if (!machine.IsProcessing) continue;
-                if (machine.IsWaitingForOutput) continue;
-                if (machine.MachineData == null) continue;
-
-                demand += machine.MachineData.qiConsumptionRate;
-            }
-
-            // Deduct Qi from the player via the existing AddQi event (negative value).
-            // PlayerStats clamps at 0 — it can never go negative.
-            if (demand > 0f && elapsed > 0f)
-                AddQiEvent.Publish(-demand * elapsed);
+        internal void EndStep(float delta)
+        {
+            float demand = delta > 0 ? (float)(_charge / delta) : 0;
+            if (_charge > 0) AddQiEvent.Publish(-_charge);
 
             // Publish every change, including the drop back to zero: skipping that
             // left the dashboard showing the last non-zero demand after the factory

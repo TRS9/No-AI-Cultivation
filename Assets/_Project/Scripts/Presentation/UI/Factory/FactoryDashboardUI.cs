@@ -212,9 +212,9 @@ namespace CultivationGame.UI
             {
                 if (machine == null) continue;
                 count++;
-                var status = MachineFeedback.EvaluateProduction(machine);
-                if (status == MachineFeedback.Status.Standby) { standby++; continue; }
-                if (status == MachineFeedback.Status.Running)
+                var status = MachineView.EvaluateProduction(machine);
+                if (status == MachineView.Status.Standby) { standby++; continue; }
+                if (status == MachineView.Status.Running)
                 {
                     running++;
                     // Key by the item asset, so similarly named resources stay distinct.
@@ -227,14 +227,14 @@ namespace CultivationGame.UI
                     }
                     continue;
                 }
-                if (status == MachineFeedback.Status.NoInput) waiting++;
-                else if (status == MachineFeedback.Status.Idle) ready++;
+                if (status == MachineView.Status.NoInput) waiting++;
+                else if (status == MachineView.Status.Idle) ready++;
                 else blocked++;
                 string machineName = machine.MachineData != null ? machine.MachineData.machineName : "Machine";
-                string reason = MachineFeedback.Describe(status, machine);
-                if (status == MachineFeedback.Status.OutputFull) reason += " — collect output or connect storage";
-                if (status == MachineFeedback.Status.NoInput) reason += " — supply ingredients or check incoming pipes";
-                _issues.Add(($"{machineName} ({machine.transform.position.x:0}, {machine.transform.position.z:0})\n{reason}", status == MachineFeedback.Status.Unpowered, machine));
+                string reason = MachineView.Describe(status, machine);
+                if (status == MachineView.Status.OutputFull) reason += " — collect output or connect storage";
+                if (status == MachineView.Status.NoInput) reason += " — supply ingredients or check incoming pipes";
+                _issues.Add(($"{machineName} ({machine.transform.position.x:0}, {machine.transform.position.z:0})\n{reason}", status == MachineView.Status.Unpowered, machine));
             }
             foreach (var pair in _rates)
                 _outputLines.Add($"{(pair.Key != null ? pair.Key.DisplayName : "?")}: {pair.Value:0.#}/min");

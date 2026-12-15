@@ -458,16 +458,16 @@ namespace CultivationGame.UI
             if (_statusLabel == null || _currentConnectable == null) return;
 
             var mono = _currentConnectable as MonoBehaviour;
-            var feedback = mono != null ? mono.GetComponent<MachineFeedback>() : null;
+            var feedback = mono != null ? mono.GetComponent<MachineView>() : null;
             string status;
             if (_currentMachine != null)
             {
-                var state = MachineFeedback.EvaluateProduction(_currentMachine);
-                status = MachineFeedback.Describe(state, _currentMachine);
+                var state = MachineView.EvaluateProduction(_currentMachine);
+                status = MachineView.Describe(state, _currentMachine);
                 // The progress bar owns the live percentage. Repeating it here on
                 // the slower status refresh made the two numbers disagree.
-                if (state == MachineFeedback.Status.Running) status = "Running";
-                if (state == MachineFeedback.Status.NoInput)
+                if (state == MachineView.Status.Running) status = "Running";
+                if (state == MachineView.Status.NoInput)
                     status = "Waiting for input — " + MissingInputSummary(_currentMachine);
             }
             else if (_currentConnectable is SpiritPipe pipe)
@@ -478,7 +478,7 @@ namespace CultivationGame.UI
             }
             else if (feedback != null)
             {
-                status = MachineFeedback.Describe(feedback.CurrentStatus, _currentMachine);
+                status = MachineView.Describe(feedback.CurrentStatus, _currentMachine);
             }
             else if (_currentConnectable is ResourceExtractor ext)
                 status = ext.HasTarget ? "Mining" : "No vein beneath the drill";
@@ -498,7 +498,7 @@ namespace CultivationGame.UI
                 {
                     bool powered = _currentMachine != null && _currentMachine.IsPowered;
                     bool drawing = powered && _currentMachine.IsProcessing && !_currentMachine.IsWaitingForOutput && !_currentMachine.IsStandby;
-                    string supply = powered ? (drawing ? "drawing Qi" : "connected") : MachineFeedback.PowerProblem(_currentMachine);
+                    string supply = powered ? (drawing ? "drawing Qi" : "connected") : MachineView.PowerProblem(_currentMachine);
                     if (_currentMachine != null && _currentMachine.IsStandby) supply = "standby — no Qi draw";
                     _powerLabel.text = $"Power: {rate:0.#} Qi/s while working  ·  {supply}";
                 }

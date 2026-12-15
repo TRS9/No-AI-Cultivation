@@ -132,6 +132,7 @@ GameObject:
   - component: {fileID: 315677265}
   - component: {fileID: 315677264}
   - component: {fileID: 315677268}
+  - component: {fileID: 315677269}
   m_Layer: 0
   m_Name: Services
   m_TagString: Untagged
@@ -208,6 +209,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a68d30c6b4d61f4f8840281125d7b84, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game.Gameplay::CultivationGame.Systems.FactoryTicker
+--- !u!114 &315677269
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 315677263}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 022de72aac2872b4c8a8a525bb2ae236, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Presentation::CultivationGame.Systems.WorkshopAnimation
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

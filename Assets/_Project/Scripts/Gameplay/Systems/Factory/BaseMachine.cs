@@ -5,6 +5,8 @@ using CultivationGame.Player;
 
 namespace CultivationGame.Systems
 {
+    public interface IMachineStatus { string Description { get; } }
+
     /// <summary>
     /// Core machine component. Handles input/output inventories, recipe selection,
     /// and timer-based processing. Attach to any placed machine prefab.
@@ -19,8 +21,8 @@ namespace CultivationGame.Systems
             get
             {
                 string name = machineData != null ? machineData.machineName : "Machine";
-                var feedback = GetComponent<MachineFeedback>();
-                string status = feedback != null ? MachineFeedback.Describe(feedback.CurrentStatus, this)
+                var feedback = GetComponent<IMachineStatus>();
+                string status = feedback != null ? feedback.Description
                     : IsProcessing ? $"Running {Mathf.RoundToInt(ProcessingProgress * 100)}%" : "Idle";
                 return $"{name} — {status}";
             }
@@ -171,7 +173,11 @@ namespace CultivationGame.Systems
                 }
 
                 _isStalled = false;
+                double before = _model.Progress;
                 _model.Advance(delta, false, true, true);
+                var network = QiNetwork.Instance;
+                if (network && machineData)
+                    network.RecordWork(machineData.qiConsumptionRate, _model.Progress - before);
                 if (_model.Ready) CompleteProcessing();
             }
         }

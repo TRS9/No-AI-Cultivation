@@ -4,7 +4,7 @@ namespace CultivationGame.Systems
 {
     /// <summary>
     /// Persistent unique identifier for a placed machine instance.
-    /// Added at runtime by BuildModeController (new machines) or SaveService (loaded machines).
+    /// The base prefab stores an empty ID. Placement assigns a new ID and loading restores it.
     /// </summary>
     public partial class MachineGuid : MonoBehaviour
     {

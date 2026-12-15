@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c1c257dc02492043999fb0b5e96e2d2, type: 3}
+  m_Name: VfxLibrary
+  m_EditorClassIdentifier: Game.Data::CultivationGame.Data.VfxLibrary
+  work:
+  - type: 1
+    prefab: {fileID: 5347074385714216994, guid: d7adc76eae2e8e044860aacbe0ffe19a, type: 3}
+  - type: 2
+    prefab: {fileID: 7966334628030664182, guid: 9b5b0ccc7950cab4fa7ad5c54b32d93f, type: 3}
+  - type: 3
+    prefab: {fileID: 572223192649367324, guid: 683af52c09e41ec4b91be73af324bb8f, type: 3}
+  - type: 4
+    prefab: {fileID: 5898166350226629430, guid: 9c1e46ccfe6a78c46a058750e9d94a88, type: 3}
+  - type: 5
+    prefab: {fileID: 3949294057826954055, guid: d02d46bd2ecd3904fba23e519ec18364, type: 3}
+  - type: 6
+    prefab: {fileID: 6869759218353652996, guid: ab2be561f6a548d4e8453b4ada8d65f1, type: 3}

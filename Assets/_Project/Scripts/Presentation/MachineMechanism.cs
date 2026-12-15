@@ -5,7 +5,7 @@ namespace CultivationGame.Systems
 {
     /// <summary>Animates authored Blender pivots using the placed machine's production state.</summary>
     [DisallowMultipleComponent]
-    public sealed class WorkshopMachineVisual : MonoBehaviour
+    public sealed class MachineMechanism : MonoBehaviour
     {
         struct Part
         {
@@ -21,7 +21,7 @@ namespace CultivationGame.Systems
 
         readonly List<Part> parts = new List<Part>();
         Renderer[] surfaces;
-        MachineFeedback feedback;
+        MachineView feedback;
         MaterialPropertyBlock block;
         float phase, previousActivity = -1, motionSpeed;
         static readonly int ActivityId = Shader.PropertyToID("_Activity");
@@ -31,7 +31,7 @@ namespace CultivationGame.Systems
 
         void Start()
         {
-            feedback = GetComponentInParent<MachineFeedback>();
+            feedback = GetComponentInParent<MachineView>();
             if (feedback != null) { footprintOwner=feedback.transform; PainterlyMeadow.RegisterWorkshop(footprintOwner); }
         }
 
@@ -60,11 +60,12 @@ namespace CultivationGame.Systems
             }
         }
 
-        void LateUpdate()
+        private bool working, connected;
+
+        internal void SetActivity(MachineView.Status state)
         {
-            if (feedback == null) feedback = GetComponentInParent<MachineFeedback>();
-            bool working = feedback != null && feedback.CurrentStatus == MachineFeedback.Status.Running;
-            bool connected = feedback != null && feedback.CurrentStatus == MachineFeedback.Status.Passive;
+            working = state == MachineView.Status.Running;
+            connected = state == MachineView.Status.Passive;
             float activity = working ? 1 : connected ? .35f : 0;
             if (activity != previousActivity)
             {
@@ -79,12 +80,16 @@ namespace CultivationGame.Systems
                 }
                 previousActivity = activity;
             }
+        }
+
+        internal void Animate(float dt)
+        {
             // Freeze immediately when starved, blocked, paused, or put on standby.
             if (!working && !connected) { motionSpeed = 0f; return; }
             // Ease into motion after a batch starts. Blocking or standby still stops
             // immediately, so the moving parts truthfully represent production.
-            motionSpeed = Mathf.Lerp(motionSpeed, working ? 100f : 28f, 1f - Mathf.Exp(-6f * Time.deltaTime));
-            phase = Mathf.Repeat(phase + Time.deltaTime * motionSpeed, 360f);
+            motionSpeed = Mathf.Lerp(motionSpeed, working ? 100f : 28f, 1f - Mathf.Exp(-6f * dt));
+            phase = Mathf.Repeat(phase + dt * motionSpeed, 360f);
             // Pistons are driven by cos(phase), which is symmetric, so only rotations care.
             float spin = reverseSpin ? -1f : 1f;
             foreach (var part in parts)
@@ -97,8 +102,11 @@ namespace CultivationGame.Systems
             }
         }
 
+        void OnEnable() => WorkshopAnimation.Register(this);
+
         void OnDisable()
         {
+            WorkshopAnimation.Unregister(this);
             foreach(var part in parts)
                 if(part.transform != null) { part.transform.localPosition=part.position;part.transform.localRotation=part.rotation; }
             phase=0;previousActivity=-1;motionSpeed=0;
