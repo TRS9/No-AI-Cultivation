@@ -10,13 +10,14 @@ namespace CultivationGame.Player
 {
     public class CameraSystem : MonoBehaviour
     {
-        private static CameraSystem _instance;
-        public static bool IsFirstPersonActive => _instance != null && _instance._firstPersonView != null && _instance._firstPersonView.Active;
+        private static CameraSystem CurrentService => Services.Get<CameraSystem>();
+        public static bool IsFirstPersonActive => CurrentService != null && CurrentService._firstPersonView != null && CurrentService._firstPersonView.Active;
         public bool FirstPersonSelected => _firstPersonSelected;
         public static void RetireCurrentRig()
         {
-            if (_instance == null) return;
-            var old = _instance; _instance = null;
+            if (CurrentService == null) return;
+            var old = CurrentService;
+            Services.Unregister(old);
             old.gameObject.SetActive(false); Destroy(old.gameObject);
         }
         [Header("Cinemachine (Action Mode)")]
@@ -92,18 +93,18 @@ namespace CultivationGame.Player
                     component.transform.SetParent(transform, true);
             }
             Adopt(cinemachineBrain); Adopt(cinemachineVCam); Adopt(spiritSenseCamera);
-            if (_instance != null && _instance != this)
+            if (CurrentService != null && CurrentService != this)
             {
                 gameObject.SetActive(false); Destroy(gameObject); return;
             }
-            _instance = this;
+            Services.Register(this);
             if (cinemachineVCam) authoredFov = cinemachineVCam.Lens.FieldOfView;
             if (playerTransform)
             {
                 actionBody = playerTransform.GetComponent<Rigidbody>();
                 combat = playerTransform.GetComponent<PlayerCombatController>();
             }
-            DontDestroyOnLoad(gameObject);
+            SceneLoader.Keep(gameObject);
             UnityEngine.SceneManagement.SceneManager.sceneLoaded += OnSceneLoaded;
             if (cinemachineBrain != null)
                 _mainCamera = cinemachineBrain.GetComponent<Camera>();
@@ -128,12 +129,12 @@ namespace CultivationGame.Player
         private void OnDestroy()
         {
             UnityEngine.SceneManagement.SceneManager.sceneLoaded -= OnSceneLoaded;
-            if (_instance == this) _instance = null;
+            if (CurrentService == this) Services.Unregister(this);
         }
 
         private void OnSceneLoaded(UnityEngine.SceneManagement.Scene scene, UnityEngine.SceneManagement.LoadSceneMode mode)
         {
-            if (_instance != this) return;
+            if (CurrentService != this) return;
             StopAllCoroutines();
             _firstPersonView?.Deactivate();
             _isTransitioning = _inSpiritSense = _desiredSpiritSense = false;

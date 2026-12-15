@@ -77,7 +77,7 @@ namespace CultivationGame.Systems
                 user.transform.position,
                 user.transform.eulerAngles.y);
 
-            SceneManager.LoadScene(minorRealmScene);
+            SceneLoader.Load(minorRealmScene);
         }
 
         private int CollectEligible()

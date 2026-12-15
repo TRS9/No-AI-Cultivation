@@ -62,12 +62,9 @@ namespace CultivationGame.UI
         private bool _pendingPlayerRestore;   // apply player block on next scene restore
         private string _startupRedirect;
 
-        private static SaveManager _instance;
+        private static SaveManager CurrentService => Services.Get<SaveManager>();
 
-        /// <summary>Live instance, or null once destroyed. A plain auto-property here is unsafe:
-        /// callers use Instance?.Foo(), and ?. is reference equality, so a torn-down object
-        /// from the previous scene would still be called. See CraftingSystem.</summary>
-        public static SaveManager Instance => _instance != null ? _instance : null;
+        public static SaveManager Instance => CurrentService;
 
         // ------------------------------------------------------------------ //
         //  Lifecycle
@@ -75,13 +72,13 @@ namespace CultivationGame.UI
 
         private void Awake()
         {
-            if (_instance != null && _instance != this)
+            if (CurrentService != null && CurrentService != this)
             {
                 Destroy(gameObject);
                 return;
             }
-            _instance = this;
-            DontDestroyOnLoad(gameObject);
+            Services.Register(this);
+            SceneLoader.Keep(gameObject);
             ValleyJourney.Reset();
             gameObject.AddComponent<JourneyTracker>();
             gameObject.AddComponent<ValleyScore>();
@@ -114,9 +111,9 @@ namespace CultivationGame.UI
             // Scene restoration happens in OnSceneLoaded (fires for the initial
             // scene as well, since we subscribed during Awake).
             string savedScene = string.IsNullOrEmpty(_data.currentScene)
-                ? SceneManager.GetActiveScene().name : _data.currentScene;
+                ? mainSceneName : _data.currentScene;
             PrepareSceneTransition(_data);
-            if (savedScene != SceneManager.GetActiveScene().name)
+            if (savedScene != mainSceneName)
             {
                 _startupRedirect = savedScene;
             }
@@ -134,20 +131,24 @@ namespace CultivationGame.UI
                 ObjectiveSystem.Instance.RestoreProgress(_data.objectiveProgress);
             string destination = _startupRedirect;
             _startupRedirect = null;
-            SceneManager.LoadScene(destination);
+            SceneLoader.Load(destination);
         }
 
         private void OnDestroy()
         {
-            if (_instance == this)
+            if (CurrentService == this)
             {
-                _instance = null;
+                Services.Unregister(this);
                 SceneManager.sceneLoaded -= OnSceneLoaded;
                 SceneTransitionData.BeforeSceneTransition -= Save;
             }
         }
 
-        private void OnApplicationQuit() => Save();
+        private void OnApplicationQuit()
+        {
+            var loader = Services.Get<SceneLoader>();
+            if (loader == null || !loader.IsLoading) Save();
+        }
 
         /// <summary>
         /// Periodic autosave. Until now progress was only written on quit or a portal
@@ -157,6 +158,8 @@ namespace CultivationGame.UI
         private void Update()
         {
             if (autosaveIntervalSeconds <= 0f) return;
+            var loader = Services.Get<SceneLoader>();
+            if (loader != null && loader.IsLoading) return;
             // A startup redirect is still in flight: the scene on screen is not the one
             // the save describes, and writing now would capture a half-restored world.
             if (!string.IsNullOrEmpty(_startupRedirect)) return;
@@ -500,7 +503,7 @@ namespace CultivationGame.UI
         {
             var fresh = SaveSystem.LoadGame();
             if (fresh == null) return;
-            CraftingSystem.Instance?.CancelCrafting();
+            if (CraftingSystem.Instance != null) CraftingSystem.Instance.CancelCrafting();
 
             _data = fresh;
             _playtimeMark = Time.unscaledTime;
@@ -508,7 +511,7 @@ namespace CultivationGame.UI
             _pendingPlayerRestore = true;
 
             string savedScene = string.IsNullOrEmpty(_data.currentScene)
-                ? SceneManager.GetActiveScene().name : _data.currentScene;
+                ? mainSceneName : _data.currentScene;
             bool savedMinorRealm = !string.IsNullOrEmpty(_data.realmBiome);
             bool regenerateRealm = savedMinorRealm &&
                 (!SceneTransitionData.IsMinorRealm || SceneTransitionData.RealmSeed != _data.realmSeed ||
@@ -516,7 +519,7 @@ namespace CultivationGame.UI
             PrepareSceneTransition(_data);
             if (savedScene != SceneManager.GetActiveScene().name || regenerateRealm)
             {
-                SceneManager.LoadScene(savedScene);
+                SceneLoader.Load(savedScene);
                 return; // OnSceneLoaded restores the target scene
             }
 
@@ -535,8 +538,8 @@ namespace CultivationGame.UI
         public void NewGame()
         {
             _startupRedirect = null;
-            GameStateMachine.Instance?.Resume();
-            GameStateMachine.Instance?.CloseAllPanels();
+            if (GameStateMachine.Instance != null) GameStateMachine.Instance.Resume();
+            if (GameStateMachine.Instance != null) GameStateMachine.Instance.CloseAllPanels();
             PlayerPersistence.RetireCurrentPlayer();
             MeditationToggledEvent.Publish(false);
             SaveSystem.DeleteSave();
@@ -546,7 +549,7 @@ namespace CultivationGame.UI
             ClearHotbar();
 
             WorldState.Clear();
-            PillBuffSystem.Instance?.ResetSession();
+            if (PillBuffSystem.Instance != null) PillBuffSystem.Instance.ResetSession();
             WorkshopProgress.Reset();
             ValleyJourney.Reset();
             CultivationBuffs.ResetAll();
@@ -565,7 +568,7 @@ namespace CultivationGame.UI
             // starts unpaused, so hide the menu now.
             PauseStateChangedEvent.Publish(false);
 
-            SceneManager.LoadScene(mainSceneName);
+            SceneLoader.Load(mainSceneName);
         }
 
         /// <summary>
@@ -577,8 +580,8 @@ namespace CultivationGame.UI
         {
             Save();
             _startupRedirect = null;
-            GameStateMachine.Instance?.Resume();
-            GameStateMachine.Instance?.CloseAllPanels();
+            if (GameStateMachine.Instance != null) GameStateMachine.Instance.Resume();
+            if (GameStateMachine.Instance != null) GameStateMachine.Instance.CloseAllPanels();
             MeditationToggledEvent.Publish(false);
             PauseStateChangedEvent.Publish(false);
             ClearHotbar();
@@ -591,9 +594,8 @@ namespace CultivationGame.UI
             Time.timeScale = 1f;
             PlayerPersistence.RetireCurrentPlayer();
 
-            foreach (var root in gameObject.scene.GetRootGameObjects())
-                if (root.GetComponent<SoundManager>() == null) Destroy(root);
-            SceneManager.LoadScene(titleSceneName);
+            SceneLoader.EndSession();
+            SceneLoader.Load(titleSceneName);
         }
 
         private void ApplyWorldState(SaveData data)

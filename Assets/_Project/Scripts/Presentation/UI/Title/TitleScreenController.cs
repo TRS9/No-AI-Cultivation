@@ -153,7 +153,7 @@ namespace CultivationGame.UI
             if (SoundManager.Instance != null) SoundManager.Instance.FadeMusicTo(null, 1.1f);
             yield return new WaitForSecondsRealtime(1.15f);
             GameStateMachine.BeginLoading();
-            SceneManager.LoadScene(worldScene);
+            SceneLoader.Load(worldScene);
         }
 
         private void Quit()

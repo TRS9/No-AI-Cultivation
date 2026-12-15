@@ -14,12 +14,9 @@ namespace CultivationGame.Systems
     /// </summary>
     public class PillBuffSystem : MonoBehaviour
     {
-        private static PillBuffSystem _instance;
+        private static PillBuffSystem CurrentService => Services.Get<PillBuffSystem>();
 
-        /// <summary>Live instance, or null once destroyed. A plain auto-property here is unsafe:
-        /// callers use Instance?.Foo(), and ?. is reference equality, so a torn-down object
-        /// from the previous scene would still be called. See CraftingSystem.</summary>
-        public static PillBuffSystem Instance => _instance != null ? _instance : null;
+        public static PillBuffSystem Instance => CurrentService;
 
         private enum BuffType { Meditation, Breakthrough, Damage, Defense, Speed }
 
@@ -39,8 +36,8 @@ namespace CultivationGame.Systems
 
         private void Awake()
         {
-            if (_instance != null && _instance != this) { enabled = false; Destroy(this); return; }
-            _instance = this;
+            if (CurrentService != null && CurrentService != this) { enabled = false; Destroy(this); return; }
+            Services.Register(this);
             // This system is the sole owner of CultivationBuffs — start from a clean slate.
             CultivationBuffs.ResetAll();
         }
@@ -50,14 +47,14 @@ namespace CultivationGame.Systems
 
         private void OnDestroy()
         {
-            if (_instance != this) return;
+            if (CurrentService != this) return;
             // Revert everything still active so the static buff state never leaks
             // into the next scene with no system left to expire it.
             for (int i = _activeBuffs.Count - 1; i >= 0; i--)
                 ExpireBuff(i);
 
-            if (_instance == this)
-                _instance = null;
+            if (CurrentService == this)
+                Services.Unregister(this);
         }
 
         private void Update()
@@ -157,7 +154,7 @@ namespace CultivationGame.Systems
 
         public static PillBuffSystem EnsureInstance(Transform sessionParent)
         {
-            if (_instance != null) return _instance;
+            if (CurrentService != null) return CurrentService;
             var root = new GameObject("Pill effects");
             root.transform.SetParent(sessionParent, false);
             return root.AddComponent<PillBuffSystem>();

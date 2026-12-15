@@ -1,0 +1,104 @@
+using System.Collections;
+using System.IO;
+using System.Linq;
+using CultivationGame.Core;
+using CultivationGame.Player;
+using CultivationGame.Systems;
+using CultivationGame.UI;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+
+namespace CultivationGame.Tests
+{
+    public sealed class BootSceneTests
+    {
+        private string _path;
+        private bool _background;
+
+        [UnitySetUp]
+        public IEnumerator StartSession()
+        {
+            _background = Application.runInBackground;
+            Application.runInBackground = true;
+            _path = Path.Combine(Application.temporaryCachePath, System.Guid.NewGuid() + ".json");
+            SaveSystem.ValidationSavePath = _path;
+            SceneTransitionData.ResetAll();
+            yield return SceneManager.LoadSceneAsync("Boot");
+            yield return WaitFor("TitleScreen");
+        }
+
+        [UnityTearDown]
+        public IEnumerator EndSession()
+        {
+            var empty = SceneManager.CreateScene("Boot test cleanup");
+            SceneManager.SetActiveScene(empty);
+            for (int i = SceneManager.sceneCount - 1; i >= 0; --i)
+            {
+                var scene = SceneManager.GetSceneAt(i);
+                if (scene != empty && scene.isLoaded) yield return SceneManager.UnloadSceneAsync(scene);
+            }
+            SaveSystem.ValidationSavePath = null;
+            File.Delete(_path);
+            Application.runInBackground = _background;
+            SceneTransitionData.ResetAll();
+        }
+
+        private static IEnumerator WaitFor(string target)
+        {
+            float until = Time.realtimeSinceStartup + 40;
+            while (SceneManager.GetActiveScene().name != target && Time.realtimeSinceStartup < until) yield return null;
+            yield return null;
+            yield return null;
+            Assert.AreEqual(target, SceneManager.GetActiveScene().name);
+            Assert.AreEqual(2, SceneManager.sceneCount);
+            Assert.IsNotNull(Services.Get<SceneLoader>());
+            Assert.IsNotNull(Services.Get<PoolService>());
+        }
+
+        private static void AssertRig()
+        {
+            Assert.AreEqual(1, Object.FindObjectsByType<PlayerPersistence>(FindObjectsSortMode.None).Length);
+            Assert.AreEqual(1, Object.FindObjectsByType<Camera>(FindObjectsSortMode.None).Count(c => c.isActiveAndEnabled && c.targetTexture == null));
+            Assert.AreEqual(1, Object.FindObjectsByType<UIManager>(FindObjectsSortMode.None).Length);
+            Assert.IsNotNull(Camera.main);
+            Assert.IsNotNull(GameStateMachine.Instance);
+            Assert.IsNotNull(SaveManager.Instance);
+        }
+
+        [UnityTest]
+        public IEnumerator TitleHubBothRealmsAndBackKeepOneRig()
+        {
+            Assert.IsNull(PlayerPersistence.Current);
+            SceneLoader.Load("Universe");
+            yield return WaitFor("Universe");
+            AssertRig();
+            var player = PlayerPersistence.Current;
+            var camera = Camera.main;
+            foreach (string world in new[] { "Grotto", "MinorRealm" })
+            {
+                SceneTransitionData.CaptureBeforeTransition();
+                SceneTransitionData.SetReturn("Universe", player.transform.position, 0);
+                if (world == "MinorRealm") SceneTransitionData.SetRealm(BiomeType.StoneMountain, 438516744);
+                SceneLoader.Load(world);
+                yield return WaitFor(world);
+                AssertRig();
+                Assert.AreSame(camera, Camera.main);
+                Assert.AreSame(player, PlayerPersistence.Current);
+                SceneTransitionData.CaptureBeforeTransition();
+                SceneTransitionData.IsMinorRealm = false;
+                SceneLoader.Load("Universe");
+                yield return WaitFor("Universe");
+                AssertRig();
+                Assert.AreSame(player, PlayerPersistence.Current);
+            }
+            SaveManager.Instance.ReturnToTitle();
+            yield return WaitFor("TitleScreen");
+            Assert.IsNull(PlayerPersistence.Current);
+            Assert.IsNull(UIManager.Instance);
+            Assert.IsNull(SaveManager.Instance);
+            Assert.IsNotNull(SoundManager.Instance);
+        }
+    }
+}

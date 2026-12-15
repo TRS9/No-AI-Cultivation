@@ -117,7 +117,7 @@ namespace CultivationGame.UI
             CultivationBuffs.ResetAll();
             SceneTransitionData.ResetAll();
             Time.timeScale = 1f;
-            SceneManager.LoadScene("Universe");
+            SceneLoader.Load("Universe");
         }
 
         /// <summary>Saves and returns to the title screen, where slots and options live.</summary>
@@ -125,7 +125,7 @@ namespace CultivationGame.UI
         {
             if (SaveManager.Instance != null) { SaveManager.Instance.ReturnToTitle(); return; }
             Time.timeScale = 1f;
-            SceneManager.LoadScene("TitleScreen");
+            SceneLoader.Load("TitleScreen");
         }
 
         private void OnQuit()

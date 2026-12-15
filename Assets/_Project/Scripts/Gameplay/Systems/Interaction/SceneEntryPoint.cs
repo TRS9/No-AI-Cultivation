@@ -16,7 +16,7 @@ namespace CultivationGame.Systems
             if (!SceneTransitionData.HasPendingDestination && !SceneTransitionData.HasPendingReturn)
                 return;
 
-            var player = GameObject.FindWithTag("Player");
+            var player = CultivationGame.Player.PlayerPersistence.Current;
             if (player == null) return;
 
             Vector3 pos;

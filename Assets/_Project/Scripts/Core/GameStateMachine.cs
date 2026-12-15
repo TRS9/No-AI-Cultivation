@@ -47,7 +47,7 @@ namespace CultivationGame.UI
         {
             if (Instance != null && Instance != this) { Destroy(this); return; }
             Services.Register(this);
-            DontDestroyOnLoad(gameObject);
+            SceneLoader.Keep(gameObject);
             var asset = pauseAction != null ? pauseAction.action.actionMap.asset : InputSystem.actions;
             if (asset != null)
             {

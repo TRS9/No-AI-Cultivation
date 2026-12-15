@@ -10,12 +10,9 @@ namespace CultivationGame.Systems
     [DefaultExecutionOrder(-50)]
     public class ObjectiveSystem : MonoBehaviour
     {
-        private static ObjectiveSystem _instance;
+        private static ObjectiveSystem CurrentService => Services.Get<ObjectiveSystem>();
 
-        /// <summary>Live instance, or null once destroyed. A plain auto-property here is unsafe:
-        /// callers use Instance?.Foo(), and ?. is reference equality, so a torn-down object
-        /// from the previous scene would still be called. See CraftingSystem.</summary>
-        public static ObjectiveSystem Instance => _instance != null ? _instance : null;
+        public static ObjectiveSystem Instance => CurrentService;
         [SerializeField] private ObjectiveSequence sequence;
         [SerializeField] private float pollInterval = .3f;
         private readonly Dictionary<string, int> _counts = new();
@@ -36,10 +33,10 @@ namespace CultivationGame.Systems
         private int Need(int i) => Mathf.Max(1, sequence.steps[i].amount);
         private void Awake()
         {
-            if (_instance != null && _instance != this) { Destroy(this); return; }
-            _instance = this;
+            if (CurrentService != null && CurrentService != this) { Destroy(this); return; }
+            Services.Register(this);
         }
-        private void OnDestroy() { if (_instance == this) _instance = null; }
+        private void OnDestroy() { if (CurrentService == this) Services.Unregister(this); }
         private void OnEnable()
         {
             EventBus<InventoryChangedEvent>.Subscribe(ReceiveInventoryChanged);

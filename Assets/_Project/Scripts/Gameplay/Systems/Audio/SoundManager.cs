@@ -7,12 +7,9 @@ namespace CultivationGame.Systems
 {
     public class SoundManager : MonoBehaviour
     {
-        private static SoundManager _instance;
+        private static SoundManager CurrentService => Services.Get<SoundManager>();
 
-        /// <summary>Live instance, or null once destroyed. A plain auto-property here is unsafe:
-        /// callers use Instance?.Foo(), and ?. is reference equality, so a torn-down object
-        /// from the previous scene would still be called. See CraftingSystem.</summary>
-        public static SoundManager Instance => _instance != null ? _instance : null;
+        public static SoundManager Instance => CurrentService;
 
         [SerializeField] [Tooltip("AudioSource used for background music; auto-created if not assigned.")] private AudioSource musicSource;
 
@@ -40,13 +37,13 @@ namespace CultivationGame.Systems
 
         private void Awake()
         {
-            if (_instance != null && _instance != this)
+            if (CurrentService != null && CurrentService != this)
             {
                 Destroy(gameObject);
                 return;
             }
-            _instance = this;
-            DontDestroyOnLoad(gameObject);
+            Services.Register(this);
+            SceneLoader.Keep(gameObject, true);
 
             GameSettings.Load();
             masterVolume = GameSettings.MasterVolume;

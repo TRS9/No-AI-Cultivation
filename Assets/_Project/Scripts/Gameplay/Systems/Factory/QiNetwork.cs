@@ -20,12 +20,9 @@ namespace CultivationGame.Systems
     /// </summary>
     public class QiNetwork : MonoBehaviour
     {
-        private static QiNetwork _instance;
+        private static QiNetwork CurrentService => Services.Get<QiNetwork>();
 
-        /// <summary>Live instance, or null once destroyed. A plain auto-property here is unsafe:
-        /// callers use Instance?.Foo(), and ?. is reference equality, so a torn-down object
-        /// from the previous scene would still be called. See CraftingSystem.</summary>
-        public static QiNetwork Instance => _instance != null ? _instance : null;
+        public static QiNetwork Instance => CurrentService;
 
         [Header("Qi Source")]
         [Tooltip("Position of the Qi source (player base / meditation spot). " +
@@ -110,12 +107,12 @@ namespace CultivationGame.Systems
         /// </summary>
         public static QiNetwork GetOrCreate()
         {
-            if (_instance != null) return _instance;
+            if (CurrentService != null) return CurrentService;
 
             var existing = FindFirstObjectByType<QiNetwork>();
             if (existing != null)
             {
-                _instance = existing;
+                Services.Register(existing);
                 return existing;
             }
 
@@ -125,12 +122,12 @@ namespace CultivationGame.Systems
 
         private void Awake()
         {
-            if (_instance != null && _instance != this)
+            if (CurrentService != null && CurrentService != this)
             {
                 Destroy(gameObject);
                 return;
             }
-            _instance = this;
+            Services.Register(this);
 
             ResolveQiSource();
         }
@@ -147,8 +144,8 @@ namespace CultivationGame.Systems
 
         private void OnDestroy()
         {
-            if (_instance == this)
-                _instance = null;
+            if (CurrentService == this)
+                Services.Unregister(this);
         }
 
         private void ReceiveQiChanged(QiChangedEvent value) => HandleQiChanged(value.Current, value.Max);

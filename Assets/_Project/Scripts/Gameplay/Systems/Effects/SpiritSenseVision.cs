@@ -48,7 +48,7 @@ namespace CultivationGame.Systems
         {
             var host = new GameObject("Spirit Sense");
             host.AddComponent<SpiritSenseVision>();
-            DontDestroyOnLoad(host);
+            SceneLoader.Keep(host, true);
         }
 
         private void Awake()

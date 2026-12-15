@@ -9,7 +9,7 @@ namespace CultivationGame.Systems
 {
     public class CraftingSystem : MonoBehaviour
     {
-        private static CraftingSystem _instance;
+        private static CraftingSystem CurrentService => Services.Get<CraftingSystem>();
 
         /// <summary>
         /// The live crafting system, or null once it has been destroyed.
@@ -21,7 +21,7 @@ namespace CultivationGame.Systems
         /// Collapsing that to a real null here makes every call site behave.
         /// </para>
         /// </summary>
-        public static CraftingSystem Instance => _instance != null ? _instance : null;
+        public static CraftingSystem Instance => CurrentService;
 
         public PlayerInventory playerInventory;
         public PlayerStats playerStats;
@@ -52,8 +52,8 @@ namespace CultivationGame.Systems
         {
             // Every other singleton here discards the duplicate rather than letting two
             // run side by side, one of them unreachable through Instance.
-            if (_instance != null && _instance != this) { Destroy(this); return; }
-            _instance = this;
+            if (CurrentService != null && CurrentService != this) { Destroy(this); return; }
+            Services.Register(this);
         }
 
         private void Start() => BindPlayer();
@@ -77,7 +77,7 @@ namespace CultivationGame.Systems
 
         private void OnDestroy()
         {
-            if (_instance == this) _instance = null;
+            if (CurrentService == this) Services.Unregister(this);
         }
 
         public bool CanCraft(RecipeData recipe)

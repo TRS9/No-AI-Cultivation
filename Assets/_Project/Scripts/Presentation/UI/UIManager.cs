@@ -9,12 +9,9 @@ namespace CultivationGame.UI
     [DefaultExecutionOrder(-60)] // Reject duplicate event systems before their OnEnable.
     public class UIManager : MonoBehaviour
     {
-        private static UIManager _instance;
+        private static UIManager CurrentService => Services.Get<UIManager>();
 
-        /// <summary>Live instance, or null once destroyed. A plain auto-property here is unsafe:
-        /// callers use Instance?.Foo(), and ?. is reference equality, so a torn-down object
-        /// from the previous scene would still be called. See CraftingSystem.</summary>
-        public static UIManager Instance => _instance != null ? _instance : null;
+        public static UIManager Instance => CurrentService;
 
         public VisualElement Root { get; private set; }
         private ReturnGuidanceView _returnGuidance;
@@ -26,14 +23,14 @@ namespace CultivationGame.UI
             foreach (var events in FindObjectsByType<UnityEngine.EventSystems.EventSystem>(FindObjectsSortMode.None))
                 if (events.gameObject.scene == gameObject.scene)
                     events.transform.SetParent(transform, true);
-            if (_instance != null && _instance != this)
+            if (CurrentService != null && CurrentService != this)
             {
                 gameObject.SetActive(false);
                 Destroy(gameObject);
                 return;
             }
-            _instance = this;
-            DontDestroyOnLoad(gameObject);
+            Services.Register(this);
+            SceneLoader.Keep(gameObject);
 
             Root = GetComponent<UIDocument>().rootVisualElement;
             Services.Register(Root);
@@ -49,7 +46,7 @@ namespace CultivationGame.UI
         {
             Services.Unregister(Root);
             _returnGuidance?.Dispose();
-            if (_instance == this) { _instance = null; UiPointerGuard.HitTest = null; }
+            if (CurrentService == this) { Services.Unregister(this); UiPointerGuard.HitTest = null; }
         }
 
         private bool IsPointerOverPanel()

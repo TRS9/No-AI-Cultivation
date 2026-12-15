@@ -24,10 +24,10 @@ namespace CultivationGame.UI
     {
         public const string PanelId = "RecipeBook";
 
-        private static RecipeBookController _instance;
+        private static RecipeBookController CurrentService => Services.Get<RecipeBookController>();
 
         /// <summary>Live instance, or null once destroyed (see GameStateMachine.Instance).</summary>
-        public static RecipeBookController Instance => _instance != null ? _instance : null;
+        public static RecipeBookController Instance => CurrentService;
 
         private sealed class Product
         {
@@ -72,7 +72,7 @@ namespace CultivationGame.UI
 
         public void InitializeUI(VisualElement root)
         {
-            _instance = this;
+            Services.Register(this);
             _panel = root.Q<VisualElement>("RecipeBookPanel");
             if (_panel == null)
             {
@@ -122,7 +122,7 @@ namespace CultivationGame.UI
 
         private void OnDestroy()
         {
-            if (_instance == this) _instance = null;
+            if (CurrentService == this) Services.Unregister(this);
         }
 
         private void Update()

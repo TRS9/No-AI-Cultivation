@@ -34,7 +34,7 @@ namespace CultivationGame.Systems
                 // Leaving the minor realm — clear the flag so saves made afterwards
                 // don't carry stale realm data.
                 SceneTransitionData.IsMinorRealm = false;
-                SceneManager.LoadScene(SceneTransitionData.ReturnScene);
+                SceneLoader.Load(SceneTransitionData.ReturnScene);
             }
             else
             {
@@ -44,7 +44,7 @@ namespace CultivationGame.Systems
                     user.transform.position,
                     user.transform.eulerAngles.y);
                 SceneTransitionData.SetDestination(destinationSpawnPosition, destinationSpawnRotationY);
-                SceneManager.LoadScene(destinationScene);
+                SceneLoader.Load(destinationScene);
             }
         }
     }

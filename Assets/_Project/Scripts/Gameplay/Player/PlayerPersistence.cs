@@ -12,10 +12,10 @@ namespace CultivationGame.Player
     [DefaultExecutionOrder(-90)] // Reject duplicate players before PlayerInput pairs devices.
     public class PlayerPersistence : MonoBehaviour
     {
-        private static PlayerPersistence _instance;
+        private static PlayerPersistence CurrentService => Services.Get<PlayerPersistence>();
 
         /// <summary>The live persistent player, if any.</summary>
-        public static PlayerPersistence Current => _instance;
+        public static PlayerPersistence Current => CurrentService;
 
         /// <summary>
         /// Set by New Game: the next scene's player replaces the current one instead of
@@ -28,10 +28,10 @@ namespace CultivationGame.Player
         public static void RetireCurrentPlayer()
         {
             CameraSystem.RetireCurrentRig();
-            var old = _instance;
-            _instance = null;
+            var old = CurrentService;
+            Services.Unregister(old);
             ReplaceOnNextLoad = false;
-            var player = old != null ? old.gameObject : GameObject.FindGameObjectWithTag("Player");
+            var player = old != null ? old.gameObject : null;
             if (player == null) return;
             // Destroy is deferred. Deactivation stops input, events and scene queries now.
             player.SetActive(false);
@@ -40,12 +40,12 @@ namespace CultivationGame.Player
 
         private void Awake()
         {
-            if (_instance != null && _instance != this)
+            if (CurrentService != null && CurrentService != this)
             {
                 if (ReplaceOnNextLoad)
                 {
-                    var old = _instance;
-                    _instance = null;
+                    var old = CurrentService;
+                    Services.Unregister(old);
                     old.gameObject.SetActive(false);
                     Destroy(old.gameObject);
                 }
@@ -59,21 +59,21 @@ namespace CultivationGame.Player
             }
 
             ReplaceOnNextLoad = false;
-            _instance = this;
-            DontDestroyOnLoad(gameObject);
+            Services.Register(this);
+            SceneLoader.Keep(gameObject);
         }
 
         private void Start()
         {
             // Scene objects (placement controller, crafting station) exist by now, so
             // the persistent UI can re-resolve everything it points at.
-            if (_instance == this) PlayerSpawnedEvent.Publish(gameObject);
+            if (CurrentService == this) PlayerSpawnedEvent.Publish(gameObject);
         }
 
         private void OnDestroy()
         {
-            if (_instance == this)
-                _instance = null;
+            if (CurrentService == this)
+                Services.Unregister(this);
         }
     }
 }

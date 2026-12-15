@@ -2,7 +2,7 @@
 
 ## Runtime
 
-TitleScreen starts a session in Universe. Universe owns the authored hub, player and initial service objects. Grotto and MinorRealm reuse persistent session objects. Universe, Grotto and MinorRealm#<seed> are save keys. A new game must reset runtime progress and release old session objects. Return to title must restore cursor, time scale and audio. The tests in SessionLifecycleTests exercise these boundaries with a separate save path.
+Boot stays loaded at build index zero. Its Services root owns SceneLoader, PoolService and audio. TitleScreen starts a session in Universe. Universe supplies the authored player, camera and UI rigs. SceneLoader adopts them into Boot/Services/Session on first load, unloads departing content and activates the next scene additively. Opening a scene directly in the editor uses the same service registry with single-scene loading. Grotto and MinorRealm reuse persistent session objects. Universe, Grotto and MinorRealm#<seed> are save keys. A new game must reset runtime progress and release old session objects. Return to title must restore cursor, time scale and audio. The tests in SessionLifecycleTests exercise these boundaries with a separate save path.
 
 ## Dependency direction
 

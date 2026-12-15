@@ -18,7 +18,7 @@ namespace CultivationGame.UI
         [Tooltip("Seconds of no damage before a bar hides again.")]
         [SerializeField] private float hideDelay = 3f;
 
-        private static EnemyHealthBarSpawner _instance;
+        private static EnemyHealthBarSpawner CurrentService => Services.Get<EnemyHealthBarSpawner>();
 
         /// <summary>
         /// Creates the spawner without a scene edit. Every enemy prefab and every scene
@@ -28,10 +28,10 @@ namespace CultivationGame.UI
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Bootstrap()
         {
-            if (_instance != null) return;
+            if (CurrentService != null) return;
             var go = new GameObject("EnemyHealthBarSpawner");
-            _instance = go.AddComponent<EnemyHealthBarSpawner>();
-            DontDestroyOnLoad(go);
+            Services.Register(go.AddComponent<EnemyHealthBarSpawner>());
+            SceneLoader.Keep(go, true);
         }
 
         private void OnEnable()

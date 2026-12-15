@@ -17,10 +17,10 @@ namespace CultivationGame.Systems
     /// </summary>
     public class BreakthroughSystem : MonoBehaviour
     {
-        private static BreakthroughSystem _instance;
+        private static BreakthroughSystem CurrentService => Services.Get<BreakthroughSystem>();
 
         /// <summary>The live system, or null once destroyed (see CraftingSystem for why).</summary>
-        public static BreakthroughSystem Instance => _instance != null ? _instance : null;
+        public static BreakthroughSystem Instance => CurrentService;
 
         [SerializeField] [Tooltip("Reference to the player's stats, used to read current realm and Qi.")] private PlayerStats playerStats;
         [SerializeField] [Tooltip("Fraction of maximum Qi lost when a sub-stage attempt fails (0–1).")] private float failureQiLoss = 0.1f;
@@ -44,13 +44,13 @@ namespace CultivationGame.Systems
 
         private void Awake()
         {
-            if (_instance != null && _instance != this) { Destroy(this); return; }
-            _instance = this;
+            if (CurrentService != null && CurrentService != this) { Destroy(this); return; }
+            Services.Register(this);
         }
 
         private void OnDestroy()
         {
-            if (_instance == this) _instance = null;
+            if (CurrentService == this) Services.Unregister(this);
         }
 
         private void Start() => BindPlayer();
