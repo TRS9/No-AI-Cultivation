@@ -680,7 +680,7 @@ namespace CultivationGame.Player
             if (animator == null) return;
 
             Vector3 horizontalVelocity = new Vector3(rb.linearVelocity.x, 0, rb.linearVelocity.z);
-            animator.SetFloat(SpeedHash, horizontalVelocity.magnitude);
+            animator.SetFloat(SpeedHash, horizontalVelocity.magnitude, .085f, Time.fixedDeltaTime);
             animator.SetBool(GroundedHash, _isGrounded || IsSwimming); // Water uses locomotion without ground IK or fall poses.
         }
 

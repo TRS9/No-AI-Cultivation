@@ -15,7 +15,7 @@ namespace CultivationGame.Editor
     {
         public const string Folder = "Assets/_Project/Art/Characters/PrisonAlchemist";
         public const string ModelPath = Folder + "/PrisonAlchemist.fbx";
-        private const string ControllerPath = "Assets/_Project/Art/Characters/Animations/PlayerAnimator.controller";
+        private const string ControllerPath = "Assets/_Project/Art/Characters/Animations/AC_Player.controller";
 
         [MenuItem("Tools/Cultivation/Character/Configure Prison Alchemist Import")]
         public static void ConfigureImport()
@@ -106,36 +106,8 @@ namespace CultivationGame.Editor
             var player = UnityEngine.Object.FindFirstObjectByType<PlayerMovement>();
             if (player == null) throw new InvalidOperationException("No PlayerMovement in the active scene.");
             var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath);
-            var clips = AssetDatabase.LoadAllAssetsAtPath(ModelPath).OfType<AnimationClip>()
-                .Where(c => !c.name.StartsWith("__preview__")).ToDictionary(c => c.name);
-            foreach (string name in new[] { "Idle", "Walk", "Run", "Jump" })
-                if (!clips.ContainsKey(name)) throw new InvalidOperationException("Missing clip: " + name);
-
-            Undo.RecordObject(controller, "Install character animation clips");
-            foreach (var layer in controller.layers)
-            {
-                foreach (var child in layer.stateMachine.states)
-                {
-                    var state = child.state;
-                    if (state.name == "Movement" && state.motion is BlendTree tree)
-                    {
-                        Undo.RecordObject(tree, "Match blend thresholds to movement speed");
-                        tree.useAutomaticThresholds = false;
-                        tree.children = new[] {
-                            new ChildMotion { motion = clips["Idle"], threshold = 0, timeScale = 1 },
-                            new ChildMotion { motion = clips["Walk"], threshold = player.moveSpeed, timeScale = 1 },
-                            new ChildMotion { motion = clips["Run"], threshold = player.sprintSpeed, timeScale = 1 }
-                        };
-                        EditorUtility.SetDirty(tree);
-                    }
-                    else if (state.name.IndexOf("Jump", StringComparison.OrdinalIgnoreCase) >= 0)
-                    {
-                        Undo.RecordObject(state, "Replace jump motion");
-                        state.motion = clips["Jump"];
-                        EditorUtility.SetDirty(state);
-                    }
-                }
-            }
+            // The authored controller owns its retargeted clips and per-gait speed calibration.
+            if (controller == null) throw new InvalidOperationException("AC_Player is missing.");
             var model = AssetDatabase.LoadAssetAtPath<GameObject>(ModelPath);
             var existing = player.transform.Find("PrisonAlchemistVisual");
             var visual = existing != null ? existing.gameObject :
