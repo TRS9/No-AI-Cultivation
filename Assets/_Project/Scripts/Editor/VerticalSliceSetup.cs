@@ -409,7 +409,8 @@ namespace CultivationGame.Editor
             if (freeLook != null)
             {
                 var deoccluder = freeLook.GetComponent<CinemachineDeoccluder>() ?? Undo.AddComponent<CinemachineDeoccluder>(freeLook);
-                deoccluder.CollideAgainst = (1 << LayerMask.NameToLayer("Terrain")) | (1 << 0) | (1 << LayerMask.NameToLayer("Interactable"));
+                deoccluder.CollideAgainst = 1 | (1 << PhysicsLayers.Terrain) | (1 << PhysicsLayers.Environment) |
+                    (1 << PhysicsLayers.Interactable);
                 deoccluder.TransparentLayers = 1 << LayerMask.NameToLayer("Enemy");
                 deoccluder.MinimumDistanceFromTarget = 0.6f;
                 deoccluder.AvoidObstacles.Enabled = true;
@@ -496,7 +497,8 @@ namespace CultivationGame.Editor
             surface.collectObjects = CollectObjects.Volume;
             surface.center = Spawn + new Vector3(0f, 2f, 30f) - surfaceGo.transform.position;
             surface.size = new Vector3(120f, 30f, 140f);
-            surface.layerMask = (1 << LayerMask.NameToLayer("Terrain")) | (1 << 0) | (1 << LayerMask.NameToLayer("Interactable"));
+            surface.layerMask = 1 | (1 << PhysicsLayers.Terrain) | (1 << PhysicsLayers.Environment) |
+                    (1 << PhysicsLayers.Interactable);
             surface.useGeometry = NavMeshCollectGeometry.PhysicsColliders;
             surface.overrideVoxelSize = true; surface.voxelSize = 0.2f;
             var scenePath = surfaceGo.scene.path;
