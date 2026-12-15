@@ -22,8 +22,19 @@ namespace CultivationGame.Systems
             }
         }
 
+        private MinorRealmConfig atmosphereConfig;
+
+        private void Start()
+        {
+            if (atmosphereConfig) ApplyAtmosphere(atmosphereConfig);
+        }
+
         private void ApplyAtmosphere(MinorRealmConfig config)
         {
+            // In additive mode, Awake can run before SceneLoader marks this
+            // realm active. Apply the environment to its own RenderSettings.
+            atmosphereConfig = config;
+            if (UnityEngine.SceneManagement.SceneManager.GetActiveScene() != gameObject.scene) return;
             RenderSettings.fog          = true;
             RenderSettings.fogMode      = FogMode.ExponentialSquared;
             RenderSettings.fogColor     = config.fogColor;

@@ -45,6 +45,35 @@ namespace CultivationGame.Systems
         private readonly List<Object> _ownedAssets = new List<Object>();
         public BiomeType BiomeAt(Vector3 pos) => _zoneMap != null
             ? _zoneMap.GetBiomeAt(pos.x, pos.z, _halfSize) : SceneTransitionData.RealmBiome;
+        public void AtmosphereAt(Vector2 point, out Color mist, out Color light, out float falloff)
+        {
+            mist = light = Color.clear;
+            falloff = 0f;
+            float total = 0f;
+            foreach (var config in biomeConfigs)
+            {
+                if (!config) continue;
+                float weight = BiomeWeightAt(config.biome, point);
+                if (weight <= 0f) continue;
+                mist += config.fogColor * weight;
+                light += config.ambientLight * weight;
+                falloff += config.fogDensity * weight;
+                total += weight;
+            }
+            if (total > .001f)
+            {
+                mist /= total;
+                light /= total;
+                falloff /= total;
+            }
+            else
+            {
+                mist = new Color(.68f, .81f, .88f);
+                light = Color.white;
+                falloff = .0015f;
+            }
+        }
+
         public RealmTrailNetwork Trails => _trails;
         public float BiomeWeightAt(BiomeType biome, Vector2 worldPosition)
             => _zoneMap != null ? _zoneMap.WeightAt(biome, worldPosition, _halfSize)

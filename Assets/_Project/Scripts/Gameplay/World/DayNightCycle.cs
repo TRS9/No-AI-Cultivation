@@ -156,8 +156,20 @@ namespace CultivationGame.Systems
             RenderSettings.ambientSkyColor = preset ? preset.ambient.Evaluate(t) : ambient;
             RenderSettings.ambientEquatorColor = Tint(equator * 1.12f, new Color(.62f,.47f,.42f), new Color(.32f,.44f,.57f), amber, night);
             RenderSettings.ambientGroundColor = Color.Lerp(ground,new Color(.15f,.23f,.28f),night);
+            if (!valley && player && Services.Get<MinorRealmGenerator>() is { } generator)
+            {
+                var point = new Vector2(foot.x, foot.z);
+                generator.AtmosphereAt(point, out var mist, out var light, out float falloff);
+                float blend = 1f - Mathf.Exp(-3f * .1f);
+                haze = Color.Lerp(haze, mist, blend);
+                density = Mathf.Lerp(density, falloff, blend);
+                var tint = Color.Lerp(Color.white, light, .65f);
+                RenderSettings.ambientSkyColor *= tint;
+                RenderSettings.ambientEquatorColor *= tint;
+                RenderSettings.ambientGroundColor *= tint;
+            }
             Color skyHaze = preset ? preset.haze.Evaluate(t) : haze;
-            RenderSettings.fogColor = valley ? skyHaze : Color.Lerp(skyHaze, haze, .4f * noonWeight);
+            RenderSettings.fogColor = valley ? skyHaze : Color.Lerp(skyHaze, haze, .16f + .44f * noonWeight);
             RenderSettings.fogDensity = (valley && preset ? preset.fogDensity : density) * (1 + amber * .24f + night * .12f);
             if (sky)
             {
