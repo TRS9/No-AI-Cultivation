@@ -10,14 +10,14 @@ using CultivationGame.Systems;
 namespace CultivationGame.Tests
 {
     /// <summary>
-    /// Drives the real PlayerMovement with keyboard input across the traversal course
+    /// Drives the real PlayerLocomotion with keyboard input across the traversal course
     /// (stairs, slopes, ledges, beam). Uses the same primitives the in-scene course uses.
     /// </summary>
     public class TraversalCourseTests
     {
         private static readonly Vector3 Origin = new Vector3(100f, 0f, 100f);
         private GameObject root, floor, camera, course;
-        private PlayerMovement movement;
+        private PlayerLocomotion movement;
         private Keyboard keyboard;
         private InputActionAsset actions;
         private InputActionReference move, jump, sprint;
@@ -65,7 +65,10 @@ namespace CultivationGame.Tests
             root.GetComponent<CapsuleCollider>().sharedMaterial = movementMaterial;
             var body = root.GetComponent<Rigidbody>(); body.constraints = RigidbodyConstraints.FreezeRotation;
             body.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
-            movement = root.AddComponent<PlayerMovement>(); movement.enabled = false;
+            movement = root.AddComponent<PlayerLocomotion>(); movement.enabled = false;
+            // The challenge course includes a 45 cm flight. Exercise the configurable
+            // step ceiling here while the shipped character uses a 35 cm step.
+            movement.stepHeight = .48f;
             movement.rb = body; movement.move = move; movement.jump = jump; movement.sprint = sprint;
             movement.moveSpeed = 1.8f; movement.sprintSpeed = 4.8f; movement.jumpForce = 6; movement.groundLayer = 1;
             Place(Origin + new Vector3(0, 1, -5), Vector3.right);
@@ -95,7 +98,7 @@ namespace CultivationGame.Tests
         {
             var rb = root.GetComponent<Rigidbody>();
             root.transform.SetPositionAndRotation(position, Quaternion.LookRotation(facing));
-            rb.position = position; rb.rotation = root.transform.rotation; rb.linearVelocity = Vector3.zero;
+            rb.position = position; rb.rotation = root.transform.rotation; movement.ResetMotion();
             camera.transform.position = position - facing * 4f + Vector3.up * 2f;
             camera.transform.rotation = Quaternion.LookRotation(facing);
             Physics.SyncTransforms();
@@ -103,6 +106,9 @@ namespace CultivationGame.Tests
 
         private IEnumerator Hold(Key[] keys, float seconds, System.Action perFrame = null, System.Func<bool> stopWhen = null)
         {
+            // Allow one input update for the preceding release before another press.
+            // Otherwise a toggle binding can miss its rising edge across teleports.
+            yield return null;
             InputSystem.QueueStateEvent(keyboard, new KeyboardState(keys));
             float elapsed = 0f;
             while (elapsed < seconds)
@@ -114,7 +120,7 @@ namespace CultivationGame.Tests
             }
         }
 
-        private string Where() => $"pos={root.transform.position} vel={movement.rb.linearVelocity} grounded={movement.IsGrounded()} step='{movement.StepDebug}'";
+        private string Where() => $"pos={root.transform.position} vel={movement.Velocity} grounded={movement.IsGrounded()} step='{movement.StepDebug}'";
 
         [UnityTest]
         public IEnumerator Stairs_EveryStepHeight_IsClimbedAndDescendedWithoutJumping()
@@ -129,7 +135,7 @@ namespace CultivationGame.Tests
                 yield return Hold(new[] { Key.W }, 5.5f, () =>
                 {
                     peak = Mathf.Max(peak, root.transform.position.y - 1f);
-                    maxUpVelocity = Mathf.Max(maxUpVelocity, movement.rb.linearVelocity.y);
+                    maxUpVelocity = Mathf.Max(maxUpVelocity, movement.Velocity.y);
                     frames++; if (movement.IsGrounded()) groundedFrames++;
                 });
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState());
@@ -144,7 +150,7 @@ namespace CultivationGame.Tests
         [UnityTest]
         public IEnumerator Stairs_EveryClimbableStepHeight_IsClimbedWhileSprinting()
         {
-            movement.stepHeight = 0.42f; // the value the real player uses in Universe
+            movement.stepHeight = 0.42f; // sprint challenge includes the 35 cm flight
             for (int set = 0; set < TraversalCourseBuilder.StepHeights.Length; set++)
             {
                 float h = TraversalCourseBuilder.StepHeights[set];
@@ -159,7 +165,7 @@ namespace CultivationGame.Tests
                 yield return Hold(new[] { Key.W, Key.LeftShift }, 3f, () =>
                 {
                     peak = Mathf.Max(peak, root.transform.position.y - 1f);
-                    if (++frames % 5 == 0) trace.Add($"f{frames}: x={root.transform.position.x - start.x:F2} y={root.transform.position.y - 1f:F2} vx={movement.rb.linearVelocity.x:F2} g={movement.IsGrounded()} {movement.StepDebug}");
+                    if (++frames % 5 == 0) trace.Add($"f{frames}: x={root.transform.position.x - start.x:F2} y={root.transform.position.y - 1f:F2} vx={movement.Velocity.x:F2} g={movement.IsGrounded()} {movement.StepDebug}");
                 });
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState());
                 float top = TraversalCourseBuilder.StepsPerFlight * h;
@@ -185,7 +191,7 @@ namespace CultivationGame.Tests
                 yield return Hold(new[] { Key.W, Key.LeftShift }, flight.seconds, () =>
                 {
                     peak = Mathf.Max(peak, root.transform.position.y - 1f);
-                    if (++frames % 5 == 0) trace.Add($"f{frames}: x={root.transform.position.x - Origin.x:F2} y={root.transform.position.y - 1f:F2} vx={movement.rb.linearVelocity.x:F2} g={movement.IsGrounded()} {movement.StepDebug}");
+                    if (++frames % 5 == 0) trace.Add($"f{frames}: x={root.transform.position.x - Origin.x:F2} y={root.transform.position.y - 1f:F2} vx={movement.Velocity.x:F2} g={movement.IsGrounded()} {movement.StepDebug}");
                 });
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState());
                 Assert.That(peak, Is.GreaterThanOrEqualTo(flight.top - .1f),
@@ -260,14 +266,14 @@ namespace CultivationGame.Tests
                 {
                     peak = Mathf.Max(peak, root.transform.position.y - 1f);
                     frames++; if (movement.IsGrounded()) groundedFrames++;
-                    if (frames % 10 == 0) trace.Add($"f{frames}: p=({root.transform.position.x - Origin.x:F2},{root.transform.position.y - 1f:F2}) v=({movement.rb.linearVelocity.x:F2},{movement.rb.linearVelocity.y:F2}) g={movement.IsGrounded()} st={movement.currentStamina:F0} {movement.StepDebug}");
+                    if (frames % 10 == 0) trace.Add($"f{frames}: p=({root.transform.position.x - Origin.x:F2},{root.transform.position.y - 1f:F2}) v=({movement.Velocity.x:F2},{movement.Velocity.y:F2}) g={movement.IsGrounded()} st={movement.currentStamina:F0} {movement.StepDebug}");
                 });
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState());
                 if (angle <= 40f)
                 {
                     Assert.That(peak, Is.GreaterThanOrEqualTo(rise - .1f), $"{angle}°: did not reach the plateau (peak {peak:F2} of {rise:F2}). {Where()}\n" + string.Join("\n", trace.GetRange(Mathf.Max(0, trace.Count - 14), Mathf.Min(14, trace.Count))));
                     if (angle <= 30f)
-                        Assert.That((float)groundedFrames / frames, Is.GreaterThan(.9f), $"{angle}°: left the ground while sprinting over the ramp.");
+                        Assert.That((float)groundedFrames / frames, Is.GreaterThan(.9f), $"{angle}°: left the ground while sprinting over the ramp.\n" + string.Join("\n",trace));
                 }
                 else
                 {
@@ -289,7 +295,7 @@ namespace CultivationGame.Tests
             yield return Hold(new[] { Key.W, Key.LeftShift }, 2.2f, () =>
             {
                 frames++; if (movement.IsGrounded()) groundedFrames++;
-                if (frames % 5 == 0) trace.Add($"f{frames}: p=({root.transform.position.x - Origin.x:F2},{root.transform.position.y - 1f:F2}) v=({movement.rb.linearVelocity.x:F2},{movement.rb.linearVelocity.y:F2}) g={movement.IsGrounded()} {movement.StepDebug}");
+                if (frames % 5 == 0) trace.Add($"f{frames}: p=({root.transform.position.x - Origin.x:F2},{root.transform.position.y - 1f:F2}) v=({movement.Velocity.x:F2},{movement.Velocity.y:F2}) g={movement.IsGrounded()} {movement.StepDebug}");
             }, () => root.transform.position.y < 1.15f); // stop at the bottom, before the next ramp
             Assert.That(root.transform.position.y, Is.LessThan(1.2f), "Did not walk down the ramp.\n" + string.Join("\n", trace));
             Assert.That((float)groundedFrames / frames, Is.GreaterThan(.92f), "Descending a 30° ramp should keep ground contact (snap), not bounce into Fall.");

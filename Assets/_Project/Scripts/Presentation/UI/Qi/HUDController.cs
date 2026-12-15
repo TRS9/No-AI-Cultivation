@@ -152,7 +152,7 @@ namespace CultivationGame.UI
                 return;
             }
             _chargeBar.value = combat.ChargeProgress * 100f;
-            var movement = player.GetComponent<CultivationGame.Player.PlayerMovement>();
+            var movement = player.GetComponent<CultivationGame.Player.PlayerLocomotion>();
             bool affordable = movement == null || movement.currentStamina >= combat.ChargeStaminaCost;
             _chargeBar.title = !affordable ? "Low stamina"
                 : combat.ChargeProgress >= .999f ? "Heavy strike ready"
@@ -182,7 +182,7 @@ namespace CultivationGame.UI
             HandleMomentumChanged(0, 1f);
             var health = player.GetComponent<HealthSystem>();
             if (health != null) PlayerHealthChangedEvent.Publish(health.CurrentHealth, health.MaxHealth);
-            var movement = player.GetComponent<CultivationGame.Player.PlayerMovement>();
+            var movement = player.GetComponent<CultivationGame.Player.PlayerLocomotion>();
             if (movement != null) StaminaChangedEvent.Publish(movement.currentStamina, movement.EffectiveMaxStamina);
             CultivationGame.Systems.PillBuffSystem.Instance?.PublishActiveBuffs();
         }

@@ -14,7 +14,7 @@ namespace CultivationGame.Player
     public class PlayerAnimationDriver : MonoBehaviour
     {
         private Animator animator;
-        private PlayerMovement movement;
+        private PlayerLocomotion movement;
         private PlayerStats stats;
         private HealthSystem health;
         private PlayerCombatController combat;
@@ -78,7 +78,7 @@ namespace CultivationGame.Player
         {
             animator = GetComponent<Animator>();
             visualRestPosition = transform.localPosition;
-            movement = GetComponentInParent<PlayerMovement>();
+            movement = GetComponentInParent<PlayerLocomotion>();
             stats = GetComponentInParent<PlayerStats>();
             health = GetComponentInParent<HealthSystem>();
             combat = GetComponentInParent<PlayerCombatController>();
@@ -132,8 +132,8 @@ namespace CultivationGame.Player
         private void Update()
         {
             if (movement == null || movement.rb == null) return;
-            animator.SetFloat(VerticalSpeed, movement.rb.linearVelocity.y);
-            float speed = new Vector2(movement.rb.linearVelocity.x, movement.rb.linearVelocity.z).magnitude;
+            animator.SetFloat(VerticalSpeed, movement.Velocity.y);
+            float speed = new Vector2(movement.Velocity.x, movement.Velocity.z).magnitude;
             // Walk, jog, run and sprint are already retimed in AC_Player. Only
             // extrapolate beyond its final threshold when a movement buff is active.
             animator.SetFloat(LocomotionRate, Mathf.Max(1f, speed / 6.5f));
@@ -353,7 +353,7 @@ namespace CultivationGame.Player
                 contact.surface = hit.collider.transform;
                 contact.localPoint = contact.surface.InverseTransformPoint(hit.point);
                 contact.planted = true;
-                var velocity = movement.rb.linearVelocity;
+                var velocity = movement.Velocity;
                 if (Time.time >= _nextStep && velocity.x * velocity.x + velocity.z * velocity.z > .16f)
                 {
                     _nextStep = Time.time + .14f;

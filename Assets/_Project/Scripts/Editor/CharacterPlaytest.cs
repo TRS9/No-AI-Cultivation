@@ -18,7 +18,7 @@ namespace CultivationGame.Editor
         private const string Guard = "CharacterPlaytest.SaveGuard";
         private const string RunKey = "CharacterPlaytest.Run";
         private static readonly string Backup = Path.GetFullPath("Library/CharacterPlaytest/saveBefore.json");
-        private static PlayerMovement player;
+        private static PlayerLocomotion player;
         private static float start = -1, lastSample = -1;
         private static StringBuilder rows;
         private static string run;
@@ -61,7 +61,7 @@ namespace CultivationGame.Editor
             if (!EditorApplication.isPlaying || EditorApplication.isPaused || Time.time < 1f) return;
             string requested = SessionState.GetString(RunKey, "");
             if (string.IsNullOrEmpty(requested)) return;
-            if (player == null) player = UnityEngine.Object.FindFirstObjectByType<PlayerMovement>();
+            if (player == null) player = UnityEngine.Object.FindFirstObjectByType<PlayerLocomotion>();
             if (player == null || Keyboard.current == null) return;
             Application.runInBackground = true;
             if (start < 0)
@@ -78,7 +78,7 @@ namespace CultivationGame.Editor
             if (t - lastSample >= .019f)
             {
                 lastSample = t;
-                Vector3 p = player.transform.position, v = player.rb.linearVelocity;
+                Vector3 p = player.transform.position, v = player.Velocity;
                 var animator = player.animator;
                 var clips = animator.GetCurrentAnimatorClipInfo(0);
                 string clip = clips.Length > 0 ? clips.OrderByDescending(c => c.weight).First().clip.name : "none";

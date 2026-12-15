@@ -4166,7 +4166,6 @@ MonoBehaviour:
     m_RotationOrder: 4
   inputActions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   playerMapName: Player
-  buildModeMapName: BuildMode
   lensResponse: 0.8
   firstPersonMouseSensitivity: 0.12
   firstPersonStickSensitivity: 140
@@ -88505,7 +88504,9 @@ GameObject:
   - component: {fileID: 1152538036}
   - component: {fileID: 1152538035}
   - component: {fileID: 1152538037}
-  m_Layer: 0
+  - component: {fileID: 1152538039}
+  - component: {fileID: 1152538038}
+  m_Layer: 10
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -88549,7 +88550,7 @@ CapsuleCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1152538022}
-  m_Material: {fileID: 13400000, guid: e0cda9ad882d7254aa476448eaab26a1, type: 2}
+  m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -88561,10 +88562,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.5
-  m_Height: 2
+  m_Radius: 0.3
+  m_Height: 1.8
   m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Center: {x: 0, y: -0.1, z: 0}
 --- !u!23 &1152538025
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -88665,10 +88666,10 @@ MonoBehaviour:
     m_Bits: 64
   maxDistanceRay: 1.1
   groundCheckRadius: 0.3
-  stepHeight: 0.42
+  stepHeight: 0.35
   stepClimbSpeed: 4.5
-  groundSnapDistance: 0.5
-  walkableSlopeCos: 0.65
+  groundSnapDistance: 0.25
+  walkableSlopeCos: 0.643
   hardLandingSpeed: 9
   hardLandingLockout: 0.22
   maxLandingSpeed: 14
@@ -88681,7 +88682,7 @@ MonoBehaviour:
   staminaDrainRate: 20
   staminaRegenRate: 15
   staminaRegenDelay: 1
-  currentStamina: 0
+  _initialStamina: 0
   animator: {fileID: 750114365}
   move: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   jump: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
@@ -88708,11 +88709,11 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
+  m_UseGravity: 0
+  m_IsKinematic: 1
   m_Interpolate: 1
   m_Constraints: 80
-  m_CollisionDetection: 2
+  m_CollisionDetection: 3
 --- !u!114 &1152538030
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -88858,6 +88859,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71cf820b11ce5a54488ca783abdc9ab9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game.Systems::CultivationGame.Systems.PlayerEffects
+--- !u!114 &1152538038
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1152538022}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a477f527631e264783fff21e9611c10, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Gameplay::CultivationGame.Player.Stamina
+--- !u!114 &1152538039
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1152538022}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52e43164895324e4ca9cfd8a029c5cd2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Gameplay::CultivationGame.Player.CharacterMotor
 --- !u!1001 &1152900458
 PrefabInstance:
   m_ObjectHideFlags: 0

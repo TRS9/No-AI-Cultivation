@@ -43,7 +43,7 @@ namespace CultivationGame.Editor
         private static float _actionTimer;
         private static readonly HashSet<string> _screens = new();
         private static ObjectiveSystem _objectives;
-        private static PlayerMovement _movement;
+        private static PlayerLocomotion _movement;
         private static PlayerInventory _inventory;
         private static PlayerStats _stats;
         private static PlayerCombatController _combat;
@@ -115,7 +115,7 @@ namespace CultivationGame.Editor
                 _placement = UnityEngine.Object.FindFirstObjectByType<PlacementController>();
                 _keyboard = Keyboard.current;
                 if (_player == null || _objectives == null || _placement == null || _keyboard == null) return;
-                _movement = _player.GetComponent<PlayerMovement>();
+                _movement = _player.GetComponent<PlayerLocomotion>();
                 _inventory = _player.GetComponent<PlayerInventory>();
                 _stats = _player.GetComponent<PlayerStats>();
                 _combat = _player.GetComponent<PlayerCombatController>();

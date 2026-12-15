@@ -103,8 +103,8 @@ namespace CultivationGame.Editor
         public static void InstallVisual()
         {
             if (Application.isPlaying) throw new InvalidOperationException("Stop Play Mode before installing.");
-            var player = UnityEngine.Object.FindFirstObjectByType<PlayerMovement>();
-            if (player == null) throw new InvalidOperationException("No PlayerMovement in the active scene.");
+            var player = UnityEngine.Object.FindFirstObjectByType<PlayerLocomotion>();
+            if (player == null) throw new InvalidOperationException("No PlayerLocomotion in the active scene.");
             var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath);
             // The authored controller owns its retargeted clips and per-gait speed calibration.
             if (controller == null) throw new InvalidOperationException("AC_Player is missing.");

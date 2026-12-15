@@ -25,7 +25,7 @@ namespace CultivationGame.Editor
             ConfigureClipEvents();
             ConfigurePalette();
             ConfigureBuildingPreview();
-            var player = UnityEngine.Object.FindFirstObjectByType<PlayerMovement>();
+            var player = UnityEngine.Object.FindFirstObjectByType<PlayerLocomotion>();
             Undo.RecordObject(player, "Tune player locomotion");
             player.moveSpeed = 1.8f; player.sprintSpeed = 4.8f;
             player.acceleration = 22; player.braking = 45; player.airAcceleration = 7;
@@ -94,7 +94,7 @@ namespace CultivationGame.Editor
             if (Application.isPlaying) throw new InvalidOperationException("Stop Play Mode first.");
             PrisonAlchemistSetup.ConfigureImport();
             ConfigureClipEvents();
-            var player = UnityEngine.Object.FindFirstObjectByType<PlayerMovement>();
+            var player = UnityEngine.Object.FindFirstObjectByType<PlayerLocomotion>();
             if (player == null || player.animator == null) throw new InvalidOperationException("Open the scene with the player first.");
             var controller = (AnimatorController)player.animator.runtimeAnimatorController;
             ConfigureController(controller, player);
@@ -221,7 +221,7 @@ namespace CultivationGame.Editor
             material.SetFloat("_Cull", 0); EditorUtility.SetDirty(material);
         }
 
-        private static void ConfigureController(AnimatorController controller, PlayerMovement player)
+        private static void ConfigureController(AnimatorController controller, PlayerLocomotion player)
         {
             void Parameter(string name, AnimatorControllerParameterType type, float initial = 0)
             {

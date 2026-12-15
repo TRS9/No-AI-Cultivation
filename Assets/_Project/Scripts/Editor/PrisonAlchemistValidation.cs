@@ -17,7 +17,7 @@ namespace CultivationGame.Editor
         public static void Validate()
         {
             var report = new StringBuilder();
-            var player = UnityEngine.Object.FindFirstObjectByType<PlayerMovement>();
+            var player = UnityEngine.Object.FindFirstObjectByType<PlayerLocomotion>();
             var collider = player.GetComponent<CapsuleCollider>();
             var importer = (ModelImporter)AssetImporter.GetAtPath(PrisonAlchemistSetup.ModelPath);
             report.AppendLine($"Player: {player.name}, world {player.transform.position}, scale {player.transform.localScale}");

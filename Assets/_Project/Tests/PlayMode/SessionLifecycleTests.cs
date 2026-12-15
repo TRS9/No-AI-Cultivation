@@ -255,7 +255,7 @@ namespace CultivationGame.Tests
         public IEnumerator MeditationMovement_RealmHoverPreservesPhysicsAndCancels()
         {
             var player = PlayerPersistence.Current;
-            var movement = player.GetComponent<PlayerMovement>();
+            var movement = player.GetComponent<PlayerLocomotion>();
             var stats = player.GetComponent<PlayerStats>();
             var animator = movement.animator;
             var driver = animator.GetComponent<PlayerAnimationDriver>();
@@ -311,7 +311,7 @@ namespace CultivationGame.Tests
         public IEnumerator EffectsPolish_FullBodyActionsSuppressUpperBodyOverride()
         {
             var player = PlayerPersistence.Current;
-            var animator = player.GetComponent<PlayerMovement>().animator;
+            var animator = player.GetComponent<PlayerLocomotion>().animator;
             GameStateMachine.Instance.CloseAllPanels(); GameStateMachine.Instance.Resume();
             foreach (string state in new[] { "Dodge", "QiLeap", "Breakthrough", "GetUp" })
             {
@@ -362,7 +362,7 @@ namespace CultivationGame.Tests
         public IEnumerator StyleCast_PlayerUsesOwnSkeletonAndDialogueClosesCleanly()
         {
             var player = PlayerPersistence.Current;
-            var movement = player.GetComponent<PlayerMovement>();
+            var movement = player.GetComponent<PlayerLocomotion>();
             var skins = movement.animator.GetComponentsInChildren<SkinnedMeshRenderer>();
             Assert.That(skins.Length, Is.EqualTo(6));
             Assert.That(skins.Count(s => s.GetComponent<Cloth>() != null), Is.EqualTo(3));
@@ -469,7 +469,7 @@ namespace CultivationGame.Tests
             Assert.That(GameStateMachine.Instance, Is.Not.Null);
             Assert.That(UIManager.Instance, Is.Not.Null);
             Assert.That(Physics.Raycast(player.transform.position + Vector3.up, Vector3.down, 10,
-                player.GetComponent<PlayerMovement>().groundLayer, QueryTriggerInteraction.Ignore), Is.True, "Arrival must have solid ground: " + player.transform.position);
+                player.GetComponent<PlayerLocomotion>().groundLayer, QueryTriggerInteraction.Ignore), Is.True, "Arrival must have solid ground: " + player.transform.position);
         }
 
         [UnityTest]
@@ -702,7 +702,7 @@ namespace CultivationGame.Tests
                       float ground = terrain.SampleHeight(vein.transform.position) + terrain.transform.position.y;
                       Assert.That(renderer.bounds.min.y - ground, Is.EqualTo(-.03f).Within(.02f), context + " deposit grounded");
                   }
-                  Assert.That(player.GetComponent<PlayerMovement>().IsGrounded(), Is.True, context);
+                  Assert.That(player.GetComponent<PlayerLocomotion>().IsGrounded(), Is.True, context);
                 Assert.That(new Vector2(player.transform.position.x, player.transform.position.z).magnitude, Is.LessThan(2), context);
                 foreach (var p in generator.Trails.Points)
                 {
@@ -746,7 +746,7 @@ namespace CultivationGame.Tests
             yield return SceneManager.LoadSceneAsync("MinorRealm");
             yield return new WaitForSeconds(1f);
             Vector3 arrival = player.transform.position;
-            Assert.That(player.GetComponent<PlayerMovement>().IsGrounded(), Is.True);
+            Assert.That(player.GetComponent<PlayerLocomotion>().IsGrounded(), Is.True);
             Assert.That(Vector3.Distance(arrival, SceneTransitionData.DestinationPosition), Is.LessThan(2),
                 "Arrival must settle near the chosen spawn, not slide off a cliff.");
             yield return new WaitForSeconds(2.5f);

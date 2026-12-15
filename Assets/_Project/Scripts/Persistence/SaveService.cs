@@ -631,8 +631,13 @@ namespace CultivationGame.UI
             if (playerRigidbody != null)
             {
                 playerRigidbody.position = pos;
-                playerRigidbody.linearVelocity = Vector3.zero;
-                playerRigidbody.angularVelocity = Vector3.zero;
+                if (playerRigidbody.TryGetComponent<CultivationGame.Player.PlayerLocomotion>(out var locomotion))
+                    locomotion.ResetMotion();
+                else if (!playerRigidbody.isKinematic)
+                {
+                    playerRigidbody.linearVelocity = Vector3.zero;
+                    playerRigidbody.angularVelocity = Vector3.zero;
+                }
             }
 
             // Save restoration owns this position. A stale destination ticket could

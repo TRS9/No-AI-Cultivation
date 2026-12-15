@@ -231,7 +231,7 @@ namespace CultivationGame.UI
             var player = PlayerPersistence.Current;
             if (player == null) return;
             var stats = player.GetComponent<PlayerStats>();
-            var movement = player.GetComponent<PlayerMovement>();
+            var movement = player.GetComponent<PlayerLocomotion>();
             var health = player.GetComponent<HealthSystem>();
             var realm = stats.currentRealm;
             double demand = QiNetwork.Instance != null ? QiNetwork.Instance.TotalDemand : 0;

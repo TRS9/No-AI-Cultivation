@@ -4,8 +4,30 @@ using CultivationGame.Core;
 
 namespace CultivationGame.Player
 {
-    public class PlayerMovement : MonoBehaviour
+    public enum LocomotionState { Grounded, Airborne, Landing, QiLeap, Meditating, Dodging, Swimming, Dead }
+
+    [RequireComponent(typeof(CharacterMotor), typeof(Stamina))]
+    public sealed class PlayerLocomotion : MonoBehaviour
     {
+        private CharacterMotor _motor;
+        private Stamina _stamina;
+        public LocomotionState State { get; private set; }
+        public Vector3 Velocity
+        {
+            get => _motor ? _motor.Velocity : Vector3.zero;
+            set { if (_motor) _motor.Velocity = value; }
+        }
+
+        public void ResetMotion()
+        {
+            if (_motor) _motor.ResetMotion();
+            _stepping = _wasGrounded = _isGrounded = false;
+            _sprintToggled = _turnStanding = false;
+            _jumpConsumed = _qiLeapConsumed = false;
+            _fallDistance = _lastVerticalVelocity = 0;
+            _jumpBufferedUntil = _lastGroundedTime = _turnUntil = _lockoutUntil = float.NegativeInfinity;
+        }
+
         [Header("Physics & Movement")]
         public Rigidbody rb;
         public float moveSpeed = 1.8f;
@@ -28,13 +50,13 @@ namespace CultivationGame.Player
 
         [Header("Steps & Slopes")]
         [Tooltip("Highest ledge the character walks up without jumping (stair steps).")]
-        public float stepHeight = 0.48f;
+        public float stepHeight = .35f;
         [Tooltip("Vertical speed at which the body is lifted onto a step (m/s). Walking speed is unaffected.")]
         public float stepClimbSpeed = 4.5f;
         [Tooltip("How far below the feet the character snaps back to ground when walking downhill or down stairs.")]
-        public float groundSnapDistance = 0.5f;
+        public float groundSnapDistance = .25f;
         [Tooltip("Cosine of the steepest walkable slope. 0.65 ≈ 49°. Steeper surfaces count as walls.")]
-        [Range(0.3f, 0.95f)] public float walkableSlopeCos = 0.65f;
+        [Range(0.3f, 0.95f)] public float walkableSlopeCos = .643f;
 
         [Header("Landing")]
         [Tooltip("Downward speed (m/s) at which a landing counts as hard and briefly locks movement.")]
@@ -90,11 +112,20 @@ namespace CultivationGame.Player
         public float staminaDrainRate = 20f;
         public float staminaRegenRate = 15f;
         public float staminaRegenDelay = 1.0f;
-        public float currentStamina;
+        [UnityEngine.Serialization.FormerlySerializedAs("currentStamina")]
+        [SerializeField] private float _initialStamina;
+
+        public float currentStamina
+        {
+            get => _stamina ? _stamina.Current : _initialStamina;
+            set
+            {
+                if (_stamina) _stamina.Current = value;
+                else _initialStamina = value;
+            }
+        }
 
         private float _currentSpeed;
-        private float _regenTimer;
-        private float _lastRaisedStamina = float.MinValue;
         private Vector2 _moveDirection;
         private Vector3 _targetMoveVector;
         private Vector3 _smoothedDirection;
@@ -102,8 +133,6 @@ namespace CultivationGame.Player
         private PlayerCombatController _combat;
         private PlayerStats _stats;
         private Vector3 _groundNormal = Vector3.up;
-        /// <summary>Height of the capsule's feet above the ground the probe found, 0 when resting on it.</summary>
-        private float _groundGap = float.PositiveInfinity;
         private float _jumpBufferedUntil = float.NegativeInfinity;
         private bool _jumpConsumed;
         private bool _qiLeapConsumed;
@@ -126,7 +155,6 @@ namespace CultivationGame.Player
         private float _stepStartTime;
         private const float StepTimeout = 0.6f;
         /// <summary>Diagnostic: why the last step-up probe did or did not lift the body.</summary>
-        /// <summary>Why the step-up probe did or did not fire. Read by the playtest bot.</summary>
         public string StepDebug { get; private set; } = "";
 
         /// <summary>
@@ -189,6 +217,9 @@ namespace CultivationGame.Player
 
         private void Awake()
         {
+            if (!rb) rb = GetComponent<Rigidbody>();
+            if (!TryGetComponent(out _motor)) _motor = gameObject.AddComponent<CharacterMotor>();
+            if (!TryGetComponent(out _stamina)) _stamina = gameObject.AddComponent<Stamina>();
             gameObject.layer = PhysicsLayers.Player;
             _capsule = GetComponent<CapsuleCollider>();
             _combat = GetComponent<PlayerCombatController>();
@@ -242,6 +273,8 @@ namespace CultivationGame.Player
 
         private void FixedUpdate()
         {
+            if (!_capsule || !_capsule.enabled) return;
+            _motor.BeginStep();
             _steppedThisFrame = false;
             WaterImmersion = 0f;
             float surface = 0f;
@@ -250,7 +283,9 @@ namespace CultivationGame.Player
             IsSwimming = WaterImmersion > .58f;
             if (IsSwimming)
             {
+                State = _dead ? LocomotionState.Dead : _meditating ? LocomotionState.Meditating : LocomotionState.Swimming;
                 Swim(surface);
+                _motor.Move(Time.fixedDeltaTime, false, walkableSlopeCos);
                 return;
             }
             // Mid-step the body hangs over the lower tread: keep it grounded (no Fall
@@ -264,7 +299,8 @@ namespace CultivationGame.Player
                 if (!_wasGrounded)
                 {
                     _lastFallHeight = _fallDistance;
-                    HandleLanding(Mathf.Min(_lastVerticalVelocity, rb.linearVelocity.y));
+                    HandleLanding(Mathf.Min(_lastVerticalVelocity, Velocity.y));
+                    if (Velocity.y < 0) Velocity = new Vector3(Velocity.x, 0, Velocity.z);
                 }
                 _fallDistance = 0f;
                 _lastGroundedTime = Time.time;
@@ -284,17 +320,27 @@ namespace CultivationGame.Player
                 Launch(qiLeapForce, QiLeapHash);
             }
 
-            _lastVerticalVelocity = _isGrounded ? 0f : rb.linearVelocity.y;
+            _lastVerticalVelocity = _isGrounded ? 0f : Velocity.y;
             // Fall height is the distance descended since the apex, integrated from velocity
             // rather than read from positions so a respawn or portal teleport mid-air never
             // counts as a fall. Any upward motion (jump, Qi Leap) restarts the measurement.
             if (!_isGrounded)
             {
-                float vy = rb.linearVelocity.y;
+                float vy = Velocity.y;
                 _fallDistance = vy > 0f ? 0f : _fallDistance - vy * Time.fixedDeltaTime;
             }
             _wasGrounded = _isGrounded;
-            if (_combat != null && _combat.IsDodging) return;
+            State = _dead ? LocomotionState.Dead :
+                _meditating ? LocomotionState.Meditating :
+                _combat && _combat.IsDodging ? LocomotionState.Dodging :
+                !_isGrounded ? (_qiLeapConsumed ? LocomotionState.QiLeap : LocomotionState.Airborne) :
+                IsLandingLocked ? LocomotionState.Landing : LocomotionState.Grounded;
+            if (State == LocomotionState.Dodging)
+            {
+                if (!_isGrounded) Velocity += Physics.gravity * Time.fixedDeltaTime;
+                _motor.Move(Time.fixedDeltaTime, _isGrounded, walkableSlopeCos);
+                return;
+            }
             ComputeMoveVector();
             DetectTurns();
             HandleStaminaAndSpeed(_isGrounded);
@@ -303,8 +349,12 @@ namespace CultivationGame.Player
             ApplyMovement();
             TryStepUp();
             ApplyRotation();
-            if (!_isGrounded && rb.linearVelocity.y < 0)
-                rb.AddForce(Physics.gravity * (Mathf.Max(1, fallGravityMultiplier) - 1), ForceMode.Acceleration);
+            if (!_isGrounded)
+            {
+                float gravityScale = Velocity.y < 0 ? Mathf.Max(1, fallGravityMultiplier) : 1;
+                Velocity += Physics.gravity * (Time.fixedDeltaTime * gravityScale);
+            }
+            _motor.Move(Time.fixedDeltaTime, _isGrounded, walkableSlopeCos);
         }
 
         private void Swim(float surface)
@@ -315,14 +365,14 @@ namespace CultivationGame.Player
             _jumpConsumed = _qiLeapConsumed = false;
             _jumpBufferedUntil = float.NegativeInfinity;
             ComputeMoveVector();
-            Vector3 velocity = rb.linearVelocity;
+            Vector3 velocity = Velocity;
             Vector3 target = isControlBlocked ? Vector3.zero : _targetMoveVector * moveSpeed * .8f;
             velocity.x = Mathf.MoveTowards(velocity.x, target.x, acceleration * .45f * Time.fixedDeltaTime);
             velocity.z = Mathf.MoveTowards(velocity.z, target.z, acceleration * .45f * Time.fixedDeltaTime);
-            rb.linearVelocity = velocity;
+            Velocity = velocity;
             float chest = _capsule.bounds.min.y + _capsule.bounds.size.y * .68f;
             float rise = !isControlBlocked && jump != null && jump.action.IsPressed() ? 3f : 0f;
-            rb.AddForce(-Physics.gravity + Vector3.up * ((surface - chest) * 18f - velocity.y * 6f + rise), ForceMode.Acceleration);
+            Velocity += Vector3.up * (((surface - chest) * 18f - velocity.y * 6f + rise) * Time.fixedDeltaTime);
             if (!isControlBlocked) ApplyRotation();
         }
 
@@ -334,10 +384,10 @@ namespace CultivationGame.Player
             _jumpBufferedUntil = float.NegativeInfinity;
             _lastGroundedTime = float.NegativeInfinity;
             _turnUntil = float.NegativeInfinity;
-            Vector3 velocity = rb.linearVelocity;
+            Vector3 velocity = Velocity;
             velocity.y = 0;
-            rb.linearVelocity = velocity;
-            rb.AddForce(Vector3.up * force, ForceMode.Impulse);
+            Velocity = velocity;
+            Velocity += Vector3.up * force;
             if (trigger == QiLeapHash) QiLeapEvent.Publish(transform.position);
             if (animator != null)
             {
@@ -362,7 +412,7 @@ namespace CultivationGame.Player
             if (fallSpeed >= hardLandingSpeed)
             {
                 _lockoutUntil = Time.time + hardLandingLockout * Mathf.Lerp(0.6f, 1.4f, strength);
-                rb.linearVelocity = new Vector3(0f, rb.linearVelocity.y, 0f);
+                Velocity = new Vector3(0f, Velocity.y, 0f);
             }
             if (animator != null) animator.SetFloat(LandStrengthHash, strength);
         }
@@ -415,7 +465,7 @@ namespace CultivationGame.Player
             if (!_isGrounded || _targetMoveVector.sqrMagnitude < 0.01f || IsTurning) return;
             Vector3 facing = transform.forward; facing.y = 0;
             float angle = Vector3.Angle(facing, _targetMoveVector);
-            Vector3 horizontal = new Vector3(rb.linearVelocity.x, 0, rb.linearVelocity.z);
+            Vector3 horizontal = new Vector3(Velocity.x, 0, Velocity.z);
             float speed = horizontal.magnitude;
             float sign = Mathf.Sign(Vector3.Cross(facing, _targetMoveVector).y);
 
@@ -473,37 +523,15 @@ namespace CultivationGame.Player
             bool sprintRequested = sprint != null && (GameSettings.SprintToggle ? _sprintToggled : sprint.action.IsPressed());
             bool isSprinting = sprintRequested && currentStamina > 0 && isMoving && isGrounded && !IsLandingLocked;
 
-            if (isSprinting)
-            {
-                _currentSpeed = sprintSpeed;
-                currentStamina -= staminaDrainRate * Time.fixedDeltaTime;
-                _regenTimer    = staminaRegenDelay;
-            }
-            else
-            {
-                if (isGrounded) _currentSpeed = moveSpeed;
-                else _currentSpeed = Mathf.Max(_currentSpeed, moveSpeed);
-
-                if (_regenTimer > 0)
-                    _regenTimer -= Time.fixedDeltaTime;
-                else
-                    currentStamina += staminaRegenRate * Time.fixedDeltaTime;
-            }
-
-            currentStamina = Mathf.Clamp(currentStamina, 0f, EffectiveMaxStamina);
-
-            // Only notify the UI when the value actually moved — this runs every
-            // physics tick and used to rebuild the stamina bar 50×/s while idle.
-            if (!Mathf.Approximately(currentStamina, _lastRaisedStamina))
-            {
-                _lastRaisedStamina = currentStamina;
-                StaminaChangedEvent.Publish(currentStamina, EffectiveMaxStamina);
-            }
+            if (isSprinting) _currentSpeed = sprintSpeed;
+            else _currentSpeed = isGrounded ? moveSpeed : Mathf.Max(_currentSpeed, moveSpeed);
+            _stamina.Advance(Time.fixedDeltaTime, EffectiveMaxStamina,
+                isSprinting ? staminaDrainRate : 0f, staminaRegenRate, staminaRegenDelay);
         }
 
         private void ApplyMovement()
         {
-            Vector3 velocity = rb.linearVelocity;
+            Vector3 velocity = Velocity;
             Vector3 horizontal = new Vector3(velocity.x, 0, velocity.z);
             float speedScale = _currentSpeed * _moveDirection.magnitude * CultivationBuffs.SpeedMultiplier;
             Vector3 desired = _targetMoveVector * speedScale;
@@ -528,32 +556,22 @@ namespace CultivationGame.Player
                 if (desiredOnGround.sqrMagnitude > 1e-4f) desiredOnGround = desiredOnGround.normalized * desired.magnitude;
                 Vector3 next = Vector3.MoveTowards(velocity, desiredOnGround, rate * Time.fixedDeltaTime);
                 if (isControlBlocked) next = Vector3.zero;
-                // Standing still: hold position. The capsule is frictionless, so on a stair edge
-                // or a slope gravity alone slid it downhill like ice. Only once braking has
-                // brought it nearly to rest, so knockback and momentum still play out.
+                // Pin idle motion after braking. Let external impulses settle first.
                 bool noInput = _moveDirection.sqrMagnitude <= .01f && !_stepping;
                 if (noInput && new Vector2(next.x, next.z).sqrMagnitude < .3f * .3f && next.y < .5f)
                 {
-                    // Settle onto the surface before pinning to it. The ground probe accepts
-                    // a gap of up to ~13 cm (it has to, for slopes), so cancelling gravity
-                    // without this froze the player standing that far above the floor.
-                    // Level ground only: the probe measures straight down, so on a slope that
-                    // figure overshoots and pressing the capsule into the surface makes physics
-                    // squeeze it back out sideways — the very slide this hold exists to stop.
-                    if (_groundNormal.y > .995f && _groundGap > .002f && _groundGap < 1f)
-                        rb.position += Vector3.down * _groundGap;
-                    rb.linearVelocity = Vector3.zero;
-                    rb.AddForce(-Physics.gravity, ForceMode.Acceleration);
+                    Velocity = Vector3.zero;
                     return;
                 }
-                // Keep contact on flat ground/downhill; never fight an uphill tangent.
-                next.y -= Mathf.Lerp(.5f, .05f, Mathf.Clamp01(desiredOnGround.y / .3f));
-                rb.linearVelocity = next;
+                // The ground probe handles snapping. A downward bias would accumulate on a kinematic body.
+                // Follow the supporting plane over a crest. A jump has already left this branch.
+                next.y = -(next.x * _groundNormal.x + next.z * _groundNormal.z) / Mathf.Max(.01f, _groundNormal.y);
+                Velocity = next;
                 return;
             }
             horizontal = Vector3.MoveTowards(horizontal, desired, rate * Time.fixedDeltaTime);
             if (isControlBlocked) horizontal = Vector3.zero;
-            rb.linearVelocity = new Vector3(horizontal.x, velocity.y, horizontal.z);
+            Velocity = new Vector3(horizontal.x, velocity.y, horizontal.z);
         }
 
         /// <summary>
@@ -568,7 +586,7 @@ namespace CultivationGame.Player
         {
             if (_stepping) { ContinueStep(); return; }
             if (!_isGrounded || _jumpConsumed || _capsule == null) { Step("not grounded"); return; }
-            Vector3 horizontal = new Vector3(rb.linearVelocity.x, 0, rb.linearVelocity.z);
+            Vector3 horizontal = new Vector3(Velocity.x, 0, Velocity.z);
             if (horizontal.sqrMagnitude < 0.04f) { Step("not moving"); return; }
             Vector3 dir = horizontal.normalized;
             Bounds b = _capsule.bounds;
@@ -596,7 +614,7 @@ namespace CultivationGame.Player
             if (!Physics.Raycast(topOrigin, Vector3.down, out RaycastHit top, stepHeight + probeRadius + 0.02f, GroundMask, QueryTriggerInteraction.Ignore)) { Step("no top surface"); return; }
             if (Vector3.Dot(top.normal, Vector3.up) < walkableSlopeCos) { Step("top not walkable"); return; }
             float rise = top.point.y - b.min.y;
-            if (rise < 0.03f || rise > stepHeight) { Step($"rise {rise:F2} outside range (min.y {b.min.y:F2}, top {top.point.y:F2})"); return; }
+            if (rise < 0.03f || rise > stepHeight + .002f) { Step($"rise {rise:F2} outside range (min.y {b.min.y:F2}, top {top.point.y:F2})"); return; }
 
             // 4. Begin the climb.
             _stepping = true;
@@ -619,11 +637,17 @@ namespace CultivationGame.Player
             if (remaining > 0.005f)
             {
                 lift = Mathf.Min(remaining, stepClimbSpeed * Time.fixedDeltaTime);
+                if (!_motor.CanLift(lift))
+                {
+                    _stepping = false;
+                    Step("overhead clearance");
+                    return;
+                }
                 rb.position += Vector3.up * lift;
                 _steppedThisFrame = true;
             }
-            Vector3 v = rb.linearVelocity; v.y = Mathf.Max(0f, v.y);
-            rb.linearVelocity = v;
+            Vector3 v = Velocity; v.y = Mathf.Max(0f, v.y);
+            Velocity = v;
             _groundNormal = Vector3.up;
 
             // Finished once walkable ground at (about) the tread height is under the body.
@@ -650,15 +674,15 @@ namespace CultivationGame.Player
         {
             // Variable jump height: a tap gives a hop, a hold gives the full arc.
             if (_isGrounded || !_jumpConsumed) return;
-            Vector3 v = rb.linearVelocity;
-            if (v.y > 1f) { v.y *= jumpCutMultiplier; rb.linearVelocity = v; }
+            Vector3 v = Velocity;
+            if (v.y > 1f) { v.y *= jumpCutMultiplier; Velocity = v; }
         }
 
         private void UpdateAnimation()
         {
             if (animator == null) return;
 
-            Vector3 horizontalVelocity = new Vector3(rb.linearVelocity.x, 0, rb.linearVelocity.z);
+            Vector3 horizontalVelocity = new Vector3(Velocity.x, 0, Velocity.z);
             animator.SetFloat(SpeedHash, horizontalVelocity.magnitude, .085f, Time.fixedDeltaTime);
             animator.SetBool(GroundedHash, _isGrounded || IsSwimming); // Water uses locomotion without ground IK or fall poses.
         }
@@ -667,35 +691,11 @@ namespace CultivationGame.Player
 
         private bool ProbeGround()
         {
-            // Uphill travel has positive vertical velocity too. Only suppress
-            // the probe during a rising jump, not while following a slope.
-            if (_capsule == null || (rb.linearVelocity.y > .1f && (!_isGrounded || _jumpConsumed))) return false;
-            Bounds bounds = _capsule.bounds;
-            float radius = Mathf.Min(bounds.extents.x, bounds.extents.z) * .9f;
-            Vector3 origin = new Vector3(bounds.center.x, bounds.min.y + radius + .05f, bounds.center.z);
-            // Wide enough that a 0.5 m capsule resting on a 45° slope still counts as grounded
-            // (the probe sphere is smaller than the capsule, so the vertical gap grows with slope).
-            const float contactDistance = .18f;
-            // Going downhill or down stairs, the capsule momentarily leaves the ground.
-            // Snap it back down instead of flickering into the Fall state.
-            bool canSnap = _wasGrounded && !_jumpConsumed && rb.linearVelocity.y <= 0.5f;
-            float probeDistance = canSnap ? contactDistance + groundSnapDistance : contactDistance;
-            if (Physics.SphereCast(origin, radius, Vector3.down, out RaycastHit hit, probeDistance,
-                GroundMask, QueryTriggerInteraction.Ignore) && Vector3.Dot(hit.normal, Vector3.up) >= walkableSlopeCos)
-            {
-                if (hit.distance > contactDistance)
-                {
-                    rb.position += Vector3.down * (hit.distance - .05f);
-                    Vector3 v = rb.linearVelocity; v.y = Mathf.Min(v.y, 0f); rb.linearVelocity = v;
-                    _groundGap = 0f;
-                }
-                else _groundGap = Mathf.Max(0f, hit.distance - .05f);
-                _groundNormal = hit.normal;
-                return true;
-            }
-            _groundNormal = Vector3.up;
-            _groundGap = float.PositiveInfinity;
-            return false;
+            if (_capsule == null || (Velocity.y > .1f && (!_isGrounded || _jumpConsumed))) return false;
+            bool canSnap = _wasGrounded && !_jumpConsumed;
+            bool hit = _motor.ProbeGround(canSnap ? groundSnapDistance : .032f, walkableSlopeCos);
+            _groundNormal = _motor.GroundNormal;
+            return hit;
         }
 
         private void ReceiveMeditationToggled(MeditationToggledEvent value) => HandleMeditationBlock(value.IsMeditating);
@@ -727,7 +727,7 @@ namespace CultivationGame.Player
                 _jumpBufferedUntil = float.NegativeInfinity;
                 _moveDirection    = Vector2.zero;
                 _targetMoveVector = Vector3.zero;
-                rb.linearVelocity = new Vector3(0, rb.linearVelocity.y, 0);
+                Velocity = new Vector3(0, Velocity.y, 0);
 
                 // Update is skipped while blocked — freeze the locomotion animation
                 // explicitly so the character doesn't keep walking in place.

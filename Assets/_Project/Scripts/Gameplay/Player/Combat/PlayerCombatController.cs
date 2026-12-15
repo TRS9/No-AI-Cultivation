@@ -129,7 +129,16 @@ namespace CultivationGame.Player
         private bool _building;
         private bool _impactApplied;
         private Coroutine _attackRoutine;
-        private PlayerMovement _playerMovement;
+        private PlayerLocomotion _playerMovement;
+        private Vector3 BodyVelocity
+        {
+            get => _playerMovement ? _playerMovement.Velocity : _rb.linearVelocity;
+            set
+            {
+                if (_playerMovement) _playerMovement.Velocity = value;
+                else if (!_rb.isKinematic) _rb.linearVelocity = value;
+            }
+        }
         private Vector3? _respawnPosition;
         private readonly HashSet<IDamageable> _hitThisSwing = new HashSet<IDamageable>();
         private readonly Collider[] _hitBuffer = new Collider[16];
@@ -137,7 +146,7 @@ namespace CultivationGame.Player
         private void Awake()
         {
             _rb = GetComponent<Rigidbody>();
-            _playerMovement = GetComponent<PlayerMovement>();
+            _playerMovement = GetComponent<PlayerLocomotion>();
             UnityEngine.SceneManagement.SceneManager.sceneLoaded += OnSceneLoaded;
         }
 
@@ -569,7 +578,7 @@ namespace CultivationGame.Player
 
             // Dodge in movement direction, or forward if standing still
             Vector3 horizontalVelocity = _rb != null
-                ? new Vector3(_rb.linearVelocity.x, 0, _rb.linearVelocity.z)
+                ? new Vector3(BodyVelocity.x, 0, BodyVelocity.z)
                 : Vector3.zero;
 
             _dodgeDirection = horizontalVelocity.sqrMagnitude > 0.1f ? horizontalVelocity.normalized : transform.forward;
@@ -588,7 +597,7 @@ namespace CultivationGame.Player
             if (_dodgeElapsed >= dodgeDuration)
             {
                 IsDodging = false;
-                if (_rb != null) _rb.linearVelocity = new Vector3(_rb.linearVelocity.x * 0.3f, _rb.linearVelocity.y, _rb.linearVelocity.z * 0.3f);
+                if (_rb != null) BodyVelocity = new Vector3(BodyVelocity.x * 0.3f, BodyVelocity.y, BodyVelocity.z * 0.3f);
                 return;
             }
 
@@ -597,9 +606,9 @@ namespace CultivationGame.Player
             float speed = (dodgeDistance / dodgeDuration) * (1.5f - t);
             if (_rb != null)
             {
-                _rb.linearVelocity = new Vector3(
+                BodyVelocity = new Vector3(
                     _dodgeDirection.x * speed,
-                    _rb.linearVelocity.y,
+                    BodyVelocity.y,
                     _dodgeDirection.z * speed
                 );
             }
@@ -654,7 +663,7 @@ namespace CultivationGame.Player
                 Vector3 away = transform.position - source; away.y = 0f;
                 if (away.sqrMagnitude < 0.01f) away = -transform.forward;
                 away.Normalize();
-                _rb.linearVelocity = new Vector3(away.x * hitKnockback, Mathf.Max(_rb.linearVelocity.y, 1.2f), away.z * hitKnockback);
+                BodyVelocity = new Vector3(away.x * hitKnockback, Mathf.Max(BodyVelocity.y, 1.2f), away.z * hitKnockback);
             }
 
             if (healthSystem != null)
@@ -701,8 +710,8 @@ namespace CultivationGame.Player
             // Stop the body where it fell.
             if (_rb != null)
             {
-                _rb.linearVelocity = Vector3.zero;
-                _rb.angularVelocity = Vector3.zero;
+                BodyVelocity = Vector3.zero;
+                if (!_rb.isKinematic) _rb.angularVelocity = Vector3.zero;
             }
 
             yield return new WaitForSeconds(respawnDelay);
@@ -717,8 +726,8 @@ namespace CultivationGame.Player
             if (_rb != null)
             {
                 _rb.position = spawn;
-                _rb.linearVelocity = Vector3.zero;
-                _rb.angularVelocity = Vector3.zero;
+                BodyVelocity = Vector3.zero;
+                if (!_rb.isKinematic) _rb.angularVelocity = Vector3.zero;
             }
 
             healthSystem.Revive();

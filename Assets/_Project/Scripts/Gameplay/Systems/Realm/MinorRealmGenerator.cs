@@ -151,7 +151,7 @@ namespace CultivationGame.Systems
             {
                 // The persistent player still occupies their previous realm's position
                 // during Awake. They must not reject their own arrival clearing.
-                if (collider.GetComponentInParent<CultivationGame.Player.PlayerMovement>() != null) continue;
+                if (collider.GetComponentInParent<CultivationGame.Player.PlayerLocomotion>() != null) continue;
                 if (collider.gameObject.scene != gameObject.scene) continue;
                 return true;
             }

@@ -12,7 +12,7 @@ namespace CultivationGame.Tests
     public class PlayerMovementTests
     {
         private GameObject root, floor, camera;
-        private PlayerMovement movement;
+        private PlayerLocomotion movement;
         private Keyboard keyboard;
         private InputActionAsset actions;
         private InputActionReference move, jump, sprint;
@@ -42,7 +42,7 @@ namespace CultivationGame.Tests
             { staticFriction = 0, dynamicFriction = 0, frictionCombine = PhysicsMaterialCombine.Minimum };
             root.GetComponent<CapsuleCollider>().sharedMaterial = movementMaterial;
             var body = root.GetComponent<Rigidbody>(); body.constraints = RigidbodyConstraints.FreezeRotation;
-            movement = root.AddComponent<PlayerMovement>(); movement.enabled = false;
+            movement = root.AddComponent<PlayerLocomotion>(); movement.enabled = false;
             movement.rb = body; movement.move = move; movement.jump = jump; movement.sprint = sprint;
             movement.moveSpeed = 1.8f; movement.sprintSpeed = 4.8f; movement.jumpForce = 6; movement.groundLayer = 1;
             movement.enabled = true;
@@ -67,16 +67,16 @@ namespace CultivationGame.Tests
             var water=lake.AddComponent<WaterVolume>();water.size=new Vector2(20,20);water.depth=5;
             try
             {
-                movement.rb.position=new Vector3(0,2.6f,0);movement.rb.linearVelocity=Vector3.zero;Physics.SyncTransforms();
+                movement.rb.position=new Vector3(0,2.6f,0);movement.Velocity=Vector3.zero;Physics.SyncTransforms();
                 yield return new WaitForSeconds(2);
                 Assert.That(movement.IsSwimming,Is.True);
                 Assert.That(movement.rb.position.y,Is.EqualTo(2.64f).Within(.15f));
-                Assert.That(Mathf.Abs(movement.rb.linearVelocity.y),Is.LessThan(.15f));
+                Assert.That(Mathf.Abs(movement.Velocity.y),Is.LessThan(.15f));
                 float before=movement.rb.position.z;
                 InputSystem.QueueStateEvent(keyboard,new KeyboardState(Key.W));yield return new WaitForSeconds(1.2f);
                 Assert.That(movement.rb.position.z-before,Is.GreaterThan(1));
                 MeditationToggledEvent.Publish(true);yield return new WaitForSeconds(.5f);
-                Assert.That(new Vector2(movement.rb.linearVelocity.x,movement.rb.linearVelocity.z).magnitude,Is.LessThan(.05f));
+                Assert.That(new Vector2(movement.Velocity.x,movement.Velocity.z).magnitude,Is.LessThan(.05f));
                 Assert.That(movement.IsSwimming,Is.True,"Blocking input must retain buoyancy.");
             }
             finally{MeditationToggledEvent.Publish(false);Object.Destroy(lake);}
@@ -93,10 +93,10 @@ namespace CultivationGame.Tests
                 Assert.That(movement.IsSwimming,Is.False);
                 Assert.That(movement.IsGrounded(),Is.True);
                 Assert.That(movement.WaterImmersion,Is.InRange(.2f,.3f));
-                Assert.That(movement.rb.linearVelocity.z,Is.InRange(1.4f,1.7f));
+                Assert.That(movement.Velocity.z,Is.InRange(1.4f,1.7f));
                 water.enabled=false;yield return new WaitForSeconds(.4f);
                 Assert.That(movement.WaterImmersion,Is.Zero);
-                Assert.That(movement.rb.linearVelocity.z,Is.EqualTo(movement.moveSpeed).Within(.05f));
+                Assert.That(movement.Velocity.z,Is.EqualTo(movement.moveSpeed).Within(.05f));
             }
             finally{Object.Destroy(lake);}
         }
@@ -282,16 +282,16 @@ namespace CultivationGame.Tests
                 yield return new WaitForSeconds(.2f);
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState());
                 yield return new WaitForSeconds(.3f);
-                float before = movement.rb.linearVelocity.y;
+                float before = movement.Velocity.y;
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Space));
                 yield return new WaitForFixedUpdate(); yield return new WaitForFixedUpdate();
-                Assert.That(movement.rb.linearVelocity.y, Is.GreaterThan(5), "The second press must launch upward.");
-                Assert.That(movement.rb.linearVelocity.y, Is.GreaterThan(before + 2));
+                Assert.That(movement.Velocity.y, Is.GreaterThan(5), "The second press must launch upward.");
+                Assert.That(movement.Velocity.y, Is.GreaterThan(before + 2));
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState());
                 yield return new WaitForSeconds(.1f);
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Space));
                 yield return new WaitForFixedUpdate(); yield return new WaitForFixedUpdate();
-                Assert.That(movement.rb.linearVelocity.y, Is.LessThan(4), "A third press must not grant another leap.");
+                Assert.That(movement.Velocity.y, Is.LessThan(4), "A third press must not grant another leap.");
                 realm.realmIndex = 0;
                 Assert.That(movement.HasQiLeap, Is.False, "New Game's Mortal realm must not inherit the unlock.");
             }
@@ -312,10 +312,10 @@ namespace CultivationGame.Tests
                 yield return new WaitForSeconds(.2f);
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState());
                 yield return new WaitForSeconds(.3f);
-                float before = movement.rb.linearVelocity.y;
+                float before = movement.Velocity.y;
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Space));
                 yield return new WaitForFixedUpdate(); yield return new WaitForFixedUpdate();
-                Assert.That(movement.rb.linearVelocity.y, Is.LessThan(before + 2),
+                Assert.That(movement.Velocity.y, Is.LessThan(before + 2),
                     "An unaffordable leap must not launch the player.");
             }
             finally { Object.Destroy(realm); }
@@ -342,12 +342,12 @@ namespace CultivationGame.Tests
         {
             InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.W, Key.LeftShift));
             yield return new WaitForSeconds(.5f);
-            Assert.That(new Vector2(movement.rb.linearVelocity.x, movement.rb.linearVelocity.z).magnitude, Is.GreaterThan(4.5f),
-                $"position={root.transform.position}, velocity={movement.rb.linearVelocity}, ground={movement.IsGrounded()}, move={move.action.ReadValue<Vector2>()}, sprint={sprint.action.IsPressed()}, stamina={movement.currentStamina}, camera={Camera.main.transform.eulerAngles}, blocked={movement.IsControlBlocked}");
+            Assert.That(new Vector2(movement.Velocity.x, movement.Velocity.z).magnitude, Is.GreaterThan(4.5f),
+                $"position={root.transform.position}, velocity={movement.Velocity}, ground={movement.IsGrounded()}, move={move.action.ReadValue<Vector2>()}, sprint={sprint.action.IsPressed()}, stamina={movement.currentStamina}, camera={Camera.main.transform.eulerAngles}, blocked={movement.IsControlBlocked}");
             Vector3 releasedAt = root.transform.position;
             InputSystem.QueueStateEvent(keyboard, new KeyboardState());
             yield return new WaitForSeconds(.2f);
-            Assert.That(new Vector2(movement.rb.linearVelocity.x, movement.rb.linearVelocity.z).magnitude, Is.LessThan(.05f));
+            Assert.That(new Vector2(movement.Velocity.x, movement.Velocity.z).magnitude, Is.LessThan(.05f));
             Assert.That(Vector3.Distance(root.transform.position, releasedAt), Is.LessThan(.35f));
         }
 
@@ -388,7 +388,7 @@ namespace CultivationGame.Tests
         public IEnumerator HardLanding_PlantsFeetDespiteHeldForwardInput()
         {
             movement.rb.position = new Vector3(0, 8, 0);
-            movement.rb.linearVelocity = new Vector3(0, -10, 4.8f);
+            movement.Velocity = new Vector3(0, -10, 4.8f);
             Physics.SyncTransforms();
             InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.W, Key.LeftShift));
             float timeout = Time.time + 3;
