@@ -46,6 +46,9 @@ namespace CultivationGame.Systems
         public MachineData MachineData => machineData;
         public IItemBuffer InputInventory => null; // output-only machine
         public IItemBuffer OutputInventory => _outputInventory;
+        public double Elapsed { get => _interval.Elapsed; set => _interval.Elapsed = value; }
+        public float Interval => extractionInterval;
+        public int ExtractionCount => amountPerExtraction;
         public OreVein TargetVein => _targetVein;
         public bool HasTarget => _targetVein != null && !_targetVein.IsDepleted && OreVeinMount.IsCentered(transform.position, _targetVein);
 

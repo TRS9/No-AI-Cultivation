@@ -74,6 +74,8 @@ namespace CultivationGame.Systems
         }
 
         /// <summary>Is this world position inside the machine radius of a connected conduit?</summary>
+        public void PrepareForSave() => RefreshPower(0);
+
         public bool IsPositionPowered(Vector3 position)
         {
             foreach (var c in _connectedConduits)

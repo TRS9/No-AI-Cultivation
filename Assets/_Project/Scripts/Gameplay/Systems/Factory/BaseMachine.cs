@@ -38,15 +38,16 @@ namespace CultivationGame.Systems
         [SerializeField] [Tooltip("Maximum item count the input inventory can hold.")] private int inputCapacity = 50;
         [SerializeField] [Tooltip("Maximum item count the output inventory can hold.")] private int outputCapacity = 50;
 
-        private MachineInventory _inputInventory;
-        private MachineInventory _outputInventory;
-        private readonly MachineModel _model = new();
+        private Processor _processor;
+        private MachineModel _model => _processor.Batch;
+        private IItemBuffer _inputInventory => _processor?.Input;
+        private IItemBuffer _outputInventory => _processor?.Output;
         public MachineState State => _model.State;
         private bool _isStalled;
         private bool _isPowered;
         private bool _recheckRecipe = true;
         private bool _warnedOutputFull;
-        private RecipeData _processingRecipe;
+        private RecipeData _processingRecipe => _processor.Paid;
         private PlayerStats _playerStats;
 
         // --- Public API ---
@@ -57,12 +58,12 @@ namespace CultivationGame.Systems
         public bool IsProcessing => _model.Running;
         public bool IsWaitingForOutput => _model.Ready;
         public RecipeData ProcessingRecipe => _processingRecipe;
-        public bool IsStandby { get; private set; }
+        public bool IsStandby => _processor != null && _processor.Standby;
 
         public void SetStandby(bool standby)
         {
             if (IsStandby == standby) return;
-            IsStandby = standby;
+            _processor.Standby = standby;
             MarkRecipeDirty();
         }
 
@@ -125,8 +126,8 @@ namespace CultivationGame.Systems
 
         private void Awake()
         {
-            _inputInventory = new MachineInventory(inputCapacity);
-            _outputInventory = new MachineInventory(outputCapacity);
+            _processor = new Processor(machineData, currentRecipe,
+                new MachineInventory(inputCapacity), new MachineInventory(outputCapacity));
 
             // Any inventory change may unblock processing (inputs arrived, output drained).
             _inputInventory.OnChanged += MarkRecipeDirty;
@@ -173,11 +174,9 @@ namespace CultivationGame.Systems
                 }
 
                 _isStalled = false;
-                double before = _model.Progress;
-                _model.Advance(delta, false, true, true);
+                double worked = _processor.Work(delta, true);
                 var network = QiNetwork.Instance;
-                if (network && machineData)
-                    network.RecordWork(machineData.qiConsumptionRate, _model.Progress - before);
+                if (network && machineData) network.RecordWork(machineData.qiConsumptionRate, worked);
                 if (_model.Ready) CompleteProcessing();
             }
         }
@@ -185,6 +184,11 @@ namespace CultivationGame.Systems
         private void MarkRecipeDirty()
         {
             _recheckRecipe = true;
+            if (_processor != null)
+            {
+                _processor.Definition = machineData;
+                _processor.Recipe = currentRecipe;
+            }
             StateChanged?.Invoke();
         }
 
@@ -217,26 +221,7 @@ namespace CultivationGame.Systems
         }
 
         /// <summary>Automation reserves room for every ingredient of one complete batch.</summary>
-        public bool CanReceiveAutomatically(ItemData item)
-        {
-            if (currentRecipe == null || currentRecipe.TotalRequired(item) <= 0 ||
-                _inputInventory == null || !_inputInventory.HasSpaceFor(item)) return false;
-            if (_inputInventory.MaxCapacity <= 0) return true;
-            long reserved = 0;
-            var inputs = currentRecipe.inputs;
-            for (int i = 0; i < inputs.Count; i++)
-            {
-                var other = inputs[i].item;
-                if (other == null || other == item) continue;
-                bool duplicate = false;
-                for (int j = 0; j < i; j++)
-                    if (inputs[j].item == other) { duplicate = true; break; }
-                if (duplicate) continue;
-                _inputInventory.Items.TryGetValue(other, out int stored);
-                reserved += System.Math.Max(0, currentRecipe.TotalRequired(other) - stored);
-            }
-            return (long)_inputInventory.TotalCount() + 1 + reserved <= _inputInventory.MaxCapacity;
-        }
+        public bool CanReceiveAutomatically(ItemData item) => _processor.CanReceiveAutomatically(item);
 
         /// <summary>
         /// Convenience method: remove an item from the output inventory.
@@ -250,26 +235,7 @@ namespace CultivationGame.Systems
 
         private void TryStartProcessing()
         {
-            if (currentRecipe == null || !currentRecipe.IsValid || machineData == null) return;
-            if (currentRecipe.requiredMachine != machineData.machineType) return;
-            if (!IsPowered || IsStandby || !IsRecipeUnlocked(currentRecipe)) return;
-
-            if (!HasRequiredInputs(currentRecipe)) { _model.AwaitInput(); return; }
-
-            // Check output has space for all outputs
-            if (!HasOutputSpace(currentRecipe)) return;
-
-            // Consume inputs
-            foreach (var input in currentRecipe.inputs)
-            {
-                if (input.item == null) continue;
-                _inputInventory.TryRemove(input.item, input.amount);
-            }
-
-            // Start processing timer
-            float speedMult = machineData.processingSpeed > 0f ? machineData.processingSpeed : 1f;
-            _processingRecipe = currentRecipe;
-            _model.Begin(RecipeExecutor.Duration(currentRecipe, speedMult));
+            if (!_processor.TryStart(IsPowered, IsRecipeUnlocked(currentRecipe))) return;
             _isStalled = false;
             StateChanged?.Invoke();
         }
@@ -281,14 +247,7 @@ namespace CultivationGame.Systems
         /// <summary>Resume a paid-for batch without consuming its ingredients again.</summary>
         public void RestoreProcessing(RecipeData recipe, float timer, float duration)
         {
-            if (recipe == null || !recipe.IsValid || machineData == null ||
-                recipe.requiredMachine != machineData.machineType ||
-                float.IsNaN(timer) || float.IsInfinity(timer) ||
-                float.IsNaN(duration) || float.IsInfinity(duration) || duration < 0f) return;
-
-            _processingRecipe = recipe;
-            _model.Begin(duration, timer);
-            StateChanged?.Invoke();
+            if (_processor.Restore(recipe, timer, duration)) StateChanged?.Invoke();
         }
 
         private void CompleteProcessing()
@@ -308,18 +267,8 @@ namespace CultivationGame.Systems
                 return;
             }
             _warnedOutputFull = false;
-            var completedRecipe = _processingRecipe;
-            _model.Finish();
-            _processingRecipe = null;
-            MarkRecipeDirty(); // immediately try the next cycle
-
-            // Produce outputs (always succeeds — factory precision)
-            foreach (var output in completedRecipe.outputs)
-            {
-                if (output.item == null) continue;
-                _outputInventory.TryAdd(output.item, output.amount);
-            }
-
+            var completedRecipe = _processor.Complete();
+            MarkRecipeDirty();
             MachineProcessingCompletedEvent.Publish(this, completedRecipe);
         }
     }

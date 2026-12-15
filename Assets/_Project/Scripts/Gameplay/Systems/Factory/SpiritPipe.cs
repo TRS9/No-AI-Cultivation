@@ -97,6 +97,9 @@ namespace CultivationGame.Systems
         /// here and this pipe empties it onward, which is what keeps a chain one-directional.
         /// A pipe between two machines passes items straight through and never fills it.
         /// </summary>
+        public double Elapsed { get => _transfer.Elapsed; set => _transfer.Elapsed = value; }
+        public float Interval => transferInterval;
+        public int TransferCount => itemsPerTransfer;
         public IItemBuffer Transit => _transit ??= new MachineInventory(Mathf.Max(1, transitCapacity));
         IItemBuffer IMachineConnectable.InputInventory => Transit;
         IItemBuffer IMachineConnectable.OutputInventory => Transit;

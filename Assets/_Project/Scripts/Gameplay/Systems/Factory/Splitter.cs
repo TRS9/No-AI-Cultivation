@@ -4,6 +4,8 @@ namespace CultivationGame.Systems
     public sealed class Splitter : PipeJunction
     {
         private SpiritPipe _lastOutput;
+        public string LastOutputId => _lastOutput && _lastOutput.TryGetComponent<MachineGuid>(out var id) ? id.Guid : null;
+        public void ResumeAfter(SpiritPipe pipe) => _lastOutput = pipe;
 
         internal bool IsOutputTurn(SpiritPipe requestingPipe)
         {

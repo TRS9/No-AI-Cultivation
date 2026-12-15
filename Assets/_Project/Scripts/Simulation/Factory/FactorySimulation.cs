@@ -91,6 +91,11 @@ namespace CultivationGame.Systems
     public sealed class TransportModel
     {
         private double _elapsed;
+        public double Elapsed
+        {
+            get => _elapsed;
+            set => _elapsed = double.IsFinite(value) && value >= 0 ? value : 0;
+        }
         public bool Due(double dt, double interval)
         {
             _elapsed += dt;

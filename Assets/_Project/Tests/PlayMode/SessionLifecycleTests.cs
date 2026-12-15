@@ -558,6 +558,43 @@ namespace CultivationGame.Tests
         }
 
         [UnityTest]
+        public IEnumerator RemoteCrusherFinishesExactlyOnePaidBatchAcrossTravel()
+        {
+            var save = SaveService.Instance;
+            var grid = QiNetwork.Instance;
+            var recipe = save.recipeDatabase.allRecipes.Single(r => r.name == "CrushIronOre");
+            var source = grid.SourcePosition;
+            MachineBehaviour.Spawn(save.allMachines.First(m => m.machineType == MachineType.QiConduit),
+                source + Vector3.right * 2, Quaternion.identity);
+            var placed = MachineBehaviour.Spawn(save.allMachines.First(m => m.machineType == MachineType.Crusher),
+                source + Vector3.right * 4, Quaternion.identity);
+            string id = placed.GetComponent<MachineGuid>().Guid;
+            var machine = placed.GetComponent<BaseMachine>();
+            machine.SetRecipe(recipe);
+            save.playerStats.AddQi(1000);
+            yield return new WaitForSeconds(.4f);
+            Assert.IsTrue(machine.IsPowered);
+            machine.RestoreProcessing(recipe, 0, 2);
+            Object.FindObjectsByType<Portal>(FindObjectsSortMode.None)
+                .First(p => Field<string>(p, "destinationScene") == "Grotto").Interact(PlayerPersistence.Current.gameObject);
+            yield return null;
+            yield return new WaitForSeconds(3f);
+            Assert.IsTrue(machine == null);
+            Assert.AreEqual("Grotto", SceneManager.GetActiveScene().name);
+            save.Save();
+            var entry = SaveSystem.LoadGame().machineInventories.Single(e => e.machineGuid == id);
+            Assert.AreEqual(recipe.outputs[0].amount, entry.outputItems.Single().count);
+            Assert.IsTrue(string.IsNullOrEmpty(entry.processingRecipeId));
+            Object.FindObjectsByType<Portal>(FindObjectsSortMode.None).First(p => p.IsExitPortal)
+                .Interact(PlayerPersistence.Current.gameObject);
+            yield return null;
+            yield return new WaitForSeconds(.6f);
+            var returned = MachineGuid.Active.Single(g => g.Guid == id).GetComponent<BaseMachine>();
+            Assert.AreEqual(recipe.outputs[0].amount, returned.OutputInventory.TotalCount());
+            Assert.IsFalse(returned.IsProcessing);
+        }
+
+        [UnityTest]
         public IEnumerator Workshop_CommissionSurvivesTravelAndRewardsOnlyOnce()
         {
             Object.FindObjectsByType<Portal>(FindObjectsSortMode.None).First(p=>Field<string>(p,"destinationScene")=="Grotto")

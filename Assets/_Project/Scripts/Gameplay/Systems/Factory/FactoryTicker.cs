@@ -48,7 +48,8 @@ namespace CultivationGame.Systems
 
         private void Update()
         {
-            if (_nodes.Count == 0 && !QiNetwork.Instance) return;
+            var background = Services.Get<IBackgroundProduction>();
+            if (_nodes.Count == 0 && !QiNetwork.Instance && background == null) return;
 #if DEVELOPMENT_BUILD || UNITY_EDITOR
             long start = System.Diagnostics.Stopwatch.GetTimestamp();
 #endif
@@ -70,6 +71,7 @@ namespace CultivationGame.Systems
                 if (node is MonoBehaviour behaviour && behaviour && behaviour.isActiveAndEnabled)
                     node.FactoryTick(delta);
             if (network && network.isActiveAndEnabled) network.EndStep(delta);
+            Services.Get<IBackgroundProduction>()?.Step();
             _snapshot.Clear();
         }
     }

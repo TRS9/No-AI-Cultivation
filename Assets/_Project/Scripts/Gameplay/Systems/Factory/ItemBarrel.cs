@@ -12,7 +12,7 @@ namespace CultivationGame.Systems
     /// Where a <see cref="StorageContainer"/> is a chest the player sorts by hand,
     /// this is plumbing — no slots, no screen, just throughput and a filter.
     /// </summary>
-    public class ItemBarrel : MonoBehaviour, IInteractable, IMachineConnectable, IMachineDataReceiver, IInteractPrompt
+    public class ItemBarrel : MonoBehaviour, IFactoryNode, IInteractable, IMachineConnectable, IMachineDataReceiver, IInteractPrompt
     {
         public string InteractPrompt =>
             $"{(machineData != null ? machineData.machineName : "Barrel")} — {StoredCount}/{capacity} items";
@@ -54,7 +54,10 @@ namespace CultivationGame.Systems
 
         private void MarkDrainPending() => _drainPending = true;
 
-        private void Update()
+        public ItemData[] AcceptedItems => acceptedItems;
+        private void OnEnable() => FactoryTicker.Register(this);
+        private void OnDisable() => FactoryTicker.Unregister(this);
+        public void FactoryTick(float delta)
         {
             if (!_drainPending) return;
             _drainPending = false;

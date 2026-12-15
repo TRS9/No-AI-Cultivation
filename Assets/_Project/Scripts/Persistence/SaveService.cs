@@ -59,6 +59,7 @@ namespace CultivationGame.UI
         [SerializeField] private string titleSceneName = "TitleScreen";
 
         private int _interactableLayerIndex;
+        private BackgroundProduction _production;
         private SaveData _data;               // in-memory save state (carries all scenes)
         private bool _pendingPlayerRestore;   // apply player block on next scene restore
         private string _startupRedirect;
@@ -81,6 +82,8 @@ namespace CultivationGame.UI
                 return;
             }
             Services.Register(this);
+            _production = new BackgroundProduction(this);
+            Services.Register<IBackgroundProduction>(_production);
             EventBus<PlayerSpawnedEvent>.Subscribe(BindPlayer);
             SceneLoader.Keep(gameObject);
             ValleyJourney.Reset();
@@ -144,6 +147,7 @@ namespace CultivationGame.UI
             if (CurrentService == this)
             {
                 EventBus<PlayerSpawnedEvent>.Unsubscribe(BindPlayer);
+                Services.Unregister<IBackgroundProduction>(_production);
                 Services.Unregister(this);
                 SceneManager.sceneLoaded -= OnSceneLoaded;
                 SceneTransitionData.BeforeSceneTransition -= Save;
@@ -255,6 +259,7 @@ namespace CultivationGame.UI
                 (scene.buildIndex < 0 || scene.name == titleSceneName || scene.name == "Boot"))) return;
             DeferAutosave();
             if (_data == null) _data = new SaveData();
+            _production.Flush();
             CaptureSession(_data);
 
             if (playerStats != null && playerInventory != null && playerTransform != null)
@@ -341,6 +346,8 @@ namespace CultivationGame.UI
         {
             string key = CurrentSceneKey();
 
+            var network = Services.Get<QiNetwork>();
+            if (network) network.PrepareForSave();
             var removedGuids = new HashSet<string>();
             _data.buildingEntries.RemoveAll(e =>
             {
@@ -368,6 +375,7 @@ namespace CultivationGame.UI
                     var position = t.position;
                     _data.buildingEntries.Add(new BuildingSaveEntry
                     {
+                        factory = BackgroundProduction.Describe(machine),
                         guid = identity.Guid, machineId = machine.MachineData.MachineId, sceneKey = key,
                         posX = position.x, posY = position.y, posZ = position.z,
                         rotation = Mathf.RoundToInt(t.eulerAngles.y / 90f) % 4
@@ -436,6 +444,7 @@ namespace CultivationGame.UI
             if (fresh == null) return;
             if (CraftingSystem.Instance != null) CraftingSystem.Instance.CancelCrafting();
 
+            _production.Clear();
             _data = fresh;
             _playtimeMark = Time.unscaledTime;
             RestoreSession(_data);
@@ -475,6 +484,7 @@ namespace CultivationGame.UI
             PlayerPersistence.RetireCurrentPlayer();
             MeditationToggledEvent.Publish(false);
             SaveSystem.DeleteSave();
+            _production.Clear();
             _data = null;
             _playtimeMark = Time.unscaledTime;
             _pendingPlayerRestore = false;
@@ -547,6 +557,7 @@ namespace CultivationGame.UI
 
         private void RestoreCurrentScene()
         {
+            _production.Activate(_data, CurrentSceneKey());
             var yields = _data.oreVeinEntries.Where(e => !string.IsNullOrEmpty(e.veinId))
                 .GroupBy(e => e.veinId).ToDictionary(g => g.Key, g => g.Last());
             var deposits = OreVein.Active
@@ -747,6 +758,15 @@ namespace CultivationGame.UI
                 if (inventories.TryGetValue(machine.Guid, out var inventory)) machine.Restore(inventory);
             }
             RestorePipeConnections(data, pipesByGuid, machinesByGuid);
+            foreach (var b in data.buildingEntries)
+            {
+                if (b.sceneKey != key || b.factory == null || b.factory.version != 1 ||
+                    !machinesByGuid.TryGetValue(b.guid, out var component)) continue;
+                if (component is SpiritPipe pipe) pipe.Elapsed = b.factory.elapsed;
+                if (component is ResourceExtractor drill) drill.Elapsed = b.factory.elapsed;
+                if (component is Splitter fork && !string.IsNullOrEmpty(b.factory.lastOutput) &&
+                    pipesByGuid.TryGetValue(b.factory.lastOutput, out var last)) fork.ResumeAfter(last);
+            }
         }
 
         private void RestorePipeConnections(SaveData data,

@@ -58,6 +58,9 @@ namespace CultivationGame.Data
 
         // Scene this machine belongs to ("Universe", "Grotto", "MinorRealm#<seed>").
         public string sceneKey;
+
+        // A missing profile in a legacy save defers simulation until that scene has been visited.
+        public FactoryProfile factory;
     }
 
     [Serializable]

@@ -52,8 +52,8 @@ namespace CultivationGame.Systems
                 entry.processingDuration = processing.ProcessingDuration;
             }
 
-            WriteBuffer(input, entry.inputItems);
-            WriteBuffer(output, entry.outputItems);
+            InventoryArchive.Write(input, entry.inputItems);
+            InventoryArchive.Write(output, entry.outputItems);
 
             return entry;
         }
@@ -81,12 +81,12 @@ namespace CultivationGame.Systems
             // nodes expose one shared buffer and serialize it as input.
             var inputItems = connectable is Merger && (invEntry.inputItems == null || invEntry.inputItems.Count == 0)
                 ? invEntry.outputItems : invEntry.inputItems;
-            RestoreBuffer(connectable.InputInventory, inputItems);
+            InventoryArchive.Read(connectable.InputInventory, inputItems, ResolveItem);
 
             // Skipped for a chest, whose single store was already restored above —
             // reloading it from the empty output list would wipe it.
             if (!ReferenceEquals(connectable.OutputInventory, connectable.InputInventory))
-                RestoreBuffer(connectable.OutputInventory, invEntry.outputItems);
+                InventoryArchive.Read(connectable.OutputInventory, invEntry.outputItems, ResolveItem);
         }
 
         private RecipeData FindRecipeByName(string recipeName)
@@ -95,61 +95,7 @@ namespace CultivationGame.Systems
             return recipeDatabase.allRecipes.Find(r => r != null && r.MatchesSaveId(recipeName));
         }
 
-        /// <summary>
-        /// Writes a buffer out. A slotted container records which slot each stack sat
-        /// in, so a chest the player arranged comes back arranged; a flat buffer just
-        /// records totals, as it has no placement to preserve.
-        /// </summary>
-        private static void WriteBuffer(IItemBuffer buffer, List<InventorySaveEntry> into)
-        {
-            if (buffer == null) return;
-
-            if (buffer is SlotInventory slots)
-            {
-                for (int i = 0; i < slots.SlotCount; i++)
-                {
-                    var slot = slots.GetSlot(i);
-                    if (slot.IsEmpty) continue;
-                    into.Add(new InventorySaveEntry { essenceId = slot.Item.ItemId, count = slot.Count, slotIndex = i });
-                }
-                return;
-            }
-
-            foreach (var kvp in buffer.GetSnapshot())
-                into.Add(new InventorySaveEntry { essenceId = kvp.Key.ItemId, count = kvp.Value, slotIndex = -1 });
-        }
-
-        private void RestoreBuffer(IItemBuffer buffer, List<InventorySaveEntry> entries)
-        {
-            if (buffer == null || entries == null || entries.Count == 0) return;
-
-            if (buffer is SlotInventory slots)
-            {
-                var placed = new List<(int, ItemData, int)>(entries.Count);
-                foreach (var entry in entries)
-                {
-                    var item = ResolveItem(entry.essenceId);
-                    if (item != null) placed.Add((entry.slotIndex, item, entry.count));
-                }
-                slots.LoadSlots(placed);
-                return;
-            }
-
-            buffer.LoadFrom(ResolveItems(entries));
-        }
-
         private ItemData ResolveItem(string saveId)
             => allItems?.Find(i => i != null && i.MatchesSaveId(saveId));
-
-        private Dictionary<ItemData, int> ResolveItems(List<InventorySaveEntry> entries)
-        {
-            var result = new Dictionary<ItemData, int>();
-            foreach (var entry in entries)
-            {
-                var item = allItems?.Find(i => i != null && i.MatchesSaveId(entry.essenceId));
-                if (item != null) result[item] = entry.count;
-            }
-            return result;
-        }
     }
 }
