@@ -37,12 +37,12 @@ namespace CultivationGame.UI
 
         public void Subscribe()
         {
-            GameEvents.OnInventoryChanged += RebuildItems;
+            EventBus<InventoryChangedEvent>.Subscribe(ReceiveInventoryChanged);
         }
 
         public void Unsubscribe()
         {
-            GameEvents.OnInventoryChanged -= RebuildItems;
+            EventBus<InventoryChangedEvent>.Unsubscribe(ReceiveInventoryChanged);
         }
 
         public void ResetState()
@@ -50,6 +50,8 @@ namespace CultivationGame.UI
             Items.Clear();
             Notify(nameof(Items)); // Wichtig: UI benachrichtigen, dass die Liste leer ist
         }
+
+        private void ReceiveInventoryChanged(InventoryChangedEvent value) => RebuildItems();
 
         public void RebuildItems()
         {

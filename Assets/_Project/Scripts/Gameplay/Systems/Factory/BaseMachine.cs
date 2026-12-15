@@ -76,15 +76,19 @@ namespace CultivationGame.Systems
 
         private void OnEnable()
         {
-            GameEvents.OnRealmChanged += OnRealmChanged;
-            GameEvents.OnPlayerSpawned += OnPlayerSpawned;
+            EventBus<RealmChangedEvent>.Subscribe(ReceiveRealmChanged);
+            EventBus<PlayerSpawnedEvent>.Subscribe(ReceivePlayerSpawned);
         }
         private void OnDisable()
         {
-            GameEvents.OnRealmChanged -= OnRealmChanged;
-            GameEvents.OnPlayerSpawned -= OnPlayerSpawned;
+            EventBus<RealmChangedEvent>.Unsubscribe(ReceiveRealmChanged);
+            EventBus<PlayerSpawnedEvent>.Unsubscribe(ReceivePlayerSpawned);
         }
+        private void ReceiveRealmChanged(RealmChangedEvent value) => OnRealmChanged(value.RealmName, value.SubStage);
+
         private void OnRealmChanged(string realm, string stage) => MarkRecipeDirty();
+        private void ReceivePlayerSpawned(PlayerSpawnedEvent value) => OnPlayerSpawned(value.Player);
+
         private void OnPlayerSpawned(GameObject player) { _playerStats = player != null ? player.GetComponent<PlayerStats>() : null; MarkRecipeDirty(); }
 
         /// <summary>
@@ -152,7 +156,7 @@ namespace CultivationGame.Systems
                     if (!_isStalled)
                     {
                         _isStalled = true;
-                        GameDataEvents.RaiseMachineStalled(this);
+                        MachineStalledEvent.Publish(this);
                         StateChanged?.Invoke();
                     }
                     return;
@@ -195,7 +199,7 @@ namespace CultivationGame.Systems
 
         public void Interact(GameObject user)
         {
-            GameDataEvents.RaiseMachineInteracted(this);
+            MachineInteractedEvent.Publish(this);
         }
 
         /// <summary>
@@ -313,7 +317,7 @@ namespace CultivationGame.Systems
                 {
                     _warnedOutputFull = true;
                     string name = machineData != null ? machineData.machineName : "Machine";
-                    GameEvents.RaiseNotification($"{name} is backed up — its output is full", NotificationKind.Warning);
+                    NotificationEvent.Publish($"{name} is backed up — its output is full", NotificationKind.Warning);
                 }
                 return;
             }
@@ -330,7 +334,7 @@ namespace CultivationGame.Systems
                 _outputInventory.TryAdd(output.item, output.amount);
             }
 
-            GameDataEvents.RaiseMachineProcessingCompleted(this, completedRecipe);
+            MachineProcessingCompletedEvent.Publish(this, completedRecipe);
         }
     }
 }

@@ -45,26 +45,32 @@ namespace CultivationGame.Systems
 
         void OnEnable()
         {
-            GameEvents.OnPauseStateChanged += Pause;
-            GameEvents.OnMeditationToggled += Meditate;
-            GameEvents.OnWorldTriggerReached += Discover;
+            EventBus<PauseStateChangedEvent>.Subscribe(ReceivePauseStateChanged);
+            EventBus<MeditationToggledEvent>.Subscribe(ReceiveMeditationToggled);
+            EventBus<WorldTriggerReachedEvent>.Subscribe(ReceiveWorldTriggerReached);
         }
 
         void OnDisable()
         {
-            GameEvents.OnPauseStateChanged -= Pause;
-            GameEvents.OnMeditationToggled -= Meditate;
-            GameEvents.OnWorldTriggerReached -= Discover;
+            EventBus<PauseStateChangedEvent>.Unsubscribe(ReceivePauseStateChanged);
+            EventBus<MeditationToggledEvent>.Unsubscribe(ReceiveMeditationToggled);
+            EventBus<WorldTriggerReachedEvent>.Unsubscribe(ReceiveWorldTriggerReached);
         }
 
         void OnDestroy() { if (stringNote) Destroy(stringNote); }
+        private void ReceiveMeditationToggled(MeditationToggledEvent value) => Meditate(value.IsMeditating);
+
         void Meditate(bool active) => meditating = active;
+        private void ReceivePauseStateChanged(PauseStateChangedEvent value) => Pause(value.IsPaused);
+
         void Pause(bool value)
         {
             paused = value;
             foreach (var source in voices)
                 if (source) { if (value) source.Pause(); else source.UnPause(); }
         }
+
+        private void ReceiveWorldTriggerReached(WorldTriggerReachedEvent value) => Discover(value.TriggerId);
 
         void Discover(string id)
         {

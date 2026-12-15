@@ -77,16 +77,16 @@ namespace CultivationGame.UI
                 toggleAction.action.Enable();
             }
             SetVisible(GameSettings.ControlsOnStartup);
-            GameEvents.OnPanelStateChanged += OnPanelStateChanged;
-            GameEvents.OnPauseStateChanged += OnPauseChanged;
-            GameEvents.OnBuildModeToggled += OnBuildModeChanged;
+            EventBus<PanelStateChangedEvent>.Subscribe(ReceivePanelStateChanged);
+            EventBus<PauseStateChangedEvent>.Subscribe(ReceivePauseStateChanged);
+            EventBus<BuildModeToggledEvent>.Subscribe(ReceiveBuildModeToggled);
         }
 
         private void OnDisable()
         {
-            GameEvents.OnPanelStateChanged -= OnPanelStateChanged;
-            GameEvents.OnPauseStateChanged -= OnPauseChanged;
-            GameEvents.OnBuildModeToggled -= OnBuildModeChanged;
+            EventBus<PanelStateChangedEvent>.Unsubscribe(ReceivePanelStateChanged);
+            EventBus<PauseStateChangedEvent>.Unsubscribe(ReceivePauseStateChanged);
+            EventBus<BuildModeToggledEvent>.Unsubscribe(ReceiveBuildModeToggled);
             if (toggleAction != null) toggleAction.action.performed -= OnToggle;
         }
 
@@ -103,7 +103,7 @@ namespace CultivationGame.UI
             {
                 _autoHidden = true;
                 SetVisible(false);
-                GameEvents.RaiseNotification("F1 shows the controls again", NotificationKind.Info);
+                NotificationEvent.Publish("F1 shows the controls again", NotificationKind.Info);
             }
         }
 
@@ -136,8 +136,14 @@ namespace CultivationGame.UI
             if (_panel != null) _panel.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
+        private void ReceivePanelStateChanged(PanelStateChangedEvent value) => OnPanelStateChanged(value.PanelId, value.IsOpen);
+
         private void OnPanelStateChanged(string panel, bool open) { if (open) SetVisible(false); }
+        private void ReceivePauseStateChanged(PauseStateChangedEvent value) => OnPauseChanged(value.IsPaused);
+
         private void OnPauseChanged(bool paused) { if (paused) SetVisible(false); }
+        private void ReceiveBuildModeToggled(BuildModeToggledEvent value) => OnBuildModeChanged(value.IsBuildMode);
+
         private void OnBuildModeChanged(bool building) { if (building) SetVisible(false); }
     }
 }

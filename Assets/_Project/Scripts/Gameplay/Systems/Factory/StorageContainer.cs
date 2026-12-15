@@ -64,7 +64,7 @@ namespace CultivationGame.Systems
 
         public void Interact(GameObject user)
         {
-            GameDataEvents.RaiseMachineInteracted(this);
+            MachineInteractedEvent.Publish(this);
         }
 
         /// <summary>A chest takes anything; the filter belongs to the barrel.</summary>

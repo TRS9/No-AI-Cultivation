@@ -84,7 +84,7 @@ namespace CultivationGame.Systems
 
         public void Interact(GameObject user)
         {
-            GameDataEvents.RaiseMachineInteracted(this);
+            MachineInteractedEvent.Publish(this);
         }
 
         /// <summary>Check if this barrel accepts a given item (respects filter).</summary>

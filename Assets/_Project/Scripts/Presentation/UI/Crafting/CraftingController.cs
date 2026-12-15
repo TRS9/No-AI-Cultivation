@@ -107,8 +107,8 @@ namespace CultivationGame.UI
                 craftingData.PropertyChanged += OnPropertyChanged;
             }
 
-            GameEvents.OnCraftingStationInteracted += OnStationInteracted;
-            GameEvents.OnPanelStateChanged += OnPanelStateChanged;
+            EventBus<CraftingStationInteractedEvent>.Subscribe(OnStationInteracted);
+            EventBus<PanelStateChangedEvent>.Subscribe(ReceivePanelStateChanged);
             SceneManager.sceneLoaded += OnSceneLoaded;
             RefreshView();
         }
@@ -121,8 +121,8 @@ namespace CultivationGame.UI
                 craftingData.PropertyChanged -= OnPropertyChanged;
                 _ownsDataSubscription = false;
             }
-            GameEvents.OnCraftingStationInteracted -= OnStationInteracted;
-            GameEvents.OnPanelStateChanged -= OnPanelStateChanged;
+            EventBus<CraftingStationInteractedEvent>.Unsubscribe(OnStationInteracted);
+            EventBus<PanelStateChangedEvent>.Unsubscribe(ReceivePanelStateChanged);
             SceneManager.sceneLoaded -= OnSceneLoaded;
         }
 
@@ -133,10 +133,12 @@ namespace CultivationGame.UI
             if (mode == LoadSceneMode.Single) craftingData?.ResetState();
         }
 
-        private void OnStationInteracted()
+        private void OnStationInteracted(CraftingStationInteractedEvent _)
         {
             GameStateManager.Instance?.OpenPanel("Crafting");
         }
+
+        private void ReceivePanelStateChanged(PanelStateChangedEvent value) => OnPanelStateChanged(value.PanelId, value.IsOpen);
 
         private void OnPanelStateChanged(string panelId, bool isOpen)
         {

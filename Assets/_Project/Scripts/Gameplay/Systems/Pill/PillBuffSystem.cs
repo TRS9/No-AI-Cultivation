@@ -45,8 +45,8 @@ namespace CultivationGame.Systems
             CultivationBuffs.ResetAll();
         }
 
-        private void OnEnable()  => GameDataEvents.OnPillConsumed += HandlePillConsumed;
-        private void OnDisable() => GameDataEvents.OnPillConsumed -= HandlePillConsumed;
+        private void OnEnable()  => EventBus<PillConsumedEvent>.Subscribe(ReceivePillConsumed);
+        private void OnDisable() => EventBus<PillConsumedEvent>.Unsubscribe(ReceivePillConsumed);
 
         private void OnDestroy()
         {
@@ -70,6 +70,8 @@ namespace CultivationGame.Systems
             }
         }
 
+        private void ReceivePillConsumed(PillConsumedEvent value) => HandlePillConsumed(value.Pill);
+
         private void HandlePillConsumed(PillData pill)
         {
             if (pill == null) return;
@@ -89,7 +91,7 @@ namespace CultivationGame.Systems
             _useCount[key] = used + 1;
 
             if (pill.qiBoost > 0)
-                GameEvents.RaiseAddQi(pill.qiBoost * effectiveness);
+                AddQiEvent.Publish(pill.qiBoost * effectiveness);
 
             var player = CultivationGame.Player.PlayerPersistence.Current;
             if (player != null && pill.cultivationBoost > 0)
@@ -113,7 +115,7 @@ namespace CultivationGame.Systems
             if (pill.speedBoost > 0f && pill.buffDuration > 0f)
                 StartBuff(BuffType.Speed, "Speed", pill.speedBoost * effectiveness, pill);
 
-            GameDataEvents.RaisePillEffectsApplied(pill, effectiveness);
+            PillEffectsAppliedEvent.Publish(pill, effectiveness);
         }
 
         private void StartBuff(BuffType type, string buffName, float delta, PillData pill)
@@ -130,7 +132,7 @@ namespace CultivationGame.Systems
                 PillName = pill.pillName,
             });
 
-            GameEvents.RaiseBuffStarted(buffName, pill.pillName, pill.buffDuration);
+            BuffStartedEvent.Publish(buffName, pill.pillName, pill.buffDuration);
         }
 
         private void ExpireBuff(int index)
@@ -138,7 +140,7 @@ namespace CultivationGame.Systems
             var buff = _activeBuffs[index];
             _activeBuffs.RemoveAt(index);
             ApplyDelta(buff.Type, -buff.Delta);
-            GameEvents.RaiseBuffExpired(buff.BuffName, buff.PillName);
+            BuffExpiredEvent.Publish(buff.BuffName, buff.PillName);
         }
 
         private static void ApplyDelta(BuffType type, float delta)
@@ -212,7 +214,7 @@ namespace CultivationGame.Systems
         public void PublishActiveBuffs()
         {
             foreach (var buff in _activeBuffs)
-                if (buff.EndTime > Time.time) GameEvents.RaiseBuffStarted(buff.BuffName, buff.PillName, buff.EndTime - Time.time);
+                if (buff.EndTime > Time.time) BuffStartedEvent.Publish(buff.BuffName, buff.PillName, buff.EndTime - Time.time);
         }
     }
 }

@@ -75,11 +75,11 @@ namespace CultivationGame.Tests
                 float before=movement.rb.position.z;
                 InputSystem.QueueStateEvent(keyboard,new KeyboardState(Key.W));yield return new WaitForSeconds(1.2f);
                 Assert.That(movement.rb.position.z-before,Is.GreaterThan(1));
-                GameEvents.RaiseMeditationToggled(true);yield return new WaitForSeconds(.5f);
+                MeditationToggledEvent.Publish(true);yield return new WaitForSeconds(.5f);
                 Assert.That(new Vector2(movement.rb.linearVelocity.x,movement.rb.linearVelocity.z).magnitude,Is.LessThan(.05f));
                 Assert.That(movement.IsSwimming,Is.True,"Blocking input must retain buoyancy.");
             }
-            finally{GameEvents.RaiseMeditationToggled(false);Object.Destroy(lake);}
+            finally{MeditationToggledEvent.Publish(false);Object.Destroy(lake);}
         }
 
         [UnityTest]
@@ -158,8 +158,8 @@ namespace CultivationGame.Tests
             movement.staminaRegenRate = 0;
             movement.currentStamina = 50;
             int attacks = 0;
-            GameEvents.PlayerAttack swung = () => attacks++;
-            GameEvents.OnPlayerAttack += swung;
+            System.Action<PlayerAttackEvent> swung = _ => attacks++;
+            EventBus<PlayerAttackEvent>.Subscribe(swung);
             try
             {
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.F));
@@ -184,7 +184,7 @@ namespace CultivationGame.Tests
                 yield return new WaitForSeconds(.45f);
                 Assert.That(attacks, Is.EqualTo(1));
             }
-            finally { GameEvents.OnPlayerAttack -= swung; Object.Destroy(attack); Object.Destroy(dodge); }
+            finally { EventBus<PlayerAttackEvent>.Unsubscribe(swung); Object.Destroy(attack); Object.Destroy(dodge); }
         }
 
         [UnityTest]
@@ -372,15 +372,15 @@ namespace CultivationGame.Tests
         [UnityTest]
         public IEnumerator MeditationAndDeath_BlockMovementAndJump_UntilBothAreCleared()
         {
-            GameEvents.RaiseMeditationToggled(true);
-            GameEvents.RaisePlayerDied();
-            GameEvents.RaiseMeditationToggled(false);
+            MeditationToggledEvent.Publish(true);
+            PlayerDiedEvent.Publish();
+            MeditationToggledEvent.Publish(false);
             InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.W, Key.Space));
             yield return new WaitForSeconds(.3f);
             Assert.That(movement.IsControlBlocked, Is.True);
             Assert.That(root.transform.position.y, Is.EqualTo(1).Within(.05f));
             Assert.That(root.transform.position.z, Is.EqualTo(0).Within(.03f));
-            GameEvents.RaisePlayerRespawned();
+            PlayerRespawnedEvent.Publish();
             Assert.That(movement.IsControlBlocked, Is.False);
         }
 

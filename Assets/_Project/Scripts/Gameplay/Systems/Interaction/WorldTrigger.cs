@@ -35,8 +35,8 @@ namespace CultivationGame.Systems
             if (!repeatable && (site >= 0 ? CultivationGame.Data.ValleyJourney.Found(site) : _fired)) return;
             if (!other.CompareTag("Player") && other.GetComponentInParent<CultivationGame.Player.PlayerStats>() == null) return;
             _fired = true;
-            GameEvents.RaiseWorldTriggerReached(triggerId);
-            if (!string.IsNullOrEmpty(message)) GameEvents.RaiseNotification(message, NotificationKind.Success);
+            WorldTriggerReachedEvent.Publish(triggerId);
+            if (!string.IsNullOrEmpty(message)) NotificationEvent.Publish(message, NotificationKind.Success);
         }
     }
 }

@@ -1,3 +1,4 @@
+using CultivationGame.Core;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -77,10 +78,12 @@ namespace CultivationGame.Tests
         {
             var pipe = Keep(new GameObject("Pipe")).AddComponent<SpiritPipe>();
             MonoBehaviour interacted = null;
+            void ReceiveMachineInteracted(MachineInteractedEvent value) => Capture(value.Machine.Resolve<UnityEngine.MonoBehaviour>());
+
             void Capture(MonoBehaviour value) => interacted = value;
-            GameDataEvents.OnMachineInteracted += Capture;
+            EventBus<MachineInteractedEvent>.Subscribe(ReceiveMachineInteracted);
             try { pipe.Interact(null); Assert.That(interacted, Is.SameAs(pipe)); }
-            finally { GameDataEvents.OnMachineInteracted -= Capture; }
+            finally { EventBus<MachineInteractedEvent>.Unsubscribe(ReceiveMachineInteracted); }
         }
 
         [Test]

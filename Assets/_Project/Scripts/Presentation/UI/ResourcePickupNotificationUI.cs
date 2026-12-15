@@ -1,3 +1,4 @@
+using CultivationGame.Core;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -17,15 +18,17 @@ namespace CultivationGame.UI
         public void InitializeUI(VisualElement root)
         {
             _container = root.Q<VisualElement>("ResourcePickupContainer");
-            GameDataEvents.OnResourceExtracted += HandleResourceExtracted;
+            EventBus<ResourceExtractedEvent>.Subscribe(ReceiveResourceExtracted);
         }
 
         private void OnDisable()
         {
-            GameDataEvents.OnResourceExtracted -= HandleResourceExtracted;
+            EventBus<ResourceExtractedEvent>.Unsubscribe(ReceiveResourceExtracted);
             StopAllCoroutines();
             _container?.Clear();
         }
+
+        private void ReceiveResourceExtracted(ResourceExtractedEvent value) => HandleResourceExtracted(value.Resource, value.Amount);
 
         private void HandleResourceExtracted(ItemData resource, int amount)
         {

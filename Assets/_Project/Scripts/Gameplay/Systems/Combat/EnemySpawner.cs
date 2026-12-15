@@ -1,3 +1,4 @@
+using CultivationGame.Core;
 using System.Collections;
 using UnityEngine;
 using CultivationGame.Data;
@@ -30,8 +31,10 @@ namespace CultivationGame.Systems
             if (spawnOnStart) Spawn();
         }
 
-        private void OnEnable() => GameDataEvents.OnEnemyDied += HandleEnemyDied;
-        private void OnDisable() => GameDataEvents.OnEnemyDied -= HandleEnemyDied;
+        private void OnEnable() => EventBus<EnemyDiedEvent>.Subscribe(ReceiveEnemyDied);
+        private void OnDisable() => EventBus<EnemyDiedEvent>.Unsubscribe(ReceiveEnemyDied);
+
+        private void ReceiveEnemyDied(EnemyDiedEvent value) => HandleEnemyDied(value.Enemy.Resolve<UnityEngine.MonoBehaviour>());
 
         /// <summary>
         /// The respawn clock starts when our enemy dies rather than when its corpse is

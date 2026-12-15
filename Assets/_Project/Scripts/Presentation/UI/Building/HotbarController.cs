@@ -39,10 +39,10 @@ namespace CultivationGame.UI
 
             _panel.style.display = DisplayStyle.None;
 
-            GameEvents.OnBuildModeToggled -= OnBuildModeToggled;
-            GameEvents.OnBuildModeToggled += OnBuildModeToggled;
-            GameEvents.OnPlayerSpawned -= OnPlayerSpawned;
-            GameEvents.OnPlayerSpawned += OnPlayerSpawned;
+            EventBus<BuildModeToggledEvent>.Unsubscribe(ReceiveBuildModeToggled);
+            EventBus<BuildModeToggledEvent>.Subscribe(ReceiveBuildModeToggled);
+            EventBus<PlayerSpawnedEvent>.Unsubscribe(ReceivePlayerSpawned);
+            EventBus<PlayerSpawnedEvent>.Subscribe(ReceivePlayerSpawned);
 
             if (dataSource != null)
             {
@@ -55,8 +55,8 @@ namespace CultivationGame.UI
 
         private void OnDisable()
         {
-            GameEvents.OnBuildModeToggled -= OnBuildModeToggled;
-            GameEvents.OnPlayerSpawned -= OnPlayerSpawned;
+            EventBus<BuildModeToggledEvent>.Unsubscribe(ReceiveBuildModeToggled);
+            EventBus<PlayerSpawnedEvent>.Unsubscribe(ReceivePlayerSpawned);
 
             if (dataSource != null)
                 dataSource.OnSlotChanged -= OnSlotDataChanged;
@@ -108,6 +108,8 @@ namespace CultivationGame.UI
         //  Event handlers
         // ------------------------------------------------------------------ //
 
+        private void ReceiveBuildModeToggled(BuildModeToggledEvent value) => OnBuildModeToggled(value.IsBuildMode);
+
         private void OnBuildModeToggled(bool isBuildMode)
         {
             if (_panel == null) return;
@@ -121,6 +123,8 @@ namespace CultivationGame.UI
                 _selectedIndex = -1;
             }
         }
+
+        private void ReceivePlayerSpawned(PlayerSpawnedEvent value) => OnPlayerSpawned(value.Player);
 
         /// <summary>The UI outlives scene loads; the placement controller does not.</summary>
         private void OnPlayerSpawned(GameObject player)

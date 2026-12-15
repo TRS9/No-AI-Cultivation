@@ -9,17 +9,19 @@ namespace CultivationGame.Systems
     {
         void OnEnable()
         {
-            GameEvents.OnWorldTriggerReached += Visit;
-            GameDataEvents.OnEnemyDied += Victory;
-            GameDataEvents.OnMachineProcessingCompleted += Batch;
+            EventBus<WorldTriggerReachedEvent>.Subscribe(ReceiveWorldTriggerReached);
+            EventBus<EnemyDiedEvent>.Subscribe(ReceiveEnemyDied);
+            EventBus<MachineProcessingCompletedEvent>.Subscribe(ReceiveMachineProcessingCompleted);
         }
 
         void OnDisable()
         {
-            GameEvents.OnWorldTriggerReached -= Visit;
-            GameDataEvents.OnEnemyDied -= Victory;
-            GameDataEvents.OnMachineProcessingCompleted -= Batch;
+            EventBus<WorldTriggerReachedEvent>.Unsubscribe(ReceiveWorldTriggerReached);
+            EventBus<EnemyDiedEvent>.Unsubscribe(ReceiveEnemyDied);
+            EventBus<MachineProcessingCompletedEvent>.Unsubscribe(ReceiveMachineProcessingCompleted);
         }
+
+        private void ReceiveWorldTriggerReached(WorldTriggerReachedEvent value) => Visit(value.TriggerId);
 
         void Visit(string id)
         {
@@ -29,12 +31,16 @@ namespace CultivationGame.Systems
             Announce($"Seal {ValleyJourney.Count} of {ValleyJourney.Sites.Count}   /   Qi restored   /   M  Journal");
         }
 
+        private void ReceiveEnemyDied(EnemyDiedEvent value) => Victory(value.Enemy.Resolve<UnityEngine.MonoBehaviour>());
+
         void Victory(MonoBehaviour enemy)
         {
             var progress = ValleyJourney.State;
             if (progress.victories < ValleyJourney.VictoryGoal && ++progress.victories == ValleyJourney.VictoryGoal)
                 Announce("Five Seals   /   Trial of courage complete");
         }
+
+        private void ReceiveMachineProcessingCompleted(MachineProcessingCompletedEvent value) => Batch(value.Machine.Resolve<UnityEngine.MonoBehaviour>(), value.Recipe);
 
         void Batch(MonoBehaviour machine, RecipeData recipe)
         {
@@ -43,7 +49,7 @@ namespace CultivationGame.Systems
                 Announce("Five Seals   /   Trial of craft complete");
         }
 
-        static void Announce(string message) => GameEvents.RaiseNotification(
+        static void Announce(string message) => NotificationEvent.Publish(
             ValleyJourney.Ready ? "Five Seals   /   Return to Elder Shen at the outpost" : message,
             NotificationKind.Success);
     }

@@ -67,21 +67,25 @@ namespace CultivationGame.Systems
         {
             // The only thing that can satisfy the gate is the player's realm changing,
             // which is already broadcast — no need to re-check twice a second forever.
-            GameEvents.OnRealmChanged += HandleRealmChanged;
-            GameEvents.OnPlayerSpawned += HandlePlayerSpawned;
+            EventBus<RealmChangedEvent>.Subscribe(ReceiveRealmChanged);
+            EventBus<PlayerSpawnedEvent>.Subscribe(ReceivePlayerSpawned);
         }
 
         private void OnDisable()
         {
-            GameEvents.OnRealmChanged -= HandleRealmChanged;
-            GameEvents.OnPlayerSpawned -= HandlePlayerSpawned;
+            EventBus<RealmChangedEvent>.Unsubscribe(ReceiveRealmChanged);
+            EventBus<PlayerSpawnedEvent>.Unsubscribe(ReceivePlayerSpawned);
         }
+
+        private void ReceivePlayerSpawned(PlayerSpawnedEvent value) => HandlePlayerSpawned(value.Player);
 
         private void HandlePlayerSpawned(GameObject player)
         {
             _stats = player != null ? player.GetComponent<PlayerStats>() : null;
             TryOpen();
         }
+
+        private void ReceiveRealmChanged(RealmChangedEvent value) => HandleRealmChanged(value.RealmName, value.SubStage);
 
         private void HandleRealmChanged(string realmName, string subStage) => TryOpen();
 
@@ -106,7 +110,7 @@ namespace CultivationGame.Systems
         {
             if (_open) return;
             if (Meets()) { if (!_opening) StartCoroutine(OpenRoutine()); return; }
-            GameEvents.RaiseNotification($"{gateName}: only {requiredRealm.realmName} cultivators may pass. Break through first.", NotificationKind.Warning);
+            NotificationEvent.Publish($"{gateName}: only {requiredRealm.realmName} cultivators may pass. Break through first.", NotificationKind.Warning);
         }
 
         private void SetOpenImmediate()
@@ -121,8 +125,8 @@ namespace CultivationGame.Systems
             _opening = true;
             foreach (var col in barrier.GetComponentsInChildren<Collider>()) col.enabled = false;
             if (openEffect != null) openEffect.Play();
-            GameEvents.RaiseNotification($"{gateName} recognises your cultivation and dissolves.", NotificationKind.Success);
-            GameEvents.RaiseWorldTriggerReached("gate_opened");
+            NotificationEvent.Publish($"{gateName} recognises your cultivation and dissolves.", NotificationKind.Success);
+            WorldTriggerReachedEvent.Publish("gate_opened");
             var renderers = barrier.GetComponentsInChildren<Renderer>();
             var starts = new Vector3[renderers.Length];
             for (int i = 0; i < renderers.Length; i++) starts[i] = renderers[i].transform.localScale;

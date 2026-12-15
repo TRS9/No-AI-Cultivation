@@ -95,9 +95,9 @@ namespace CultivationGame.UI
                 inventoryData.PropertyChanged += OnPropertyChanged;
             }
 
-            GameEvents.OnPanelStateChanged += OnPanelStateChanged;
-            GameEvents.OnPlayerSpawned -= OnPlayerSpawned;
-            GameEvents.OnPlayerSpawned += OnPlayerSpawned;
+            EventBus<PanelStateChangedEvent>.Subscribe(ReceivePanelStateChanged);
+            EventBus<PlayerSpawnedEvent>.Unsubscribe(ReceivePlayerSpawned);
+            EventBus<PlayerSpawnedEvent>.Subscribe(ReceivePlayerSpawned);
         }
 
         private void OnDisable()
@@ -108,9 +108,11 @@ namespace CultivationGame.UI
                 inventoryData.PropertyChanged -= OnPropertyChanged;
                 _ownsDataSubscription = false;
             }
-            GameEvents.OnPanelStateChanged -= OnPanelStateChanged;
-            GameEvents.OnPlayerSpawned -= OnPlayerSpawned;
+            EventBus<PanelStateChangedEvent>.Unsubscribe(ReceivePanelStateChanged);
+            EventBus<PlayerSpawnedEvent>.Unsubscribe(ReceivePlayerSpawned);
         }
+
+        private void ReceivePlayerSpawned(PlayerSpawnedEvent value) => OnPlayerSpawned(value.Player);
 
         /// <summary>
         /// The inventory panel survives scene loads but the player does not: after New
@@ -126,6 +128,8 @@ namespace CultivationGame.UI
                 inventoryData.RebuildItems();
             }
         }
+
+        private void ReceivePanelStateChanged(PanelStateChangedEvent value) => OnPanelStateChanged(value.PanelId, value.IsOpen);
 
         private void OnPanelStateChanged(string panelId, bool isOpen)
         {

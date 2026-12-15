@@ -30,24 +30,28 @@ namespace CultivationGame.UI
                 _container.pickingMode = PickingMode.Ignore;
                 root.Add(_container);
             }
-            GameEvents.OnNotification -= Show;
-            GameEvents.OnNotification += Show;
-            GameEvents.OnRealmChanged -= HandleRealmChanged;
-            GameEvents.OnRealmChanged += HandleRealmChanged;
-            GameDataEvents.OnPillEffectsApplied -= HandlePill;
-            GameDataEvents.OnPillEffectsApplied += HandlePill;
+            EventBus<NotificationEvent>.Unsubscribe(ReceiveNotification);
+            EventBus<NotificationEvent>.Subscribe(ReceiveNotification);
+            EventBus<RealmChangedEvent>.Unsubscribe(ReceiveRealmChanged);
+            EventBus<RealmChangedEvent>.Subscribe(ReceiveRealmChanged);
+            EventBus<PillEffectsAppliedEvent>.Unsubscribe(ReceivePillEffectsApplied);
+            EventBus<PillEffectsAppliedEvent>.Subscribe(ReceivePillEffectsApplied);
         }
 
         private void OnDisable()
         {
-            GameEvents.OnNotification -= Show;
-            GameEvents.OnRealmChanged -= HandleRealmChanged;
-            GameDataEvents.OnPillEffectsApplied -= HandlePill;
+            EventBus<NotificationEvent>.Unsubscribe(ReceiveNotification);
+            EventBus<RealmChangedEvent>.Unsubscribe(ReceiveRealmChanged);
+            EventBus<PillEffectsAppliedEvent>.Unsubscribe(ReceivePillEffectsApplied);
             StopAllCoroutines();
             _container?.Clear();
         }
 
+        private void ReceiveRealmChanged(RealmChangedEvent value) => HandleRealmChanged(value.RealmName, value.SubStage);
+
         private void HandleRealmChanged(string realm, string sub) { }
+
+        private void ReceivePillEffectsApplied(PillEffectsAppliedEvent value) => HandlePill(value.Pill, value.Effectiveness);
 
         private void HandlePill(PillData pill, float effectiveness)
         {
@@ -57,6 +61,8 @@ namespace CultivationGame.UI
                 (effectiveness < .99f ? " (temporary buffs reduced by tolerance)" : "");
             Show(text, effectiveness > 0.3f ? NotificationKind.Success : NotificationKind.Warning);
         }
+
+        private void ReceiveNotification(NotificationEvent value) => Show(value.Message, value.Kind);
 
         public void Show(string message, NotificationKind kind)
         {

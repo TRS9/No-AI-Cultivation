@@ -93,10 +93,10 @@ namespace CultivationGame.UI
             _panel.style.display = DisplayStyle.None;
 
             // Event subscriptions (unsubscribe first to prevent double-registration)
-            GameEvents.OnBuildModeToggled -= OnBuildModeToggled;
-            GameEvents.OnBuildModeToggled += OnBuildModeToggled;
-            GameEvents.OnPlayerSpawned -= OnPlayerSpawned;
-            GameEvents.OnPlayerSpawned += OnPlayerSpawned;
+            EventBus<BuildModeToggledEvent>.Unsubscribe(ReceiveBuildModeToggled);
+            EventBus<BuildModeToggledEvent>.Subscribe(ReceiveBuildModeToggled);
+            EventBus<PlayerSpawnedEvent>.Unsubscribe(ReceivePlayerSpawned);
+            EventBus<PlayerSpawnedEvent>.Subscribe(ReceivePlayerSpawned);
 
             if (catalogueToggleAction != null)
             {
@@ -127,8 +127,8 @@ namespace CultivationGame.UI
 
         private void OnDisable()
         {
-            GameEvents.OnBuildModeToggled -= OnBuildModeToggled;
-            GameEvents.OnPlayerSpawned -= OnPlayerSpawned;
+            EventBus<BuildModeToggledEvent>.Unsubscribe(ReceiveBuildModeToggled);
+            EventBus<PlayerSpawnedEvent>.Unsubscribe(ReceivePlayerSpawned);
             EscapeRouter.Unregister(TryCloseOnEscape);
 
             if (catalogueToggleAction != null)
@@ -151,6 +151,8 @@ namespace CultivationGame.UI
             if (_isOpen) Close(); else Open();
         }
 
+        private void ReceivePlayerSpawned(PlayerSpawnedEvent value) => OnPlayerSpawned(value.Player);
+
         /// <summary>New Game reloads the scene under this persistent UI: re-resolve scene objects.</summary>
         private void OnPlayerSpawned(GameObject player)
         {
@@ -158,6 +160,8 @@ namespace CultivationGame.UI
             playerInventory = player != null ? player.GetComponent<PlayerInventory>() : FindFirstObjectByType<PlayerInventory>();
             if (_isOpen) RebuildGrid();
         }
+
+        private void ReceiveBuildModeToggled(BuildModeToggledEvent value) => OnBuildModeToggled(value.IsBuildMode);
 
         private void OnBuildModeToggled(bool isBuildMode)
         {
@@ -181,7 +185,7 @@ namespace CultivationGame.UI
             CursorState.Free();
 
             // Tell CameraSystem to pause camera look input
-            GameEvents.RaisePanelStateChanged(PanelId, true);
+            PanelStateChangedEvent.Publish(PanelId, true);
         }
 
         private void Close()
@@ -196,7 +200,7 @@ namespace CultivationGame.UI
             CursorState.ApplyDefault();
 
             // Tell CameraSystem to resume camera look input
-            GameEvents.RaisePanelStateChanged(PanelId, false);
+            PanelStateChangedEvent.Publish(PanelId, false);
         }
 
         // ------------------------------------------------------------------ //

@@ -23,7 +23,7 @@ namespace CultivationGame.Systems
         public void Interact(GameObject user)
         {
             if (npcData == null || npcData.startNode == null) return;
-            GameDataEvents.RaiseDialogueRequested(npcData);
+            DialogueRequestedEvent.Publish(npcData);
         }
     }
 }

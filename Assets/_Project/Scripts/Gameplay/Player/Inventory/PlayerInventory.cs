@@ -29,7 +29,7 @@ namespace CultivationGame.Player
             else
                 items.Add(item, amount);
 
-            GameEvents.RaiseInventoryChanged();
+            InventoryChangedEvent.Publish();
         }
 
         public void UsePill(PillData pill)
@@ -38,21 +38,21 @@ namespace CultivationGame.Player
             playerStats ??= GetComponent<PlayerStats>();
             if (pill.requiredRealm != null && (playerStats == null || playerStats.currentRealm == null || playerStats.currentRealm.realmIndex < pill.requiredRealm.realmIndex))
             {
-                GameEvents.RaiseNotification($"{pill.DisplayName} requires {pill.requiredRealm.realmName}.", NotificationKind.Warning);
+                NotificationEvent.Publish($"{pill.DisplayName} requires {pill.requiredRealm.realmName}.", NotificationKind.Warning);
                 return;
             }
             if (pill.cultivationBoost > 0 && playerStats != null &&
                 (playerStats.currentRealm?.nextRealm == null || playerStats.CultivationReady))
             {
-                GameEvents.RaiseNotification("Cultivation is full — break through before taking another cultivation pill.", NotificationKind.Warning);
+                NotificationEvent.Publish("Cultivation is full — break through before taking another cultivation pill.", NotificationKind.Warning);
                 return;
             }
 
             items[pill]--;
             if (items[pill] <= 0) items.Remove(pill);
 
-            GameDataEvents.RaisePillConsumed(pill);
-            GameEvents.RaiseInventoryChanged();
+            PillConsumedEvent.Publish(pill);
+            InventoryChangedEvent.Publish();
         }
 
         public void UseEssence(EssenceData essence)
@@ -66,11 +66,11 @@ namespace CultivationGame.Player
             if (playerStats != null && playerStats.isMeditating)
             {
                 amount *= playerStats.meditationEssenceMultiplier;
-                GameEvents.RaiseMeditationBonusApplied(playerStats.meditationEssenceMultiplier);
+                MeditationBonusAppliedEvent.Publish(playerStats.meditationEssenceMultiplier);
             }
 
-            GameEvents.RaiseAddQi(amount);
-            GameEvents.RaiseInventoryChanged();
+            AddQiEvent.Publish(amount);
+            InventoryChangedEvent.Publish();
         }
 
         public Dictionary<ItemData, int> GetItems()
@@ -95,14 +95,14 @@ namespace CultivationGame.Player
             else
                 items[item] = count;
 
-            GameEvents.RaiseInventoryChanged();
+            InventoryChangedEvent.Publish();
             return true;
         }
 
         public void LoadInventory(Dictionary<ItemData, int> loaded)
         {
             items = new Dictionary<ItemData, int>(loaded);
-            GameEvents.RaiseInventoryChanged();
+            InventoryChangedEvent.Publish();
         }
     }
 }

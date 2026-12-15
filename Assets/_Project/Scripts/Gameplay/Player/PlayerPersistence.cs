@@ -67,7 +67,7 @@ namespace CultivationGame.Player
         {
             // Scene objects (placement controller, crafting station) exist by now, so
             // the persistent UI can re-resolve everything it points at.
-            if (_instance == this) GameEvents.RaisePlayerSpawned(gameObject);
+            if (_instance == this) PlayerSpawnedEvent.Publish(gameObject);
         }
 
         private void OnDestroy()

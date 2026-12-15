@@ -93,7 +93,7 @@ namespace CultivationGame.UI
         private bool InspectIssue(VisualElement target)
         {
             if (target?.userData is not BaseMachine machine || machine == null) return false;
-            GameDataEvents.RaiseMachineInteracted(machine);
+            MachineInteractedEvent.Publish(machine);
             return true;
         }
 
@@ -135,26 +135,34 @@ namespace CultivationGame.UI
 
         private void OnEnable()
         {
-            GameDataEvents.OnMachineProcessingCompleted += RecordBatch;
+            EventBus<MachineProcessingCompletedEvent>.Subscribe(ReceiveMachineProcessingCompleted);
             UnityEngine.SceneManagement.SceneManager.activeSceneChanged += ChangeScene;
-            GameEvents.OnMeditationToggled += HandleMeditationToggled;
-            GameEvents.OnPanelStateChanged += HandlePanelState;
-            GameEvents.OnPauseStateChanged += HandlePauseState;
+            EventBus<MeditationToggledEvent>.Subscribe(ReceiveMeditationToggled);
+            EventBus<PanelStateChangedEvent>.Subscribe(ReceivePanelStateChanged);
+            EventBus<PauseStateChangedEvent>.Subscribe(ReceivePauseStateChanged);
         }
         private void OnDisable()
         {
-            GameDataEvents.OnMachineProcessingCompleted -= RecordBatch;
+            EventBus<MachineProcessingCompletedEvent>.Unsubscribe(ReceiveMachineProcessingCompleted);
             UnityEngine.SceneManagement.SceneManager.activeSceneChanged -= ChangeScene;
             history.Clear();
-            GameEvents.OnMeditationToggled -= HandleMeditationToggled;
-            GameEvents.OnPanelStateChanged -= HandlePanelState;
-            GameEvents.OnPauseStateChanged -= HandlePauseState;
+            EventBus<MeditationToggledEvent>.Unsubscribe(ReceiveMeditationToggled);
+            EventBus<PanelStateChangedEvent>.Unsubscribe(ReceivePanelStateChanged);
+            EventBus<PauseStateChangedEvent>.Unsubscribe(ReceivePauseStateChanged);
             _openPanels.Clear();
         }
         private void ChangeScene(UnityEngine.SceneManagement.Scene from, UnityEngine.SceneManagement.Scene to) => history.Clear();
+        private void ReceiveMachineProcessingCompleted(MachineProcessingCompletedEvent value) => RecordBatch(value.Machine.Resolve<UnityEngine.MonoBehaviour>(), value.Recipe);
+
         private void RecordBatch(MonoBehaviour source, RecipeData recipe) => history.Record(Time.time, recipe);
+        private void ReceiveMeditationToggled(MeditationToggledEvent value) => HandleMeditationToggled(value.IsMeditating);
+
         private void HandleMeditationToggled(bool active) { _isSpiritSense = active; ApplyVisibility(); }
+        private void ReceivePanelStateChanged(PanelStateChangedEvent value) => HandlePanelState(value.PanelId, value.IsOpen);
+
         private void HandlePanelState(string id, bool open) { if (open) _openPanels.Add(id); else _openPanels.Remove(id); ApplyVisibility(); }
+        private void ReceivePauseStateChanged(PauseStateChangedEvent value) => HandlePauseState(value.IsPaused);
+
         private void HandlePauseState(bool paused) => ApplyVisibility();
         private void ApplyVisibility()
         {

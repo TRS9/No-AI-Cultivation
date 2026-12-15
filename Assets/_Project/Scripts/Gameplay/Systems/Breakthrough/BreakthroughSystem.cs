@@ -63,15 +63,17 @@ namespace CultivationGame.Systems
 
         private void OnEnable()
         {
-            GameEvents.OnAttemptBreakthrough += AttemptBreakthrough;
-            GameEvents.OnPlayerSpawned += HandlePlayerSpawned;
+            EventBus<AttemptBreakthroughEvent>.Subscribe(ReceiveAttemptBreakthrough);
+            EventBus<PlayerSpawnedEvent>.Subscribe(ReceivePlayerSpawned);
         }
 
         private void OnDisable()
         {
-            GameEvents.OnAttemptBreakthrough -= AttemptBreakthrough;
-            GameEvents.OnPlayerSpawned -= HandlePlayerSpawned;
+            EventBus<AttemptBreakthroughEvent>.Unsubscribe(ReceiveAttemptBreakthrough);
+            EventBus<PlayerSpawnedEvent>.Unsubscribe(ReceivePlayerSpawned);
         }
+
+        private void ReceivePlayerSpawned(PlayerSpawnedEvent value) => HandlePlayerSpawned(value.Player);
 
         private void HandlePlayerSpawned(UnityEngine.GameObject player) => BindPlayer();
 
@@ -108,6 +110,8 @@ namespace CultivationGame.Systems
         /// <summary>Restored from a save — insight is earned progress and must survive a reload.</summary>
         public void RestoreFailedAttempts(int attempts) => _failedAttempts = Mathf.Max(0, attempts);
 
+        private void ReceiveAttemptBreakthrough(AttemptBreakthroughEvent value) => AttemptBreakthrough();
+
         public void AttemptBreakthrough()
         {
             if (playerStats == null)
@@ -126,12 +130,12 @@ namespace CultivationGame.Systems
             // Cultivation is permanent; usable Qi only pays for stabilising the attempt.
             if (!playerStats.CultivationReady)
             {
-                GameEvents.RaiseNotification($"Cultivation {playerStats.cultivationProgress:N0}/{playerStats.CultivationRequired:N0} — refine and consume cultivation pills", NotificationKind.Warning);
+                NotificationEvent.Publish($"Cultivation {playerStats.cultivationProgress:N0}/{playerStats.CultivationRequired:N0} — refine and consume cultivation pills", NotificationKind.Warning);
                 return;
             }
             if (playerStats.currentQi < playerStats.BreakthroughQiCost)
             {
-                GameEvents.RaiseNotification($"Recover {playerStats.BreakthroughQiCost:N0} Qi to attempt a breakthrough. Your cultivation is preserved.", NotificationKind.Warning);
+                NotificationEvent.Publish($"Recover {playerStats.BreakthroughQiCost:N0} Qi to attempt a breakthrough. Your cultivation is preserved.", NotificationKind.Warning);
                 return;
             }
 
@@ -142,7 +146,7 @@ namespace CultivationGame.Systems
             else
                 PerformFailure(realm);
 
-            GameEvents.RaiseAfterRealmBreakthrough();
+            AfterRealmBreakthroughEvent.Publish();
         }
 
         private void PerformSuccess()
@@ -162,9 +166,9 @@ namespace CultivationGame.Systems
 
             Debug.Log($"Breakthrough successful! New realm: {nextRealm.realmName}");
 
-            GameEvents.RaiseQiChanged(playerStats.currentQi, playerStats.MaxQi);
-            GameEvents.RaiseRealmChanged(playerStats.RealmName, playerStats.SubStage);
-            GameEvents.RaiseRealmBreakthrough(true, nextRealm.realmName);
+            QiChangedEvent.Publish(playerStats.currentQi, playerStats.MaxQi);
+            RealmChangedEvent.Publish(playerStats.RealmName, playerStats.SubStage);
+            RealmBreakthroughEvent.Publish(true, nextRealm.realmName);
         }
 
         /// <summary>
@@ -185,14 +189,14 @@ namespace CultivationGame.Systems
             if (to.spiritSenseRange > from.spiritSenseRange) gains.Add($"Spirit Sense {to.spiritSenseRange:F0}m");
 
             if (gains.Count > 0)
-                GameEvents.RaiseNotification($"{to.realmName} — {string.Join(" · ", gains)}", NotificationKind.Success);
+                NotificationEvent.Publish($"{to.realmName} — {string.Join(" · ", gains)}", NotificationKind.Success);
 
             // Qi Leap is the one ability the ladder actually grants; it would otherwise
             // arrive with no explanation of what changed or how to use it.
             bool hadLeap = from.realmIndex >= 1 || from.grantsQiLeap;
             bool hasLeap = to.realmIndex >= 1 || to.grantsQiLeap;
             if (hasLeap && !hadLeap)
-                GameEvents.RaiseNotification("Qi Leap unlocked — press Jump again in mid-air", NotificationKind.Success);
+                NotificationEvent.Publish("Qi Leap unlocked — press Jump again in mid-air", NotificationKind.Success);
         }
 
         private void PerformFailure(RealmDefinition realm)
@@ -206,14 +210,14 @@ namespace CultivationGame.Systems
             // Say what the failure bought, so the loss reads as progress rather than a tax.
             float insight = CurrentInsight;
             string gained = insight > 0f ? $" Insight +{insight:P0} on your next attempt." : "";
-            GameEvents.RaiseNotification(
+            NotificationEvent.Publish(
                 bottleneck
                     ? $"The bottleneck holds — your Qi scatters.{gained}"
                     : $"Breakthrough failed — your Qi destabilised.{gained}",
                 NotificationKind.Warning);
 
-            GameEvents.RaiseQiChanged(playerStats.currentQi, playerStats.MaxQi);
-            GameEvents.RaiseRealmBreakthrough(false, playerStats.RealmName);
+            QiChangedEvent.Publish(playerStats.currentQi, playerStats.MaxQi);
+            RealmBreakthroughEvent.Publish(false, playerStats.RealmName);
         }
     }
 }

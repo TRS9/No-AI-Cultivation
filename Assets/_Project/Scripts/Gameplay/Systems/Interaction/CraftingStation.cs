@@ -13,7 +13,7 @@ namespace CultivationGame.Systems
 
         public void Interact(GameObject user)
         {
-            GameEvents.RaiseCraftingStationInteracted();
+            CraftingStationInteractedEvent.Publish();
         }
     }
 }

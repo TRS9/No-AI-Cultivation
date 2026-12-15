@@ -49,13 +49,13 @@ namespace CultivationGame.Systems
             if (config != null)
             {
                 biome = config.biome;
-                GameEvents.RaiseNotification($"The portal opens onto {config.DisplayName}.", NotificationKind.Info);
+                NotificationEvent.Publish($"The portal opens onto {config.DisplayName}.", NotificationKind.Info);
             }
             else if (realmConfigs != null && realmConfigs.Length > 0)
             {
                 // Configured, but the player has not earned any destination yet.
                 var next = CheapestLocked();
-                GameEvents.RaiseNotification(
+                NotificationEvent.Publish(
                     next != null
                         ? $"No realm will admit you yet — {next.DisplayName} opens at {next.requiredRealm.realmName}."
                         : "No realm will admit you yet.",
@@ -69,7 +69,7 @@ namespace CultivationGame.Systems
 
             // The hub owns the objective system. Record the accepted journey while
             // that listener is alive, then include its progress in the departure save.
-            GameEvents.RaiseWorldTriggerReached("minor_realm_entered");
+            WorldTriggerReachedEvent.Publish("minor_realm_entered");
             SceneTransitionData.CaptureBeforeTransition();
             SceneTransitionData.SetRealm(biome, Random.Range(0, int.MaxValue));
             SceneTransitionData.SetReturn(

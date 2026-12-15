@@ -59,7 +59,7 @@ namespace CultivationGame.Systems
             var loot = LootSystem.GenerateLoot(enemyData.lootTable);
             if (loot.Count == 0)
             {
-                GameEvents.RaiseNotification($"{enemyData.enemyName} defeated", NotificationKind.Success);
+                NotificationEvent.Publish($"{enemyData.enemyName} defeated", NotificationKind.Success);
                 return;
             }
 
@@ -69,13 +69,13 @@ namespace CultivationGame.Systems
 
             foreach (LootResult result in loot)
             {
-                GameDataEvents.RaiseLootDropped(result.item, result.amount, transform.position);
+                LootDroppedEvent.Publish(result.item, result.amount, transform.position);
                 // Batch add — one inventory event per stack instead of one per item.
                 inventory?.AddItem(result.item, result.amount);
                 // Reuse the pickup toast so loot is announced like mined ore.
-                GameDataEvents.RaiseResourceExtracted(result.item, result.amount);
+                ResourceExtractedEvent.Publish(result.item, result.amount);
             }
-            GameEvents.RaiseNotification($"{enemyData.enemyName} defeated — loot collected", NotificationKind.Success);
+            NotificationEvent.Publish($"{enemyData.enemyName} defeated — loot collected", NotificationKind.Success);
         }
 
         /// <summary>
@@ -93,8 +93,8 @@ namespace CultivationGame.Systems
             double qi = BaseReward() * fraction;
             if (qi <= 0.01) return;
 
-            GameEvents.RaiseAddQi(qi);
-            GameEvents.RaiseNotification(
+            AddQiEvent.Publish(qi);
+            NotificationEvent.Publish(
                 fraction < 0.999f
                     ? $"Absorbed {qi:F0} Qi — {enemyData.enemyName} is far beneath you now"
                     : $"Absorbed {qi:F0} Qi from {enemyData.enemyName}",

@@ -37,16 +37,16 @@ namespace CultivationGame.Systems
             _isCrafting = false;
             var recipe = _activeRecipe;
             _activeRecipe = null;
-            GameDataEvents.RaiseCraftingFailed(recipe);
+            CraftingFailedEvent.Publish(recipe);
         }
 
         private void OnDisable()
         {
             CancelCrafting();
-            GameEvents.OnPlayerSpawned -= HandlePlayerSpawned;
+            EventBus<PlayerSpawnedEvent>.Unsubscribe(ReceivePlayerSpawned);
         }
 
-        private void OnEnable() => GameEvents.OnPlayerSpawned += HandlePlayerSpawned;
+        private void OnEnable() => EventBus<PlayerSpawnedEvent>.Subscribe(ReceivePlayerSpawned);
 
         private void Awake()
         {
@@ -57,6 +57,8 @@ namespace CultivationGame.Systems
         }
 
         private void Start() => BindPlayer();
+
+        private void ReceivePlayerSpawned(PlayerSpawnedEvent value) => HandlePlayerSpawned(value.Player);
 
         /// <summary>
         /// New Game and scene reloads replace the player object, so a reference resolved
@@ -135,7 +137,7 @@ namespace CultivationGame.Systems
         {
             _isCrafting = true;
             _activeRecipe = recipe;
-            GameDataEvents.RaiseCraftingStarted(recipe);
+            CraftingStartedEvent.Publish(recipe);
 
             if (recipe.craftingDuration > 0f)
             {
@@ -144,7 +146,7 @@ namespace CultivationGame.Systems
                 {
                     elapsed += Time.deltaTime;
                     float progress = Mathf.Clamp01(elapsed / recipe.craftingDuration);
-                    GameDataEvents.RaiseCraftingProgressChanged(recipe, progress);
+                    CraftingProgressChangedEvent.Publish(recipe, progress);
                     yield return null;
                 }
             }
@@ -155,13 +157,13 @@ namespace CultivationGame.Systems
             {
                 _isCrafting = false;
                 _activeRecipe = null;
-                GameDataEvents.RaiseCraftingFailed(recipe);
+                CraftingFailedEvent.Publish(recipe);
                 onComplete?.Invoke(false);
                 yield break;
             }
 
             if (recipe.qiCost > 0)
-                GameEvents.RaiseAddQi(-recipe.qiCost);
+                AddQiEvent.Publish(-recipe.qiCost);
 
             foreach (var ingredient in recipe.inputs)
             {
@@ -179,11 +181,11 @@ namespace CultivationGame.Systems
                 foreach (var output in recipe.outputs)
                     playerInventory.AddItem(output.item, output.amount);
 
-                GameDataEvents.RaiseCraftingCompleted(recipe);
+                CraftingCompletedEvent.Publish(recipe);
             }
             else
             {
-                GameDataEvents.RaiseCraftingFailed(recipe);
+                CraftingFailedEvent.Publish(recipe);
             }
 
             onComplete?.Invoke(success);

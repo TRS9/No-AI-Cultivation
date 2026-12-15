@@ -97,7 +97,7 @@ namespace CultivationGame.Systems
             var inventory = user.GetComponent<IInventory>();
             if (inventory == null) return;
             inventory.AddItem(item, amount);
-            GameDataEvents.RaiseResourceExtracted(item, amount);
+            ResourceExtractedEvent.Publish(item, amount);
             EffectFactory.PlayCollection(item, transform.position);
             WorldState.RecordSpawnerCollection(uniqueId);
             SetAvailable(false);

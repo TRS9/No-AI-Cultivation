@@ -43,8 +43,8 @@ namespace CultivationGame.UI
             var hud = root.Q<VisualElement>("HUD");
             _qiCircle = root.Q<LiquidCircle>("QiCircle");
             _realmNameLabel = root.Q<Label>("RealmNameLabel");
-            GameEvents.OnCultivationChanged -= HandleCultivation;
-            GameEvents.OnCultivationChanged += HandleCultivation;
+            EventBus<CultivationChangedEvent>.Unsubscribe(ReceiveCultivationChanged);
+            EventBus<CultivationChangedEvent>.Subscribe(ReceiveCultivationChanged);
             _breakthroughBtn = root.Q<Button>("BreakthroughBtn");
             _meditationBonusLabel = root.Q<Label>("MeditationBonusLabel");
             _interactPrompt = root.Q<Label>("InteractPrompt");
@@ -101,23 +101,25 @@ namespace CultivationGame.UI
 
             StartBuffTimerUpdates(root);
 
-            GameEvents.OnInteractTargetChanged -= HandleInteractTarget;
-            GameEvents.OnInteractTargetChanged += HandleInteractTarget;
-            GameEvents.OnBuildModeToggled -= HandleBuildMode;
-            GameEvents.OnBuildModeToggled += HandleBuildMode;
-            GameEvents.OnRealmChanged -= HandleRealmUnlock;
-            GameEvents.OnRealmChanged += HandleRealmUnlock;
-            GameEvents.OnMeditationToggled -= HandleMeditation;
-            GameEvents.OnMeditationToggled += HandleMeditation;
-            GameEvents.OnPlayerSpawned -= HandlePlayerSpawned;
-            GameEvents.OnPlayerSpawned += HandlePlayerSpawned;
-            GameEvents.OnPanelStateChanged -= HandlePanelState;
-            GameEvents.OnPanelStateChanged += HandlePanelState;
-            GameEvents.OnPauseStateChanged -= HandlePauseState;
-            GameEvents.OnPauseStateChanged += HandlePauseState;
-            GameEvents.OnMomentumChanged -= HandleMomentumChanged;
-            GameEvents.OnMomentumChanged += HandleMomentumChanged;
+            EventBus<InteractTargetChangedEvent>.Unsubscribe(ReceiveInteractTargetChanged);
+            EventBus<InteractTargetChangedEvent>.Subscribe(ReceiveInteractTargetChanged);
+            EventBus<BuildModeToggledEvent>.Unsubscribe(ReceiveBuildModeToggled);
+            EventBus<BuildModeToggledEvent>.Subscribe(ReceiveBuildModeToggled);
+            EventBus<RealmChangedEvent>.Unsubscribe(ReceiveRealmChanged);
+            EventBus<RealmChangedEvent>.Subscribe(ReceiveRealmChanged);
+            EventBus<MeditationToggledEvent>.Unsubscribe(ReceiveMeditationToggled);
+            EventBus<MeditationToggledEvent>.Subscribe(ReceiveMeditationToggled);
+            EventBus<PlayerSpawnedEvent>.Unsubscribe(ReceivePlayerSpawned);
+            EventBus<PlayerSpawnedEvent>.Subscribe(ReceivePlayerSpawned);
+            EventBus<PanelStateChangedEvent>.Unsubscribe(ReceivePanelStateChanged);
+            EventBus<PanelStateChangedEvent>.Subscribe(ReceivePanelStateChanged);
+            EventBus<PauseStateChangedEvent>.Unsubscribe(ReceivePauseStateChanged);
+            EventBus<PauseStateChangedEvent>.Subscribe(ReceivePauseStateChanged);
+            EventBus<MomentumChangedEvent>.Unsubscribe(ReceiveMomentumChanged);
+            EventBus<MomentumChangedEvent>.Subscribe(ReceiveMomentumChanged);
         }
+
+        private void ReceiveMomentumChanged(MomentumChangedEvent value) => HandleMomentumChanged(value.Stacks, value.Multiplier);
 
         /// <summary>
         /// Shows the kill-streak chip. Hidden entirely at zero stacks rather than shown
@@ -158,6 +160,8 @@ namespace CultivationGame.UI
             _chargeBar.EnableInClassList("heavy-attack-charge--tired", !affordable);
         }
 
+        private void ReceivePlayerSpawned(PlayerSpawnedEvent value) => HandlePlayerSpawned(value.Player);
+
         private void HandlePlayerSpawned(GameObject player)
         {
             _interactionLabel = null;
@@ -168,8 +172,8 @@ namespace CultivationGame.UI
             var stats = player.GetComponent<CultivationGame.Player.PlayerStats>();
             if (stats != null)
             {
-                GameEvents.RaiseQiChanged(stats.currentQi, stats.MaxQi);
-                GameEvents.RaiseRealmChanged(stats.RealmName, stats.SubStage);
+                QiChangedEvent.Publish(stats.currentQi, stats.MaxQi);
+                RealmChangedEvent.Publish(stats.RealmName, stats.SubStage);
                 stats.BroadcastCultivation();
                 HandleMeditation(stats.isMeditating);
             }
@@ -177,11 +181,13 @@ namespace CultivationGame.UI
             // would otherwise hang over a freshly spawned player.
             HandleMomentumChanged(0, 1f);
             var health = player.GetComponent<HealthSystem>();
-            if (health != null) GameEvents.RaisePlayerHealthChanged(health.CurrentHealth, health.MaxHealth);
+            if (health != null) PlayerHealthChangedEvent.Publish(health.CurrentHealth, health.MaxHealth);
             var movement = player.GetComponent<CultivationGame.Player.PlayerMovement>();
-            if (movement != null) GameEvents.RaiseStaminaChanged(movement.currentStamina, movement.EffectiveMaxStamina);
+            if (movement != null) StaminaChangedEvent.Publish(movement.currentStamina, movement.EffectiveMaxStamina);
             CultivationGame.Systems.PillBuffSystem.Instance?.PublishActiveBuffs();
         }
+
+        private void ReceiveMeditationToggled(MeditationToggledEvent value) => HandleMeditation(value.IsMeditating);
 
         /// <summary>Spirit Sense frees the mouse cursor — the centre crosshair would only mislead.</summary>
         private void HandleMeditation(bool meditating)
@@ -189,15 +195,21 @@ namespace CultivationGame.UI
             if (_crosshair != null) _crosshair.style.display = meditating ? DisplayStyle.None : DisplayStyle.Flex;
         }
 
+        private void ReceiveInteractTargetChanged(InteractTargetChangedEvent value) => HandleInteractTarget(value.Label);
+
         private void HandleInteractTarget(string label)
         {
             _interactionLabel = label;
             RefreshInteractPrompt();
         }
 
+        private void ReceiveBuildModeToggled(BuildModeToggledEvent value) => HandleBuildMode(value.IsBuildMode);
+
         private void HandleBuildMode(bool active) { _buildMode = active; RefreshInteractPrompt(); }
 
         private string _lastRealm;
+        private void ReceiveRealmChanged(RealmChangedEvent value) => HandleRealmUnlock(value.RealmName, value.SubStage);
+
         private void HandleRealmUnlock(string realm, string sub)
         {
             // Announce ability unlocks once per realm change (skip the initial broadcast).
@@ -205,22 +217,22 @@ namespace CultivationGame.UI
             {
                 var stats = FindFirstObjectByType<CultivationGame.Player.PlayerStats>();
                 if (stats != null && stats.currentRealm != null && !string.IsNullOrEmpty(stats.currentRealm.unlockText))
-                    GameEvents.RaiseNotification(stats.currentRealm.unlockText, NotificationKind.Success);
+                    NotificationEvent.Publish(stats.currentRealm.unlockText, NotificationKind.Success);
             }
             _lastRealm = realm;
         }
 
         private void OnDisable()
         {
-            GameEvents.OnCultivationChanged -= HandleCultivation;
-            GameEvents.OnPanelStateChanged -= HandlePanelState;
-            GameEvents.OnPauseStateChanged -= HandlePauseState;
-            GameEvents.OnInteractTargetChanged -= HandleInteractTarget;
-            GameEvents.OnBuildModeToggled -= HandleBuildMode;
-            GameEvents.OnRealmChanged -= HandleRealmUnlock;
-            GameEvents.OnMeditationToggled -= HandleMeditation;
-            GameEvents.OnPlayerSpawned -= HandlePlayerSpawned;
-            GameEvents.OnMomentumChanged -= HandleMomentumChanged;
+            EventBus<CultivationChangedEvent>.Unsubscribe(ReceiveCultivationChanged);
+            EventBus<PanelStateChangedEvent>.Unsubscribe(ReceivePanelStateChanged);
+            EventBus<PauseStateChangedEvent>.Unsubscribe(ReceivePauseStateChanged);
+            EventBus<InteractTargetChangedEvent>.Unsubscribe(ReceiveInteractTargetChanged);
+            EventBus<BuildModeToggledEvent>.Unsubscribe(ReceiveBuildModeToggled);
+            EventBus<RealmChangedEvent>.Unsubscribe(ReceiveRealmChanged);
+            EventBus<MeditationToggledEvent>.Unsubscribe(ReceiveMeditationToggled);
+            EventBus<PlayerSpawnedEvent>.Unsubscribe(ReceivePlayerSpawned);
+            EventBus<MomentumChangedEvent>.Unsubscribe(ReceiveMomentumChanged);
             if (_ownsDataSubscription && hudData != null)
             {
                 hudData.Unsubscribe();
@@ -234,7 +246,9 @@ namespace CultivationGame.UI
             _chargeSchedule?.Pause();
         }
 
-        private void OnBreakthroughClicked(ClickEvent evt) => GameEvents.RaiseBreakthroughConfirmRequested();
+        private void OnBreakthroughClicked(ClickEvent evt) => BreakthroughConfirmRequestedEvent.Publish();
+
+        private void ReceiveCultivationChanged(CultivationChangedEvent value) => HandleCultivation(value.Current, value.Required);
 
         private void HandleCultivation(double current, double required)
         {
@@ -308,7 +322,11 @@ namespace CultivationGame.UI
             }).Every(600);
         }
 
+        private void ReceivePanelStateChanged(PanelStateChangedEvent value) => HandlePanelState(value.PanelId, value.IsOpen);
+
         private void HandlePanelState(string panel, bool open) => RefreshInteractPrompt();
+        private void ReceivePauseStateChanged(PauseStateChangedEvent value) => HandlePauseState(value.IsPaused);
+
         private void HandlePauseState(bool paused) => RefreshInteractPrompt();
         private void RefreshInteractPrompt()
         {

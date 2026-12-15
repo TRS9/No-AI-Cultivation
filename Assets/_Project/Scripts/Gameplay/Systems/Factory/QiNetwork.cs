@@ -137,12 +137,12 @@ namespace CultivationGame.Systems
 
         private void OnEnable()
         {
-            GameEvents.OnQiChanged += HandleQiChanged;
+            EventBus<QiChangedEvent>.Subscribe(ReceiveQiChanged);
         }
 
         private void OnDisable()
         {
-            GameEvents.OnQiChanged -= HandleQiChanged;
+            EventBus<QiChangedEvent>.Unsubscribe(ReceiveQiChanged);
         }
 
         private void OnDestroy()
@@ -150,6 +150,8 @@ namespace CultivationGame.Systems
             if (_instance == this)
                 _instance = null;
         }
+
+        private void ReceiveQiChanged(QiChangedEvent value) => HandleQiChanged(value.Current, value.Max);
 
         private void HandleQiChanged(double current, double max)
         {
@@ -374,7 +376,7 @@ namespace CultivationGame.Systems
             // Deduct Qi from the player via the existing AddQi event (negative value).
             // PlayerStats clamps at 0 — it can never go negative.
             if (demand > 0f && elapsed > 0f)
-                GameEvents.RaiseAddQi(-demand * elapsed);
+                AddQiEvent.Publish(-demand * elapsed);
 
             // Publish every change, including the drop back to zero: skipping that
             // left the dashboard showing the last non-zero demand after the factory
@@ -382,7 +384,7 @@ namespace CultivationGame.Systems
             if (!Mathf.Approximately(demand, _totalDemand))
             {
                 _totalDemand = demand;
-                GameDataEvents.RaiseQiNetworkChanged(_totalDemand, 0f);
+                QiNetworkChangedEvent.Publish(_totalDemand, 0f);
             }
         }
     }

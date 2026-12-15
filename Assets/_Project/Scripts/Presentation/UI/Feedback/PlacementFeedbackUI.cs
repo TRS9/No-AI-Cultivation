@@ -40,22 +40,22 @@ namespace CultivationGame.UI
             }
             _panel.style.display = DisplayStyle.None;
 
-            GameEvents.OnBuildModeToggled -= HandleBuildMode;
-            GameEvents.OnBuildModeToggled += HandleBuildMode;
-            GameDataEvents.OnBuildModeGhostStarted -= HandleGhostStarted;
-            GameDataEvents.OnBuildModeGhostStarted += HandleGhostStarted;
-            GameDataEvents.OnBuildModeGhostCancelled -= HandleGhostCancelled;
-            GameDataEvents.OnBuildModeGhostCancelled += HandleGhostCancelled;
-            GameEvents.OnPlacementValidityChanged -= HandleValidity;
-            GameEvents.OnPlacementValidityChanged += HandleValidity;
+            EventBus<BuildModeToggledEvent>.Unsubscribe(ReceiveBuildModeToggled);
+            EventBus<BuildModeToggledEvent>.Subscribe(ReceiveBuildModeToggled);
+            EventBus<BuildModeGhostStartedEvent>.Unsubscribe(ReceiveBuildModeGhostStarted);
+            EventBus<BuildModeGhostStartedEvent>.Subscribe(ReceiveBuildModeGhostStarted);
+            EventBus<BuildModeGhostCancelledEvent>.Unsubscribe(ReceiveBuildModeGhostCancelled);
+            EventBus<BuildModeGhostCancelledEvent>.Subscribe(ReceiveBuildModeGhostCancelled);
+            EventBus<PlacementValidityChangedEvent>.Unsubscribe(ReceivePlacementValidityChanged);
+            EventBus<PlacementValidityChangedEvent>.Subscribe(ReceivePlacementValidityChanged);
         }
 
         private void OnDisable()
         {
-            GameEvents.OnBuildModeToggled -= HandleBuildMode;
-            GameDataEvents.OnBuildModeGhostStarted -= HandleGhostStarted;
-            GameDataEvents.OnBuildModeGhostCancelled -= HandleGhostCancelled;
-            GameEvents.OnPlacementValidityChanged -= HandleValidity;
+            EventBus<BuildModeToggledEvent>.Unsubscribe(ReceiveBuildModeToggled);
+            EventBus<BuildModeGhostStartedEvent>.Unsubscribe(ReceiveBuildModeGhostStarted);
+            EventBus<BuildModeGhostCancelledEvent>.Unsubscribe(ReceiveBuildModeGhostCancelled);
+            EventBus<PlacementValidityChangedEvent>.Unsubscribe(ReceivePlacementValidityChanged);
         }
 
         private void Update()
@@ -70,12 +70,16 @@ namespace CultivationGame.UI
             if (_reasonLabel != null) _reasonLabel.style.display = string.IsNullOrEmpty(_reasonLabel.text) ? DisplayStyle.None : DisplayStyle.Flex;
         }
 
+        private void ReceiveBuildModeToggled(BuildModeToggledEvent value) => HandleBuildMode(value.IsBuildMode);
+
         private void HandleBuildMode(bool on)
         {
             _buildMode = on;
             if (!on) { _placing = false; _pipeTool = false; }
             Refresh();
         }
+
+        private void ReceiveBuildModeGhostStarted(BuildModeGhostStartedEvent value) => HandleGhostStarted(value.Machine);
 
         private void HandleGhostStarted(MachineData machine)
         {
@@ -94,12 +98,16 @@ namespace CultivationGame.UI
             Refresh();
         }
 
+        private void ReceiveBuildModeGhostCancelled(BuildModeGhostCancelledEvent value) => HandleGhostCancelled();
+
         private void HandleGhostCancelled()
         {
             _placing = false;
             _pipeTool = false;
             Refresh();
         }
+
+        private void ReceivePlacementValidityChanged(PlacementValidityChangedEvent value) => HandleValidity(value.Valid, value.Block, value.Detail);
 
         private void HandleValidity(bool valid, PlacementBlock block, string detail)
         {

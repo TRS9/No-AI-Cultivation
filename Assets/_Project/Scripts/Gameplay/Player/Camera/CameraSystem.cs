@@ -147,7 +147,7 @@ namespace CultivationGame.Player
             SetBuildMode(false);
             spiritSenseCamera.SetEnabled(false);
             if (playerStats != null) playerStats.isMeditating = false;
-            GameEvents.RaiseMeditationToggled(false);
+            MeditationToggledEvent.Publish(false);
             cinemachineBrain.enabled = true;
             _playerMap?.Enable(); _buildModeMap?.Disable();
             if (_inputAxisController != null) _inputAxisController.enabled = true;
@@ -170,10 +170,10 @@ namespace CultivationGame.Player
 
         private void OnEnable()
         {
-            GameEvents.OnPlayerSpawned += BindPlayer;
-            GameEvents.OnMeditationToggled += HandleMeditationToggled;
-            GameEvents.OnPanelStateChanged += HandlePanelOpened;
-            GameEvents.OnPauseStateChanged += HandlePauseStateChanged;
+            EventBus<PlayerSpawnedEvent>.Subscribe(ReceivePlayerSpawned);
+            EventBus<MeditationToggledEvent>.Subscribe(ReceiveMeditationToggled);
+            EventBus<PanelStateChangedEvent>.Subscribe(ReceivePanelStateChanged);
+            EventBus<PauseStateChangedEvent>.Subscribe(ReceivePauseStateChanged);
 
             if (_buildToggleAction != null)
                 _buildToggleAction.performed += OnBuildTogglePerformed;
@@ -181,15 +181,17 @@ namespace CultivationGame.Player
 
         private void OnDisable()
         {
-            GameEvents.OnPlayerSpawned -= BindPlayer;
+            EventBus<PlayerSpawnedEvent>.Unsubscribe(ReceivePlayerSpawned);
             _firstPersonView?.Deactivate();
-            GameEvents.OnMeditationToggled -= HandleMeditationToggled;
-            GameEvents.OnPanelStateChanged -= HandlePanelOpened;
-            GameEvents.OnPauseStateChanged -= HandlePauseStateChanged;
+            EventBus<MeditationToggledEvent>.Unsubscribe(ReceiveMeditationToggled);
+            EventBus<PanelStateChangedEvent>.Unsubscribe(ReceivePanelStateChanged);
+            EventBus<PauseStateChangedEvent>.Unsubscribe(ReceivePauseStateChanged);
 
             if (_buildToggleAction != null)
                 _buildToggleAction.performed -= OnBuildTogglePerformed;
         }
+
+        private void ReceivePlayerSpawned(PlayerSpawnedEvent value) => BindPlayer(value.Player);
 
         private void BindPlayer(GameObject player)
         {
@@ -229,7 +231,7 @@ namespace CultivationGame.Player
             _firstPersonSelected = firstPerson;
             GameSettings.FirstPerson = firstPerson;
             if (!_inSpiritSense) ApplyActionPerspective(true);
-            GameEvents.RaiseNotification(firstPerson ? "First-person view" : "Third-person view", NotificationKind.Info);
+            NotificationEvent.Publish(firstPerson ? "First-person view" : "Third-person view", NotificationKind.Info);
         }
 
         private void ApplyActionPerspective(bool readCameraRotation)
@@ -284,6 +286,8 @@ namespace CultivationGame.Player
                     !_firstPersonSelected && !_inSpiritSense && !_isTransitioning;
         }
 
+        private void ReceivePanelStateChanged(PanelStateChangedEvent value) => HandlePanelOpened(value.PanelId, value.IsOpen);
+
         private void HandlePanelOpened(string panelId, bool isOpen)
         {
             if (isOpen) _lookBlockingPanels.Add(panelId); else _lookBlockingPanels.Remove(panelId);
@@ -297,6 +301,8 @@ namespace CultivationGame.Player
             if (isOpen && _isBuildMode)
                 SetBuildMode(false);
         }
+
+        private void ReceivePauseStateChanged(PauseStateChangedEvent value) => HandlePauseStateChanged(value.IsPaused);
 
         /// <summary>
         /// Freezes mouse-look while paused. Time.timeScale alone does not stop Cinemachine
@@ -336,12 +342,14 @@ namespace CultivationGame.Player
             // Third person keeps the cursor locked; Spirit Sense keeps it free (build by pointing).
             CursorState.ApplyDefault();
 
-            GameEvents.RaiseBuildModeToggled(_isBuildMode);
+            BuildModeToggledEvent.Publish(_isBuildMode);
         }
 
         // ------------------------------------------------------------------ //
         //  Meditation → Spirit Sense camera transition
         // ------------------------------------------------------------------ //
+
+        private void ReceiveMeditationToggled(MeditationToggledEvent value) => HandleMeditationToggled(value.IsMeditating);
 
         private void HandleMeditationToggled(bool isMeditating)
         {

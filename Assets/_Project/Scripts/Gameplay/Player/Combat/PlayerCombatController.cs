@@ -157,7 +157,7 @@ namespace CultivationGame.Player
                 healthSystem.OnDied += HandlePlayerDied;
 
                 // Broadcast initial health state
-                GameEvents.RaisePlayerHealthChanged(healthSystem.CurrentHealth, healthSystem.MaxHealth);
+                PlayerHealthChangedEvent.Publish(healthSystem.CurrentHealth, healthSystem.MaxHealth);
             }
         }
 
@@ -174,9 +174,9 @@ namespace CultivationGame.Player
 
         private void OnEnable()
         {
-            GameEvents.OnBuildModeToggled += BuildModeChanged;
-            GameEvents.OnPlayerLanded += HandleLanded;
-            GameDataEvents.OnEnemyDied += HandleEnemyDied;
+            EventBus<BuildModeToggledEvent>.Subscribe(ReceiveBuildModeToggled);
+            EventBus<PlayerLandedEvent>.Subscribe(ReceivePlayerLanded);
+            EventBus<EnemyDiedEvent>.Subscribe(ReceiveEnemyDied);
             // Attack is driven by UpdateCharge reading the held state, not by `performed`:
             // swinging on press would fire before the player has finished winding up.
             if (dodgeAction != null)
@@ -186,12 +186,14 @@ namespace CultivationGame.Player
         private void OnDisable()
         {
             ResetCombatState();
-            GameEvents.OnBuildModeToggled -= BuildModeChanged;
-            GameEvents.OnPlayerLanded -= HandleLanded;
-            GameDataEvents.OnEnemyDied -= HandleEnemyDied;
+            EventBus<BuildModeToggledEvent>.Unsubscribe(ReceiveBuildModeToggled);
+            EventBus<PlayerLandedEvent>.Unsubscribe(ReceivePlayerLanded);
+            EventBus<EnemyDiedEvent>.Unsubscribe(ReceiveEnemyDied);
             if (dodgeAction != null)
                 dodgeAction.action.performed -= HandleDodgeInput;
         }
+
+        private void ReceivePlayerLanded(PlayerLandedEvent value) => HandleLanded(value.Position, value.Strength);
 
         /// <summary>
         /// Real drops hurt; hops, jumps and Qi Leaps off furniture do not. Damage comes from
@@ -210,8 +212,8 @@ namespace CultivationGame.Player
             if (damage < 1f) return;
 
             healthSystem.TakeDamage(damage);
-            GameEvents.RaisePlayerDamaged(damage, position);
-            GameEvents.RaiseNotification($"Hard landing — {damage:F0} damage", NotificationKind.Warning);
+            PlayerDamagedEvent.Publish(damage, position);
+            NotificationEvent.Publish($"Hard landing — {damage:F0} damage", NotificationKind.Warning);
         }
 
         /// <summary>Health lost to a fall of <paramref name="height"/> metres. Pure, for tests and tuning.</summary>
@@ -320,14 +322,14 @@ namespace CultivationGame.Player
                 else
                 {
                     _playerMovement.currentStamina -= cost;
-                    GameEvents.RaiseStaminaChanged(_playerMovement.currentStamina, _playerMovement.EffectiveMaxStamina);
+                    StaminaChangedEvent.Publish(_playerMovement.currentStamina, _playerMovement.EffectiveMaxStamina);
                 }
             }
 
             _chargeScale = 1f + (maxChargeDamage - 1f) * t;
             _chargeRadiusBonus = maxChargeRadiusBonus * t;
             if (t >= 0.999f)
-                GameEvents.RaiseNotification("Full-power strike", NotificationKind.Success);
+                NotificationEvent.Publish("Full-power strike", NotificationKind.Success);
 
             PerformAttack();
         }
@@ -348,7 +350,7 @@ namespace CultivationGame.Player
             // Check stamina
             if (_playerMovement != null && _playerMovement.currentStamina < dodgeStaminaCost)
             {
-                GameEvents.RaiseNotification("Not enough stamina to dodge", NotificationKind.Warning);
+                NotificationEvent.Publish("Not enough stamina to dodge", NotificationKind.Warning);
                 return;
             }
 
@@ -369,7 +371,7 @@ namespace CultivationGame.Player
             _attackTimer = attackCooldown;
             _hitThisSwing.Clear();
 
-            GameEvents.RaisePlayerAttack();
+            PlayerAttackEvent.Publish();
 
             string swing = animator != null ? NextSwingTrigger() : "Attack";
             if (animator != null) animator.SetTrigger(swing);
@@ -484,9 +486,9 @@ namespace CultivationGame.Player
             if (counter && hits > 0)
             {
                 counterUntil = 0;
-                GameEvents.RaiseNotification("Counterstrike   /   +50% damage", NotificationKind.Success);
+                NotificationEvent.Publish("Counterstrike   /   +50% damage", NotificationKind.Success);
             }
-            GameEvents.RaisePlayerAttackHit(hitPoint, hits);
+            PlayerAttackHitEvent.Publish(hitPoint, hits);
 
             // Spend the charge. A direct PerformAttack() call — from a test or the
             // playtest bot — then always lands as an ordinary swing.
@@ -516,12 +518,14 @@ namespace CultivationGame.Player
 
         public int MomentumStacks => _momentumStacks;
 
+        private void ReceiveEnemyDied(EnemyDiedEvent value) => HandleEnemyDied(value.Enemy.Resolve<UnityEngine.MonoBehaviour>());
+
         private void HandleEnemyDied(MonoBehaviour enemy)
         {
             if (healthSystem == null || healthSystem.IsDead) return;
             _momentumStacks = Mathf.Min(_momentumStacks + 1, maxMomentumStacks);
             _momentumExpires = Time.time + momentumDuration;
-            GameEvents.RaiseMomentumChanged(_momentumStacks, MomentumMultiplier);
+            MomentumChangedEvent.Publish(_momentumStacks, MomentumMultiplier);
         }
 
         /// <summary>A clean streak is the point; one hit taken ends it.</summary>
@@ -530,7 +534,7 @@ namespace CultivationGame.Player
             if (_momentumStacks == 0) return;
             _momentumStacks = 0;
             _momentumExpires = 0f;
-            GameEvents.RaiseMomentumChanged(0, 1f);
+            MomentumChangedEvent.Publish(0, 1f);
         }
 
         /// <summary>Lets a streak lapse when no kill lands inside the window.</summary>
@@ -538,7 +542,7 @@ namespace CultivationGame.Player
         {
             if (_momentumStacks == 0 || Time.time < _momentumExpires) return;
             _momentumStacks = 0;
-            GameEvents.RaiseMomentumChanged(0, 1f);
+            MomentumChangedEvent.Publish(0, 1f);
         }
 
         // --- Dodge Roll ---
@@ -558,7 +562,7 @@ namespace CultivationGame.Player
             if (_playerMovement != null)
             {
                 _playerMovement.currentStamina -= dodgeStaminaCost;
-                GameEvents.RaiseStaminaChanged(_playerMovement.currentStamina, _playerMovement.EffectiveMaxStamina);
+                StaminaChangedEvent.Publish(_playerMovement.currentStamina, _playerMovement.EffectiveMaxStamina);
             }
 
             // Dodge in movement direction, or forward if standing still
@@ -570,7 +574,7 @@ namespace CultivationGame.Player
             _dodgeDirection.y = 0f;
             _dodgeDirection.Normalize();
 
-            GameEvents.RaisePlayerDodge();
+            PlayerDodgeEvent.Publish();
 
             if (animator != null)
                 animator.SetTrigger("Dodge");
@@ -615,9 +619,9 @@ namespace CultivationGame.Player
                     _playerMovement.currentStamina = Mathf.Min(
                         _playerMovement.currentStamina + Mathf.Max(0, perfectDodgeRefund),
                         _playerMovement.EffectiveMaxStamina);
-                    GameEvents.RaiseStaminaChanged(_playerMovement.currentStamina, _playerMovement.EffectiveMaxStamina);
+                    StaminaChangedEvent.Publish(_playerMovement.currentStamina, _playerMovement.EffectiveMaxStamina);
                     counterUntil = Time.time + 1.5f;
-                    GameEvents.RaiseNotification("Perfect dodge   /   Counter now!", NotificationKind.Success);
+                    NotificationEvent.Publish("Perfect dodge   /   Counter now!", NotificationKind.Success);
                 }
                 return;
             }
@@ -655,16 +659,18 @@ namespace CultivationGame.Player
             {
                 healthSystem.TakeDamage(finalDamage);
             }
-            GameEvents.RaisePlayerDamaged(finalDamage, source);
+            PlayerDamagedEvent.Publish(finalDamage, source);
         }
 
         // --- Event Handlers ---
+
+        private void ReceiveBuildModeToggled(BuildModeToggledEvent value) => BuildModeChanged(value.IsBuildMode);
 
         private void BuildModeChanged(bool building) { _building = building; if (building) CancelCharge(); }
 
         private void HandleHealthChanged(float current, float max)
         {
-            GameEvents.RaisePlayerHealthChanged(current, max);
+            PlayerHealthChangedEvent.Publish(current, max);
 
             // Edge-triggered: a warning that re-fired on every point of chip damage
             // would be noise, and one that never re-armed would only ever fire once.
@@ -672,7 +678,7 @@ namespace CultivationGame.Player
             if (low && !_lowHealthWarned)
             {
                 _lowHealthWarned = true;
-                GameEvents.RaiseNotification("Badly wounded — meditate (G) to mend", NotificationKind.Warning);
+                NotificationEvent.Publish("Badly wounded — meditate (G) to mend", NotificationKind.Warning);
             }
             else if (!low && current / Mathf.Max(1f, max) > lowHealthFraction + 0.1f)
             {
@@ -684,7 +690,7 @@ namespace CultivationGame.Player
         {
             ResetCombatState();
             BreakMomentum();
-            GameEvents.RaisePlayerDied();
+            PlayerDiedEvent.Publish();
             StartCoroutine(RespawnCoroutine());
         }
 
@@ -701,7 +707,7 @@ namespace CultivationGame.Player
 
             // Death penalty: lose part of the accumulated Qi.
             if (playerStats != null && deathQiLossFraction > 0f)
-                GameEvents.RaiseAddQi(-playerStats.currentQi * deathQiLossFraction);
+                AddQiEvent.Publish(-playerStats.currentQi * deathQiLossFraction);
 
             // Return to the spot where the player entered the scene.
             Vector3 spawn = _respawnPosition ?? transform.position;
@@ -714,7 +720,7 @@ namespace CultivationGame.Player
             }
 
             healthSystem.Revive();
-            GameEvents.RaisePlayerRespawned();
+            PlayerRespawnedEvent.Publish();
         }
     }
 }

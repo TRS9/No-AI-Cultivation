@@ -44,13 +44,15 @@ namespace CultivationGame.UI
             if (_sprintToggle != null)
                 _sprintToggle.RegisterValueChangedCallback(e => GameSettings.SprintToggle = e.newValue);
 
-            GameEvents.OnPauseStateChanged += OnPauseStateChanged;
+            EventBus<PauseStateChangedEvent>.Subscribe(ReceivePauseStateChanged);
         }
 
         private void OnDisable()
         {
-            GameEvents.OnPauseStateChanged -= OnPauseStateChanged;
+            EventBus<PauseStateChangedEvent>.Unsubscribe(ReceivePauseStateChanged);
         }
+
+        private void ReceivePauseStateChanged(PauseStateChangedEvent value) => OnPauseStateChanged(value.IsPaused);
 
         private void OnPauseStateChanged(bool isPaused)
         {

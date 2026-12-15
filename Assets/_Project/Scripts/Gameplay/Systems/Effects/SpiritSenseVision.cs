@@ -63,16 +63,18 @@ namespace CultivationGame.Systems
 
         private void OnEnable()
         {
-            GameEvents.OnMeditationToggled += HandleMeditation;
-            GameEvents.OnPlayerSpawned += HandlePlayerSpawned;
+            EventBus<MeditationToggledEvent>.Subscribe(ReceiveMeditationToggled);
+            EventBus<PlayerSpawnedEvent>.Subscribe(ReceivePlayerSpawned);
         }
 
         private void OnDisable()
         {
-            GameEvents.OnMeditationToggled -= HandleMeditation;
-            GameEvents.OnPlayerSpawned -= HandlePlayerSpawned;
+            EventBus<MeditationToggledEvent>.Unsubscribe(ReceiveMeditationToggled);
+            EventBus<PlayerSpawnedEvent>.Unsubscribe(ReceivePlayerSpawned);
             SetActive(false);
         }
+
+        private void ReceivePlayerSpawned(PlayerSpawnedEvent value) => HandlePlayerSpawned(value.Player);
 
         private void HandlePlayerSpawned(GameObject player)
         {
@@ -80,6 +82,8 @@ namespace CultivationGame.Systems
             _stats = player != null ? player.GetComponent<PlayerStats>() : null;
             if (_active) SetActive(false); // the old scene's sense is meaningless now
         }
+
+        private void ReceiveMeditationToggled(MeditationToggledEvent value) => HandleMeditation(value.IsMeditating);
 
         private void HandleMeditation(bool meditating) => SetActive(meditating);
 

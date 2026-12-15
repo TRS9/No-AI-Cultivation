@@ -100,7 +100,7 @@ namespace CultivationGame.Systems
             }
 
             SetState(EnemyState.Idle);
-            GameDataEvents.RaiseEnemySpawned(this);
+            EnemySpawnedEvent.Publish(this);
         }
 
         private void OnDestroy()
@@ -432,14 +432,14 @@ namespace CultivationGame.Systems
                      attackerStats.currentRealm.realmIndex < enemyData.minimumRealm.realmIndex))
                 {
                     damage = 0f;
-                    GameEvents.RaiseNotification($"{enemyData.enemyName} shrugs off your blow — reach {enemyData.minimumRealm.realmName} first.", NotificationKind.Warning);
+                    NotificationEvent.Publish($"{enemyData.enemyName} shrugs off your blow — reach {enemyData.minimumRealm.realmName} first.", NotificationKind.Warning);
                 }
             }
 
             if (healthSystem != null && damage > 0f)
             {
                 healthSystem.TakeDamage(damage);
-                GameDataEvents.RaiseEnemyDamaged(this, damage);
+                EnemyDamagedEvent.Publish(this, damage);
                 OnHurt?.Invoke(damage);
                 // A hit staggers and can interrupt an early wind-up (rewarding aggression), but
                 // never the strike itself, and not more than once per StaggerCooldown — otherwise
@@ -478,7 +478,7 @@ namespace CultivationGame.Systems
             CurrentState = EnemyState.Dead;
             CurrentAttackPhase = AttackPhase.None;
             StopMoving();
-            GameDataEvents.RaiseEnemyDied(this);
+            EnemyDiedEvent.Publish(this);
             OnDeath?.Invoke();
 
             // Disable colliders so player can walk through

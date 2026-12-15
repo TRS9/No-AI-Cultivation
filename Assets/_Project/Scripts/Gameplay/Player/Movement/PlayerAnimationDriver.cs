@@ -84,15 +84,15 @@ namespace CultivationGame.Player
 
         private void OnEnable()
         {
-            GameEvents.OnMeditationToggled += Meditate;
-            GameEvents.OnPlayerDied += Die;
-            GameEvents.OnPlayerRespawned += Revive;
-            GameEvents.OnRealmBreakthrough += Breakthrough;
-            GameDataEvents.OnCraftingStarted += StartCraft;
-            GameDataEvents.OnCraftingCompleted += EndCraft;
-            GameDataEvents.OnCraftingFailed += EndCraft;
-            GameDataEvents.OnPillConsumed += DrinkPill;
-            GameDataEvents.OnMachinePlaced += MachinePlaced;
+            EventBus<MeditationToggledEvent>.Subscribe(ReceiveMeditationToggled);
+            EventBus<PlayerDiedEvent>.Subscribe(Die);
+            EventBus<PlayerRespawnedEvent>.Subscribe(Revive);
+            EventBus<RealmBreakthroughEvent>.Subscribe(ReceiveRealmBreakthrough);
+            EventBus<CraftingStartedEvent>.Subscribe(ReceiveCraftingStarted);
+            EventBus<CraftingCompletedEvent>.Subscribe(ReceiveCraftingCompleted);
+            EventBus<CraftingFailedEvent>.Subscribe(ReceiveCraftingFailed);
+            EventBus<PillConsumedEvent>.Subscribe(ReceivePillConsumed);
+            EventBus<MachinePlacedEvent>.Subscribe(ReceiveMachinePlaced);
             if (interactor != null) interactor.Interacted += Interacted;
             if (health != null)
             {
@@ -104,15 +104,15 @@ namespace CultivationGame.Player
         private void OnDisable()
         {
             ResetHover();
-            GameEvents.OnMeditationToggled -= Meditate;
-            GameEvents.OnPlayerDied -= Die;
-            GameEvents.OnPlayerRespawned -= Revive;
-            GameEvents.OnRealmBreakthrough -= Breakthrough;
-            GameDataEvents.OnCraftingStarted -= StartCraft;
-            GameDataEvents.OnCraftingCompleted -= EndCraft;
-            GameDataEvents.OnCraftingFailed -= EndCraft;
-            GameDataEvents.OnPillConsumed -= DrinkPill;
-            GameDataEvents.OnMachinePlaced -= MachinePlaced;
+            EventBus<MeditationToggledEvent>.Unsubscribe(ReceiveMeditationToggled);
+            EventBus<PlayerDiedEvent>.Unsubscribe(Die);
+            EventBus<PlayerRespawnedEvent>.Unsubscribe(Revive);
+            EventBus<RealmBreakthroughEvent>.Unsubscribe(ReceiveRealmBreakthrough);
+            EventBus<CraftingStartedEvent>.Unsubscribe(ReceiveCraftingStarted);
+            EventBus<CraftingCompletedEvent>.Unsubscribe(ReceiveCraftingCompleted);
+            EventBus<CraftingFailedEvent>.Unsubscribe(ReceiveCraftingFailed);
+            EventBus<PillConsumedEvent>.Unsubscribe(ReceivePillConsumed);
+            EventBus<MachinePlacedEvent>.Unsubscribe(ReceiveMachinePlaced);
             if (interactor != null) interactor.Interacted -= Interacted;
             if (health != null) health.OnHealthChanged -= HealthChanged;
         }
@@ -137,7 +137,7 @@ namespace CultivationGame.Player
             {
                 lastLandingHandled = movement.LastLandingTime;
                 animator.SetFloat(LandRate, Mathf.Lerp(1.35f, 0.7f, movement.LastLandingStrength));
-                GameEvents.RaisePlayerLanded(transform.position, movement.LastLandingStrength);
+                PlayerLandedEvent.Publish(transform.position, movement.LastLandingStrength);
             }
 
             // The wind-up pose shows only once a press has become a hold (ChargeProgress stays 0 for a tap).
@@ -241,18 +241,30 @@ namespace CultivationGame.Player
             return false;
         }
 
+        private void ReceiveMeditationToggled(MeditationToggledEvent value) => Meditate(value.IsMeditating);
+
         private void Meditate(bool value)
         {
             if (value && !animator.GetBool("Meditating")) meditationStarted = Time.time;
             animator.SetBool("Meditating", value);
         }
-        private void StartCraft(RecipeData recipe) => animator.SetBool("Crafting", true);
-        private void EndCraft(RecipeData recipe) => animator.SetBool("Crafting", false);
-        private void DrinkPill(PillData pill) => Trigger(DrinkPillTrigger);
-        private void MachinePlaced(MachineData machine, Vector3 position, Quaternion rotation) => Trigger(CastTrigger);
-        private void Die() { ResetHover(); animator.SetBool("Dead", true); animator.SetBool("Crafting", false); }
+        private void ReceiveCraftingStarted(CraftingStartedEvent value) => StartCraft(value.Recipe);
 
-        private void Revive()
+        private void StartCraft(RecipeData recipe) => animator.SetBool("Crafting", true);
+        private void ReceiveCraftingCompleted(CraftingCompletedEvent value) => EndCraft(value.Recipe);
+
+        private void ReceiveCraftingFailed(CraftingFailedEvent value) => EndCraft(value.Recipe);
+
+        private void EndCraft(RecipeData recipe) => animator.SetBool("Crafting", false);
+        private void ReceivePillConsumed(PillConsumedEvent value) => DrinkPill(value.Pill);
+
+        private void DrinkPill(PillData pill) => Trigger(DrinkPillTrigger);
+        private void ReceiveMachinePlaced(MachinePlacedEvent value) => MachinePlaced(value.Machine, value.Position, value.Rotation);
+
+        private void MachinePlaced(MachineData machine, Vector3 position, Quaternion rotation) => Trigger(CastTrigger);
+        private void Die(PlayerDiedEvent _) { ResetHover(); animator.SetBool("Dead", true); animator.SetBool("Crafting", false); }
+
+        private void Revive(PlayerRespawnedEvent _)
         {
             ResetHover();
             animator.SetBool("Dead", false);
@@ -260,6 +272,8 @@ namespace CultivationGame.Player
             triggerExpiry.Clear();
             idleTime = 0f;
         }
+
+        private void ReceiveRealmBreakthrough(RealmBreakthroughEvent value) => Breakthrough(value.Success, value.RealmName);
 
         private void Breakthrough(bool success, string realmName)
         {
@@ -297,7 +311,7 @@ namespace CultivationGame.Player
         public void OnFootstep()
         {
             if (movement != null && movement.IsGrounded())
-                GameEvents.RaisePlayerFootstep(transform.position);
+                PlayerFootstepEvent.Publish(transform.position);
         }
 
         private void OnAnimatorIK(int layer)

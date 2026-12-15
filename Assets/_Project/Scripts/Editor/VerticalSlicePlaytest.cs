@@ -443,7 +443,7 @@ namespace CultivationGame.Editor
                 if (_actionTimer <= 0f)
                 {
                     Log($"breakthrough attempt from {_stats.RealmName}");
-                    GameEvents.RaiseAttemptBreakthrough();
+                    AttemptBreakthroughEvent.Publish();
                     _actionTimer = 2f;
                 }
                 return;
@@ -572,29 +572,33 @@ namespace CultivationGame.Editor
         private static void HookEvents()
         {
             UnhookEvents();
-            GameEvents.OnPlayerDamaged += OnBotPlayerDamaged;
-            GameEvents.OnPlayerDied += OnBotPlayerDied;
-            GameEvents.OnObjectiveCompleted += OnBotObjectiveCompleted;
-            GameEvents.OnNotification += OnBotNotification;
+            EventBus<PlayerDamagedEvent>.Subscribe(ReceivePlayerDamaged);
+            EventBus<PlayerDiedEvent>.Subscribe(OnBotPlayerDied);
+            EventBus<ObjectiveCompletedEvent>.Subscribe(ReceiveObjectiveCompleted);
+            EventBus<NotificationEvent>.Subscribe(ReceiveNotification);
         }
 
         private static void UnhookEvents()
         {
-            GameEvents.OnPlayerDamaged -= OnBotPlayerDamaged;
-            GameEvents.OnPlayerDied -= OnBotPlayerDied;
-            GameEvents.OnObjectiveCompleted -= OnBotObjectiveCompleted;
-            GameEvents.OnNotification -= OnBotNotification;
+            EventBus<PlayerDamagedEvent>.Unsubscribe(ReceivePlayerDamaged);
+            EventBus<PlayerDiedEvent>.Unsubscribe(OnBotPlayerDied);
+            EventBus<ObjectiveCompletedEvent>.Unsubscribe(ReceiveObjectiveCompleted);
+            EventBus<NotificationEvent>.Unsubscribe(ReceiveNotification);
         }
+
+        private static void ReceivePlayerDamaged(PlayerDamagedEvent value) => OnBotPlayerDamaged(value.Damage, value.SourcePosition);
 
         private static void OnBotPlayerDamaged(float damage, Vector3 source)
         {
             _damageTaken += damage; _hitsTaken++;
         }
 
-        private static void OnBotPlayerDied()
+        private static void OnBotPlayerDied(PlayerDiedEvent _)
         {
             _deaths++; Log("DIED");
         }
+
+        private static void ReceiveObjectiveCompleted(ObjectiveCompletedEvent value) => OnBotObjectiveCompleted(value.Title, value.Index);
 
         private static void OnBotObjectiveCompleted(string title, int index)
         {
@@ -602,6 +606,8 @@ namespace CultivationGame.Editor
             Log($"OBJECTIVE DONE: {title} ({took:F1}s)"); _stepStart = Time.time; _lastProgressTime = Time.time;
             Screenshot($"objective_{index + 1:00}");
         }
+
+        private static void ReceiveNotification(NotificationEvent value) => OnBotNotification(value.Message, value.Kind);
 
         private static void OnBotNotification(string message, NotificationKind kind)
             => Log($"toast[{kind}]: {message}");

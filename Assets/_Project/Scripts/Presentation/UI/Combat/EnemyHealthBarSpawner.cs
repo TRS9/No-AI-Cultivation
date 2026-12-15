@@ -36,14 +36,16 @@ namespace CultivationGame.UI
 
         private void OnEnable()
         {
-            GameDataEvents.OnEnemySpawned -= HandleEnemySpawned;
-            GameDataEvents.OnEnemySpawned += HandleEnemySpawned;
+            EventBus<EnemySpawnedEvent>.Unsubscribe(ReceiveEnemySpawned);
+            EventBus<EnemySpawnedEvent>.Subscribe(ReceiveEnemySpawned);
         }
 
         private void OnDisable()
         {
-            GameDataEvents.OnEnemySpawned -= HandleEnemySpawned;
+            EventBus<EnemySpawnedEvent>.Unsubscribe(ReceiveEnemySpawned);
         }
+
+        private void ReceiveEnemySpawned(EnemySpawnedEvent value) => HandleEnemySpawned(value.Enemy.Resolve<UnityEngine.MonoBehaviour>());
 
         private void HandleEnemySpawned(MonoBehaviour enemy)
         {

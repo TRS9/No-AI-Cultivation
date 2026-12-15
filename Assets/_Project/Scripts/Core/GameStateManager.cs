@@ -134,7 +134,7 @@ namespace CultivationGame.UI
             CapturePlayerInputState();
             SetPlayerInputEnabled(false);
             CursorState.Free();
-            GameEvents.RaisePauseStateChanged(true);
+            PauseStateChangedEvent.Publish(true);
         }
 
         public void Resume()
@@ -145,7 +145,7 @@ namespace CultivationGame.UI
             CloseAllPanels();
             RestorePlayerInputState();
             CursorState.ApplyDefault();
-            GameEvents.RaisePauseStateChanged(false);
+            PauseStateChangedEvent.Publish(false);
         }
 
         public void OpenPanel(string panelId)
@@ -160,13 +160,13 @@ namespace CultivationGame.UI
             CursorState.Free();
             CapturePlayerInputState();
             SetPlayerInputEnabled(false);
-            GameEvents.RaisePanelStateChanged(panelId, true);
+            PanelStateChangedEvent.Publish(panelId, true);
         }
 
         public void ClosePanel(string panelId)
         {
             if (!_openPanels.Remove(panelId)) return;
-            GameEvents.RaisePanelStateChanged(panelId, false);
+            PanelStateChangedEvent.Publish(panelId, false);
 
             if (_openPanels.Count == 0 && !IsPaused)
             {

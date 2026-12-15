@@ -88,7 +88,7 @@ namespace CultivationGame.Player
             var stats = _stats != null ? _stats : (_stats = GetComponent<PlayerStats>());
             if (stats == null) return true;
             if (stats.currentQi >= qiLeapCost) return true;
-            GameEvents.RaiseNotification("Not enough Qi to leap", NotificationKind.Warning);
+            NotificationEvent.Publish("Not enough Qi to leap", NotificationKind.Warning);
             return false;
         }
 
@@ -221,7 +221,7 @@ namespace CultivationGame.Player
             if (_capsule == null) _capsule = GetComponent<CapsuleCollider>();
             if (_combat == null) _combat = GetComponent<PlayerCombatController>();
             currentStamina = EffectiveMaxStamina;
-            GameEvents.RaiseStaminaChanged(currentStamina, EffectiveMaxStamina);
+            StaminaChangedEvent.Publish(currentStamina, EffectiveMaxStamina);
             rb.interpolation = RigidbodyInterpolation.Interpolate;
             _camera = Camera.main;
         }
@@ -233,9 +233,9 @@ namespace CultivationGame.Player
                 jump.action.performed += HandleJump;
                 jump.action.canceled += HandleJumpReleased;
             }
-            GameEvents.OnMeditationToggled += HandleMeditationBlock;
-            GameEvents.OnPlayerDied += HandlePlayerDied;
-            GameEvents.OnPlayerRespawned += HandlePlayerRespawned;
+            EventBus<MeditationToggledEvent>.Subscribe(ReceiveMeditationToggled);
+            EventBus<PlayerDiedEvent>.Subscribe(HandlePlayerDied);
+            EventBus<PlayerRespawnedEvent>.Subscribe(HandlePlayerRespawned);
         }
 
         private void OnDisable()
@@ -245,9 +245,9 @@ namespace CultivationGame.Player
                 jump.action.performed -= HandleJump;
                 jump.action.canceled -= HandleJumpReleased;
             }
-            GameEvents.OnMeditationToggled -= HandleMeditationBlock;
-            GameEvents.OnPlayerDied -= HandlePlayerDied;
-            GameEvents.OnPlayerRespawned -= HandlePlayerRespawned;
+            EventBus<MeditationToggledEvent>.Unsubscribe(ReceiveMeditationToggled);
+            EventBus<PlayerDiedEvent>.Unsubscribe(HandlePlayerDied);
+            EventBus<PlayerRespawnedEvent>.Unsubscribe(HandlePlayerRespawned);
         }
 
         private void Update()
@@ -301,7 +301,7 @@ namespace CultivationGame.Player
             else if (wantsJump && !_qiLeapConsumed && HasQiLeap && !_isGrounded && CanAffordQiLeap())
             {
                 _qiLeapConsumed = true;
-                if (qiLeapCost > 0f) GameEvents.RaiseAddQi(-qiLeapCost);
+                if (qiLeapCost > 0f) AddQiEvent.Publish(-qiLeapCost);
                 Launch(qiLeapForce, QiLeapHash);
             }
 
@@ -359,7 +359,7 @@ namespace CultivationGame.Player
             velocity.y = 0;
             rb.linearVelocity = velocity;
             rb.AddForce(Vector3.up * force, ForceMode.Impulse);
-            if (trigger == QiLeapHash) GameEvents.RaiseQiLeap(transform.position);
+            if (trigger == QiLeapHash) QiLeapEvent.Publish(transform.position);
             if (animator != null)
             {
                 animator.ResetTrigger(TurnHash);
@@ -518,7 +518,7 @@ namespace CultivationGame.Player
             if (!Mathf.Approximately(currentStamina, _lastRaisedStamina))
             {
                 _lastRaisedStamina = currentStamina;
-                GameEvents.RaiseStaminaChanged(currentStamina, EffectiveMaxStamina);
+                StaminaChangedEvent.Publish(currentStamina, EffectiveMaxStamina);
             }
         }
 
@@ -719,6 +719,8 @@ namespace CultivationGame.Player
             return false;
         }
 
+        private void ReceiveMeditationToggled(MeditationToggledEvent value) => HandleMeditationBlock(value.IsMeditating);
+
         private void HandleMeditationBlock(bool meditating)
         {
             _meditating = meditating;
@@ -726,13 +728,13 @@ namespace CultivationGame.Player
             SetControlBlocked(_dead || _meditating);
         }
 
-        private void HandlePlayerDied()
+        private void HandlePlayerDied(PlayerDiedEvent _)
         {
             _dead = true;
             SetControlBlocked(true);
         }
 
-        private void HandlePlayerRespawned()
+        private void HandlePlayerRespawned(PlayerRespawnedEvent _)
         {
             _dead = false;
             SetControlBlocked(_meditating);

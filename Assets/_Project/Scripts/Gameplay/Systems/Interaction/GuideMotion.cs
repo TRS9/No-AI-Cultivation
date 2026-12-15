@@ -22,13 +22,15 @@ namespace CultivationGame.Systems
             arm = rig.GetBoneTransform(HumanBodyBones.RightUpperArm);
         }
 
-        void OnEnable() => GameEvents.OnDialogueStateChanged += Speak;
+        void OnEnable() => EventBus<DialogueStateChangedEvent>.Subscribe(ReceiveDialogueStateChanged);
         void OnDisable()
         {
-            GameEvents.OnDialogueStateChanged -= Speak;
+            EventBus<DialogueStateChangedEvent>.Unsubscribe(ReceiveDialogueStateChanged);
             talking = false;
             Restore();
         }
+        private void ReceiveDialogueStateChanged(DialogueStateChangedEvent value) => Speak(value.IsActive);
+
         void Speak(bool active)
         {
             talking = active;

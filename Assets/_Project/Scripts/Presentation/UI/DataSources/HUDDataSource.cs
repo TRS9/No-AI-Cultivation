@@ -201,32 +201,32 @@ namespace CultivationGame.UI
 
         public void Subscribe()
         {
-            GameEvents.OnCultivationChanged += HandleCultivation;
-            GameEvents.OnStaminaChanged += HandleStamina;
-            GameEvents.OnQiChanged += HandleQi;
-            GameEvents.OnAfterRealmBreakthrough += HandleBreakthrough;
-            GameEvents.OnRealmChanged += HandleRealmChanged;
-            GameEvents.OnMeditationBonusApplied += HandleMeditationBonus;
-            GameEvents.OnInteractPromptChanged += HandleInteractPrompt;
-            GameEvents.OnPlayerHealthChanged += HandleHealth;
-            GameEvents.OnPlayerDied += HandlePlayerDied;
-            GameEvents.OnBuffStarted += HandleBuffStarted;
-            GameEvents.OnBuffExpired += HandleBuffExpired;
+            EventBus<CultivationChangedEvent>.Subscribe(ReceiveCultivationChanged);
+            EventBus<StaminaChangedEvent>.Subscribe(ReceiveStaminaChanged);
+            EventBus<QiChangedEvent>.Subscribe(ReceiveQiChanged);
+            EventBus<AfterRealmBreakthroughEvent>.Subscribe(HandleBreakthrough);
+            EventBus<RealmChangedEvent>.Subscribe(ReceiveRealmChanged);
+            EventBus<MeditationBonusAppliedEvent>.Subscribe(ReceiveMeditationBonusApplied);
+            EventBus<InteractPromptChangedEvent>.Subscribe(ReceiveInteractPromptChanged);
+            EventBus<PlayerHealthChangedEvent>.Subscribe(ReceivePlayerHealthChanged);
+            EventBus<PlayerDiedEvent>.Subscribe(HandlePlayerDied);
+            EventBus<BuffStartedEvent>.Subscribe(ReceiveBuffStarted);
+            EventBus<BuffExpiredEvent>.Subscribe(ReceiveBuffExpired);
         }
 
         public void Unsubscribe()
         {
-            GameEvents.OnCultivationChanged -= HandleCultivation;
-            GameEvents.OnStaminaChanged -= HandleStamina;
-            GameEvents.OnQiChanged -= HandleQi;
-            GameEvents.OnAfterRealmBreakthrough -= HandleBreakthrough;
-            GameEvents.OnRealmChanged -= HandleRealmChanged;
-            GameEvents.OnMeditationBonusApplied -= HandleMeditationBonus;
-            GameEvents.OnInteractPromptChanged -= HandleInteractPrompt;
-            GameEvents.OnPlayerHealthChanged -= HandleHealth;
-            GameEvents.OnPlayerDied -= HandlePlayerDied;
-            GameEvents.OnBuffStarted -= HandleBuffStarted;
-            GameEvents.OnBuffExpired -= HandleBuffExpired;
+            EventBus<CultivationChangedEvent>.Unsubscribe(ReceiveCultivationChanged);
+            EventBus<StaminaChangedEvent>.Unsubscribe(ReceiveStaminaChanged);
+            EventBus<QiChangedEvent>.Unsubscribe(ReceiveQiChanged);
+            EventBus<AfterRealmBreakthroughEvent>.Unsubscribe(HandleBreakthrough);
+            EventBus<RealmChangedEvent>.Unsubscribe(ReceiveRealmChanged);
+            EventBus<MeditationBonusAppliedEvent>.Unsubscribe(ReceiveMeditationBonusApplied);
+            EventBus<InteractPromptChangedEvent>.Unsubscribe(ReceiveInteractPromptChanged);
+            EventBus<PlayerHealthChangedEvent>.Unsubscribe(ReceivePlayerHealthChanged);
+            EventBus<PlayerDiedEvent>.Unsubscribe(HandlePlayerDied);
+            EventBus<BuffStartedEvent>.Unsubscribe(ReceiveBuffStarted);
+            EventBus<BuffExpiredEvent>.Unsubscribe(ReceiveBuffExpired);
         }
 
         public void ResetState()
@@ -249,10 +249,14 @@ namespace CultivationGame.UI
                 nameof(MeditationBonusVisible), nameof(HealthPercent), nameof(HealthLabel) }) Notify(property);
         }
 
+        private void ReceiveStaminaChanged(StaminaChangedEvent value) => HandleStamina(value.Current, value.Max);
+
         private void HandleStamina(float current, float max)
         {
             StaminaPercent = max > 0 ? (current / max) * 100f : 0f;
         }
+
+        private void ReceiveQiChanged(QiChangedEvent value) => HandleQi(value.Current, value.Max);
 
         private void HandleQi(double currentQi, double maxQi)
         {
@@ -262,10 +266,12 @@ namespace CultivationGame.UI
             RefreshReadiness();
         }
 
-        private void HandleBreakthrough()
+        private void HandleBreakthrough(AfterRealmBreakthroughEvent _)
         {
             RefreshReadiness();
         }
+
+        private void ReceiveCultivationChanged(CultivationChangedEvent value) => HandleCultivation(value.Current, value.Required);
 
         private void HandleCultivation(double current, double required) => RefreshReadiness();
         private void RefreshReadiness()
@@ -274,11 +280,15 @@ namespace CultivationGame.UI
             BreakthroughReady = player != null && player.GetComponent<CultivationGame.Player.PlayerStats>()?.CanBreakthrough == true;
         }
 
+        private void ReceiveRealmChanged(RealmChangedEvent value) => HandleRealmChanged(value.RealmName, value.SubStage);
+
         private void HandleRealmChanged(string realmName, string subStage)
         {
             RealmName = realmName;
             SubStage = subStage;
         }
+
+        private void ReceiveMeditationBonusApplied(MeditationBonusAppliedEvent value) => HandleMeditationBonus(value.Multiplier);
 
         private void HandleMeditationBonus(float multiplier)
         {
@@ -291,10 +301,14 @@ namespace CultivationGame.UI
             MeditationBonusVisible = false;
         }
 
+        private void ReceiveInteractPromptChanged(InteractPromptChangedEvent value) => HandleInteractPrompt(value.Visible);
+
         private void HandleInteractPrompt(bool visible)
         {
             InteractPromptVisible = visible;
         }
+
+        private void ReceivePlayerHealthChanged(PlayerHealthChangedEvent value) => HandleHealth(value.Current, value.Max);
 
         private void HandleHealth(float current, float max)
         {
@@ -302,11 +316,13 @@ namespace CultivationGame.UI
             HealthLabel = $"{current:F0}/{max:F0}";
         }
 
-        private void HandlePlayerDied()
+        private void HandlePlayerDied(PlayerDiedEvent _)
         {
             HealthPercent = 0f;
             HealthLabel = "0/0";
         }
+
+        private void ReceiveBuffStarted(BuffStartedEvent value) => HandleBuffStarted(value.BuffName, value.PillName, value.Duration);
 
         private void HandleBuffStarted(string buffName, string pillName, float duration)
         {
@@ -320,6 +336,8 @@ namespace CultivationGame.UI
             _activeBuffs.Add(buff);
             OnBuffAdded?.Invoke(buff);
         }
+
+        private void ReceiveBuffExpired(BuffExpiredEvent value) => HandleBuffExpired(value.BuffName, value.PillName);
 
         private void HandleBuffExpired(string buffName, string pillName)
         {

@@ -42,25 +42,25 @@ namespace CultivationGame.Systems
         private void OnDestroy() { if (_instance == this) _instance = null; }
         private void OnEnable()
         {
-            GameEvents.OnInventoryChanged += PollState;
-            GameDataEvents.OnMachinePlaced += HandleMachinePlaced;
-            GameDataEvents.OnMachineProcessingCompleted += HandleProcessingCompleted;
-            GameDataEvents.OnCraftingCompleted += HandleCraftingCompleted;
-            GameDataEvents.OnPillConsumed += HandlePillConsumed;
-            GameEvents.OnRealmBreakthrough += HandleBreakthrough;
-            GameEvents.OnWorldTriggerReached += HandleTrigger;
-            GameEvents.OnMeditationToggled += HandleMeditation;
+            EventBus<InventoryChangedEvent>.Subscribe(ReceiveInventoryChanged);
+            EventBus<MachinePlacedEvent>.Subscribe(ReceiveMachinePlaced);
+            EventBus<MachineProcessingCompletedEvent>.Subscribe(ReceiveMachineProcessingCompleted);
+            EventBus<CraftingCompletedEvent>.Subscribe(ReceiveCraftingCompleted);
+            EventBus<PillConsumedEvent>.Subscribe(ReceivePillConsumed);
+            EventBus<RealmBreakthroughEvent>.Subscribe(ReceiveRealmBreakthrough);
+            EventBus<WorldTriggerReachedEvent>.Subscribe(ReceiveWorldTriggerReached);
+            EventBus<MeditationToggledEvent>.Subscribe(ReceiveMeditationToggled);
         }
         private void OnDisable()
         {
-            GameEvents.OnInventoryChanged -= PollState;
-            GameDataEvents.OnMachinePlaced -= HandleMachinePlaced;
-            GameDataEvents.OnMachineProcessingCompleted -= HandleProcessingCompleted;
-            GameDataEvents.OnCraftingCompleted -= HandleCraftingCompleted;
-            GameDataEvents.OnPillConsumed -= HandlePillConsumed;
-            GameEvents.OnRealmBreakthrough -= HandleBreakthrough;
-            GameEvents.OnWorldTriggerReached -= HandleTrigger;
-            GameEvents.OnMeditationToggled -= HandleMeditation;
+            EventBus<InventoryChangedEvent>.Unsubscribe(ReceiveInventoryChanged);
+            EventBus<MachinePlacedEvent>.Unsubscribe(ReceiveMachinePlaced);
+            EventBus<MachineProcessingCompletedEvent>.Unsubscribe(ReceiveMachineProcessingCompleted);
+            EventBus<CraftingCompletedEvent>.Unsubscribe(ReceiveCraftingCompleted);
+            EventBus<PillConsumedEvent>.Unsubscribe(ReceivePillConsumed);
+            EventBus<RealmBreakthroughEvent>.Unsubscribe(ReceiveRealmBreakthrough);
+            EventBus<WorldTriggerReachedEvent>.Unsubscribe(ReceiveWorldTriggerReached);
+            EventBus<MeditationToggledEvent>.Unsubscribe(ReceiveMeditationToggled);
         }
         private void Start() { ResolvePlayer(); Announce(); }
         private void ResolvePlayer()
@@ -83,6 +83,8 @@ namespace CultivationGame.Systems
             int value = cumulative ? (int)System.Math.Min((long)Count(i) + amount, Need(i)) : Mathf.Max(Count(i), amount);
             _counts[Key(i)] = Mathf.Clamp(value, 0, Need(i));
         }
+        private void ReceiveInventoryChanged(InventoryChangedEvent value) => PollState();
+
         private void PollState()
         {
             if (sequence == null || IsComplete) return;
@@ -124,8 +126,8 @@ namespace CultivationGame.Systems
             while (CurrentStep != null && Count(_index) >= Need(_index))
             {
                 string title = CurrentStep.title;
-                GameEvents.RaiseObjectiveCompleted(title, _index);
-                GameEvents.RaiseNotification("Objective complete: " + title, NotificationKind.Success);
+                ObjectiveCompletedEvent.Publish(title, _index);
+                NotificationEvent.Publish("Objective complete: " + title, NotificationKind.Success);
                 _index++;
                 Announce();
             }
@@ -156,7 +158,7 @@ namespace CultivationGame.Systems
         private void Announce()
         {
             if (sequence == null) return;
-            GameEvents.RaiseObjectiveChanged(CurrentStep != null ? CurrentStep.title : sequence.completionMessage,
+            ObjectiveChangedEvent.Publish(CurrentStep != null ? CurrentStep.title : sequence.completionMessage,
                 CurrentStep != null ? CurrentStep.hint : "", _index, StepCount);
         }
         private void RecordMatching(System.Func<ObjectiveStep, bool> matches, System.Func<ObjectiveStep, int> amount)
@@ -164,8 +166,12 @@ namespace CultivationGame.Systems
             for (int i = _index; i < StepCount; i++) if (Count(i) < Need(i) && matches(sequence.steps[i])) Record(i, amount(sequence.steps[i]), true);
             AdvanceReady();
         }
+        private void ReceiveMachinePlaced(MachinePlacedEvent value) => HandleMachinePlaced(value.Machine, value.Position, value.Rotation);
+
         private void HandleMachinePlaced(MachineData machine, Vector3 position, Quaternion rotation) =>
             RecordMatching(s => s.condition == ObjectiveConditionType.MachinePlaced && (s.machine == null || s.machine == machine), s => 1);
+        private void ReceiveMachineProcessingCompleted(MachineProcessingCompletedEvent value) => HandleProcessingCompleted(value.Machine.Resolve<UnityEngine.MonoBehaviour>(), value.Recipe);
+
         private void HandleProcessingCompleted(MonoBehaviour machine, RecipeData recipe)
         {
             if (recipe?.outputs == null) return;
@@ -173,18 +179,28 @@ namespace CultivationGame.Systems
                 (s.machine == null || machine.GetComponent<IMachineConnectable>()?.MachineData == s.machine),
                 s => { int n = 0; foreach (var o in recipe.outputs) if (s.item == null || s.item == o.item) n += o.amount; return n; });
         }
+        private void ReceiveCraftingCompleted(CraftingCompletedEvent value) => HandleCraftingCompleted(value.Recipe);
+
         private void HandleCraftingCompleted(RecipeData recipe) =>
             RecordMatching(s => s.condition == ObjectiveConditionType.RecipeCrafted && (s.recipe == null || s.recipe == recipe), s => 1);
+        private void ReceivePillConsumed(PillConsumedEvent value) => HandlePillConsumed(value.Pill);
+
         private void HandlePillConsumed(PillData pill) =>
             RecordMatching(s => s.condition == ObjectiveConditionType.PillConsumed && (s.item == null || s.item == pill), s => 1);
+        private void ReceiveRealmBreakthrough(RealmBreakthroughEvent value) => HandleBreakthrough(value.Success, value.RealmName);
+
         private void HandleBreakthrough(bool success, string realm)
         {
             if (!success) return;
             PollState();
             RecordMatching(s => s.condition == ObjectiveConditionType.Breakthrough && s.realm == null, s => 1);
         }
+        private void ReceiveWorldTriggerReached(WorldTriggerReachedEvent value) => HandleTrigger(value.TriggerId);
+
         private void HandleTrigger(string id) =>
             RecordMatching(s => s.condition == ObjectiveConditionType.WorldTrigger && (string.IsNullOrEmpty(s.triggerId) || s.triggerId == id), s => 1);
+        private void ReceiveMeditationToggled(MeditationToggledEvent value) => HandleMeditation(value.IsMeditating);
+
         private void HandleMeditation(bool meditating)
         {
             if (meditating) RecordMatching(s => s.condition == ObjectiveConditionType.Meditated, s => 1);

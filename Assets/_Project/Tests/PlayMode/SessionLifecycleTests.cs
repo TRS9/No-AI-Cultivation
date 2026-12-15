@@ -85,7 +85,7 @@ namespace CultivationGame.Tests
             Assert.AreEqual(6, panel.Query<Button>(className: "atlas-pin").ToList().Count);
             game.ClosePanel("ValleyAtlas");
             foreach (var trigger in Object.FindObjectsByType<WorldTrigger>(FindObjectsSortMode.None))
-                GameEvents.RaiseWorldTriggerReached(trigger.TriggerId);
+                WorldTriggerReachedEvent.Publish(trigger.TriggerId);
             Assert.AreEqual(5, ValleyJourney.Count);
             var guide = Object.FindObjectsByType<NPCInteractor>(FindObjectsSortMode.None).First(npc => npc.OffersSeals);
             var npc = Field<NPCData>(guide, "npcData");
@@ -152,7 +152,7 @@ namespace CultivationGame.Tests
             stats.currentQi=stats.MaxQi;stats.cultivationProgress=0;
             system.AttemptBreakthrough();Assert.That(stats.currentRealm,Is.SameAs(realm));
             stats.AddCultivation(stats.CultivationRequired+35);
-            GameEvents.RaiseQiChanged(stats.currentQi,stats.MaxQi);
+            QiChangedEvent.Publish(stats.currentQi,stats.MaxQi);
             var hud=Field<HUDDataSource>(UIManager.Instance.GetComponent<HUDController>(),"hudData");
             Assert.That(hud.BreakthroughReady,Is.True);
             double expectedQi=stats.currentQi-stats.BreakthroughQiCost;
@@ -186,7 +186,7 @@ namespace CultivationGame.Tests
             var save=SaveManager.Instance;
             var stats=PlayerPersistence.Current.GetComponent<PlayerStats>();
             stats.currentRealm=save.allRealms.First(r=>r.realmIndex==77);
-            GameEvents.RaiseRealmChanged(stats.RealmName,stats.SubStage);
+            RealmChangedEvent.Publish(stats.RealmName,stats.SubStage);
             var recipes=save.recipeDatabase.allRecipes.Where(r=>r.outputs.Any(o=>o.item.name.EndsWith("Nectar") || o.item is PillData p&&p.pillTier>=2&&p.cultivationBoost>0)).ToArray();
             Assert.That(recipes.Length,Is.EqualTo(24));
             foreach(var recipe in recipes)
@@ -407,13 +407,13 @@ namespace CultivationGame.Tests
         public IEnumerator TutorialCompletion_HidesAndDoesNotReappearUntilNewTutorial()
         {
             var panel = UIManager.Instance.Root.Q<VisualElement>("ObjectivePanel");
-            GameEvents.RaiseObjectiveChanged("Tutorial complete", "", 12, 12);
+            ObjectiveChangedEvent.Publish("Tutorial complete", "", 12, 12);
             Assert.That(panel.style.display.value, Is.EqualTo(DisplayStyle.Flex));
             yield return new WaitForSecondsRealtime(5.3f);
             Assert.That(panel.style.display.value, Is.EqualTo(DisplayStyle.None));
-            GameEvents.RaiseObjectiveChanged("Tutorial complete", "", 12, 12);
+            ObjectiveChangedEvent.Publish("Tutorial complete", "", 12, 12);
             Assert.That(panel.style.display.value, Is.EqualTo(DisplayStyle.None));
-            GameEvents.RaiseObjectiveChanged("Mine Iron", "", 0, 12);
+            ObjectiveChangedEvent.Publish("Mine Iron", "", 0, 12);
             Assert.That(panel.style.display.value, Is.EqualTo(DisplayStyle.Flex));
         }
 
@@ -937,11 +937,11 @@ namespace CultivationGame.Tests
                 objectives.SetIndex(0);
                 var player = PlayerPersistence.Current;
                 player.GetComponent<PlayerStats>().currentRealm = realm;
-                GameEvents.RaiseRealmBreakthrough(true, realm.realmName);
-                GameDataEvents.RaisePillConsumed(wrongPill);
+                RealmBreakthroughEvent.Publish(true, realm.realmName);
+                PillConsumedEvent.Publish(wrongPill);
                 Assert.That(objectives.CurrentIndex, Is.Zero, "A later realm must not pretend earlier work was done.");
                 recipe.outputs = new List<RecipeIngredient> { new() { item=iron, amount=1 } };
-                GameDataEvents.RaiseMachineProcessingCompleted(player, recipe);
+                MachineProcessingCompletedEvent.Publish(player, recipe);
                 player.GetComponent<PlayerInventory>().AddItem(iron, 3);
                 Assert.That(objectives.CurrentIndex, Is.EqualTo(1));
                 Assert.That(objectives.CurrentProgress, Is.EqualTo(1));
@@ -949,9 +949,9 @@ namespace CultivationGame.Tests
                 SaveManager.Instance.Load();
                 Assert.That(objectives.CurrentIndex, Is.EqualTo(1));
                 Assert.That(objectives.CurrentProgress, Is.EqualTo(1));
-                GameDataEvents.RaiseMachineProcessingCompleted(player, recipe);
+                MachineProcessingCompletedEvent.Publish(player, recipe);
                 Assert.That(objectives.CurrentIndex, Is.EqualTo(2), "The wrong pill must not count.");
-                GameDataEvents.RaisePillConsumed(pill);
+                PillConsumedEvent.Publish(pill);
                 Assert.That(objectives.IsComplete, Is.True, "The earlier breakthrough evidence must still count.");
                 yield return null;
             }
@@ -1010,12 +1010,12 @@ namespace CultivationGame.Tests
                 old.currentRealm = SaveManager.Instance.allRealms.First(r => r != null && r.realmIndex > 0);
                 old.currentQi = 42;
                 old.GetComponent<PlayerInventory>().AddItem(item, 37);
-                GameEvents.RaiseRealmChanged(old.RealmName, old.SubStage);
-                GameEvents.RaiseQiChanged(old.currentQi, old.MaxQi);
+                RealmChangedEvent.Publish(old.RealmName, old.SubStage);
+                QiChangedEvent.Publish(old.currentQi, old.MaxQi);
                 Assert.That(hud.RealmName, Is.EqualTo(old.RealmName));
                 Assert.That(inventoryData.Items.Any(i => i.Item == item && i.Quantity == 37), Is.True);
                 SaveManager.Instance.Save();
-                GameDataEvents.RaiseCraftingStarted(SaveManager.Instance.recipeDatabase.allRecipes.First(r => r != null));
+                CraftingStartedEvent.Publish(SaveManager.Instance.recipeDatabase.allRecipes.First(r => r != null));
                 Assert.That(craftingData.IsCrafting, Is.True);
                 old.ToggleMeditation();
                 GameStateManager.Instance.Pause();
@@ -1056,16 +1056,16 @@ namespace CultivationGame.Tests
                 player.GetComponent<PlayerInventory>().AddItem(item, 1);
                 Assert.That(inventoryData.Items.Single(i => i.Item == item).Quantity, Is.EqualTo(1));
                 var recipe = SaveManager.Instance.recipeDatabase.allRecipes.First(r => r != null);
-                GameDataEvents.RaiseCraftingStarted(recipe);
+                CraftingStartedEvent.Publish(recipe);
                 Assert.That(craftingData.IsCrafting, Is.True, "Duplicate UI teardown must not unsubscribe crafting.");
-                GameDataEvents.RaiseCraftingFailed(recipe);
+                CraftingFailedEvent.Publish(recipe);
                 player.GetComponent<PlayerInventory>().RemoveItem(item, 1);
             }
 
             var persistentPlayer = PlayerPersistence.Current;
             ObjectiveSystem.Instance.SetIndex(4);
             SaveManager.Instance.Save();
-            GameDataEvents.RaiseCraftingStarted(SaveManager.Instance.recipeDatabase.allRecipes.First(r => r != null));
+            CraftingStartedEvent.Publish(SaveManager.Instance.recipeDatabase.allRecipes.First(r => r != null));
             yield return SceneManager.LoadSceneAsync("Universe");
             yield return new WaitForSecondsRealtime(.7f);
             Assert.That(PlayerPersistence.Current, Is.SameAs(persistentPlayer));
@@ -1179,7 +1179,7 @@ namespace CultivationGame.Tests
             yield return null;
             Assert.That(root.Query<VisualElement>(className:"buff-icon").ToList().Count, Is.EqualTo(1));
             Assert.That(root.Q<Label>(className:"buff-icon__name").text, Does.Contain("×2"));
-            GameEvents.RaiseInteractPromptChanged(true);
+            InteractPromptChangedEvent.Publish(true);
             GameStateManager.Instance.OpenPanel("Crafting");
             yield return null; yield return null;
             Assert.That(root.Q<Label>("InteractPrompt").style.display.value, Is.EqualTo(DisplayStyle.None));
@@ -1246,12 +1246,12 @@ namespace CultivationGame.Tests
                 foreach (var size in new[]{new Vector2(900,560),new Vector2(390,700),new Vector2(1280,720)})
                 {
                     root.style.flexGrow=0; root.style.width=size.x; root.style.height=size.y;
-                    GameEvents.RaiseBuildModeToggled(true);
+                    BuildModeToggledEvent.Publish(true);
                     yield return new WaitForSecondsRealtime(.2f);
                     var hint=root.Q<VisualElement>("PlacementFeedback"); var bar=root.Q<VisualElement>("HotbarPanel");
                     Assert.That(hint.resolvedStyle.display,Is.EqualTo(DisplayStyle.None),"Idle build mode must not show a banner.");
                     Assert.That(root.Q<Label>("PlacementControls"),Is.Null,"Persistent button legend has been removed.");
-                    GameDataEvents.RaiseBuildModeGhostStarted(SaveManager.Instance.allMachines.First(m=>m.name=="Crusher"));
+                    BuildModeGhostStartedEvent.Publish(SaveManager.Instance.allMachines.First(m=>m.name=="Crusher"));
                     yield return new WaitForSecondsRealtime(.2f);
                     Assert.That(hint.resolvedStyle.display,Is.EqualTo(DisplayStyle.Flex));
                     Assert.That(hint.worldBound.width,Is.LessThanOrEqualTo(302));
@@ -1264,7 +1264,7 @@ namespace CultivationGame.Tests
                     Assert.That(hint.worldBound.xMin,Is.GreaterThanOrEqualTo(root.worldBound.xMin));
                     Assert.That(hint.worldBound.xMax,Is.LessThanOrEqualTo(root.worldBound.xMax+1));
                     Assert.That(bar.worldBound.xMax,Is.LessThanOrEqualTo(root.worldBound.xMax+1));
-                    GameDataEvents.RaiseBuildModeGhostCancelled();
+                    BuildModeGhostCancelledEvent.Publish();
                 }
                 Assert.That(root.Q<Label>("SubStageLabel"),Is.Null);
                 Assert.That(root.Q<Label>("RealmNameLabel").text,Is.Not.Empty);
@@ -1272,7 +1272,7 @@ namespace CultivationGame.Tests
                 yield return null;
                 Assert.That(root.Q<VisualElement>("PlacementFeedback").resolvedStyle.display,Is.EqualTo(DisplayStyle.None));
             }
-            finally { root.style.width=width;root.style.height=height;root.style.flexGrow=grow;GameEvents.RaiseBuildModeToggled(false); }
+            finally { root.style.width=width;root.style.height=height;root.style.flexGrow=grow;BuildModeToggledEvent.Publish(false); }
         }
 
         [UnityTest]
@@ -1290,7 +1290,7 @@ namespace CultivationGame.Tests
                 foreach(var size in new[]{new Vector2(390,582),new Vector2(900,560),new Vector2(1280,720)})
                 {
                     root.style.flexGrow=0;root.style.width=size.x;root.style.height=size.y;
-                    GameEvents.RaiseBreakthroughConfirmRequested();
+                    BreakthroughConfirmRequestedEvent.Publish();
                     yield return new WaitForSecondsRealtime(.2f);
                     var dialog=root.Q<VisualElement>("BreakthroughPanel");
                     Assert.That(GameStateManager.Instance.IsPanelOpen("Breakthrough"),Is.True);
@@ -1304,9 +1304,9 @@ namespace CultivationGame.Tests
                     Assert.That(GameStateManager.Instance.AnyPanelOpen,Is.False);
                     Assert.That(dashboard.resolvedStyle.display,Is.EqualTo(DisplayStyle.Flex));
                 }
-                GameEvents.RaiseRealmBreakthrough(true,"Qi Refinement II");
+                RealmBreakthroughEvent.Publish(true,"Qi Refinement II");
                 yield return new WaitForSecondsRealtime(1.65f);
-                GameEvents.RaiseBreakthroughConfirmRequested();
+                BreakthroughConfirmRequestedEvent.Publish();
                 yield return new WaitForSecondsRealtime(.9f);
                 Assert.That(GameStateManager.Instance.IsPanelOpen("Breakthrough"),Is.True,"Old result timer must not close a new confirmation.");
                 GameStateManager.Instance.CloseAllPanels();
@@ -1337,7 +1337,7 @@ namespace CultivationGame.Tests
             try
             {
                 CursorState.SetFreeCursorMode(false);
-                GameEvents.RaiseBuildModeToggled(true);Physics.SyncTransforms();
+                BuildModeToggledEvent.Publish(true);Physics.SyncTransforms();
                 yield return null;yield return null;
                 Assert.That(placement.HoveredMachine,Is.SameAs(machine));
                 yield return new WaitForSecondsRealtime(.15f);
@@ -1378,16 +1378,16 @@ namespace CultivationGame.Tests
                 cam.transform.LookAt(bounds.center);yield return null;
                 GameStateManager.Instance.OpenPanel("Inventory");yield return null;
                 Assert.That(placement.HoveredMachine,Is.Null);
-                GameStateManager.Instance.CloseAllPanels();GameEvents.RaiseBuildModeToggled(true);yield return null;
+                GameStateManager.Instance.CloseAllPanels();BuildModeToggledEvent.Publish(true);yield return null;
                 Assert.That(placement.HoveredMachine,Is.SameAs(machine));
-                GameEvents.RaiseBuildModeToggled(false);yield return null;
+                BuildModeToggledEvent.Publish(false);yield return null;
                 Assert.That(go.GetComponentsInChildren<MeshRenderer>().Any(r=>r.name=="Build hover surface"),Is.False);
-                GameEvents.RaiseInteractTargetChanged("Alchemy Table");GameEvents.RaiseInteractPromptChanged(true);
+                InteractTargetChangedEvent.Publish("Alchemy Table");InteractPromptChangedEvent.Publish(true);
                 yield return new WaitForSecondsRealtime(.1f);
                 Assert.That(info.text,Is.EqualTo("E  ·  Alchemy Table"));
                 Assert.That(info.style.bottom.value.value,Is.EqualTo(132).Within(1));
             }
-            finally { UiPointerGuard.HitTest=hitTest;Object.Destroy(cameraObject);Object.Destroy(go);GameEvents.RaiseBuildModeToggled(false); }
+            finally { UiPointerGuard.HitTest=hitTest;Object.Destroy(cameraObject);Object.Destroy(go);BuildModeToggledEvent.Publish(false); }
         }
 
         [UnityTest]

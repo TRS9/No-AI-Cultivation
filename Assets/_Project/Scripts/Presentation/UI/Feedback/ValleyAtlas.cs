@@ -58,19 +58,23 @@ namespace CultivationGame.UI
 
         void OnEnable()
         {
-            GameEvents.OnPanelStateChanged += PanelChanged;
-            GameEvents.OnBuildModeToggled += BuildMode;
+            EventBus<PanelStateChangedEvent>.Subscribe(ReceivePanelStateChanged);
+            EventBus<BuildModeToggledEvent>.Subscribe(ReceiveBuildModeToggled);
         }
 
         void OnDisable()
         {
-            GameEvents.OnPanelStateChanged -= PanelChanged;
-            GameEvents.OnBuildModeToggled -= BuildMode;
+            EventBus<PanelStateChangedEvent>.Unsubscribe(ReceivePanelStateChanged);
+            EventBus<BuildModeToggledEvent>.Unsubscribe(ReceiveBuildModeToggled);
         }
 
         void OnDestroy() { if (relief) Destroy(relief); }
+        private void ReceiveBuildModeToggled(BuildModeToggledEvent value) => BuildMode(value.IsBuildMode);
+
         void BuildMode(bool active) => building = active;
         void Close() => GameStateManager.Instance?.ClosePanel(Panel);
+
+        private void ReceivePanelStateChanged(PanelStateChangedEvent value) => PanelChanged(value.PanelId, value.IsOpen);
 
         void PanelChanged(string id, bool open)
         {

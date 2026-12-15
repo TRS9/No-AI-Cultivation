@@ -176,7 +176,7 @@ namespace CultivationGame.Systems
                     _visual.Layout(sm, dm, routingMode);
                     RememberLayout(sm, dm);
                 }
-                GameDataEvents.RaisePipeConnected(this, sm, dm);
+                PipeConnectedEvent.Publish(this, sm, dm);
             }
         }
 
@@ -245,7 +245,7 @@ namespace CultivationGame.Systems
             InvalidateLayout();
 
             if (oldSource != null)
-                GameDataEvents.RaisePipeDisconnected(this);
+                PipeDisconnectedEvent.Publish(this);
         }
 
         private void RememberLayout(MonoBehaviour source, MonoBehaviour destination)
@@ -271,7 +271,7 @@ namespace CultivationGame.Systems
 
         public void Interact(GameObject user)
         {
-            GameDataEvents.RaiseMachineInteracted(this);
+            MachineInteractedEvent.Publish(this);
         }
 
         private void TransferItems()

@@ -538,7 +538,7 @@ namespace CultivationGame.UI
             GameStateManager.Instance?.Resume();
             GameStateManager.Instance?.CloseAllPanels();
             PlayerPersistence.RetireCurrentPlayer();
-            GameEvents.RaiseMeditationToggled(false);
+            MeditationToggledEvent.Publish(false);
             SaveSystem.DeleteSave();
             _data = null;
             _playtimeMark = Time.unscaledTime;
@@ -563,7 +563,7 @@ namespace CultivationGame.UI
 
             // The pause menu lives on the persistent UI; the new scene's state manager
             // starts unpaused, so hide the menu now.
-            GameEvents.RaisePauseStateChanged(false);
+            PauseStateChangedEvent.Publish(false);
 
             SceneManager.LoadScene(mainSceneName);
         }
@@ -579,8 +579,8 @@ namespace CultivationGame.UI
             _startupRedirect = null;
             GameStateManager.Instance?.Resume();
             GameStateManager.Instance?.CloseAllPanels();
-            GameEvents.RaiseMeditationToggled(false);
-            GameEvents.RaisePauseStateChanged(false);
+            MeditationToggledEvent.Publish(false);
+            PauseStateChangedEvent.Publish(false);
             ClearHotbar();
 
             WorldState.Clear();
@@ -698,8 +698,8 @@ namespace CultivationGame.UI
             if (double.IsNaN(playerStats.cultivationProgress) || double.IsInfinity(playerStats.cultivationProgress)) playerStats.cultivationProgress = 0;
             playerStats.cultivationProgress = System.Math.Clamp(playerStats.cultivationProgress, 0, playerStats.CultivationRequired * 2);
             playerStats.BroadcastCultivation();
-            GameEvents.RaiseQiChanged(playerStats.currentQi, playerStats.MaxQi);
-            GameEvents.RaiseRealmChanged(playerStats.RealmName, playerStats.SubStage);
+            QiChangedEvent.Publish(playerStats.currentQi, playerStats.MaxQi);
+            RealmChangedEvent.Publish(playerStats.RealmName, playerStats.SubStage);
 
             // Restore position — must set rb.position directly so the physics world
             // matches the transform; otherwise the Rigidbody overrides the teleport.

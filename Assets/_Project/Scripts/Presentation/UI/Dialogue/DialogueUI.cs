@@ -43,23 +43,27 @@ namespace CultivationGame.UI
             else BuildUI(root);
             Hide();
 
-            GameDataEvents.OnDialogueRequested -= HandleDialogueRequested;
-            GameDataEvents.OnDialogueRequested += HandleDialogueRequested;
-            GameEvents.OnPanelStateChanged -= HandlePanelStateChanged;
-            GameEvents.OnPanelStateChanged += HandlePanelStateChanged;
+            EventBus<DialogueRequestedEvent>.Unsubscribe(ReceiveDialogueRequested);
+            EventBus<DialogueRequestedEvent>.Subscribe(ReceiveDialogueRequested);
+            EventBus<PanelStateChangedEvent>.Unsubscribe(ReceivePanelStateChanged);
+            EventBus<PanelStateChangedEvent>.Subscribe(ReceivePanelStateChanged);
         }
 
         private void OnDisable()
         {
-            GameDataEvents.OnDialogueRequested -= HandleDialogueRequested;
-            GameEvents.OnPanelStateChanged -= HandlePanelStateChanged;
+            EventBus<DialogueRequestedEvent>.Unsubscribe(ReceiveDialogueRequested);
+            EventBus<PanelStateChangedEvent>.Unsubscribe(ReceivePanelStateChanged);
             ResetDialogue();
         }
+
+        private void ReceivePanelStateChanged(PanelStateChangedEvent value) => HandlePanelStateChanged(value.PanelId, value.IsOpen);
 
         private void HandlePanelStateChanged(string panelId, bool open)
         {
             if (panelId == PanelId && !open) ResetDialogue();
         }
+
+        private void ReceiveDialogueRequested(DialogueRequestedEvent value) => HandleDialogueRequested(value.Npc);
 
         private void HandleDialogueRequested(NPCData npc)
         {
@@ -111,7 +115,7 @@ namespace CultivationGame.UI
             _openedFrame = Time.frameCount;
             Show();
             GameStateManager.Instance?.OpenPanel(PanelId);
-            GameEvents.RaiseDialogueStateChanged(true);
+            DialogueStateChangedEvent.Publish(true);
             ShowNode(startNode);
         }
 
@@ -148,7 +152,7 @@ namespace CultivationGame.UI
             if (node.offersValleyOath)
             {
                 if (ValleyJourney.TakeOath())
-                    GameEvents.RaiseNotification("Oath of the Five   /   +25% cultivation from meditation", NotificationKind.Success);
+                    NotificationEvent.Publish("Oath of the Five   /   +25% cultivation from meditation", NotificationKind.Success);
                 else _fullText = ValleyJourney.State.oath ? node.completedText : node.waitingText;
             }
             if (_typewriterCoroutine != null)
@@ -237,7 +241,7 @@ namespace CultivationGame.UI
             _isTyping = false;
 
             Hide();
-            GameEvents.RaiseDialogueStateChanged(false);
+            DialogueStateChangedEvent.Publish(false);
         }
 
         private void Show()

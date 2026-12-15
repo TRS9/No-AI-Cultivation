@@ -93,36 +93,38 @@ namespace CultivationGame.Systems
 
         private void OnEnable()
         {
-            GameEvents.OnMeditationToggled += HandleMeditation;
-            GameEvents.OnQiLeap += HandleLeap;
-            GameEvents.OnPlayerLanded += HandleLanded;
-            GameEvents.OnPlayerFootstep += HandleFootstep;
-            GameEvents.OnRealmBreakthrough += HandleBreakthrough;
-            GameEvents.OnPlayerAttackHit += HandleAttackHit;
-            GameEvents.OnPlayerDamaged += HandleDamaged;
-            GameDataEvents.OnPillConsumed += HandlePill;
-            GameDataEvents.OnCraftingCompleted += HandleCrafted;
-            GameDataEvents.OnEnemyDamaged += HandleEnemyDamaged;
-            GameDataEvents.OnMachinePlaced += HandleMachinePlaced;
+            EventBus<MeditationToggledEvent>.Subscribe(ReceiveMeditationToggled);
+            EventBus<QiLeapEvent>.Subscribe(ReceiveQiLeap);
+            EventBus<PlayerLandedEvent>.Subscribe(ReceivePlayerLanded);
+            EventBus<PlayerFootstepEvent>.Subscribe(ReceivePlayerFootstep);
+            EventBus<RealmBreakthroughEvent>.Subscribe(ReceiveRealmBreakthrough);
+            EventBus<PlayerAttackHitEvent>.Subscribe(ReceivePlayerAttackHit);
+            EventBus<PlayerDamagedEvent>.Subscribe(ReceivePlayerDamaged);
+            EventBus<PillConsumedEvent>.Subscribe(ReceivePillConsumed);
+            EventBus<CraftingCompletedEvent>.Subscribe(ReceiveCraftingCompleted);
+            EventBus<EnemyDamagedEvent>.Subscribe(ReceiveEnemyDamaged);
+            EventBus<MachinePlacedEvent>.Subscribe(ReceiveMachinePlaced);
         }
 
         private void OnDisable()
         {
-            GameEvents.OnMeditationToggled -= HandleMeditation;
-            GameEvents.OnQiLeap -= HandleLeap;
-            GameEvents.OnPlayerLanded -= HandleLanded;
-            GameEvents.OnPlayerFootstep -= HandleFootstep;
-            GameEvents.OnRealmBreakthrough -= HandleBreakthrough;
-            GameEvents.OnPlayerAttackHit -= HandleAttackHit;
-            GameEvents.OnPlayerDamaged -= HandleDamaged;
-            GameDataEvents.OnPillConsumed -= HandlePill;
-            GameDataEvents.OnCraftingCompleted -= HandleCrafted;
-            GameDataEvents.OnEnemyDamaged -= HandleEnemyDamaged;
-            GameDataEvents.OnMachinePlaced -= HandleMachinePlaced;
+            EventBus<MeditationToggledEvent>.Unsubscribe(ReceiveMeditationToggled);
+            EventBus<QiLeapEvent>.Unsubscribe(ReceiveQiLeap);
+            EventBus<PlayerLandedEvent>.Unsubscribe(ReceivePlayerLanded);
+            EventBus<PlayerFootstepEvent>.Unsubscribe(ReceivePlayerFootstep);
+            EventBus<RealmBreakthroughEvent>.Unsubscribe(ReceiveRealmBreakthrough);
+            EventBus<PlayerAttackHitEvent>.Unsubscribe(ReceivePlayerAttackHit);
+            EventBus<PlayerDamagedEvent>.Unsubscribe(ReceivePlayerDamaged);
+            EventBus<PillConsumedEvent>.Unsubscribe(ReceivePillConsumed);
+            EventBus<CraftingCompletedEvent>.Unsubscribe(ReceiveCraftingCompleted);
+            EventBus<EnemyDamagedEvent>.Unsubscribe(ReceiveEnemyDamaged);
+            EventBus<MachinePlacedEvent>.Unsubscribe(ReceiveMachinePlaced);
             if (_meditationRune != null) _meditationRune.SetHeld(false);
             if (_meditation != null) _meditation.Stop();
             StopAllCoroutines();
         }
+
+        private void ReceiveMeditationToggled(MeditationToggledEvent value) => HandleMeditation(value.IsMeditating);
 
         private void HandleMeditation(bool on)
         {
@@ -130,11 +132,15 @@ namespace CultivationGame.Systems
             if (_meditationRune != null) _meditationRune.SetHeld(on);
         }
 
+        private void ReceiveQiLeap(QiLeapEvent value) => HandleLeap(value.Position);
+
         private void HandleLeap(Vector3 pos)
         {
             EffectFactory.Burst(_leap, pos + Vector3.down * 0.9f);
             GroundRune.Pulse(pos + Vector3.down * 0.93f, RuneJade, 0.6f, 3.6f, 0.45f, 4f);
         }
+
+        private void ReceivePlayerLanded(PlayerLandedEvent value) => HandleLanded(value.Position, value.Strength);
 
         private void HandleLanded(Vector3 pos, float strength)
         {
@@ -144,11 +150,15 @@ namespace CultivationGame.Systems
             if (strength > 0.6f) GroundRune.Pulse(Feet, RuneDust * strength, 0.8f, 3.2f, 0.4f, 5f);
         }
 
+        private void ReceiveMachinePlaced(MachinePlacedEvent value) => HandleMachinePlaced(value.Machine, value.Position, value.Rotation);
+
         private void HandleMachinePlaced(MachineData machine, Vector3 position, Quaternion rotation)
         {
             GroundRune.Pulse(position, RuneJade, 1f, 4.5f, 0.6f, 3f);
             EffectFactory.Burst(_sparkle, position + Vector3.up * 0.5f);
         }
+        private void ReceivePlayerFootstep(PlayerFootstepEvent value) => HandleFootstep(value.Position);
+
         private void HandleFootstep(Vector3 pos)
         {
             if (_rb == null) return;
@@ -157,6 +167,8 @@ namespace CultivationGame.Systems
             _lastDust = Time.time;
             EffectFactory.Burst(_dust, new Vector3(transform.position.x, transform.position.y - 0.95f, transform.position.z), 3);
         }
+        private void ReceiveRealmBreakthrough(RealmBreakthroughEvent value) => HandleBreakthrough(value.Success, value.RealmName);
+
         private void HandleBreakthrough(bool success, string realm)
         {
             if (success)
@@ -180,14 +192,24 @@ namespace CultivationGame.Systems
             GroundRune.Pulse(Feet, RuneGold, 1.1f, 7f, 1.1f, .8f);
             GroundRune.Pulse(Feet, RuneJade * .65f, .7f, 4.2f, .8f, 1f);
         }
+        private void ReceivePlayerAttackHit(PlayerAttackHitEvent value) => HandleAttackHit(value.Point, value.Hits);
+
         private void HandleAttackHit(Vector3 point, int hits) { if (hits > 0) EffectFactory.Burst(_hitSpark, point); }
+        private void ReceivePlayerDamaged(PlayerDamagedEvent value) => HandleDamaged(value.Damage, value.SourcePosition);
+
         private void HandleDamaged(float damage, Vector3 source) => EffectFactory.Burst(_hurt, transform.position + Vector3.up * 0.3f);
+        private void ReceivePillConsumed(PillConsumedEvent value) => HandlePill(value.Pill);
+
         private void HandlePill(PillData pill)
         {
             EffectFactory.Burst(_sparkle, transform.position + Vector3.up * 0.6f);
             GroundRune.Pulse(Feet, RuneGold * 0.6f, 0.6f, 2.4f, 0.6f, 3f);
         }
+        private void ReceiveCraftingCompleted(CraftingCompletedEvent value) => HandleCrafted(value.Recipe);
+
         private void HandleCrafted(RecipeData recipe) => EffectFactory.Burst(_sparkle, transform.position + transform.forward * 0.6f + Vector3.up * 0.3f);
+        private void ReceiveEnemyDamaged(EnemyDamagedEvent value) => HandleEnemyDamaged(value.Enemy.Resolve<UnityEngine.MonoBehaviour>(), value.Damage);
+
         private void HandleEnemyDamaged(MonoBehaviour enemy, float damage)
         {
             if (enemy != null) EffectFactory.Burst(_hitSpark, enemy.transform.position + Vector3.up * 0.9f, 10);

@@ -51,14 +51,14 @@ namespace CultivationGame.Player
             if (visible != _promptVisible)
             {
                 _promptVisible = visible;
-                GameEvents.RaiseInteractPromptChanged(visible);
+                InteractPromptChangedEvent.Publish(visible);
             }
 
             string label = visible ? DescribeTarget(_best) : "";
             if (label != _lastLabel)
             {
                 _lastLabel = label;
-                GameEvents.RaiseInteractTargetChanged(label);
+                InteractTargetChangedEvent.Publish(label);
             }
 
             AutoCollect();

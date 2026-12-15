@@ -92,7 +92,7 @@ namespace CultivationGame.Systems
 
         public void Interact(GameObject user)
         {
-            GameDataEvents.RaiseMachineInteracted(this);
+            MachineInteractedEvent.Publish(this);
         }
 
         private void FindNearestVein()

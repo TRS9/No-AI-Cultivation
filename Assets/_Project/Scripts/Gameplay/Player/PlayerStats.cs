@@ -68,8 +68,8 @@ namespace CultivationGame.Player
 
         private void Start()
         {
-            GameEvents.RaiseQiChanged(currentQi, MaxQi);
-            GameEvents.RaiseRealmChanged(RealmName, SubStage);
+            QiChangedEvent.Publish(currentQi, MaxQi);
+            RealmChangedEvent.Publish(RealmName, SubStage);
             BroadcastCultivation();
         }
 
@@ -126,15 +126,17 @@ namespace CultivationGame.Player
 
         private void OnEnable()
         {
-            GameEvents.OnAddQi += AddQi;
-            GameEvents.OnPlayerDamaged += HandleDamaged;
+            EventBus<AddQiEvent>.Subscribe(ReceiveAddQi);
+            EventBus<PlayerDamagedEvent>.Subscribe(ReceivePlayerDamaged);
         }
 
         private void OnDisable()
         {
-            GameEvents.OnAddQi -= AddQi;
-            GameEvents.OnPlayerDamaged -= HandleDamaged;
+            EventBus<AddQiEvent>.Unsubscribe(ReceiveAddQi);
+            EventBus<PlayerDamagedEvent>.Unsubscribe(ReceivePlayerDamaged);
         }
+
+        private void ReceivePlayerDamaged(PlayerDamagedEvent value) => HandleDamaged(value.Damage, value.SourcePosition);
 
         /// <summary>
         /// A blow breaks your concentration. Meditation restores Qi and health,
@@ -145,19 +147,21 @@ namespace CultivationGame.Player
         {
             if (!isMeditating) return;
             ToggleMeditation();
-            GameEvents.RaiseNotification("Your meditation is broken!", NotificationKind.Warning);
+            NotificationEvent.Publish("Your meditation is broken!", NotificationKind.Warning);
         }
 
         public void ToggleMeditation()
         {
             isMeditating = !isMeditating;
-            GameEvents.RaiseMeditationToggled(isMeditating);
+            MeditationToggledEvent.Publish(isMeditating);
         }
+
+        private void ReceiveAddQi(AddQiEvent value) => AddQi(value.Amount);
 
         public void AddQi(double amount) => ApplyQi(amount, immediate: true);
 
         private float _nextCultivationBroadcast;
-        public void BroadcastCultivation() => GameEvents.RaiseCultivationChanged(cultivationProgress, CultivationRequired);
+        public void BroadcastCultivation() => CultivationChangedEvent.Publish(cultivationProgress, CultivationRequired);
 
         public void AddCultivation(double amount, bool immediate = true)
         {
@@ -198,7 +202,7 @@ namespace CultivationGame.Player
             if (immediate || becameFull || Time.unscaledTime >= _nextRegenBroadcast)
             {
                 _nextRegenBroadcast = Time.unscaledTime + RegenBroadcastInterval;
-                GameEvents.RaiseQiChanged(currentQi, MaxQi);
+                QiChangedEvent.Publish(currentQi, MaxQi);
             }
 
         }

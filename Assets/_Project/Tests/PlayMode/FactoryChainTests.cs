@@ -399,7 +399,7 @@ namespace CultivationGame.Tests
             Assert.That(MachineFeedback.EvaluateProduction(machine),Is.EqualTo(MachineFeedback.Status.RealmLocked));
             Assert.That(MachineFeedback.Describe(MachineFeedback.Status.RealmLocked,machine),Does.Contain("Qi Refinement"));
             _stats.currentRealm=required;
-            GameEvents.RaiseRealmChanged(_stats.RealmName,_stats.SubStage);
+            RealmChangedEvent.Publish(_stats.RealmName,_stats.SubStage);
             yield return null;yield return new WaitForSeconds(.15f);
             Assert.That(machine.IsProcessing,Is.True,"A realm unlock must wake a waiting factory without interaction.");
             Assert.That(machine.InputInventory.TotalCount(),Is.Zero);
@@ -473,7 +473,7 @@ namespace CultivationGame.Tests
             var root = new VisualElement();
             dashboard.InitializeUI(root);
             yield return new WaitForSeconds(.4f);
-            GameEvents.RaiseMeditationToggled(true);
+            MeditationToggledEvent.Publish(true);
             var rates = root.Q<VisualElement>("ProductionRates");
             Assert.That(rates.Q<Label>().text, Is.EqualTo("No batches running."));
             Assert.That(MachineFeedback.EvaluateProduction(machine), Is.EqualTo(MachineFeedback.Status.NoInput));
@@ -482,13 +482,13 @@ namespace CultivationGame.Tests
             yield return new WaitForSeconds(.2f);
             Assert.That(machine.IsProcessing, Is.True);
             machine.SetRecipe(null); // Queue a different selection without changing the paid-for batch.
-            GameEvents.RaiseMeditationToggled(true);
+            MeditationToggledEvent.Publish(true);
             Assert.That(rates.Query<Label>().ToList().Any(l => l.text.Contains("36/min")), Is.True);
             Assert.That(root.Q<Label>("FactoryQiBalance").text, Does.Contain("Exploring balance:"));
 
             machine.OutputInventory.TryAdd(_dust, machine.OutputInventory.MaxCapacity);
             machine.RestoreProcessing(_crush, 5, 5);
-            GameEvents.RaiseMeditationToggled(true);
+            MeditationToggledEvent.Publish(true);
             Assert.That(MachineFeedback.EvaluateProduction(machine), Is.EqualTo(MachineFeedback.Status.OutputFull));
             Assert.That(rates.Q<Label>().text, Is.EqualTo("No batches running."));
             Assert.That(root.Q<VisualElement>("Bottlenecks").Q<Label>().text, Does.Contain("collect output"));
@@ -501,7 +501,7 @@ namespace CultivationGame.Tests
             Assert.That(MachineFeedback.Describe(MachineFeedback.Status.Unpowered, machine), Does.Contain("Qi supply insufficient"));
             machine.transform.position = new Vector3(70, 0, 70);
             Assert.That(MachineFeedback.PowerProblem(machine), Does.Contain("Outside Qi network"));
-            GameEvents.RaiseMeditationToggled(false);
+            MeditationToggledEvent.Publish(false);
         }
 
         [UnityTest]
@@ -599,7 +599,7 @@ namespace CultivationGame.Tests
             Assert.That(_stats.currentQi, Is.LessThan(100), "Running machines must draw Qi from the player.");
 
             // Power loss stalls processing
-            _stats.currentQi = 0; GameEvents.RaiseQiChanged(0, 100);
+            _stats.currentQi = 0; QiChangedEvent.Publish(0, 100);
             yield return new WaitForSeconds(.6f);
             Assert.That(crusher.IsPowered, Is.False, "With no Qi left the crusher must lose power.");
         }
@@ -677,16 +677,16 @@ namespace CultivationGame.Tests
             Set(QiNetwork.Instance, "_sourceIsMobile", false);
             _crush.craftingDuration = 20;
             _crusherData.defaultRecipe = _crush;
-            GameEvents.RaiseMeditationToggled(true);
-            GameEvents.RaiseBuildModeToggled(true);
+            MeditationToggledEvent.Publish(true);
+            BuildModeToggledEvent.Publish(true);
             var crusher = Place(_crusherData, new Vector3(6, 0, 0)).GetComponent<BaseMachine>();
             Place(_conduitData, new Vector3(8, 0, -4));
             Assert.That(crusher.CurrentRecipe, Is.SameAs(_crush), "Placement must choose a recipe without opening the inspector.");
             crusher.AddInput(_ore, 20);
             yield return new WaitForSeconds(.5f);
             Assert.That(crusher.IsProcessing, Is.True);
-            GameEvents.RaiseBuildModeToggled(false);
-            GameEvents.RaiseMeditationToggled(false);
+            BuildModeToggledEvent.Publish(false);
+            MeditationToggledEvent.Publish(false);
             _player.transform.position += new Vector3(20,0,0); // station/conduit power is independent of player location
             double before = _stats.currentQi;
             yield return new WaitForSeconds(1);

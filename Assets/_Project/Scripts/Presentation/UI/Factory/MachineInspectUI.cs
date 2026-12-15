@@ -67,22 +67,26 @@ namespace CultivationGame.UI
 
         private void OnEnable()
         {
-            GameDataEvents.OnMachineInteracted -= OnMachineInteracted;
-            GameEvents.OnPanelStateChanged -= OnPanelStateChanged;
-            GameEvents.OnInventoryChanged -= MarkSlotsDirty;
-            GameDataEvents.OnMachineInteracted += OnMachineInteracted;
-            GameEvents.OnPanelStateChanged += OnPanelStateChanged;
-            GameEvents.OnInventoryChanged += MarkSlotsDirty;
-            GameEvents.OnPlayerSpawned -= OnPlayerSpawned;
-            GameEvents.OnPlayerSpawned += OnPlayerSpawned;
-            GameEvents.OnRealmChanged += OnRealmChanged;
+            EventBus<MachineInteractedEvent>.Unsubscribe(ReceiveMachineInteracted);
+            EventBus<PanelStateChangedEvent>.Unsubscribe(ReceivePanelStateChanged);
+            EventBus<InventoryChangedEvent>.Unsubscribe(ReceiveInventoryChanged);
+            EventBus<MachineInteractedEvent>.Subscribe(ReceiveMachineInteracted);
+            EventBus<PanelStateChangedEvent>.Subscribe(ReceivePanelStateChanged);
+            EventBus<InventoryChangedEvent>.Subscribe(ReceiveInventoryChanged);
+            EventBus<PlayerSpawnedEvent>.Unsubscribe(ReceivePlayerSpawned);
+            EventBus<PlayerSpawnedEvent>.Subscribe(ReceivePlayerSpawned);
+            EventBus<RealmChangedEvent>.Subscribe(ReceiveRealmChanged);
         }
+
+        private void ReceiveRealmChanged(RealmChangedEvent value) => OnRealmChanged(value.RealmName, value.SubStage);
 
         private void OnRealmChanged(string realm, string stage)
         {
             if (_currentMachine == null) return;
             PopulateRecipes(); UpdateStatus();
         }
+
+        private void ReceivePlayerSpawned(PlayerSpawnedEvent value) => OnPlayerSpawned(value.Player);
 
         private void OnPlayerSpawned(GameObject player)
         {
@@ -99,11 +103,11 @@ namespace CultivationGame.UI
 
         private void OnDisable()
         {
-            GameDataEvents.OnMachineInteracted -= OnMachineInteracted;
-            GameEvents.OnPanelStateChanged -= OnPanelStateChanged;
-            GameEvents.OnInventoryChanged -= MarkSlotsDirty;
-            GameEvents.OnPlayerSpawned -= OnPlayerSpawned;
-            GameEvents.OnRealmChanged -= OnRealmChanged;
+            EventBus<MachineInteractedEvent>.Unsubscribe(ReceiveMachineInteracted);
+            EventBus<PanelStateChangedEvent>.Unsubscribe(ReceivePanelStateChanged);
+            EventBus<InventoryChangedEvent>.Unsubscribe(ReceiveInventoryChanged);
+            EventBus<PlayerSpawnedEvent>.Unsubscribe(ReceivePlayerSpawned);
+            EventBus<RealmChangedEvent>.Unsubscribe(ReceiveRealmChanged);
             UnsubscribeFromMachine();
         }
 
@@ -215,6 +219,8 @@ namespace CultivationGame.UI
         //  Event handlers
         // ------------------------------------------------------------------ //
 
+        private void ReceiveMachineInteracted(MachineInteractedEvent value) => OnMachineInteracted(value.Machine.Resolve<UnityEngine.MonoBehaviour>());
+
         private void OnMachineInteracted(MonoBehaviour machine)
         {
             // A chest opens its own screen; this panel is for machines with a process.
@@ -235,6 +241,8 @@ namespace CultivationGame.UI
                 GameStateManager.Instance?.OpenPanel(PanelId);
             }
         }
+
+        private void ReceivePanelStateChanged(PanelStateChangedEvent value) => OnPanelStateChanged(value.PanelId, value.IsOpen);
 
         private void OnPanelStateChanged(string panelId, bool isOpen)
         {
@@ -267,7 +275,7 @@ namespace CultivationGame.UI
             pipe.SetFilter(index > 0 ? _pipeFilterItems[index - 1] : null);
             SaveManager.Instance?.Save();
             UpdatePipeFilterUI();
-            GameEvents.RaiseNotification(pipe.FilterItem != null
+            NotificationEvent.Publish(pipe.FilterItem != null
                 ? $"Pipe filter: {pipe.FilterItem.DisplayName}"
                 : "Pipe filter cleared", NotificationKind.Info);
         }
@@ -278,8 +286,10 @@ namespace CultivationGame.UI
             pipe.SetFilter(null);
             SaveManager.Instance?.Save();
             UpdatePipeFilterUI();
-            GameEvents.RaiseNotification("Pipe filter cleared", NotificationKind.Info);
+            NotificationEvent.Publish("Pipe filter cleared", NotificationKind.Info);
         }
+
+        private void ReceiveInventoryChanged(InventoryChangedEvent value) => MarkSlotsDirty();
 
         private void MarkSlotsDirty() => _slotsDirty = true;
 
@@ -698,10 +708,10 @@ namespace CultivationGame.UI
             if (!ReferenceEquals(_currentConnectable.InputInventory, _currentConnectable.OutputInventory))
                 moved += TransferAllFromInventory(_currentConnectable.OutputInventory);
 
-            if (moved == 0) GameEvents.RaiseNotification("Nothing to take", NotificationKind.Info);
-            GameEvents.RaiseInventoryChanged();
+            if (moved == 0) NotificationEvent.Publish("Nothing to take", NotificationKind.Info);
+            InventoryChangedEvent.Publish();
             if (_currentConnectable is MonoBehaviour mb)
-                GameDataEvents.RaiseMachineInventoryChanged(mb);
+                MachineInventoryChangedEvent.Publish(mb);
         }
 
         // ------------------------------------------------------------------ //
@@ -717,7 +727,7 @@ namespace CultivationGame.UI
             var recipe = _currentMachine.CurrentRecipe;
             if (recipe == null || recipe.inputs == null)
             {
-                GameEvents.RaiseNotification("Select a recipe first", NotificationKind.Warning);
+                NotificationEvent.Publish("Select a recipe first", NotificationKind.Warning);
                 return;
             }
 
@@ -738,12 +748,12 @@ namespace CultivationGame.UI
             }
 
             if (missing.Count > 0)
-                GameEvents.RaiseNotification("Missing: " + string.Join(", ", missing), NotificationKind.Warning);
+                NotificationEvent.Publish("Missing: " + string.Join(", ", missing), NotificationKind.Warning);
             else if (inserted > 0)
-                GameEvents.RaiseNotification($"Inserted one batch into {(_currentMachine.MachineData != null ? _currentMachine.MachineData.machineName : "the machine")}", NotificationKind.Info);
+                NotificationEvent.Publish($"Inserted one batch into {(_currentMachine.MachineData != null ? _currentMachine.MachineData.machineName : "the machine")}", NotificationKind.Info);
 
-            GameEvents.RaiseInventoryChanged();
-            GameDataEvents.RaiseMachineInventoryChanged(_currentMachine);
+            InventoryChangedEvent.Publish();
+            MachineInventoryChangedEvent.Publish(_currentMachine);
         }
 
         private int TransferAllFromInventory(IItemBuffer inventory)
@@ -756,7 +766,7 @@ namespace CultivationGame.UI
                 int removed = inventory.TryRemove(kv.Key, kv.Value);
                 if (removed <= 0) continue;
                 playerInventory.AddItem(kv.Key, removed); // one event per stack, not per item
-                GameDataEvents.RaiseResourceExtracted(kv.Key, removed); // taken by hand: show "+N item"
+                ResourceExtractedEvent.Publish(kv.Key, removed); // taken by hand: show "+N item"
                 moved += removed;
             }
             return moved;

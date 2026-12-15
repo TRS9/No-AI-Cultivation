@@ -61,29 +61,33 @@ namespace CultivationGame.UI
                 _panel.Add(track);
             }
             _panel.style.display = DisplayStyle.None;
-            GameEvents.OnObjectiveChanged -= HandleChanged;
-            GameEvents.OnObjectiveChanged += HandleChanged;
-            GameEvents.OnWorkshopObjectiveChanged -= HandleWorkshop;
-            GameEvents.OnWorkshopObjectiveChanged += HandleWorkshop;
-            GameEvents.OnObjectiveCompleted -= HandleCompleted;
+            EventBus<ObjectiveChangedEvent>.Unsubscribe(ReceiveObjectiveChanged);
+            EventBus<ObjectiveChangedEvent>.Subscribe(ReceiveObjectiveChanged);
+            EventBus<WorkshopObjectiveChangedEvent>.Unsubscribe(ReceiveWorkshopObjectiveChanged);
+            EventBus<WorkshopObjectiveChangedEvent>.Subscribe(ReceiveWorkshopObjectiveChanged);
+            EventBus<ObjectiveCompletedEvent>.Unsubscribe(ReceiveObjectiveCompleted);
             _completionHide?.Pause();
-            GameEvents.OnObjectiveCompleted += HandleCompleted;
+            EventBus<ObjectiveCompletedEvent>.Subscribe(ReceiveObjectiveCompleted);
         }
 
         private void OnDisable()
         {
             _completionHide?.Pause();
             _flash?.Pause();
-            GameEvents.OnObjectiveChanged -= HandleChanged;
-            GameEvents.OnWorkshopObjectiveChanged -= HandleWorkshop;
-            GameEvents.OnObjectiveCompleted -= HandleCompleted;
+            EventBus<ObjectiveChangedEvent>.Unsubscribe(ReceiveObjectiveChanged);
+            EventBus<WorkshopObjectiveChangedEvent>.Unsubscribe(ReceiveWorkshopObjectiveChanged);
+            EventBus<ObjectiveCompletedEvent>.Unsubscribe(ReceiveObjectiveCompleted);
         }
+
+        private void ReceiveObjectiveChanged(ObjectiveChangedEvent value) => HandleChanged(value.Title, value.Hint, value.Index, value.Total);
 
         private void HandleChanged(string title, string hint, int index, int total)
         {
             if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "Grotto") return;
             DisplayObjective(title, hint, index, total, false);
         }
+
+        private void ReceiveWorkshopObjectiveChanged(WorkshopObjectiveChangedEvent value) => HandleWorkshop(value.Title, value.Hint, value.Index, value.Total);
 
         private void HandleWorkshop(string title, string hint, int index, int total)
         {
@@ -110,6 +114,8 @@ namespace CultivationGame.UI
             if (_hint != null) { _hint.text = hint; _hint.style.display = string.IsNullOrEmpty(hint) ? DisplayStyle.None : DisplayStyle.Flex; }
             if (done) _completionHide = _panel.schedule.Execute(() => _panel.style.display = DisplayStyle.None).StartingIn(5000);
         }
+
+        private void ReceiveObjectiveCompleted(ObjectiveCompletedEvent value) => HandleCompleted(value.Title, value.Index);
 
         private void HandleCompleted(string title, int index)
         {

@@ -105,19 +105,19 @@ namespace CultivationGame.UI
             var close = _panel.Q<Button>("CloseRecipeBookBtn");
             if (close != null) close.clicked += () => GameStateManager.Instance?.ClosePanel(PanelId);
 
-            GameEvents.OnPanelStateChanged -= OnPanelStateChanged;
-            GameEvents.OnPanelStateChanged += OnPanelStateChanged;
-            GameEvents.OnInventoryChanged -= OnInventoryChanged;
-            GameEvents.OnInventoryChanged += OnInventoryChanged;
-            GameEvents.OnRealmChanged -= OnRealmChanged;
-            GameEvents.OnRealmChanged += OnRealmChanged;
+            EventBus<PanelStateChangedEvent>.Unsubscribe(ReceivePanelStateChanged);
+            EventBus<PanelStateChangedEvent>.Subscribe(ReceivePanelStateChanged);
+            EventBus<InventoryChangedEvent>.Unsubscribe(ReceiveInventoryChanged);
+            EventBus<InventoryChangedEvent>.Subscribe(ReceiveInventoryChanged);
+            EventBus<RealmChangedEvent>.Unsubscribe(ReceiveRealmChanged);
+            EventBus<RealmChangedEvent>.Subscribe(ReceiveRealmChanged);
         }
 
         private void OnDisable()
         {
-            GameEvents.OnPanelStateChanged -= OnPanelStateChanged;
-            GameEvents.OnInventoryChanged -= OnInventoryChanged;
-            GameEvents.OnRealmChanged -= OnRealmChanged;
+            EventBus<PanelStateChangedEvent>.Unsubscribe(ReceivePanelStateChanged);
+            EventBus<InventoryChangedEvent>.Unsubscribe(ReceiveInventoryChanged);
+            EventBus<RealmChangedEvent>.Unsubscribe(ReceiveRealmChanged);
         }
 
         private void OnDestroy()
@@ -147,6 +147,8 @@ namespace CultivationGame.UI
             else state.OpenPanel(PanelId);   // OnPanelStateChanged applies the request
         }
 
+        private void ReceivePanelStateChanged(PanelStateChangedEvent value) => OnPanelStateChanged(value.PanelId, value.IsOpen);
+
         private void OnPanelStateChanged(string panelId, bool isOpen)
         {
             if (panelId != PanelId || _panel == null) return;
@@ -156,7 +158,11 @@ namespace CultivationGame.UI
             ApplyOpenRequest();
         }
 
+        private void ReceiveInventoryChanged(InventoryChangedEvent value) => OnInventoryChanged();
+
         private void OnInventoryChanged() { if (IsOpen) RefreshCounts(); }
+        private void ReceiveRealmChanged(RealmChangedEvent value) => OnRealmChanged(value.RealmName, value.SubStage);
+
         private void OnRealmChanged(string realm, string stage) { if (IsOpen) RebuildList(keepSelection: true); }
 
         /// <summary>Groups the recipe catalogue by what it makes: every output gets one page.</summary>

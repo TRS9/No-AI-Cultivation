@@ -181,9 +181,9 @@ namespace CultivationGame.Systems
 
         private void OnEnable()
         {
-            GameEvents.OnBuildModeToggled += HandleBuildMode;
-            GameEvents.OnPanelStateChanged += HandleHoverPanel;
-            GameEvents.OnPauseStateChanged += HandleHoverPause;
+            EventBus<BuildModeToggledEvent>.Subscribe(ReceiveBuildModeToggled);
+            EventBus<PanelStateChangedEvent>.Subscribe(ReceivePanelStateChanged);
+            EventBus<PauseStateChangedEvent>.Subscribe(ReceivePauseStateChanged);
             EscapeRouter.Register(HandleEscape);
             if (placeAction != null)
                 placeAction.action.performed += OnPlace;
@@ -197,9 +197,9 @@ namespace CultivationGame.Systems
 
         private void OnDisable()
         {
-            GameEvents.OnBuildModeToggled -= HandleBuildMode;
-            GameEvents.OnPanelStateChanged -= HandleHoverPanel;
-            GameEvents.OnPauseStateChanged -= HandleHoverPause;
+            EventBus<BuildModeToggledEvent>.Unsubscribe(ReceiveBuildModeToggled);
+            EventBus<PanelStateChangedEvent>.Unsubscribe(ReceivePanelStateChanged);
+            EventBus<PauseStateChangedEvent>.Unsubscribe(ReceivePauseStateChanged);
             _hoverVisual.Clear(); _hoverPanels.Clear(); _buildModeActive = false;
             EscapeRouter.Unregister(HandleEscape);
             if (placeAction != null)
@@ -284,7 +284,7 @@ namespace CultivationGame.Systems
             if (machine.prefab == null)
             {
                 Debug.LogWarning($"[PlacementController] '{machine.machineName}' has no prefab assigned — cannot place.");
-                GameEvents.RaiseNotification($"{machine.machineName} has no prefab and cannot be built", NotificationKind.Warning);
+                NotificationEvent.Publish($"{machine.machineName} has no prefab and cannot be built", NotificationKind.Warning);
                 return;
             }
 
@@ -336,11 +336,11 @@ namespace CultivationGame.Systems
                 _ghostRing = RangeRing.CreateCircle(_ghostInstance.transform, "GhostPowerRange", radius, ConduitRingBad);
             }
 
-            GameDataEvents.RaiseBuildModeGhostStarted(_selectedMachine);
+            BuildModeGhostStartedEvent.Publish(_selectedMachine);
 
             string missing = DescribeMissingResources(machine);
             if (missing != null)
-                GameEvents.RaiseNotification($"{machine.machineName}: need {missing}", NotificationKind.Warning);
+                NotificationEvent.Publish($"{machine.machineName}: need {missing}", NotificationKind.Warning);
         }
 
         /// <summary>
@@ -373,7 +373,7 @@ namespace CultivationGame.Systems
             _blockDetail = "";
             RaiseValidity(true, PlacementBlock.None, "");
 
-            GameDataEvents.RaiseBuildModeGhostCancelled();
+            BuildModeGhostCancelledEvent.Publish();
         }
 
         private void EnsureGridOverlay()
@@ -390,10 +390,12 @@ namespace CultivationGame.Systems
             PlayerPrefs.Save();
             EnsureGridOverlay();
             if (!_showPlacementGrid) _gridOverlay.SetVisible(false);
-            GameEvents.RaiseNotification(_showPlacementGrid
+            NotificationEvent.Publish(_showPlacementGrid
                 ? "World placement grid shown (V to hide)"
                 : "World placement grid hidden (V to show)", NotificationKind.Info);
         }
+
+        private void ReceiveBuildModeToggled(BuildModeToggledEvent value) => HandleBuildMode(value.IsBuildMode);
 
         private void HandleBuildMode(bool enabled)
         {
@@ -402,11 +404,15 @@ namespace CultivationGame.Systems
             if (!enabled && _isPlacing) CancelPlacement();
         }
 
+        private void ReceivePanelStateChanged(PanelStateChangedEvent value) => HandleHoverPanel(value.PanelId, value.IsOpen);
+
         private void HandleHoverPanel(string id, bool open)
         {
             if (open) _hoverPanels.Add(id); else _hoverPanels.Remove(id);
             if (open) _hoverVisual.Clear();
         }
+
+        private void ReceivePauseStateChanged(PauseStateChangedEvent value) => HandleHoverPause(value.IsPaused);
 
         private void HandleHoverPause(bool paused) { _hoverPaused = paused; if (paused) _hoverVisual.Clear(); }
 
@@ -619,7 +625,7 @@ namespace CultivationGame.Systems
         {
             if (valid == _lastRaisedValid && block == _lastRaisedBlock && detail == _lastRaisedDetail) return;
             _lastRaisedValid = valid; _lastRaisedBlock = block; _lastRaisedDetail = detail;
-            GameEvents.RaisePlacementValidityChanged(valid, block, detail);
+            PlacementValidityChangedEvent.Publish(valid, block, detail);
         }
 
         // ------------------------------------------------------------------ //
@@ -643,7 +649,7 @@ namespace CultivationGame.Systems
             if (_ghostInstance != null) UpdateGhostPosition();
             if (!_canPlace)
             {
-                GameEvents.RaiseNotification(string.IsNullOrEmpty(_blockDetail) ? "Cannot build here" : _blockDetail, NotificationKind.Warning);
+                NotificationEvent.Publish(string.IsNullOrEmpty(_blockDetail) ? "Cannot build here" : _blockDetail, NotificationKind.Warning);
                 return;
             }
             if (_ghostInstance == null || !_ghostInstance.activeSelf) return;
@@ -703,7 +709,7 @@ namespace CultivationGame.Systems
             buildGrid.OccupyCells(position, machine.gridSize, rotationIndex);
 
             // Notify the rest of the game
-            GameDataEvents.RaiseMachinePlaced(machine, placed.transform.position, rotation);
+            MachinePlacedEvent.Publish(machine, placed.transform.position, rotation);
             AnnouncePower(machine, position);
 
             if (endPlacement) CancelPlacement();
@@ -717,13 +723,13 @@ namespace CultivationGame.Systems
             if (machine.machineType == MachineType.QiConduit)
             {
                 if (network.WouldConduitConnect(position, ConduitConnectionRadius(machine)))
-                    GameEvents.RaiseNotification($"{machine.machineName} linked — machines within {ConduitMachineRadius(machine):F0} m get Qi", NotificationKind.Success);
+                    NotificationEvent.Publish($"{machine.machineName} linked — machines within {ConduitMachineRadius(machine):F0} m get Qi", NotificationKind.Success);
                 else
-                    GameEvents.RaiseNotification($"{machine.machineName} is NOT linked: place it within {network.SourceRadius:F0} m of the Alchemy Table or {ConduitConnectionRadius(machine):F0} m of a linked conduit", NotificationKind.Warning);
+                    NotificationEvent.Publish($"{machine.machineName} is NOT linked: place it within {network.SourceRadius:F0} m of the Alchemy Table or {ConduitConnectionRadius(machine):F0} m of a linked conduit", NotificationKind.Warning);
             }
             else if (machine.qiConsumptionRate > 0f && !network.IsPositionPowered(position))
             {
-                GameEvents.RaiseNotification($"{machine.machineName} has no Qi here — build a Qi Conduit so its ring covers the machine", NotificationKind.Warning);
+                NotificationEvent.Publish($"{machine.machineName} has no Qi here — build a Qi Conduit so its ring covers the machine", NotificationKind.Warning);
             }
         }
 
@@ -747,7 +753,7 @@ namespace CultivationGame.Systems
         {
             if (!_pipeMode) return;
             _pipeRoutingMode = (PipeRoutingMode)(((int)_pipeRoutingMode + 1) % 4);
-            GameEvents.RaiseNotification($"Pipe mode: {CurrentPipeRoutingModeLabel}", NotificationKind.Info);
+            NotificationEvent.Publish($"Pipe mode: {CurrentPipeRoutingModeLabel}", NotificationKind.Info);
             UpdatePipeMode();
         }
 
@@ -768,7 +774,7 @@ namespace CultivationGame.Systems
             if (!Physics.Raycast(ray, out RaycastHit hit, 500f, removalMask, QueryTriggerInteraction.Collide)) return;
             if (_player != null && Vector3.Distance(_player.position, hit.point) > BuildRange + 4f)
             {
-                GameEvents.RaiseNotification("Too far away to dismantle", NotificationKind.Warning);
+                NotificationEvent.Publish("Too far away to dismantle", NotificationKind.Warning);
                 return;
             }
 
@@ -829,8 +835,8 @@ namespace CultivationGame.Systems
             RefundBuildResources(data, costUnits);
 
             // Notify the rest of the game
-            GameDataEvents.RaiseMachineRemoved(data, position);
-            GameEvents.RaiseNotification($"{data.machineName} dismantled" + (costUnits > 1 ? $" ({CostText(data, costUnits)} refunded)" : ""), NotificationKind.Info);
+            MachineRemovedEvent.Publish(data, position);
+            NotificationEvent.Publish($"{data.machineName} dismantled" + (costUnits > 1 ? $" ({CostText(data, costUnits)} refunded)" : ""), NotificationKind.Info);
 
             // Destroy the machine
             Destroy(mb.gameObject);
@@ -862,7 +868,7 @@ namespace CultivationGame.Systems
             _pipePreview.SetPreviewMaterials(ghostValidMaterial, ghostInvalidMaterial);
             go.SetActive(false);
 
-            GameDataEvents.RaiseBuildModeGhostStarted(pipeData);
+            BuildModeGhostStartedEvent.Publish(pipeData);
             SetValidity(false, PlacementBlock.Warning, "Source required");
         }
 
@@ -957,7 +963,7 @@ namespace CultivationGame.Systems
             {
                 if (_pipeHover == null || !_canPlace)
                 {
-                    GameEvents.RaiseNotification(string.IsNullOrEmpty(_blockDetail) ? "Click a machine or an open pipe end first" : _blockDetail, NotificationKind.Warning);
+                    NotificationEvent.Publish(string.IsNullOrEmpty(_blockDetail) ? "Click a machine or an open pipe end first" : _blockDetail, NotificationKind.Warning);
                     return;
                 }
                 _pipeSource = _pipeHover;
@@ -967,7 +973,7 @@ namespace CultivationGame.Systems
             }
             if (!_canPlace)
             {
-                GameEvents.RaiseNotification(string.IsNullOrEmpty(_blockDetail) ? "Cannot lay the pipe here" : _blockDetail, NotificationKind.Warning);
+                NotificationEvent.Publish(string.IsNullOrEmpty(_blockDetail) ? "Cannot lay the pipe here" : _blockDetail, NotificationKind.Warning);
                 return;
             }
             var pipe = _pipeHover == null && _pipeOpenEndValid
@@ -988,10 +994,10 @@ namespace CultivationGame.Systems
             var dm = destination as MonoBehaviour;
             if (sm == null || dm == null || sm == dm) return null;
             string refusal = DescribeUnusableSource(source);
-            if (refusal != null) { GameEvents.RaiseNotification(refusal, NotificationKind.Warning); return null; }
-            if (destination is SpiritPipe) { GameEvents.RaiseNotification("Pipes join end to end — start the next run from that pipe's open end", NotificationKind.Warning); return null; }
-            if (destination.InputInventory == null) { GameEvents.RaiseNotification($"{Name(destination)} takes no input", NotificationKind.Warning); return null; }
-            if (IsAlreadyConnected(source, destination)) { GameEvents.RaiseNotification($"{Name(source)} already feeds {Name(destination)}", NotificationKind.Warning); return null; }
+            if (refusal != null) { NotificationEvent.Publish(refusal, NotificationKind.Warning); return null; }
+            if (destination is SpiritPipe) { NotificationEvent.Publish("Pipes join end to end — start the next run from that pipe's open end", NotificationKind.Warning); return null; }
+            if (destination.InputInventory == null) { NotificationEvent.Publish($"{Name(destination)} takes no input", NotificationKind.Warning); return null; }
+            if (IsAlreadyConnected(source, destination)) { NotificationEvent.Publish($"{Name(source)} already feeds {Name(destination)}", NotificationKind.Warning); return null; }
 
             var route = SpiritPipeRoute.Between(sm, dm, _pipeRoutingMode);
             return BuildPipe(pipeData, source, destination, route, endPlacement);
@@ -1007,7 +1013,7 @@ namespace CultivationGame.Systems
             if (pipeData == null || source == null) return null;
             if (source is not MonoBehaviour sm || sm == null) return null;
             string refusal = DescribeUnusableSource(source);
-            if (refusal != null) { GameEvents.RaiseNotification(refusal, NotificationKind.Warning); return null; }
+            if (refusal != null) { NotificationEvent.Publish(refusal, NotificationKind.Warning); return null; }
 
             var socket = SpiritPipeRoute.Endpoint(sm, endPoint, true);
             var route = SpiritPipeRoute.Build(socket, new SpiritPipeRoute.Socket(endPoint, (socket.point - endPoint).normalized),
@@ -1037,10 +1043,10 @@ namespace CultivationGame.Systems
             var sm = source as MonoBehaviour;
             Vector3 a = route[0], b = route[route.Count - 1];
             float length = SpiritPipeRoute.Length(route);
-            if (length > maxPipeLength) { GameEvents.RaiseNotification($"Too long ({length:F0} m, max {maxPipeLength:F0} m)", NotificationKind.Warning); return null; }
+            if (length > maxPipeLength) { NotificationEvent.Publish($"Too long ({length:F0} m, max {maxPipeLength:F0} m)", NotificationKind.Warning); return null; }
             int units = CostUnitsFor(length);
             string missing = DescribeMissingResources(pipeData, units);
-            if (missing != null) { GameEvents.RaiseNotification($"{pipeData.machineName}: need {missing}", NotificationKind.Warning); return null; }
+            if (missing != null) { NotificationEvent.Publish($"{pipeData.machineName}: need {missing}", NotificationKind.Warning); return null; }
 
             DeductBuildResources(pipeData, units);
 
@@ -1064,9 +1070,9 @@ namespace CultivationGame.Systems
             if (source is SpiritPipe upstream) upstream.Connect(upstream.Source, pipe);
             LayerHelper.SetLayerRecursive(placed, _interactableLayerIndex); // the run parts are created on Connect
 
-            GameDataEvents.RaiseMachinePlaced(pipeData, placed.transform.position, Quaternion.identity);
+            MachinePlacedEvent.Publish(pipeData, placed.transform.position, Quaternion.identity);
             string ending = destination != null ? Name(destination) : "open end";
-            GameEvents.RaiseNotification($"{pipeData.machineName} laid: {Name(source)} → {ending} ({length:F0} m, {CostText(pipeData, units)})", NotificationKind.Success);
+            NotificationEvent.Publish($"{pipeData.machineName} laid: {Name(source)} → {ending} ({length:F0} m, {CostText(pipeData, units)})", NotificationKind.Success);
 
             if (endPlacement) CancelPlacement();
             return pipe;

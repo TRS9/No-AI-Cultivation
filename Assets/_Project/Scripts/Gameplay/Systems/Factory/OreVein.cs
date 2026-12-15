@@ -188,7 +188,7 @@ namespace CultivationGame.Systems
             inventory.AddItem(veinData.resource, amount);
             SpawnChips(10);
 
-            GameDataEvents.RaiseResourceExtracted(veinData.resource, amount);
+            ResourceExtractedEvent.Publish(veinData.resource, amount);
             if (IsUnlimited) return;
 
             _remainingYield -= amount;
@@ -209,7 +209,7 @@ namespace CultivationGame.Systems
             if (_remainingYield > full * 0.2f) return;
 
             _warnedLowYield = true;
-            GameEvents.RaiseNotification(
+            NotificationEvent.Publish(
                 $"{veinData.veinName} is nearly exhausted ({_remainingYield} left)", NotificationKind.Warning);
         }
 

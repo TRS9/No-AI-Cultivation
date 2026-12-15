@@ -1,3 +1,4 @@
+using CultivationGame.Core;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -55,10 +56,12 @@ namespace CultivationGame.Systems
         private void OnEnable()
         {
             ResetPose();
-            if (combat) CultivationGame.Core.GameEvents.OnPlayerDamaged += Flinch;
+            if (combat) EventBus<PlayerDamagedEvent>.Subscribe(ReceivePlayerDamaged);
         }
+        private void ReceivePlayerDamaged(PlayerDamagedEvent value) => Flinch(value.Damage, value.SourcePosition);
+
         private void Flinch(float damage, Vector3 source) => recoil = Mathf.Clamp(damage * .65f, 3, 10);
-        private void OnDisable() { CultivationGame.Core.GameEvents.OnPlayerDamaged -= Flinch; Restore(); foreach (var eye in eyes) if (eye.renderer != null) eye.renderer.SetBlendShapeWeight(eye.index, 0); }
+        private void OnDisable() { EventBus<PlayerDamagedEvent>.Unsubscribe(ReceivePlayerDamaged); Restore(); foreach (var eye in eyes) if (eye.renderer != null) eye.renderer.SetBlendShapeWeight(eye.index, 0); }
         private void Update() => Restore();
 
         private void ResetPose()

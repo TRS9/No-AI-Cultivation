@@ -43,22 +43,22 @@ namespace CultivationGame.UI
 
         private void OnEnable()
         {
-            GameDataEvents.OnMachineInteracted -= OnMachineInteracted;
-            GameDataEvents.OnMachineInteracted += OnMachineInteracted;
-            GameEvents.OnPanelStateChanged -= OnPanelStateChanged;
-            GameEvents.OnPanelStateChanged += OnPanelStateChanged;
-            GameEvents.OnInventoryChanged -= MarkDirty;
-            GameEvents.OnInventoryChanged += MarkDirty;
-            GameEvents.OnPlayerSpawned -= OnPlayerSpawned;
-            GameEvents.OnPlayerSpawned += OnPlayerSpawned;
+            EventBus<MachineInteractedEvent>.Unsubscribe(ReceiveMachineInteracted);
+            EventBus<MachineInteractedEvent>.Subscribe(ReceiveMachineInteracted);
+            EventBus<PanelStateChangedEvent>.Unsubscribe(ReceivePanelStateChanged);
+            EventBus<PanelStateChangedEvent>.Subscribe(ReceivePanelStateChanged);
+            EventBus<InventoryChangedEvent>.Unsubscribe(ReceiveInventoryChanged);
+            EventBus<InventoryChangedEvent>.Subscribe(ReceiveInventoryChanged);
+            EventBus<PlayerSpawnedEvent>.Unsubscribe(ReceivePlayerSpawned);
+            EventBus<PlayerSpawnedEvent>.Subscribe(ReceivePlayerSpawned);
         }
 
         private void OnDisable()
         {
-            GameDataEvents.OnMachineInteracted -= OnMachineInteracted;
-            GameEvents.OnPanelStateChanged -= OnPanelStateChanged;
-            GameEvents.OnInventoryChanged -= MarkDirty;
-            GameEvents.OnPlayerSpawned -= OnPlayerSpawned;
+            EventBus<MachineInteractedEvent>.Unsubscribe(ReceiveMachineInteracted);
+            EventBus<PanelStateChangedEvent>.Unsubscribe(ReceivePanelStateChanged);
+            EventBus<InventoryChangedEvent>.Unsubscribe(ReceiveInventoryChanged);
+            EventBus<PlayerSpawnedEvent>.Unsubscribe(ReceivePlayerSpawned);
             Unbind();
         }
 
@@ -67,6 +67,8 @@ namespace CultivationGame.UI
             if (_panel == null) TryBindPanel();
             if (playerInventory == null) playerInventory = FindFirstObjectByType<PlayerInventory>();
         }
+
+        private void ReceivePlayerSpawned(PlayerSpawnedEvent value) => OnPlayerSpawned(value.Player);
 
         private void OnPlayerSpawned(GameObject player)
         {
@@ -115,6 +117,8 @@ namespace CultivationGame.UI
         //  Open / close
         // ------------------------------------------------------------------ //
 
+        private void ReceiveMachineInteracted(MachineInteractedEvent value) => OnMachineInteracted(value.Machine.Resolve<UnityEngine.MonoBehaviour>());
+
         private void OnMachineInteracted(MonoBehaviour machine)
         {
             if (machine is not StorageContainer container) return;
@@ -125,6 +129,8 @@ namespace CultivationGame.UI
             _container.Slots.OnChanged += MarkDirty;
             GameStateManager.Instance?.OpenPanel(PanelId);
         }
+
+        private void ReceivePanelStateChanged(PanelStateChangedEvent value) => OnPanelStateChanged(value.PanelId, value.IsOpen);
 
         private void OnPanelStateChanged(string panelId, bool isOpen)
         {
@@ -154,6 +160,8 @@ namespace CultivationGame.UI
         }
 
         private void RequestClose() => GameStateManager.Instance?.ClosePanel(PanelId);
+
+        private void ReceiveInventoryChanged(InventoryChangedEvent value) => MarkDirty();
 
         private void MarkDirty() => _dirty = true;
 
@@ -208,7 +216,7 @@ namespace CultivationGame.UI
                     if (taken <= 0) return;
                     var item = current.Item;
                     playerInventory.AddItem(item, taken);
-                    GameDataEvents.RaiseResourceExtracted(item, taken);
+                    ResourceExtractedEvent.Publish(item, taken);
                 });
                 _containerGrid.Add(tile);
             }
@@ -241,7 +249,7 @@ namespace CultivationGame.UI
                     int want = evt.button == 1 ? 1 : playerInventory.GetItems()[item];
                     int accepted = _container.Slots.TryAdd(item, want);
                     if (accepted > 0) playerInventory.RemoveItem(item, accepted);
-                    else GameEvents.RaiseNotification("The container is full", NotificationKind.Warning);
+                    else NotificationEvent.Publish("The container is full", NotificationKind.Warning);
                 });
                 _playerGrid.Add(tile);
             }
@@ -297,7 +305,7 @@ namespace CultivationGame.UI
         {
             if (_container == null) return;
             _container.Slots.Consolidate();
-            GameEvents.RaiseNotification("Container sorted", NotificationKind.Info);
+            NotificationEvent.Publish("Container sorted", NotificationKind.Info);
         }
 
         private void TakeAll()
@@ -309,10 +317,10 @@ namespace CultivationGame.UI
                 int taken = _container.Slots.TryRemove(pair.Key, pair.Value);
                 if (taken <= 0) continue;
                 playerInventory.AddItem(pair.Key, taken);
-                GameDataEvents.RaiseResourceExtracted(pair.Key, taken);
+                ResourceExtractedEvent.Publish(pair.Key, taken);
                 moved += taken;
             }
-            GameEvents.RaiseNotification(moved > 0 ? $"Took {moved} items" : "Nothing to take", NotificationKind.Info);
+            NotificationEvent.Publish(moved > 0 ? $"Took {moved} items" : "Nothing to take", NotificationKind.Info);
         }
 
         /// <summary>
@@ -326,7 +334,7 @@ namespace CultivationGame.UI
             var stocked = _container.Slots.GetSnapshot();
             if (stocked.Count == 0)
             {
-                GameEvents.RaiseNotification("Nothing here to stack onto", NotificationKind.Info);
+                NotificationEvent.Publish("Nothing here to stack onto", NotificationKind.Info);
                 return;
             }
 
@@ -341,7 +349,7 @@ namespace CultivationGame.UI
                 moved += accepted;
             }
 
-            GameEvents.RaiseNotification(
+            NotificationEvent.Publish(
                 moved > 0 ? $"Stacked {moved} items" : "Nothing matched what this container holds",
                 NotificationKind.Info);
         }
@@ -363,7 +371,7 @@ namespace CultivationGame.UI
                 }
                 if (accepted < pair.Value) rejected = true;
             }
-            GameEvents.RaiseNotification(
+            NotificationEvent.Publish(
                 moved == 0 ? "Nothing fits in the container"
                 : rejected ? $"Stored {moved} items — the container is now full"
                 : $"Stored {moved} items",

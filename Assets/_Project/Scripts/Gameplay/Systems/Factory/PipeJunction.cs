@@ -21,6 +21,6 @@ namespace CultivationGame.Systems
 
         protected virtual void Awake() => _buffer = new MachineInventory(Mathf.Max(1, bufferCapacity));
         public void SetMachineData(MachineData data) => machineData = data;
-        public void Interact(GameObject user) => GameDataEvents.RaiseMachineInteracted(this);
+        public void Interact(GameObject user) => MachineInteractedEvent.Publish(this);
     }
 }

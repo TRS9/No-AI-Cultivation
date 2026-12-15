@@ -144,24 +144,24 @@ namespace CultivationGame.UI
 
         public void Subscribe()
         {
-            GameEvents.OnInventoryChanged += RefreshCraftableState;
-            GameEvents.OnQiChanged += HandleQiChanged;
-            GameEvents.OnRealmChanged += HandleRealmChanged;
-            GameDataEvents.OnCraftingStarted += HandleCraftingStarted;
-            GameDataEvents.OnCraftingCompleted += HandleCraftingDone;
-            GameDataEvents.OnCraftingFailed += HandleCraftingDone;
-            GameDataEvents.OnCraftingProgressChanged += HandleCraftingProgress;
+            EventBus<InventoryChangedEvent>.Subscribe(ReceiveInventoryChanged);
+            EventBus<QiChangedEvent>.Subscribe(ReceiveQiChanged);
+            EventBus<RealmChangedEvent>.Subscribe(ReceiveRealmChanged);
+            EventBus<CraftingStartedEvent>.Subscribe(ReceiveCraftingStarted);
+            EventBus<CraftingCompletedEvent>.Subscribe(ReceiveCraftingCompleted);
+            EventBus<CraftingFailedEvent>.Subscribe(ReceiveCraftingFailed);
+            EventBus<CraftingProgressChangedEvent>.Subscribe(ReceiveCraftingProgressChanged);
         }
 
         public void Unsubscribe()
         {
-            GameEvents.OnInventoryChanged -= RefreshCraftableState;
-            GameEvents.OnQiChanged -= HandleQiChanged;
-            GameEvents.OnRealmChanged -= HandleRealmChanged;
-            GameDataEvents.OnCraftingStarted -= HandleCraftingStarted;
-            GameDataEvents.OnCraftingCompleted -= HandleCraftingDone;
-            GameDataEvents.OnCraftingFailed -= HandleCraftingDone;
-            GameDataEvents.OnCraftingProgressChanged -= HandleCraftingProgress;
+            EventBus<InventoryChangedEvent>.Unsubscribe(ReceiveInventoryChanged);
+            EventBus<QiChangedEvent>.Unsubscribe(ReceiveQiChanged);
+            EventBus<RealmChangedEvent>.Unsubscribe(ReceiveRealmChanged);
+            EventBus<CraftingStartedEvent>.Unsubscribe(ReceiveCraftingStarted);
+            EventBus<CraftingCompletedEvent>.Unsubscribe(ReceiveCraftingCompleted);
+            EventBus<CraftingFailedEvent>.Unsubscribe(ReceiveCraftingFailed);
+            EventBus<CraftingProgressChangedEvent>.Unsubscribe(ReceiveCraftingProgressChanged);
         }
 
         public void ResetState()
@@ -228,6 +228,8 @@ namespace CultivationGame.UI
             CraftBlockReason = CraftingSystem.Instance != null ? (CraftingSystem.Instance.DescribeBlock(recipe) ?? "") : "";
         }
 
+        private void ReceiveInventoryChanged(InventoryChangedEvent value) => RefreshCraftableState();
+
         private void RefreshCraftableState()
         {
             // Runs on every inventory change — pointless while the panel is closed,
@@ -250,6 +252,8 @@ namespace CultivationGame.UI
                 SelectRecipe(SelectedRecipe);
         }
 
+        private void ReceiveCraftingStarted(CraftingStartedEvent value) => HandleCraftingStarted(value.Recipe);
+
         private void HandleCraftingStarted(RecipeData recipe)
         {
             IsCrafting = true;
@@ -258,12 +262,18 @@ namespace CultivationGame.UI
             CraftBlockReason = "Refining in progress…";
         }
 
+        private void ReceiveCraftingCompleted(CraftingCompletedEvent value) => HandleCraftingDone(value.Recipe);
+
+        private void ReceiveCraftingFailed(CraftingFailedEvent value) => HandleCraftingDone(value.Recipe);
+
         private void HandleCraftingDone(RecipeData recipe)
         {
             IsCrafting = false;
             CraftProgress = 0f;
             RefreshCraftableState();
         }
+
+        private void ReceiveCraftingProgressChanged(CraftingProgressChangedEvent value) => HandleCraftingProgress(value.Recipe, value.Progress);
 
         private void HandleCraftingProgress(RecipeData recipe, float normalizedProgress)
         {
@@ -276,7 +286,11 @@ namespace CultivationGame.UI
             CraftingSystem.Instance?.TryCraft(SelectedRecipe);
         }
 
+        private void ReceiveQiChanged(QiChangedEvent value) => HandleQiChanged(value.Current, value.Max);
+
         private void HandleQiChanged(double current, double max) => RefreshCraftableState();
+        private void ReceiveRealmChanged(RealmChangedEvent value) => HandleRealmChanged(value.RealmName, value.SubStage);
+
         private void HandleRealmChanged(string realm, string subStage) => RefreshCraftableState();
 
         private static string DisplayName(ItemData item) => item is PillData pill ? pill.pillName :

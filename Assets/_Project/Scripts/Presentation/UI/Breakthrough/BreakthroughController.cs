@@ -31,9 +31,9 @@ namespace CultivationGame.UI
             _overlay?.Q<Button>("ConfirmBtn")?.RegisterCallback<ClickEvent>(OnConfirm);
             _overlay?.Q<Button>("CancelBtn")?.RegisterCallback<ClickEvent>(OnCancel);
 
-            GameEvents.OnBreakthroughConfirmRequested += ShowConfirmation;
-            GameEvents.OnRealmBreakthrough += ShowResult;
-            GameEvents.OnPanelStateChanged += HandlePanelState;
+            EventBus<BreakthroughConfirmRequestedEvent>.Subscribe(ShowConfirmation);
+            EventBus<RealmBreakthroughEvent>.Subscribe(ReceiveRealmBreakthrough);
+            EventBus<PanelStateChangedEvent>.Subscribe(ReceivePanelStateChanged);
 
             // Escape cancels the attempt instead of opening the pause menu behind it.
             EscapeRouter.Unregister(TryCancelOnEscape);
@@ -42,9 +42,9 @@ namespace CultivationGame.UI
 
         private void OnDisable()
         {
-            GameEvents.OnBreakthroughConfirmRequested -= ShowConfirmation;
-            GameEvents.OnRealmBreakthrough -= ShowResult;
-            GameEvents.OnPanelStateChanged -= HandlePanelState;
+            EventBus<BreakthroughConfirmRequestedEvent>.Unsubscribe(ShowConfirmation);
+            EventBus<RealmBreakthroughEvent>.Unsubscribe(ReceiveRealmBreakthrough);
+            EventBus<PanelStateChangedEvent>.Unsubscribe(ReceivePanelStateChanged);
             _hideSchedule?.Pause(); _finalizeSchedule?.Pause();
             _refreshSchedule?.Pause();
             EscapeRouter.Unregister(TryCancelOnEscape);
@@ -70,7 +70,7 @@ namespace CultivationGame.UI
             return true;
         }
 
-        private void ShowConfirmation()
+        private void ShowConfirmation(BreakthroughConfirmRequestedEvent _)
         {
             if (_overlay == null) return;
             _hideSchedule?.Pause(); _finalizeSchedule?.Pause();
@@ -134,13 +134,15 @@ namespace CultivationGame.UI
         private void OnConfirm(ClickEvent evt)
         {
             Hide();
-            GameEvents.RaiseAttemptBreakthrough();
+            AttemptBreakthroughEvent.Publish();
         }
 
         private void OnCancel(ClickEvent evt)
         {
             Hide();
         }
+
+        private void ReceiveRealmBreakthrough(RealmBreakthroughEvent value) => ShowResult(value.Success, value.RealmName);
 
         private void ShowResult(bool success, string realmName)
         {
@@ -183,6 +185,8 @@ namespace CultivationGame.UI
             GameStateManager.Instance?.ClosePanel(PanelId);
             HideVisuals();
         }
+
+        private void ReceivePanelStateChanged(PanelStateChangedEvent value) => HandlePanelState(value.PanelId, value.IsOpen);
 
         private void HandlePanelState(string id, bool open)
         {

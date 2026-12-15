@@ -51,7 +51,7 @@ namespace CultivationGame.Player
             if (clamped == _currentLayer) return;
 
             _currentLayer = clamped;
-            GameEvents.RaiseBuildLayerChanged(_currentLayer, CurrentWorldY);
+            BuildLayerChangedEvent.Publish(_currentLayer, CurrentWorldY);
         }
     }
 }
