@@ -1,3 +1,4 @@
+using CultivationGame.Gameplay;
 using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEngine.InputSystem;
@@ -10,7 +11,12 @@ namespace CultivationGame.UI
     public class HotbarController : MonoBehaviour
     {
         [SerializeField] private HotbarDataSource dataSource;
-        [SerializeField] private BuildModeController placementController;
+        [SerializeField] private MonoBehaviour placementController;
+        private IPlacementCommands BoundPlacementController
+        {
+            get => placementController != null ? placementController as IPlacementCommands : null;
+            set => placementController = value as MonoBehaviour;
+        }
 
         private VisualElement _panel;
         private VisualElement[] _slotElements = new VisualElement[10];
@@ -89,9 +95,9 @@ namespace CultivationGame.UI
             if (dataSource == null) return;
 
             var machineData = dataSource.GetSlot(index);
-            if (placementController == null) placementController = Services.Get<BuildModeController>();
-            if (machineData != null && placementController != null)
-                placementController.StartPlacement(machineData);
+            if (BoundPlacementController == null) BoundPlacementController = Services.Get<IPlacementCommands>();
+            if (machineData != null && BoundPlacementController != null)
+                BoundPlacementController.StartPlacement(machineData);
         }
 
         // ------------------------------------------------------------------ //
@@ -119,7 +125,7 @@ namespace CultivationGame.UI
         /// <summary>The UI outlives scene loads; the placement controller does not.</summary>
         private void OnPlayerSpawned(GameObject player)
         {
-            placementController = Services.Get<BuildModeController>();
+            BoundPlacementController = Services.Get<IPlacementCommands>();
         }
 
         private void OnSlotDataChanged(int index)

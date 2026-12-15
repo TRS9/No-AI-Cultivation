@@ -1,3 +1,4 @@
+using CultivationGame.Gameplay;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel; // <-- DAS ist der neue Standard
@@ -277,7 +278,7 @@ namespace CultivationGame.UI
         private void RefreshReadiness()
         {
             var player = CultivationGame.Player.PlayerPersistence.Current;
-            BreakthroughReady = player != null && player.GetComponent<CultivationGame.Player.PlayerStats>()?.CanBreakthrough == true;
+            BreakthroughReady = player != null && player.GetComponent<IPlayerVitals>()?.CanBreakthrough == true;
         }
 
         private void ReceiveRealmChanged(RealmChangedEvent value) => HandleRealmChanged(value.RealmName, value.SubStage);

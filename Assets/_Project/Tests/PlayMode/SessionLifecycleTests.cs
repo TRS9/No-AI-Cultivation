@@ -1116,7 +1116,7 @@ namespace CultivationGame.Tests
                 Assert.That(player.GetComponent<PlayerInventory>().GetItems(), Is.Empty);
                 Assert.That(Services.Get<SaveService>().playerStats, Is.SameAs(player));
                 Assert.That(hud.RealmName, Is.EqualTo(startingRealm.realmName));
-                Assert.That(inventoryData.PlayerInventory, Is.SameAs(player.GetComponent<PlayerInventory>()));
+                Assert.That(inventoryData.Inventory, Is.SameAs(player.GetComponent<PlayerInventory>()));
                 Assert.That(inventoryData.Items, Is.Empty);
                 Assert.That(craftingData.IsCrafting, Is.False, "Restart must clear interrupted hand-crafting UI state.");
                 Assert.That(Services.Get<ObjectiveSystem>().CurrentIndex, Is.Zero, "Old realm must not skip the fresh tutorial.");

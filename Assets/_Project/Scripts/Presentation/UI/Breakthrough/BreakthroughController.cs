@@ -1,3 +1,4 @@
+using CultivationGame.Gameplay;
 using UnityEngine;
 using UnityEngine.UIElements;
 using CultivationGame.Core;
@@ -91,7 +92,7 @@ namespace CultivationGame.UI
             if (_descriptionLabel == null) return;
 
             var stats = PlayerPersistence.Current != null
-                ? PlayerPersistence.Current.GetComponent<PlayerStats>() : null;
+                ? PlayerPersistence.Current.GetComponent<IPlayerVitals>() : null;
             var realm = stats != null ? stats.currentRealm : null;
             var system = Services.Get<BreakthroughSystem>();
 

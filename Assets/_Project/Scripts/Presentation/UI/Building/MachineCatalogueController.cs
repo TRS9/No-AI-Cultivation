@@ -1,3 +1,4 @@
+using CultivationGame.Gameplay;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
@@ -25,7 +26,12 @@ namespace CultivationGame.UI
     {
         [SerializeField] private BuildMenuDataSource catalogueSource;
         [SerializeField] private HotbarDataSource hotbarData;
-        [SerializeField] private PlayerInventory playerInventory;
+        [SerializeField] private MonoBehaviour playerInventory;
+        private IInventoryQuery BoundPlayerInventory
+        {
+            get => playerInventory != null ? playerInventory as IInventoryQuery : null;
+            set => playerInventory = value as MonoBehaviour;
+        }
         [SerializeField] private InputActionReference catalogueToggleAction;
 
         private VisualElement _root;
@@ -41,7 +47,7 @@ namespace CultivationGame.UI
         private int _dragOverSlotIndex = -1;
         private Vector2 _dragStart;
         private int _pointerId = -1;
-        private BuildModeController _placement;
+        private IPlacementCommands _placement;
 
         private const string PanelId = "MachineCatalogue";
 
@@ -52,7 +58,7 @@ namespace CultivationGame.UI
         public void InitializeUI(VisualElement root)
         {
             _root = root;
-            _placement = Services.Get<BuildModeController>();
+            _placement = Services.Get<IPlacementCommands>();
 
             // Prefer elements defined in UXML; fall back to programmatic creation
             _panel = root.Q<VisualElement>("MachineCataloguePanel");
@@ -156,8 +162,8 @@ namespace CultivationGame.UI
         /// <summary>New Game reloads the scene under this persistent UI: re-resolve scene objects.</summary>
         private void OnPlayerSpawned(GameObject player)
         {
-            _placement = Services.Get<BuildModeController>();
-            playerInventory = player != null ? player.GetComponent<PlayerInventory>() : Services.Get<PlayerInventory>();
+            _placement = Services.Get<IPlacementCommands>();
+            BoundPlayerInventory = player != null ? player.GetComponent<IInventoryQuery>() : Services.Get<IInventoryQuery>();
             if (_isOpen) RebuildGrid();
         }
 
@@ -312,7 +318,7 @@ namespace CultivationGame.UI
             {
                 var machine = _dragPayload;
                 Close();
-                if (_placement == null) _placement = Services.Get<BuildModeController>();
+                if (_placement == null) _placement = Services.Get<IPlacementCommands>();
                 if (_placement != null) _placement.StartPlacement(machine);
                 return;
             }
@@ -394,8 +400,8 @@ namespace CultivationGame.UI
         {
             if (machine == null || machine.buildCost == null || machine.buildCost.Length == 0)
                 return true;
-            if (playerInventory == null) playerInventory = Services.Get<PlayerInventory>();
-            if (playerInventory == null) return true;
+            if (BoundPlayerInventory == null) BoundPlayerInventory = Services.Get<IInventoryQuery>();
+            if (BoundPlayerInventory == null) return true;
 
             foreach (var cost in machine.buildCost)
             {
@@ -403,7 +409,7 @@ namespace CultivationGame.UI
                 long total = 0;
                 foreach (var other in machine.buildCost)
                     if (other.item == cost.item) total += other.amount;
-                if (total > int.MaxValue || !playerInventory.HasItem(cost.item, (int)total))
+                if (total > int.MaxValue || !BoundPlayerInventory.HasItem(cost.item, (int)total))
                     return false;
             }
             return true;

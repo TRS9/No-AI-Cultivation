@@ -1,3 +1,4 @@
+using CultivationGame.Gameplay;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -64,8 +65,8 @@ namespace CultivationGame.UI
         private ItemData _selected;         // the page currently open (a product or a raw ingredient)
         private ItemData _pendingItem;
         private MachineType? _pendingChapter;
-        private PlayerInventory _inventory;
-        private PlayerStats _stats;
+        private IInventoryQuery _inventory;
+        private IPlayerVitals _stats;
 
         public bool IsOpen => Services.Get<GameStateMachine>() != null && Services.Get<GameStateMachine>().IsPanelOpen(PanelId);
 
@@ -168,7 +169,7 @@ namespace CultivationGame.UI
         {
             _products.Clear();
             _productByItem.Clear();
-            var database = Services.Get<SaveService>() != null ? Services.Get<SaveService>().recipeDatabase : null;
+            var database = Services.Get<ISaveCommands>() != null ? Services.Get<ISaveCommands>().Recipes : null;
             if (database?.allRecipes == null) return;
             foreach (var recipe in database.allRecipes.Where(r => r != null && r.IsValid && !r.hideFromPlayerMenu).Distinct())
             {
@@ -531,15 +532,15 @@ namespace CultivationGame.UI
 
         // ------------------------------------------------------------------ helpers
 
-        private PlayerInventory Inventory()
+        private IInventoryQuery Inventory()
         {
-            if (_inventory == null) _inventory = Services.Get<PlayerInventory>();
+            _inventory = Services.Get<IInventoryQuery>();
             return _inventory;
         }
 
         private RealmDefinition Realm()
         {
-            if (_stats == null) _stats = Services.Get<PlayerStats>();
+            _stats = Services.Get<IPlayerVitals>();
             return _stats != null ? _stats.currentRealm : null;
         }
 

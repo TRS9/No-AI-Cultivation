@@ -1,3 +1,4 @@
+using CultivationGame.Gameplay;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
@@ -86,31 +87,31 @@ namespace CultivationGame.UI
 
         private void OnSave()
         {
-            if (Services.Get<SaveService>() != null)
+            if (Services.Get<ISaveCommands>() != null)
             {
-                Services.Get<SaveService>().Save();
+                Services.Get<ISaveCommands>().Save();
                 Services.Get<GameStateMachine>()?.Resume();
             }
         }
 
         private void OnLoad()
         {
-            if (Services.Get<SaveService>() != null)
+            if (Services.Get<ISaveCommands>() != null)
             {
-                Services.Get<SaveService>().Load();
+                Services.Get<ISaveCommands>().Load();
                 Services.Get<GameStateMachine>()?.Resume();
             }
         }
 
         private void OnNewGame()
         {
-            if (Services.Get<SaveService>() != null)
+            if (Services.Get<ISaveCommands>() != null)
             {
-                Services.Get<SaveService>().NewGame();
+                Services.Get<ISaveCommands>().NewGame();
                 return;
             }
 
-            // Fallback when no SaveService exists (e.g. testing a sub-scene directly)
+            // Fallback when no ISaveCommands exists (e.g. testing a sub-scene directly)
             CultivationGame.Player.PlayerPersistence.RetireCurrentPlayer();
             SaveSystem.DeleteSave();
             WorldState.Clear();
@@ -123,7 +124,7 @@ namespace CultivationGame.UI
         /// <summary>Saves and returns to the title screen, where slots and options live.</summary>
         private void OnMainMenu()
         {
-            if (Services.Get<SaveService>() != null) { Services.Get<SaveService>().ReturnToTitle(); return; }
+            if (Services.Get<ISaveCommands>() != null) { Services.Get<ISaveCommands>().ReturnToTitle(); return; }
             Time.timeScale = 1f;
             SceneLoader.Load("TitleScreen");
         }

@@ -1,3 +1,4 @@
+using CultivationGame.Gameplay;
 using UnityEngine;
 using UnityEngine.UIElements;
 using CultivationGame.Core;
@@ -17,7 +18,12 @@ namespace CultivationGame.UI
     {
         private const string PanelId = "Storage";
 
-        [SerializeField] private PlayerInventory playerInventory;
+        [SerializeField] private MonoBehaviour playerInventory;
+        private IInventoryQuery BoundPlayerInventory
+        {
+            get => playerInventory != null ? playerInventory as IInventoryQuery : null;
+            set => playerInventory = value as MonoBehaviour;
+        }
 
         private VisualElement _root;
         private VisualElement _panel;
@@ -65,14 +71,14 @@ namespace CultivationGame.UI
         private void Start()
         {
             if (_panel == null) TryBindPanel();
-            if (playerInventory == null) playerInventory = Services.Get<PlayerInventory>();
+            if (BoundPlayerInventory == null) BoundPlayerInventory = Services.Get<IInventoryQuery>();
         }
 
         private void ReceivePlayerSpawned(PlayerSpawnedEvent value) => OnPlayerSpawned(value.Player);
 
         private void OnPlayerSpawned(GameObject player)
         {
-            playerInventory = player != null ? player.GetComponent<PlayerInventory>() : null;
+            BoundPlayerInventory = player != null ? player.GetComponent<IInventoryQuery>() : null;
             if (_container != null) RequestClose(); // the open chest belonged to the old scene
         }
 
@@ -207,7 +213,7 @@ namespace CultivationGame.UI
                 tile.RegisterCallback<PointerEnterEvent>(_ => ShowItem(slot.Item, slot.Count));
                 tile.RegisterCallback<PointerDownEvent>(evt =>
                 {
-                    if (_container == null || playerInventory == null || (evt.button != 0 && evt.button != 1)) return;
+                    if (_container == null || BoundPlayerInventory == null || (evt.button != 0 && evt.button != 1)) return;
                     var current = _container.Slots.GetSlot(index);
                     if (current.IsEmpty) return;
                     // Right click peels one off, left click takes the stack.
@@ -215,7 +221,7 @@ namespace CultivationGame.UI
                     int taken = _container.Slots.RemoveFromSlot(index, amount);
                     if (taken <= 0) return;
                     var item = current.Item;
-                    playerInventory.AddItem(item, taken);
+                    BoundPlayerInventory.AddItem(item, taken);
                     ResourceExtractedEvent.Publish(item, taken);
                 });
                 _containerGrid.Add(tile);
@@ -227,14 +233,14 @@ namespace CultivationGame.UI
             if (_playerGrid == null) return;
             _playerGrid.Clear();
 
-            if (playerInventory == null)
+            if (BoundPlayerInventory == null)
             {
                 _playerGrid.Add(new Label("No inventory.") { });
                 return;
             }
 
             bool any = false;
-            foreach (var pair in playerInventory.GetItems())
+            foreach (var pair in BoundPlayerInventory.GetItems())
             {
                 if (pair.Key == null || pair.Value <= 0) continue;
                 any = true;
@@ -244,11 +250,11 @@ namespace CultivationGame.UI
                 tile.RegisterCallback<PointerEnterEvent>(_ => ShowItem(item, held));
                 tile.RegisterCallback<PointerDownEvent>(evt =>
                 {
-                    if (_container == null || playerInventory == null || (evt.button != 0 && evt.button != 1)) return;
-                    if (!playerInventory.HasItem(item)) return;
-                    int want = evt.button == 1 ? 1 : playerInventory.GetItems()[item];
+                    if (_container == null || BoundPlayerInventory == null || (evt.button != 0 && evt.button != 1)) return;
+                    if (!BoundPlayerInventory.HasItem(item)) return;
+                    int want = evt.button == 1 ? 1 : BoundPlayerInventory.GetItems()[item];
                     int accepted = _container.Slots.TryAdd(item, want);
-                    if (accepted > 0) playerInventory.RemoveItem(item, accepted);
+                    if (accepted > 0) BoundPlayerInventory.RemoveItem(item, accepted);
                     else NotificationEvent.Publish("The container is full", NotificationKind.Warning);
                 });
                 _playerGrid.Add(tile);
@@ -310,13 +316,13 @@ namespace CultivationGame.UI
 
         private void TakeAll()
         {
-            if (_container == null || playerInventory == null) return;
+            if (_container == null || BoundPlayerInventory == null) return;
             int moved = 0;
             foreach (var pair in _container.Slots.GetSnapshot())
             {
                 int taken = _container.Slots.TryRemove(pair.Key, pair.Value);
                 if (taken <= 0) continue;
-                playerInventory.AddItem(pair.Key, taken);
+                BoundPlayerInventory.AddItem(pair.Key, taken);
                 ResourceExtractedEvent.Publish(pair.Key, taken);
                 moved += taken;
             }
@@ -330,7 +336,7 @@ namespace CultivationGame.UI
         /// </summary>
         private void QuickStack()
         {
-            if (_container == null || playerInventory == null) return;
+            if (_container == null || BoundPlayerInventory == null) return;
             var stocked = _container.Slots.GetSnapshot();
             if (stocked.Count == 0)
             {
@@ -340,12 +346,12 @@ namespace CultivationGame.UI
 
             int moved = 0;
             // Snapshot first: depositing mutates the inventory being read.
-            foreach (var pair in new System.Collections.Generic.Dictionary<ItemData, int>(playerInventory.GetItems()))
+            foreach (var pair in new System.Collections.Generic.Dictionary<ItemData, int>(BoundPlayerInventory.GetItems()))
             {
                 if (pair.Key == null || pair.Value <= 0 || !stocked.ContainsKey(pair.Key)) continue;
                 int accepted = _container.Slots.TryAdd(pair.Key, pair.Value);
                 if (accepted <= 0) continue;
-                playerInventory.RemoveItem(pair.Key, accepted);
+                BoundPlayerInventory.RemoveItem(pair.Key, accepted);
                 moved += accepted;
             }
 
@@ -356,17 +362,17 @@ namespace CultivationGame.UI
 
         private void DepositAll()
         {
-            if (_container == null || playerInventory == null) return;
+            if (_container == null || BoundPlayerInventory == null) return;
             int moved = 0;
             bool rejected = false;
             // Snapshot first: depositing mutates the inventory being read.
-            foreach (var pair in new System.Collections.Generic.Dictionary<ItemData, int>(playerInventory.GetItems()))
+            foreach (var pair in new System.Collections.Generic.Dictionary<ItemData, int>(BoundPlayerInventory.GetItems()))
             {
                 if (pair.Key == null || pair.Value <= 0) continue;
                 int accepted = _container.Slots.TryAdd(pair.Key, pair.Value);
                 if (accepted > 0)
                 {
-                    playerInventory.RemoveItem(pair.Key, accepted);
+                    BoundPlayerInventory.RemoveItem(pair.Key, accepted);
                     moved += accepted;
                 }
                 if (accepted < pair.Value) rejected = true;

@@ -1,3 +1,4 @@
+using CultivationGame.Gameplay;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -20,7 +21,12 @@ namespace CultivationGame.UI
         private const string PanelId = "MachineInspect";
 
         [SerializeField] private RecipeDatabase recipeDatabase;
-        [SerializeField] private PlayerInventory playerInventory;
+        [SerializeField] private MonoBehaviour playerInventory;
+        private IInventoryQuery BoundPlayerInventory
+        {
+            get => playerInventory != null ? playerInventory as IInventoryQuery : null;
+            set => playerInventory = value as MonoBehaviour;
+        }
 
         // --- UI Elements ---
         private VisualElement _panel;
@@ -90,7 +96,7 @@ namespace CultivationGame.UI
 
         private void OnPlayerSpawned(GameObject player)
         {
-            playerInventory = player != null ? player.GetComponent<PlayerInventory>() : null;
+            BoundPlayerInventory = player != null ? player.GetComponent<IInventoryQuery>() : null;
             if (_currentConnectable != null) Close(); // the inspected machine belonged to the old scene
         }
 
@@ -98,7 +104,7 @@ namespace CultivationGame.UI
         {
             if (_panel == null)
                 TryBindPanel();
-            if (playerInventory == null) playerInventory = Services.Get<PlayerInventory>();
+            if (BoundPlayerInventory == null) BoundPlayerInventory = Services.Get<IInventoryQuery>();
         }
 
         private void OnDisable()
@@ -273,7 +279,7 @@ namespace CultivationGame.UI
             int index = _pipeFilterDropdown.index;
             if (index < 0 || index > _pipeFilterItems.Count) return;
             pipe.SetFilter(index > 0 ? _pipeFilterItems[index - 1] : null);
-            if (Services.Get<SaveService>() != null) Services.Get<SaveService>().Save();
+            if (Services.Get<ISaveCommands>() != null) Services.Get<ISaveCommands>().Save();
             UpdatePipeFilterUI();
             NotificationEvent.Publish(pipe.FilterItem != null
                 ? $"Pipe filter: {pipe.FilterItem.DisplayName}"
@@ -284,7 +290,7 @@ namespace CultivationGame.UI
         {
             if (_currentConnectable is not SpiritPipe pipe) return;
             pipe.SetFilter(null);
-            if (Services.Get<SaveService>() != null) Services.Get<SaveService>().Save();
+            if (Services.Get<ISaveCommands>() != null) Services.Get<ISaveCommands>().Save();
             UpdatePipeFilterUI();
             NotificationEvent.Publish("Pipe filter cleared", NotificationKind.Info);
         }
@@ -357,12 +363,12 @@ namespace CultivationGame.UI
 
             _pipeFilterItems.Clear();
             var seen = new HashSet<ItemData>();
-            if (Services.Get<SaveService>() != null && Services.Get<SaveService>().allItems != null)
+            if (Services.Get<ISaveCommands>() != null && Services.Get<ISaveCommands>().Items != null)
             {
-                foreach (var item in Services.Get<SaveService>().allItems)
+                foreach (var item in Services.Get<ISaveCommands>().Items)
                     if (item != null && seen.Add(item)) _pipeFilterItems.Add(item);
             }
-            // A partially configured SaveService should not make a pipe unusable:
+            // A partially configured ISaveCommands should not make a pipe unusable:
             // include items already visible in the local chain and inventory as a fallback.
             AddPipeItems(pipe.Source?.OutputInventory, seen);
             AddPipeItems(pipe.Transit, seen);
@@ -370,8 +376,8 @@ namespace CultivationGame.UI
             if (pipe.Destination is BaseMachine destination && destination.CurrentRecipe != null)
                 foreach (var ingredient in destination.CurrentRecipe.inputs)
                     if (ingredient.item != null && seen.Add(ingredient.item)) _pipeFilterItems.Add(ingredient.item);
-            if (playerInventory != null)
-                foreach (var item in playerInventory.GetItems().Keys)
+            if (BoundPlayerInventory != null)
+                foreach (var item in BoundPlayerInventory.GetItems().Keys)
                     if (item != null && seen.Add(item)) _pipeFilterItems.Add(item);
             _pipeFilterItems.Sort((a, b) => string.Compare(a.DisplayName, b.DisplayName, System.StringComparison.OrdinalIgnoreCase));
 
@@ -656,7 +662,7 @@ namespace CultivationGame.UI
                     if (req.item == null || !listed.Add(req.item)) continue;
                     snapshot.TryGetValue(req.item, out int have);
                     int playerHas = 0;
-                    if (playerInventory != null) playerInventory.GetItems().TryGetValue(req.item, out playerHas);
+                    if (BoundPlayerInventory != null) BoundPlayerInventory.GetItems().TryGetValue(req.item, out playerHas);
                     AddSlot(container, req.item, $"{req.item.DisplayName}\nIn machine: {have} / {req.amount} per batch\nYou carry: {playerHas}", have >= req.amount);
                 }
             }
@@ -701,8 +707,8 @@ namespace CultivationGame.UI
         private void EmptyAllToPlayer()
         {
             if (_currentConnectable == null) return;
-            if (playerInventory == null) playerInventory = Services.Get<PlayerInventory>();
-            if (playerInventory == null) return;
+            if (BoundPlayerInventory == null) BoundPlayerInventory = Services.Get<IInventoryQuery>();
+            if (BoundPlayerInventory == null) return;
 
             int moved = TransferAllFromInventory(_currentConnectable.InputInventory);
             if (!ReferenceEquals(_currentConnectable.InputInventory, _currentConnectable.OutputInventory))
@@ -721,8 +727,8 @@ namespace CultivationGame.UI
         private void TransferFromPlayer()
         {
             if (_currentMachine == null) return;
-            if (playerInventory == null) playerInventory = Services.Get<PlayerInventory>();
-            if (playerInventory == null) return;
+            if (BoundPlayerInventory == null) BoundPlayerInventory = Services.Get<IInventoryQuery>();
+            if (BoundPlayerInventory == null) return;
 
             var recipe = _currentMachine.CurrentRecipe;
             if (recipe == null || recipe.inputs == null)
@@ -738,12 +744,12 @@ namespace CultivationGame.UI
                 if (ingredient.item == null) continue;
 
                 int needed = ingredient.amount;
-                int have = 0; playerInventory.GetItems().TryGetValue(ingredient.item, out have);
+                int have = 0; BoundPlayerInventory.GetItems().TryGetValue(ingredient.item, out have);
                 int give = Mathf.Min(needed, have);
                 if (give <= 0) { missing.Add($"{needed} {ingredient.item.DisplayName}"); continue; }
 
                 int added = _currentMachine.InputInventory.TryAdd(ingredient.item, give);
-                if (added > 0) { playerInventory.RemoveItem(ingredient.item, added); inserted += added; }
+                if (added > 0) { BoundPlayerInventory.RemoveItem(ingredient.item, added); inserted += added; }
                 if (give < needed) missing.Add($"{needed - give} more {ingredient.item.DisplayName}");
             }
 
@@ -765,7 +771,7 @@ namespace CultivationGame.UI
             {
                 int removed = inventory.TryRemove(kv.Key, kv.Value);
                 if (removed <= 0) continue;
-                playerInventory.AddItem(kv.Key, removed); // one event per stack, not per item
+                BoundPlayerInventory.AddItem(kv.Key, removed); // one event per stack, not per item
                 ResourceExtractedEvent.Publish(kv.Key, removed); // taken by hand: show "+N item"
                 moved += removed;
             }

@@ -1,3 +1,4 @@
+using CultivationGame.Gameplay;
 using UnityEngine;
 using System.Collections.Generic;
 using CultivationGame.Core;
@@ -5,11 +6,19 @@ using CultivationGame.Data;
 
 namespace CultivationGame.Player
 {
-    public class PlayerInventory : MonoBehaviour, IInventory
+    public class PlayerInventory : MonoBehaviour, IInventory, IInventoryQuery
     {
-        private void OnDisable() => Services.Unregister(this);
+        private void OnDisable()
+        {
+            Services.Unregister(this);
+            Services.Unregister<IInventoryQuery>(this);
+        }
 
-        private void OnEnable() => Services.Register(this);
+        private void OnEnable()
+        {
+            Services.Register(this);
+            Services.Register<IInventoryQuery>(this);
+        }
 
         public PlayerStats playerStats;
 

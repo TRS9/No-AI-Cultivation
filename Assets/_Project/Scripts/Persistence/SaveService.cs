@@ -1,3 +1,4 @@
+using CultivationGame.Gameplay;
 using UnityEngine;
 using System.Linq;
 using UnityEngine.SceneManagement;
@@ -10,8 +11,10 @@ using CultivationGame.Systems;
 namespace CultivationGame.UI
 {
     [DefaultExecutionOrder(-100)]
-    public partial class SaveService : MonoBehaviour
+    public partial class SaveService : MonoBehaviour, ISaveCommands
     {
+        RecipeDatabase ISaveCommands.Recipes => recipeDatabase;
+        IReadOnlyList<ItemData> ISaveCommands.Items => allItems;
         [Header("Player References")]
         public PlayerStats playerStats;
         public PlayerInventory playerInventory;
@@ -68,6 +71,7 @@ namespace CultivationGame.UI
                 return;
             }
             Services.Register(this);
+            Services.Register<ISaveCommands>(this);
             _production = new BackgroundProduction(this);
             Services.Register<IBackgroundProduction>(_production);
             EventBus<PlayerSpawnedEvent>.Subscribe(BindPlayer);
@@ -129,6 +133,7 @@ namespace CultivationGame.UI
                 EventBus<PlayerSpawnedEvent>.Unsubscribe(BindPlayer);
                 Services.Unregister<IBackgroundProduction>(_production);
                 Services.Unregister(this);
+                Services.Unregister<ISaveCommands>(this);
                 SceneManager.sceneLoaded -= OnSceneLoaded;
                 SceneTransitionData.BeforeSceneTransition -= Save;
             }

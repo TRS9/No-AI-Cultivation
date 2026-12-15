@@ -1,3 +1,4 @@
+using CultivationGame.Gameplay;
 using UnityEngine;
 using CultivationGame.Core;
 using CultivationGame.Data;
@@ -5,8 +6,12 @@ using UnityEngine.InputSystem;
 
 namespace CultivationGame.Player
 {
-    public class PlayerStats : MonoBehaviour, IQiReceiver
+    public class PlayerStats : MonoBehaviour, IQiReceiver, IPlayerVitals
     {
+        double IPlayerVitals.currentQi => currentQi;
+        double IPlayerVitals.cultivationProgress => cultivationProgress;
+        bool IPlayerVitals.isMeditating => isMeditating;
+        RealmDefinition IPlayerVitals.currentRealm => currentRealm;
         [Header("Current Status")]
         public RealmDefinition currentRealm;
         public double currentQi;
@@ -127,6 +132,7 @@ namespace CultivationGame.Player
         private void OnEnable()
         {
             Services.Register(this);
+            Services.Register<IPlayerVitals>(this);
             EventBus<AddQiEvent>.Subscribe(ReceiveAddQi);
             EventBus<PlayerDamagedEvent>.Subscribe(ReceivePlayerDamaged);
         }
@@ -134,6 +140,7 @@ namespace CultivationGame.Player
         private void OnDisable()
         {
             Services.Unregister(this);
+            Services.Unregister<IPlayerVitals>(this);
             EventBus<AddQiEvent>.Unsubscribe(ReceiveAddQi);
             EventBus<PlayerDamagedEvent>.Unsubscribe(ReceivePlayerDamaged);
         }

@@ -1,3 +1,4 @@
+using CultivationGame.Gameplay;
 using CultivationGame.UI;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,8 +17,9 @@ namespace CultivationGame.Systems
     }
 
     /// <summary>Routes build input to the currently active tool.</summary>
-    public class BuildModeController : MonoBehaviour
+    public class BuildModeController : MonoBehaviour, IPlacementCommands
     {
+        string IPlacementCommands.CostText(MachineData machine) => CostText(machine);
         [Header("References")]
         [SerializeField] [Tooltip("Reference to the build grid that snaps machine positions and tracks occupied cells.")] internal BuildGrid buildGrid;
         [SerializeField] [Tooltip("Player inventory used to check and deduct machine build costs.")] internal PlayerInventory playerInventory;
@@ -167,6 +169,7 @@ namespace CultivationGame.Systems
         private void OnEnable()
         {
             Services.Register(this);
+            Services.Register<IPlacementCommands>(this);
             EventBus<PlayerSpawnedEvent>.Subscribe(Rebind);
             EventBus<BuildModeToggledEvent>.Subscribe(ReceiveBuildModeToggled);
             EventBus<PanelStateChangedEvent>.Subscribe(ReceivePanelStateChanged);
@@ -185,6 +188,7 @@ namespace CultivationGame.Systems
         private void OnDisable()
         {
             Services.Unregister(this);
+            Services.Unregister<IPlacementCommands>(this);
             EventBus<PlayerSpawnedEvent>.Unsubscribe(Rebind);
             EventBus<BuildModeToggledEvent>.Unsubscribe(ReceiveBuildModeToggled);
             EventBus<PanelStateChangedEvent>.Unsubscribe(ReceivePanelStateChanged);

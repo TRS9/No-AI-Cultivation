@@ -1,3 +1,4 @@
+using CultivationGame.Gameplay;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel; // Hinzugefügt für INotifyPropertyChanged
@@ -29,7 +30,7 @@ namespace CultivationGame.UI
         [CreateProperty] // Hinzugefügt: Damit UI Builder die Liste binden kann
         public List<InventorySlotData> Items { get; private set; } = new();
 
-        [NonSerialized] public PlayerInventory PlayerInventory;
+        [NonSerialized] public IInventoryQuery Inventory;
 
         // Geändert: Nutzt jetzt PropertyChangedEventArgs
         private void Notify(string name)
@@ -56,13 +57,13 @@ namespace CultivationGame.UI
         public void RebuildItems()
         {
             Items.Clear();
-            if (PlayerInventory == null)
+            if (Inventory == null)
             {
                 Notify(nameof(Items));
                 return;
             }
 
-            foreach (var kvp in PlayerInventory.GetItems())
+            foreach (var kvp in Inventory.GetItems())
             {
                 if (kvp.Key == null || kvp.Value <= 0) continue;
                 Items.Add(new InventorySlotData

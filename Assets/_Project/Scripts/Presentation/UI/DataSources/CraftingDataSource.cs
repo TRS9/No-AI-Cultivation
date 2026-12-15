@@ -1,3 +1,4 @@
+using CultivationGame.Gameplay;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel; // Hinzugefügt für INotifyPropertyChanged
@@ -189,7 +190,7 @@ namespace CultivationGame.UI
             foreach (var recipe in recipes)
             {
                 if (recipe == null || !recipe.IsValid || recipe.hideFromPlayerMenu) continue;
-                bool canCraft = Services.Get<CraftingSystem>() != null && Services.Get<CraftingSystem>().CanCraft(recipe);
+                bool canCraft = Services.Get<ICraftingQuery>() != null && Services.Get<ICraftingQuery>().CanCraft(recipe);
                 Recipes.Add(new RecipeSlotData
                 {
                     Recipe = recipe,
@@ -214,7 +215,7 @@ namespace CultivationGame.UI
             foreach (var i in recipe.inputs)
             {
                 int have = 0;
-                Services.Get<CraftingSystem>()?.playerInventory?.GetItems().TryGetValue(i.item, out have);
+                Services.Get<ICraftingQuery>()?.Inventory?.GetItems().TryGetValue(i.item, out have);
                 sb.AppendLine($"{DisplayName(i.item)}  {have}/{i.amount}");
             }
             InputsText = sb.ToString();
@@ -224,8 +225,8 @@ namespace CultivationGame.UI
                 sb.AppendLine($"{DisplayName(o.item)} ×{o.amount}");
             OutputsText = sb.ToString();
 
-            CanCraft = !IsCrafting && Services.Get<CraftingSystem>() != null && Services.Get<CraftingSystem>().CanCraft(recipe);
-            CraftBlockReason = Services.Get<CraftingSystem>() != null ? (Services.Get<CraftingSystem>().DescribeBlock(recipe) ?? "") : "";
+            CanCraft = !IsCrafting && Services.Get<ICraftingQuery>() != null && Services.Get<ICraftingQuery>().CanCraft(recipe);
+            CraftBlockReason = Services.Get<ICraftingQuery>() != null ? (Services.Get<ICraftingQuery>().DescribeBlock(recipe) ?? "") : "";
         }
 
         private void ReceiveInventoryChanged(InventoryChangedEvent value) => RefreshCraftableState();
@@ -241,7 +242,7 @@ namespace CultivationGame.UI
             for (int i = 0; i < Recipes.Count; i++)
             {
                 var slot = Recipes[i];
-                bool canCraft = Services.Get<CraftingSystem>() != null && Services.Get<CraftingSystem>().CanCraft(slot.Recipe);
+                bool canCraft = Services.Get<ICraftingQuery>() != null && Services.Get<ICraftingQuery>().CanCraft(slot.Recipe);
                 changed |= slot.CanCraft != canCraft;
                 slot.CanCraft = canCraft;
                 Recipes[i] = slot;
@@ -283,7 +284,7 @@ namespace CultivationGame.UI
         public void TryCraftSelected()
         {
             if (SelectedRecipe == null || IsCrafting) return;
-            Services.Get<CraftingSystem>()?.TryCraft(SelectedRecipe);
+            Services.Get<ICraftingQuery>()?.TryCraft(SelectedRecipe);
         }
 
         private void ReceiveQiChanged(QiChangedEvent value) => HandleQiChanged(value.Current, value.Max);

@@ -1,3 +1,4 @@
+using CultivationGame.Gameplay;
 using System.Collections.Generic;
 using System.ComponentModel;
 using UnityEngine;
@@ -12,7 +13,12 @@ namespace CultivationGame.UI
     public class InventoryController : MonoBehaviour
     {
         [SerializeField] private InventoryDataSource inventoryData;
-        [SerializeField] private PlayerInventory playerInventory;
+        [SerializeField] private MonoBehaviour playerInventory;
+        private IInventoryQuery BoundPlayerInventory
+        {
+            get => playerInventory != null ? playerInventory as IInventoryQuery : null;
+            set => playerInventory = value as MonoBehaviour;
+        }
         private bool _ownsDataSubscription;
 
         private VisualElement _panel;
@@ -88,7 +94,7 @@ namespace CultivationGame.UI
 
             if (inventoryData != null)
             {
-                inventoryData.PlayerInventory = playerInventory;
+                inventoryData.Inventory = BoundPlayerInventory;
                 inventoryData.ResetState();
                 inventoryData.Subscribe();
                 _ownsDataSubscription = true;
@@ -116,15 +122,15 @@ namespace CultivationGame.UI
 
         /// <summary>
         /// The inventory panel survives scene loads but the player does not: after New
-        /// Game the old PlayerInventory is destroyed and the list would keep showing the
+        /// Game the old IInventoryQuery is destroyed and the list would keep showing the
         /// previous run's items. Bind to the new player and rebuild.
         /// </summary>
         private void OnPlayerSpawned(GameObject player)
         {
-            playerInventory = player != null ? player.GetComponent<PlayerInventory>() : Services.Get<PlayerInventory>();
+            BoundPlayerInventory = player != null ? player.GetComponent<IInventoryQuery>() : Services.Get<IInventoryQuery>();
             if (inventoryData != null)
             {
-                inventoryData.PlayerInventory = playerInventory;
+                inventoryData.Inventory = BoundPlayerInventory;
                 inventoryData.RebuildItems();
             }
         }
@@ -230,7 +236,7 @@ namespace CultivationGame.UI
             if (!_showStats || _panel == null || _panel.style.display == DisplayStyle.None) return;
             var player = PlayerPersistence.Current;
             if (player == null) return;
-            var stats = player.GetComponent<PlayerStats>();
+            var stats = player.GetComponent<IPlayerVitals>();
             var movement = player.GetComponent<PlayerLocomotion>();
             var health = player.GetComponent<HealthSystem>();
             var realm = stats.currentRealm;
@@ -424,12 +430,12 @@ namespace CultivationGame.UI
 
         private void UseSelectedItem()
         {
-            if (playerInventory == null || _selectedItem.Item == null) return;
+            if (BoundPlayerInventory == null || _selectedItem.Item == null) return;
 
             if (_selectedItem.Item is PillData pill)
-                playerInventory.UsePill(pill);
+                BoundPlayerInventory.UsePill(pill);
             else if (_selectedItem.Item is EssenceData essence)
-                playerInventory.UseEssence(essence);
+                BoundPlayerInventory.UseEssence(essence);
         }
     }
 }

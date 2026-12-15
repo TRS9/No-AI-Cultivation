@@ -1,3 +1,4 @@
+using CultivationGame.Gameplay;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -186,7 +187,7 @@ namespace CultivationGame.UI
         {
             var network = Services.Get<QiNetwork>();
             var machines = network != null ? network.RegisteredMachines : null;
-            var stats = PlayerPersistence.Current != null ? PlayerPersistence.Current.GetComponent<PlayerStats>() : Services.Get<PlayerStats>();
+            var stats = PlayerPersistence.Current != null ? PlayerPersistence.Current.GetComponent<IPlayerVitals>() : Services.Get<IPlayerVitals>();
             double demand = network != null ? network.TotalDemand : 0;
             if (stats != null)
             {

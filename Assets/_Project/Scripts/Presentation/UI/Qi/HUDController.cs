@@ -1,3 +1,4 @@
+using CultivationGame.Gameplay;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
@@ -30,7 +31,7 @@ namespace CultivationGame.UI
         private bool _blinkState;
         private bool _buildMode;
         private string _interactionLabel;
-        private CultivationGame.Systems.BuildModeController _placementController;
+        private IPlacementCommands _placementController;
         private VisualElement _root;
 
         // Track buff UI elements by key
@@ -169,7 +170,7 @@ namespace CultivationGame.UI
             if (hudData == null || player == null) return;
             _lastRealm = null;
             hudData.ResetState();
-            var stats = player.GetComponent<CultivationGame.Player.PlayerStats>();
+            var stats = player.GetComponent<IPlayerVitals>();
             if (stats != null)
             {
                 QiChangedEvent.Publish(stats.currentQi, stats.MaxQi);
@@ -215,7 +216,7 @@ namespace CultivationGame.UI
             // Announce ability unlocks once per realm change (skip the initial broadcast).
             if (_lastRealm != null && _lastRealm != realm)
             {
-                var stats = Services.Get<CultivationGame.Player.PlayerStats>();
+                var stats = Services.Get<IPlayerVitals>();
                 if (stats != null && stats.currentRealm != null && !string.IsNullOrEmpty(stats.currentRealm.unlockText))
                     NotificationEvent.Publish(stats.currentRealm.unlockText, NotificationKind.Success);
             }
@@ -254,7 +255,7 @@ namespace CultivationGame.UI
         {
             var label = _root?.Q<Label>("CultivationLabel");
             if (label == null) return;
-            var stats = CultivationGame.Player.PlayerPersistence.Current?.GetComponent<CultivationGame.Player.PlayerStats>();
+            var stats = CultivationGame.Player.PlayerPersistence.Current?.GetComponent<IPlayerVitals>();
             label.text = stats != null && stats.currentRealm?.nextRealm == null ? "Cultivation complete"
                 : $"Cultivation {current:N0} / {required:N0}";
         }
@@ -336,8 +337,8 @@ namespace CultivationGame.UI
             bool visible;
             if (_buildMode)
             {
-                if (!_placementController) _placementController = Services.Get<CultivationGame.Systems.BuildModeController>();
-                var machine = _placementController ? _placementController.HoveredMachine : null;
+                if (_placementController == null) _placementController = Services.Get<IPlacementCommands>();
+                var machine = _placementController != null ? _placementController.HoveredMachine : null;
                 visible = machine && !_placementController.IsPlacing;
                 _interactPrompt.text = machine is IInteractPrompt prompt ? prompt.InteractPrompt : machine ? machine.name : "";
             }

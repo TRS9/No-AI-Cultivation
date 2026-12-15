@@ -1,3 +1,4 @@
+using CultivationGame.Gameplay;
 using CultivationGame.Core;
 using System;
 using UnityEngine;
@@ -45,7 +46,7 @@ namespace CultivationGame.UI
         {
             var player = PlayerPersistence.Current;
             var state = Services.Get<GameStateMachine>();
-            var stats = player != null ? player.GetComponent<PlayerStats>() : null;
+            var stats = player != null ? player.GetComponent<IPlayerVitals>() : null;
             var controls = _root.Q<VisualElement>("ControlsOverlay");
             bool hidden = player == null || state == null || state.IsPaused || state.AnyPanelOpen ||
                 (stats != null && stats.isMeditating) ||

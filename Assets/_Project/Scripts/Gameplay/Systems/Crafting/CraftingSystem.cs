@@ -1,3 +1,4 @@
+using CultivationGame.Gameplay;
 using System;
 using System.Collections;
 using UnityEngine;
@@ -7,8 +8,9 @@ using CultivationGame.Player;
 
 namespace CultivationGame.Systems
 {
-    public class CraftingSystem : MonoBehaviour
+    public class CraftingSystem : MonoBehaviour, ICraftingQuery
     {
+        IInventoryQuery ICraftingQuery.Inventory => playerInventory;
         private static CraftingSystem CurrentService => Services.Get<CraftingSystem>();
 
         /// <summary>
@@ -53,6 +55,7 @@ namespace CultivationGame.Systems
             // run side by side, one of them unreachable through Instance.
             if (CurrentService != null && CurrentService != this) { Destroy(this); return; }
             Services.Register(this);
+            Services.Register<ICraftingQuery>(this);
         }
 
         private void Start() => BindPlayer();
@@ -76,7 +79,8 @@ namespace CultivationGame.Systems
 
         private void OnDestroy()
         {
-            if (CurrentService == this) Services.Unregister(this);
+            Services.Unregister(this);
+            Services.Unregister<ICraftingQuery>(this);
         }
 
         public bool CanCraft(RecipeData recipe)
