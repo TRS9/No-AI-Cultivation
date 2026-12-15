@@ -39,6 +39,8 @@ namespace CultivationGame.Systems
         private RealmTrailNetwork _trails;
         private float _waterHeight;
         private readonly List<Object> _ownedAssets = new List<Object>();
+        public BiomeType BiomeAt(Vector3 pos) => _zoneMap != null
+            ? _zoneMap.GetBiomeAt(pos.x, pos.z, _halfSize) : SceneTransitionData.RealmBiome;
         public RealmTrailNetwork Trails => _trails;
         public float BiomeWeightAt(BiomeType biome, Vector2 worldPosition)
             => _zoneMap != null ? _zoneMap.WeightAt(biome, worldPosition, _halfSize)

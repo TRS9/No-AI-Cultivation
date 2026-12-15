@@ -33,6 +33,7 @@ namespace CultivationGame.Systems
         private bool _statusDirty = true;
         private Vector3 outlet;
         private bool initialized;
+        private bool sounding;
 
         public string Description => Describe(_status, _machine);
         public Status CurrentStatus => _status;
@@ -61,6 +62,8 @@ namespace CultivationGame.Systems
         {
             if (_machine != null) _machine.StateChanged -= MarkDirty;
             FactoryTicker.Unregister(this);
+            if (sounding && AudioService.Instance) AudioService.Instance.SetMotor(transform, MachineType.None, false);
+            sounding = false;
             ReleaseEffect();
         }
 
@@ -84,6 +87,13 @@ namespace CultivationGame.Systems
             var player = CultivationGame.Player.PlayerPersistence.Current;
             float distance = player ? (player.transform.position - transform.position).sqrMagnitude : 0;
             bool nearby = distance < 35 * 35;
+            bool running = distance < 625 && _status == Status.Running;
+            if ((running || sounding) && AudioService.Instance)
+            {
+                var type = _machine && _machine.MachineData ? _machine.MachineData.machineType : MachineType.ResourceExtractor;
+                AudioService.Instance.SetMotor(transform, type, running);
+                sounding = running;
+            }
             if (nearby && _status == Status.Running && _machine && library)
                 AcquireEffect();
             else ReleaseEffect();

@@ -5,7 +5,7 @@ using CultivationGame.Data;
 namespace CultivationGame.Systems
 {
     /// <summary>
-    /// Bridges game events to the SoundManager.
+    /// Bridges game events to the AudioService.
     /// Assign SoundClip assets in the Inspector for each event category
     /// (Tools → Cultivation → Slice → Bake Placeholder Audio fills them in).
     /// </summary>
@@ -159,7 +159,7 @@ namespace CultivationGame.Systems
         {
             if (Time.time - _lastFootstep < 0.18f) return;
             _lastFootstep = Time.time;
-            Play2D(footstepClip);
+            if (AudioService.Instance) AudioService.Instance.Step(footstepClip, pos);
         }
         private void ReceivePlayerLanded(PlayerLandedEvent value) => HandleLanded(value.Position, value.Strength);
 
@@ -176,14 +176,14 @@ namespace CultivationGame.Systems
         // --- Internals ---
         private void Play2D(SoundClip clip)
         {
-            if (SoundManager.Instance != null)
-                SoundManager.Instance.PlaySFX(clip);
+            if (AudioService.Instance != null)
+                AudioService.Instance.PlaySFX(clip);
         }
 
         private void Play3D(SoundClip clip, Vector3 position)
         {
-            if (SoundManager.Instance != null)
-                SoundManager.Instance.PlaySFX(clip, position);
+            if (AudioService.Instance != null)
+                AudioService.Instance.PlaySFX(clip, position);
         }
     }
 }

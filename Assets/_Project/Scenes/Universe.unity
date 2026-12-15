@@ -23458,7 +23458,7 @@ GameObject:
   - component: {fileID: 350716960}
   - component: {fileID: 350716959}
   m_Layer: 0
-  m_Name: SoundManager
+  m_Name: AudioService
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -23480,6 +23480,7 @@ MonoBehaviour:
   masterVolume: 1
   sfxVolume: 1
   musicVolume: 1
+  bank: {fileID: 11400000, guid: e7bc609b020524242969c4c37c37257b, type: 2}
 --- !u!4 &350716960
 Transform:
   m_ObjectHideFlags: 0
@@ -81016,7 +81017,7 @@ AudioSource:
   m_GameObject: {fileID: 1046079818}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -1330984473813553350, guid: 8aa984dd2e0dbe049aacf96ccfb68620, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: a5b231fd352311a43a28fe6e101a8d8e, type: 3}
   m_PlayOnAwake: 1
@@ -88892,7 +88893,6 @@ MonoBehaviour:
   hitInvulnerability: 0.35
   attackAction: {fileID: 11400000, guid: 983e8fcb83e76b4489c2bb4b004b9299, type: 2}
   dodgeAction: {fileID: 11400000, guid: 4b06583374393b04b94645fdd3308cde, type: 2}
-  animator: {fileID: 750114365}
   respawnDelay: 3
   deathQiLossFraction: 0.2
   momentumPerKill: 0.08
@@ -100106,7 +100106,7 @@ AudioSource:
   m_GameObject: {fileID: 1303432037}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -1330984473813553350, guid: 8aa984dd2e0dbe049aacf96ccfb68620, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: a5b231fd352311a43a28fe6e101a8d8e, type: 3}
   m_PlayOnAwake: 1

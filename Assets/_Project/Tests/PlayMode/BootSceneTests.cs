@@ -55,6 +55,12 @@ namespace CultivationGame.Tests
             Assert.AreEqual(2, SceneManager.sceneCount);
             Assert.IsNotNull(Services.Get<SceneLoader>());
             Assert.IsNotNull(Services.Get<PoolService>());
+            Assert.IsNotNull(AudioService.Instance.Bank);
+            foreach (var source in Object.FindObjectsByType<AudioSource>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                Assert.IsNotNull(source.outputAudioMixerGroup, source.name);
+                Assert.AreEqual(AudioService.Instance.Bank.mixer, source.outputAudioMixerGroup.audioMixer);
+            }
         }
 
         private static void AssertRig()
@@ -98,7 +104,7 @@ namespace CultivationGame.Tests
             Assert.IsNull(PlayerPersistence.Current);
             Assert.IsNull(UIManager.Instance);
             Assert.IsNull(SaveService.Instance);
-            Assert.IsNotNull(SoundManager.Instance);
+            Assert.IsNotNull(AudioService.Instance);
         }
     }
 }

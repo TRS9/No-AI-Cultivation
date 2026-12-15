@@ -5,11 +5,11 @@ using CultivationGame.Core;
 
 namespace CultivationGame.Systems
 {
-    public class SoundManager : MonoBehaviour
+    public sealed partial class AudioService : MonoBehaviour
     {
-        private static SoundManager CurrentService => Services.Get<SoundManager>();
+        private static AudioService CurrentService => Services.Get<AudioService>();
 
-        public static SoundManager Instance => CurrentService;
+        public static AudioService Instance => CurrentService;
 
         [SerializeField] [Tooltip("AudioSource used for background music; auto-created if not assigned.")] private AudioSource musicSource;
 
@@ -56,19 +56,22 @@ namespace CultivationGame.Systems
                 musicSource.loop = true;
                 musicSource.playOnAwake = false;
             }
+            if (bank) musicSource.outputAudioMixerGroup = bank.score;
         }
 
         /// <summary>
         /// Plays a sound effect. Pass a position for 3D clips; omit it for UI/2D sounds.
         /// </summary>
-        public void PlaySFX(SoundClip clip, Vector3? position = null)
+        public void PlaySFX(SoundClip clip, Vector3? position = null, bool ui = false, AudioClip alternate = null)
         {
-            if (clip == null || clip.clip == null) return;
-            if (_lastPlayed.TryGetValue(clip.clip, out float last) && Time.unscaledTime - last < RepeatWindow) return;
-            if (VoicesPlaying(clip.clip) >= MaxVoicesPerClip) return;
-            _lastPlayed[clip.clip] = Time.unscaledTime;
+            if (!clip) return;
+            var sound = alternate ? alternate : clip.clip;
+            if (!sound) return;
+            if (_lastPlayed.TryGetValue(sound, out float last) && Time.unscaledTime - last < RepeatWindow) return;
+            if (VoicesPlaying(sound) >= MaxVoicesPerClip) return;
+            _lastPlayed[sound] = Time.unscaledTime;
 
-            float vol = clip.volume * sfxVolume * masterVolume;
+            float vol = clip.volume * (bank ? 1f : sfxVolume * masterVolume);
             float pitch = 1f + Random.Range(-clip.pitchVariance, clip.pitchVariance);
 
             var source = GetPooledSource();
@@ -82,7 +85,8 @@ namespace CultivationGame.Systems
             source.minDistance = 3f;
             source.maxDistance = 45f;
             source.dopplerLevel = 0f;
-            source.clip = clip.clip;
+            if (bank) source.outputAudioMixerGroup = ui ? bank.ui : bank.world;
+            source.clip = sound;
             source.volume = vol;
             source.pitch = pitch;
             source.Play();
@@ -93,7 +97,7 @@ namespace CultivationGame.Systems
             if (musicSource == null) return;
             musicSource.clip = music;
             musicSource.loop = loop;
-            musicSource.volume = musicVolume * masterVolume;
+            musicSource.volume = MusicGain;
             musicSource.Play();
         }
 
@@ -101,26 +105,21 @@ namespace CultivationGame.Systems
         {
             masterVolume = Mathf.Clamp01(vol);
             GameSettings.MasterVolume = masterVolume;
-            ApplyMusicVolume();
+            ApplyVolumes();
         }
 
         public void SetSFXVolume(float vol)
         {
             sfxVolume = Mathf.Clamp01(vol);
             GameSettings.SfxVolume = sfxVolume;
+            ApplyVolumes();
         }
 
         public void SetMusicVolume(float vol)
         {
             musicVolume = Mathf.Clamp01(vol);
             GameSettings.MusicVolume = musicVolume;
-            ApplyMusicVolume();
-        }
-
-        private void ApplyMusicVolume()
-        {
-            if (musicSource != null)
-                musicSource.volume = musicVolume * masterVolume;
+            ApplyVolumes();
         }
 
         private int VoicesPlaying(AudioClip clip)
@@ -153,10 +152,10 @@ namespace CultivationGame.Systems
             musicSource.loop = true;
             musicSource.volume = 0f;
             musicSource.Play();
-            float target = musicVolume * masterVolume;
+            float target = MusicGain;
             for (float t = 0; t < seconds; t += Time.unscaledDeltaTime)
             {
-                musicSource.volume = Mathf.Lerp(0f, musicVolume * masterVolume, t / seconds);
+                musicSource.volume = Mathf.Lerp(0f, MusicGain, t / seconds);
                 yield return null;
             }
             musicSource.volume = target;

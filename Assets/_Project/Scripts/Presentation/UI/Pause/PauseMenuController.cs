@@ -34,11 +34,11 @@ namespace CultivationGame.UI
             _sprintToggle = _panel?.Q<Toggle>("SprintToggle");
 
             if (_masterSlider != null)
-                _masterSlider.RegisterValueChangedCallback(e => SoundManager.Instance?.SetMasterVolume(e.newValue));
+                _masterSlider.RegisterValueChangedCallback(e => { if (AudioService.Instance) AudioService.Instance.SetMasterVolume(e.newValue); });
             if (_sfxSlider != null)
-                _sfxSlider.RegisterValueChangedCallback(e => SoundManager.Instance?.SetSFXVolume(e.newValue));
+                _sfxSlider.RegisterValueChangedCallback(e => { if (AudioService.Instance) AudioService.Instance.SetSFXVolume(e.newValue); });
             if (_musicSlider != null)
-                _musicSlider.RegisterValueChangedCallback(e => SoundManager.Instance?.SetMusicVolume(e.newValue));
+                _musicSlider.RegisterValueChangedCallback(e => { if (AudioService.Instance) AudioService.Instance.SetMusicVolume(e.newValue); });
             if (_controlsStartupToggle != null)
                 _controlsStartupToggle.RegisterValueChangedCallback(e => GameSettings.ControlsOnStartup = e.newValue);
             if (_sprintToggle != null)
@@ -66,11 +66,11 @@ namespace CultivationGame.UI
         private void SyncOptions()
         {
             GameSettings.Load();
-            if (SoundManager.Instance != null)
+            if (AudioService.Instance != null)
             {
-                if (_masterSlider != null) _masterSlider.SetValueWithoutNotify(SoundManager.Instance.MasterVolume);
-                if (_sfxSlider != null) _sfxSlider.SetValueWithoutNotify(SoundManager.Instance.SFXVolume);
-                if (_musicSlider != null) _musicSlider.SetValueWithoutNotify(SoundManager.Instance.MusicVolume);
+                if (_masterSlider != null) _masterSlider.SetValueWithoutNotify(AudioService.Instance.MasterVolume);
+                if (_sfxSlider != null) _sfxSlider.SetValueWithoutNotify(AudioService.Instance.SFXVolume);
+                if (_musicSlider != null) _musicSlider.SetValueWithoutNotify(AudioService.Instance.MusicVolume);
             }
             if (_controlsStartupToggle != null) _controlsStartupToggle.SetValueWithoutNotify(GameSettings.ControlsOnStartup);
             if (_sprintToggle != null) _sprintToggle.SetValueWithoutNotify(GameSettings.SprintToggle);

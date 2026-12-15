@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0058a21ee68ce4243a485f3c1226034f, type: 3}
+  m_Name: Soundscape
+  m_EditorClassIdentifier: Game.Gameplay::CultivationGame.Systems.Soundscape
+  mixer: {fileID: 24100000, guid: 8aa984dd2e0dbe049aacf96ccfb68620, type: 2}
+  score: {fileID: -7720716027216868416, guid: 8aa984dd2e0dbe049aacf96ccfb68620, type: 2}
+  world: {fileID: -421498325227264591, guid: 8aa984dd2e0dbe049aacf96ccfb68620, type: 2}
+  ambience: {fileID: -1330984473813553350, guid: 8aa984dd2e0dbe049aacf96ccfb68620, type: 2}
+  ui: {fileID: 1589649833812614834, guid: 8aa984dd2e0dbe049aacf96ccfb68620, type: 2}
+  machines: {fileID: -330632395243505290, guid: 8aa984dd2e0dbe049aacf96ccfb68620, type: 2}
+  ridge: {fileID: 8300000, guid: d35824af91950ba4cad4734b1be9be43, type: 3}
+  shore: {fileID: 8300000, guid: 66a699e7544248340bb59e0e4deb21c1, type: 3}
+  hollow: {fileID: 8300000, guid: 309c1e5834f87b14e9f25c820c753cb5, type: 3}
+  canopy: {fileID: 8300000, guid: 39d2e9620dd9a224ba0e504ed2624fd6, type: 3}
+  kiln: {fileID: 8300000, guid: 21569713cd11a894e821a01de2015846, type: 3}
+  mill: {fileID: 8300000, guid: 0b2aaab5605c54d4a91106966cf0326d, type: 3}
+  still: {fileID: 8300000, guid: a09fd2d69f2307140a0657d41b5126fa, type: 3}
+  stepRock: {fileID: 8300000, guid: 74885774b7229024f87d793291cd8436, type: 3}
+  stepLeaf: {fileID: 8300000, guid: fa83687214d208345a37358f02575725, type: 3}
+  stepWood: {fileID: 8300000, guid: e3462c513aecaeb4e9926224b85bf170, type: 3}

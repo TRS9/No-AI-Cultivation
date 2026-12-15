@@ -19,7 +19,7 @@ namespace CultivationGame.Systems
         int cue;
         bool paused, meditating;
 
-        void Awake()
+        void Start()
         {
             const int rate = 24000;
             var samples = new float[rate * 4];
@@ -38,6 +38,8 @@ namespace CultivationGame.Systems
                 var source = voices[i] = gameObject.AddComponent<AudioSource>();
                 source.playOnAwake = false;
                 source.clip = stringNote;
+                var audio = AudioService.Instance;
+                if (audio && audio.Bank) source.outputAudioMixerGroup = audio.Bank.score;
                 source.panStereo = i % 2 == 0 ? -.16f : .16f;
             }
             nextNote = Time.time + 4;
@@ -84,7 +86,8 @@ namespace CultivationGame.Systems
         {
             var source = voices[voice++ % voices.Length];
             source.pitch = Mathf.Pow(2, semitones / 12f);
-            source.volume = gain * GameSettings.MasterVolume * GameSettings.MusicVolume;
+            var audio = AudioService.Instance;
+            source.volume = audio && audio.Bank ? gain : gain * GameSettings.MasterVolume * GameSettings.MusicVolume;
             source.Play();
         }
 

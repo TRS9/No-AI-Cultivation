@@ -498,7 +498,7 @@ namespace CultivationGame.UI
         /// <summary>
         /// Saves, then tears down everything that survives scene loads — player, camera rig,
         /// HUD, this manager — and opens the title screen, so it starts as clean as a fresh
-        /// launch. Only the SoundManager stays, so music can cross-fade into the title theme.
+        /// launch. Only the AudioService stays, so music can cross-fade into the title theme.
         /// </summary>
         public void ReturnToTitle()
         {

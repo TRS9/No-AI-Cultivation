@@ -54,9 +54,12 @@ namespace CultivationGame.Editor
             events.AddComponent<EventSystem>();
             events.AddComponent<InputSystemUIInputModule>();
 
-            // The title owns the persistent SoundManager, so music fades straight into the
+            // The title owns the persistent AudioService, so music fades straight into the
             // game; the world scene's copy retires itself as a duplicate.
-            new GameObject("SoundManager").AddComponent<SoundManager>();
+            var service = new GameObject("AudioService").AddComponent<AudioService>();
+            var audioSettings = new SerializedObject(service);
+            audioSettings.FindProperty("bank").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Soundscape>("Assets/_Project/Audio/Soundscape.asset");
+            audioSettings.ApplyModifiedPropertiesWithoutUndo();
 
             var ui = new GameObject("TitleScreen");
             var document = ui.AddComponent<UIDocument>();

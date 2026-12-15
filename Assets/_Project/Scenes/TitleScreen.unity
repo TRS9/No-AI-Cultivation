@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 1034475889}
   - component: {fileID: 1034475888}
   m_Layer: 0
-  m_Name: SoundManager
+  m_Name: AudioService
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -152,6 +152,7 @@ MonoBehaviour:
   masterVolume: 1
   sfxVolume: 1
   musicVolume: 1
+  bank: {fileID: 11400000, guid: e7bc609b020524242969c4c37c37257b, type: 2}
 --- !u!4 &1034475889
 Transform:
   m_ObjectHideFlags: 0
