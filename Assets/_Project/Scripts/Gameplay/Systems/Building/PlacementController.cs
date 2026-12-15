@@ -690,7 +690,7 @@ namespace CultivationGame.Systems
             if (machineGuid == null) machineGuid = placed.AddComponent<MachineGuid>();
             machineGuid.AssignNewGuid();
 
-            // Wire machine data to the placed component (shared with SaveManager)
+            // Wire machine data to the placed component (shared with SaveService)
             if (!MachineWiring.Wire(placed, machine))
             {
                 Debug.LogWarning($"[PlacementController] Prefab '{machine.machineName}' has NO recognized machine component! " +

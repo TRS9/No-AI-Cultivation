@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Linq;
 using UnityEngine.SceneManagement;
 using System.Collections.Generic;
 using CultivationGame.Core;
@@ -20,7 +21,7 @@ namespace CultivationGame.UI
     /// buildings while entries from other scenes are preserved in the file.
     /// </summary>
     [DefaultExecutionOrder(-100)]
-    public class SaveManager : MonoBehaviour
+    public partial class SaveService : MonoBehaviour
     {
         [Header("Player References")]
         public PlayerStats playerStats;
@@ -62,9 +63,9 @@ namespace CultivationGame.UI
         private bool _pendingPlayerRestore;   // apply player block on next scene restore
         private string _startupRedirect;
 
-        private static SaveManager CurrentService => Services.Get<SaveManager>();
+        private static SaveService CurrentService => Services.Get<SaveService>();
 
-        public static SaveManager Instance => CurrentService;
+        public static SaveService Instance => CurrentService;
 
         // ------------------------------------------------------------------ //
         //  Lifecycle
@@ -78,6 +79,7 @@ namespace CultivationGame.UI
                 return;
             }
             Services.Register(this);
+            EventBus<PlayerSpawnedEvent>.Subscribe(BindPlayer);
             SceneLoader.Keep(gameObject);
             ValleyJourney.Reset();
             gameObject.AddComponent<JourneyTracker>();
@@ -87,11 +89,12 @@ namespace CultivationGame.UI
             _interactableLayerIndex = LayerMask.NameToLayer("Interactable");
             if (_interactableLayerIndex < 0)
             {
-                Debug.LogWarning("[SaveManager] 'Interactable' layer not found — falling back to machineLayer.");
+                Debug.LogWarning("[SaveService] 'Interactable' layer not found — falling back to machineLayer.");
                 _interactableLayerIndex = LayerHelper.GetLayerFromMask(machineLayer);
             }
 
             SceneManager.sceneLoaded += OnSceneLoaded;
+            RegisterAuthoredMachines(SceneManager.GetActiveScene());
             SceneTransitionData.BeforeSceneTransition += Save;
             _playtimeMark = Time.unscaledTime;
 
@@ -104,7 +107,7 @@ namespace CultivationGame.UI
             _data = SaveSystem.LoadGame();
             if (_data == null) return;
 
-            ApplyWorldState(_data);
+            RestoreSession(_data);
             _pendingPlayerRestore = true;
 
             // Redirect to the scene that was active when the game was saved.
@@ -138,6 +141,7 @@ namespace CultivationGame.UI
         {
             if (CurrentService == this)
             {
+                EventBus<PlayerSpawnedEvent>.Unsubscribe(BindPlayer);
                 Services.Unregister(this);
                 SceneManager.sceneLoaded -= OnSceneLoaded;
                 SceneTransitionData.BeforeSceneTransition -= Save;
@@ -174,8 +178,20 @@ namespace CultivationGame.UI
         /// save or a portal transition does not get followed by a redundant write.</summary>
         private void DeferAutosave() => _nextAutosave = Time.unscaledTime + autosaveIntervalSeconds;
 
+        private static void RegisterAuthoredMachines(Scene scene)
+        {
+            if (!scene.isLoaded) return;
+            foreach (var root in scene.GetRootGameObjects())
+            foreach (var machine in root.GetComponentsInChildren<IMachineConnectable>(true))
+            {
+                if (machine is MonoBehaviour mb && machine.MachineData != null)
+                    MachineGuid.Ensure(mb.gameObject);
+            }
+        }
+
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
+            RegisterAuthoredMachines(scene);
             RefreshSceneRefs();
             PillBuffSystem.EnsureInstance(transform);
             if (!string.IsNullOrEmpty(_startupRedirect)) return;
@@ -187,6 +203,16 @@ namespace CultivationGame.UI
         /// Re-resolves references that are scene-local (build grid) or may have
         /// been replaced (player after New Game).
         /// </summary>
+        private void BindPlayer(PlayerSpawnedEvent spawn)
+        {
+            var player = spawn.Player;
+            if (player == null) return;
+            playerStats = player.GetComponent<PlayerStats>();
+            playerInventory = player.GetComponent<PlayerInventory>();
+            playerTransform = player.transform;
+            playerRigidbody = player.GetComponent<Rigidbody>();
+        }
+
         private void RefreshSceneRefs()
         {
             if (buildGrid == null) buildGrid = FindFirstObjectByType<BuildGrid>();
@@ -223,14 +249,13 @@ namespace CultivationGame.UI
         {
             DeferAutosave();
             if (_data == null) _data = new SaveData();
-            _data.workshop = WorkshopProgress.Capture();
-            _data.journey = ValleyJourney.Capture();
+            CaptureSession(_data);
 
             if (playerStats != null && playerInventory != null && playerTransform != null)
             {
                 _data.currentQi = playerStats.currentQi;
                 _data.cultivationProgress = playerStats.cultivationProgress;
-                _data.currentRealmIndex = playerStats.currentRealm?.realmIndex ?? 0;
+                _data.currentRealmIndex = playerStats.currentRealm != null ? playerStats.currentRealm.realmIndex : 0;
                 _data.realmName = playerStats.currentRealm != null ? playerStats.currentRealm.realmName : null;
                 _data.positionX = playerTransform.position.x;
                 _data.positionY = playerTransform.position.y;
@@ -250,7 +275,7 @@ namespace CultivationGame.UI
             }
             else
             {
-                Debug.LogWarning("[SaveManager] Player references missing — saving machines only.");
+                Debug.LogWarning("[SaveService] Player references missing — saving machines only.");
             }
             if (ObjectiveSystem.Instance != null)
                 _data.objectiveProgress = ObjectiveSystem.Instance.CaptureProgress();
@@ -266,11 +291,6 @@ namespace CultivationGame.UI
             _data.playTimeSeconds += Mathf.Max(0f, Time.unscaledTime - _playtimeMark);
             _playtimeMark = Time.unscaledTime;
 
-            // World state
-            _data.collectedEssenceIds = new List<string>(WorldState.CollectedIds);
-            _data.spawnerEntries.Clear();
-            foreach (var kv in WorldState.SpawnerTimestamps)
-                _data.spawnerEntries.Add(new SpawnerSaveEntry { spawnerId = kv.Key, collectedAtTicks = kv.Value });
 
             // Scene persistence
             _data.currentScene = SceneManager.GetActiveScene().name;
@@ -325,170 +345,74 @@ namespace CultivationGame.UI
             _data.pipeConnections.RemoveAll(p => removedGuids.Contains(p.pipeGuid));
             _data.machineInventories.RemoveAll(m => removedGuids.Contains(m.machineGuid));
 
-            SaveMachinesOfType<BaseMachine>(_data, key);
-            SaveMachinesOfType<ResourceExtractor>(_data, key);
-            SaveMachinesOfType<StorageContainer>(_data, key);
-            SaveMachinesOfType<ItemBarrel>(_data, key);
-            SaveMachinesOfType<QiConduit>(_data, key);
-            SaveMachinesOfType<Splitter>(_data, key);
-            SaveMachinesOfType<Merger>(_data, key);
-            SaveSpiritPipes(_data, key);
-            SaveOreVeins(_data);
-        }
+            var scene = SceneManager.GetActiveScene();
+            var machines = MachineGuid.Active.Where(id => id && id.gameObject.scene == scene &&
+                id.GetComponent<IMachineConnectable>()?.MachineData != null).ToArray();
 
-        private void SaveMachinesOfType<T>(SaveData data, string sceneKey) where T : MonoBehaviour, IMachineConnectable
-        {
-            var machines = FindObjectsByType<T>(FindObjectsSortMode.None);
-            foreach (var machine in machines)
+            var deposits = OreVein.Active
+                .Where(v => v.gameObject.scene == scene && !string.IsNullOrEmpty(v.UniqueId)).ToArray();
+            var activeIds = deposits.Select(v => v.UniqueId).ToHashSet();
+            _data.oreVeinEntries.RemoveAll(e => activeIds.Contains(e.veinId));
+            foreach (var participant in Ordered(deposits.Cast<ISaveable>().Concat(machines)))
             {
-                var md = machine.MachineData;
-                if (md == null)
+                if (participant is MachineGuid identity)
                 {
-                    Debug.LogWarning($"[SaveManager] Skipping {typeof(T).Name} '{machine.name}' at {machine.transform.position} — MachineData is null.");
-                    continue;
+                    var machine = identity.GetComponent<IMachineConnectable>();
+                    var t = identity.transform;
+                    var position = t.position;
+                    _data.buildingEntries.Add(new BuildingSaveEntry
+                    {
+                        guid = identity.Guid, machineId = machine.MachineData.MachineId, sceneKey = key,
+                        posX = position.x, posY = position.y, posZ = position.z,
+                        rotation = Mathf.RoundToInt(t.eulerAngles.y / 90f) % 4
+                    });
+                    if (machine is SpiritPipe pipe) SaveConnection(_data, pipe, identity.Guid);
                 }
-
-                string guid = EnsureGuid(machine.gameObject, md.name);
-
-                int rot = Mathf.RoundToInt(machine.transform.eulerAngles.y / 90f) % 4;
-                data.buildingEntries.Add(new BuildingSaveEntry
+                switch (participant.Capture())
                 {
-                    guid = guid,
-                    machineId = md.MachineId,
-                    posX = machine.transform.position.x,
-                    posY = machine.transform.position.y,
-                    posZ = machine.transform.position.z,
-                    rotation = rot,
-                    sceneKey = sceneKey
-                });
-
-                SaveMachineInventory(data, machine, guid);
+                    case MachineInventorySaveEntry inventory: _data.machineInventories.Add(inventory); break;
+                    case OreVeinSaveEntry deposit: _data.oreVeinEntries.Add(deposit); break;
+                }
             }
         }
 
-        private void SaveSpiritPipes(SaveData data, string sceneKey)
+        private static IEnumerable<ISaveable> Ordered(IEnumerable<ISaveable> participants)
         {
-            var pipes = FindObjectsByType<SpiritPipe>(FindObjectsSortMode.None);
-            foreach (var pipe in pipes)
+            var seen = new HashSet<string>();
+            foreach (var participant in participants.OrderBy(p => p.Order).ThenBy(p => p.SaveKey, System.StringComparer.Ordinal))
             {
-                var md = pipe.MachineData;
-                if (md == null) continue;
-
-                string guid = EnsureGuid(pipe.gameObject, md.name);
-
-                int rot = Mathf.RoundToInt(pipe.transform.eulerAngles.y / 90f) % 4;
-                data.buildingEntries.Add(new BuildingSaveEntry
-                {
-                    guid = guid,
-                    machineId = md.MachineId,
-                    posX = pipe.transform.position.x,
-                    posY = pipe.transform.position.y,
-                    posZ = pipe.transform.position.z,
-                    rotation = rot,
-                    sceneKey = sceneKey
-                });
-
-                // Cargo in flight inside a chained run is real inventory: without this a
-                // reload would quietly swallow whatever the pipes were carrying.
-                SaveMachineInventory(data, pipe, guid);
-
-                // Save connection state. An open-ended run is saved too: it is a real,
-                // paid-for pipe the player is mid-way through chaining.
-                if (!pipe.IsConnected && !pipe.IsOpenEnded) continue;
-                var srcMb = pipe.Source as MonoBehaviour;
-                var dstMb = pipe.Destination as MonoBehaviour;
-                if (srcMb == null || (dstMb == null && !pipe.IsOpenEnded)) continue;
-
-                string sourceGuid = srcMb.GetComponent<MachineGuid>()?.Guid;
-                string destGuid = dstMb != null ? dstMb.GetComponent<MachineGuid>()?.Guid : null;
-                if (string.IsNullOrEmpty(sourceGuid) || (string.IsNullOrEmpty(destGuid) && !pipe.IsOpenEnded)) continue;
-
-                data.pipeConnections.Add(new PipeConnectionSaveEntry
-                {
-                    pipeGuid = guid,
-                    sourceGuid = sourceGuid,
-                    destGuid = destGuid,
-                    filterItemId = pipe.FilterItem != null ? pipe.FilterItem.ItemId : null,
-                    costUnits = pipe.CostUnits,
-                    routingMode = (int)pipe.RoutingMode,
-                    openEnd = pipe.IsOpenEnded,
-                    endX = pipe.OpenEndPoint.x,
-                    endY = pipe.OpenEndPoint.y,
-                    endZ = pipe.OpenEndPoint.z
-                });
+                if (!seen.Add(participant.SaveKey))
+                    throw new System.InvalidOperationException("Duplicate save key " + participant.SaveKey);
+                yield return participant;
             }
         }
 
-        private static string EnsureGuid(GameObject machineObject, string machineName)
+        private static void SaveConnection(SaveData data, SpiritPipe pipe, string guid)
         {
-            var guidComp = machineObject.GetComponent<MachineGuid>();
-            if (guidComp == null) guidComp = machineObject.AddComponent<MachineGuid>();
-            if (string.IsNullOrEmpty(guidComp.Guid))
+            // Save connection state. An open-ended run is saved too: it is a real,
+            // paid-for pipe the player is mid-way through chaining.
+            if (!pipe.IsConnected && !pipe.IsOpenEnded) return;
+            var srcMb = pipe.Source as MonoBehaviour;
+            var dstMb = pipe.Destination as MonoBehaviour;
+            if (srcMb == null || (dstMb == null && !pipe.IsOpenEnded)) return;
+
+            string sourceGuid = srcMb.TryGetComponent<MachineGuid>(out var source) ? source.Guid : null;
+            string destGuid = dstMb != null && dstMb.TryGetComponent<MachineGuid>(out var dest) ? dest.Guid : null;
+            if (string.IsNullOrEmpty(sourceGuid) || (string.IsNullOrEmpty(destGuid) && !pipe.IsOpenEnded)) return;
+
+            data.pipeConnections.Add(new PipeConnectionSaveEntry
             {
-                Debug.LogWarning($"[SaveManager] Machine '{machineName}' had no GUID — assigning one now.");
-                guidComp.AssignNewGuid();
-            }
-            return guidComp.Guid;
-        }
-
-        private void SaveOreVeins(SaveData data)
-        {
-            // Vein IDs are globally unique — update entries for veins present in this
-            // scene, keep the rest (they belong to other scenes / other realm seeds).
-            var veins = FindObjectsByType<OreVein>(FindObjectsSortMode.None);
-            var sceneVeinIds = new HashSet<string>();
-            foreach (var vein in veins)
-                if (!string.IsNullOrEmpty(vein.UniqueId))
-                    sceneVeinIds.Add(vein.UniqueId);
-
-            data.oreVeinEntries.RemoveAll(e => sceneVeinIds.Contains(e.veinId));
-
-            foreach (var vein in veins)
-            {
-                if (string.IsNullOrEmpty(vein.UniqueId)) continue;
-                data.oreVeinEntries.Add(new OreVeinSaveEntry
-                {
-                    veinId = vein.UniqueId,
-                    remainingYield = vein.RemainingYield
-                });
-            }
-        }
-
-        private void SaveMachineInventory(SaveData data, IMachineConnectable connectable, string machineGuid)
-        {
-            var input = connectable.InputInventory;
-            // A chest exposes one store as both input and output on purpose, so pipes
-            // push and pull from the slots the player sees. Persist that store once.
-            var output = ReferenceEquals(connectable.OutputInventory, input)
-                ? null : connectable.OutputInventory;
-            string recipeId = (connectable is BaseMachine bm && bm.CurrentRecipe != null)
-                ? bm.CurrentRecipe.RecipeId : null;
-
-            bool hasContent = recipeId != null
-                || (connectable is BaseMachine active && (active.IsProcessing || active.IsStandby))
-                || (input != null && input.TotalCount() > 0)
-                || (output != null && output.TotalCount() > 0);
-
-            if (!hasContent) return;
-
-            var entry = new MachineInventorySaveEntry
-            {
-                machineGuid = machineGuid,
-                recipeId = recipeId,
-                standby = connectable is BaseMachine controlled && controlled.IsStandby
-            };
-
-            if (connectable is BaseMachine processing && processing.IsProcessing && processing.ProcessingRecipe != null)
-            {
-                entry.processingRecipeId = processing.ProcessingRecipe.RecipeId;
-                entry.processingTimer = processing.ProcessingTimer;
-                entry.processingDuration = processing.ProcessingDuration;
-            }
-
-            WriteBuffer(input, entry.inputItems);
-            WriteBuffer(output, entry.outputItems);
-
-            data.machineInventories.Add(entry);
+                pipeGuid = guid,
+                sourceGuid = sourceGuid,
+                destGuid = destGuid,
+                filterItemId = pipe.FilterItem != null ? pipe.FilterItem.ItemId : null,
+                costUnits = pipe.CostUnits,
+                routingMode = (int)pipe.RoutingMode,
+                openEnd = pipe.IsOpenEnded,
+                endX = pipe.OpenEndPoint.x,
+                endY = pipe.OpenEndPoint.y,
+                endZ = pipe.OpenEndPoint.z
+            });
         }
 
         // ------------------------------------------------------------------ //
@@ -507,7 +431,7 @@ namespace CultivationGame.UI
 
             _data = fresh;
             _playtimeMark = Time.unscaledTime;
-            ApplyWorldState(_data);
+            RestoreSession(_data);
             _pendingPlayerRestore = true;
 
             string savedScene = string.IsNullOrEmpty(_data.currentScene)
@@ -524,8 +448,8 @@ namespace CultivationGame.UI
             }
 
             // Same scene: clear existing machines, then restore from the file.
-            foreach (var guidComp in FindObjectsByType<MachineGuid>(FindObjectsSortMode.None))
-                DestroyImmediate(guidComp.gameObject);
+            foreach (var identity in MachineGuid.Active.ToArray())
+                if (identity && identity.gameObject.scene == SceneManager.GetActiveScene()) DestroyImmediate(identity.gameObject);
             if (buildGrid != null) buildGrid.ClearAllCells();
 
             RestoreCurrentScene();
@@ -598,17 +522,6 @@ namespace CultivationGame.UI
             SceneLoader.Load(titleSceneName);
         }
 
-        private void ApplyWorldState(SaveData data)
-        {
-            WorkshopProgress.Restore(data.workshop);
-            ValleyJourney.Restore(data.journey);
-            WorldState.Clear();
-            foreach (var id in data.collectedEssenceIds)
-                WorldState.CollectedIds.Add(id);
-            foreach (var e in data.spawnerEntries)
-                WorldState.SpawnerTimestamps[e.spawnerId] = e.collectedAtTicks;
-        }
-
         /// <summary>Restores return point and realm seed before redirecting scenes.</summary>
         private static void PrepareSceneTransition(SaveData data)
         {
@@ -626,8 +539,15 @@ namespace CultivationGame.UI
 
         private void RestoreCurrentScene()
         {
+            var yields = _data.oreVeinEntries.Where(e => !string.IsNullOrEmpty(e.veinId))
+                .GroupBy(e => e.veinId).ToDictionary(g => g.Key, g => g.Last());
+            var deposits = OreVein.Active
+                .Where(v => v.gameObject.scene == SceneManager.GetActiveScene() && !string.IsNullOrEmpty(v.UniqueId));
+            foreach (OreVein vein in Ordered(deposits))
+                if (yields.TryGetValue(vein.UniqueId, out var saved)) vein.Restore(saved);
+
             RestoreMachinesForScene(_data);
-            RestoreOreVeins(_data);
+
             RestoreHotbar(_data);
 
             if (_pendingPlayerRestore)
@@ -688,7 +608,7 @@ namespace CultivationGame.UI
         {
             if (playerStats == null || playerInventory == null || playerTransform == null)
             {
-                Debug.LogWarning("[SaveManager] Player references missing — skipping player state restoration.");
+                Debug.LogWarning("[SaveService] Player references missing — skipping player state restoration.");
                 return;
             }
 
@@ -748,7 +668,7 @@ namespace CultivationGame.UI
             if (data.buildingEntries == null || data.buildingEntries.Count == 0) return;
             if (allMachines == null || allMachines.Count == 0)
             {
-                Debug.LogWarning("[SaveManager] allMachines list is empty — cannot load machines. Assign MachineData assets in the inspector.");
+                Debug.LogWarning("[SaveService] allMachines list is empty — cannot load machines. Assign MachineData assets in the inspector.");
                 return;
             }
 
@@ -757,7 +677,7 @@ namespace CultivationGame.UI
             // Idempotency: never instantiate a machine whose GUID already exists
             // (protects against double restoration).
             var existingGuids = new HashSet<string>();
-            foreach (var existing in FindObjectsByType<MachineGuid>(FindObjectsSortMode.None))
+            foreach (var existing in MachineGuid.Active.ToArray())
                 if (!string.IsNullOrEmpty(existing.Guid))
                     existingGuids.Add(existing.Guid);
 
@@ -771,7 +691,7 @@ namespace CultivationGame.UI
                 var md = allMachines.Find(m => m != null && m.MatchesSaveId(entry.machineId));
                 if (md == null || md.prefab == null)
                 {
-                    Debug.LogWarning($"[SaveManager] Machine data '{entry.machineId}' not found — skipping.");
+                    Debug.LogWarning($"[SaveService] Machine data '{entry.machineId}' not found — skipping.");
                     continue;
                 }
 
@@ -816,7 +736,14 @@ namespace CultivationGame.UI
                     pipesByGuid[guid] = pipe;
             }
 
-            RestoreMachineInventories(data, machinesByGuid);
+            var inventories = data.machineInventories.Where(e => !string.IsNullOrEmpty(e.machineGuid))
+                .GroupBy(e => e.machineGuid).ToDictionary(g => g.Key, g => g.Last());
+            var participants = machinesByGuid.Values.Cast<MonoBehaviour>().Select(m => m.GetComponent<MachineGuid>());
+            foreach (MachineGuid machine in Ordered(participants))
+            {
+                machine.BindCatalog(allItems, recipeDatabase);
+                if (inventories.TryGetValue(machine.Guid, out var inventory)) machine.Restore(inventory);
+            }
             RestorePipeConnections(data, pipesByGuid, machinesByGuid);
         }
 
@@ -830,7 +757,7 @@ namespace CultivationGame.UI
             // be laid out after its upstream pipe is. Restore in feed order: machine-fed runs
             // first, then whatever those unlock, rather than in save order.
             var pending = new List<PipeConnectionSaveEntry>(data.pipeConnections);
-            for (int pass = 0; pending.Count > 0 && pass <= pending.Count; pass++)
+            while (pending.Count > 0)
             {
                 bool progressed = false;
                 for (int i = pending.Count - 1; i >= 0; i--)
@@ -844,7 +771,7 @@ namespace CultivationGame.UI
 
                     if (source == null || (dest == null && !conn.openEnd))
                     {
-                        Debug.LogWarning($"[SaveManager] Pipe connection missing source or dest — pipe:{conn.pipeGuid} src:{conn.sourceGuid} dst:{conn.destGuid}");
+                        Debug.LogWarning($"[SaveService] Pipe connection missing source or dest — pipe:{conn.pipeGuid} src:{conn.sourceGuid} dst:{conn.destGuid}");
                         pending.RemoveAt(i);
                         continue;
                     }
@@ -871,123 +798,5 @@ namespace CultivationGame.UI
             }
         }
 
-        private void RestoreOreVeins(SaveData data)
-        {
-            if (data.oreVeinEntries == null || data.oreVeinEntries.Count == 0) return;
-
-            var yieldByVeinId = new Dictionary<string, int>();
-            foreach (var entry in data.oreVeinEntries)
-                yieldByVeinId[entry.veinId] = entry.remainingYield;
-
-            var veins = FindObjectsByType<OreVein>(FindObjectsSortMode.None);
-            foreach (var vein in veins)
-            {
-                if (string.IsNullOrEmpty(vein.UniqueId)) continue;
-                if (yieldByVeinId.TryGetValue(vein.UniqueId, out int yield))
-                    vein.LoadRemainingYield(yield);
-            }
-        }
-
-        private void RestoreMachineInventories(SaveData data, Dictionary<string, IMachineConnectable> machinesByGuid)
-        {
-            if (data.machineInventories == null || data.machineInventories.Count == 0) return;
-
-            foreach (var invEntry in data.machineInventories)
-            {
-                if (string.IsNullOrEmpty(invEntry.machineGuid)) continue;
-                if (!machinesByGuid.TryGetValue(invEntry.machineGuid, out var connectable)) continue;
-
-                if (connectable is BaseMachine controlled) controlled.SetStandby(invEntry.standby);
-
-                // Restore recipe
-                if (!string.IsNullOrEmpty(invEntry.recipeId) && connectable is BaseMachine bm)
-                {
-                    var recipe = FindRecipeByName(invEntry.recipeId);
-                    if (recipe != null) bm.SetRecipe(recipe);
-                }
-
-                if (!string.IsNullOrEmpty(invEntry.processingRecipeId) && connectable is BaseMachine processing)
-                    processing.RestoreProcessing(FindRecipeByName(invEntry.processingRecipeId),
-                        invEntry.processingTimer, invEntry.processingDuration);
-
-                // Older mergers stored their only buffer as output. New routing
-                // nodes expose one shared buffer and serialize it as input.
-                var inputItems = connectable is Merger && (invEntry.inputItems == null || invEntry.inputItems.Count == 0)
-                    ? invEntry.outputItems : invEntry.inputItems;
-                RestoreBuffer(connectable.InputInventory, inputItems);
-
-                // Skipped for a chest, whose single store was already restored above —
-                // reloading it from the empty output list would wipe it.
-                if (!ReferenceEquals(connectable.OutputInventory, connectable.InputInventory))
-                    RestoreBuffer(connectable.OutputInventory, invEntry.outputItems);
-            }
-        }
-
-        // ------------------------------------------------------------------ //
-        //  Helpers
-        // ------------------------------------------------------------------ //
-
-        private RecipeData FindRecipeByName(string recipeName)
-        {
-            if (recipeDatabase == null || recipeDatabase.allRecipes == null) return null;
-            return recipeDatabase.allRecipes.Find(r => r != null && r.MatchesSaveId(recipeName));
-        }
-
-        /// <summary>
-        /// Writes a buffer out. A slotted container records which slot each stack sat
-        /// in, so a chest the player arranged comes back arranged; a flat buffer just
-        /// records totals, as it has no placement to preserve.
-        /// </summary>
-        private static void WriteBuffer(IItemBuffer buffer, List<InventorySaveEntry> into)
-        {
-            if (buffer == null) return;
-
-            if (buffer is SlotInventory slots)
-            {
-                for (int i = 0; i < slots.SlotCount; i++)
-                {
-                    var slot = slots.GetSlot(i);
-                    if (slot.IsEmpty) continue;
-                    into.Add(new InventorySaveEntry { essenceId = slot.Item.ItemId, count = slot.Count, slotIndex = i });
-                }
-                return;
-            }
-
-            foreach (var kvp in buffer.GetSnapshot())
-                into.Add(new InventorySaveEntry { essenceId = kvp.Key.ItemId, count = kvp.Value, slotIndex = -1 });
-        }
-
-        private void RestoreBuffer(IItemBuffer buffer, List<InventorySaveEntry> entries)
-        {
-            if (buffer == null || entries == null || entries.Count == 0) return;
-
-            if (buffer is SlotInventory slots)
-            {
-                var placed = new List<(int, ItemData, int)>(entries.Count);
-                foreach (var entry in entries)
-                {
-                    var item = ResolveItem(entry.essenceId);
-                    if (item != null) placed.Add((entry.slotIndex, item, entry.count));
-                }
-                slots.LoadSlots(placed);
-                return;
-            }
-
-            buffer.LoadFrom(ResolveItems(entries));
-        }
-
-        private ItemData ResolveItem(string saveId)
-            => allItems?.Find(i => i != null && i.MatchesSaveId(saveId));
-
-        private Dictionary<ItemData, int> ResolveItems(List<InventorySaveEntry> entries)
-        {
-            var result = new Dictionary<ItemData, int>();
-            foreach (var entry in entries)
-            {
-                var item = allItems?.Find(i => i != null && i.MatchesSaveId(entry.essenceId));
-                if (item != null) result[item] = entry.count;
-            }
-            return result;
-        }
     }
 }

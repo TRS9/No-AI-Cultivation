@@ -6,7 +6,7 @@ namespace CultivationGame.Data
     [Serializable]
     public class SaveData
     {
-        public const int CurrentVersion = 2;
+        public const int CurrentVersion = 3;
         public int schemaVersion;
         public List<ObjectiveProgressSaveEntry> objectiveProgress = new();
         public JourneySave journey = new();

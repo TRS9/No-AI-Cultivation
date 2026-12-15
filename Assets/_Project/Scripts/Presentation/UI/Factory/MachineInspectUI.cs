@@ -273,7 +273,7 @@ namespace CultivationGame.UI
             int index = _pipeFilterDropdown.index;
             if (index < 0 || index > _pipeFilterItems.Count) return;
             pipe.SetFilter(index > 0 ? _pipeFilterItems[index - 1] : null);
-            SaveManager.Instance?.Save();
+            if (SaveService.Instance != null) SaveService.Instance.Save();
             UpdatePipeFilterUI();
             NotificationEvent.Publish(pipe.FilterItem != null
                 ? $"Pipe filter: {pipe.FilterItem.DisplayName}"
@@ -284,7 +284,7 @@ namespace CultivationGame.UI
         {
             if (_currentConnectable is not SpiritPipe pipe) return;
             pipe.SetFilter(null);
-            SaveManager.Instance?.Save();
+            if (SaveService.Instance != null) SaveService.Instance.Save();
             UpdatePipeFilterUI();
             NotificationEvent.Publish("Pipe filter cleared", NotificationKind.Info);
         }
@@ -357,12 +357,12 @@ namespace CultivationGame.UI
 
             _pipeFilterItems.Clear();
             var seen = new HashSet<ItemData>();
-            if (SaveManager.Instance != null && SaveManager.Instance.allItems != null)
+            if (SaveService.Instance != null && SaveService.Instance.allItems != null)
             {
-                foreach (var item in SaveManager.Instance.allItems)
+                foreach (var item in SaveService.Instance.allItems)
                     if (item != null && seen.Add(item)) _pipeFilterItems.Add(item);
             }
-            // A partially configured SaveManager should not make a pipe unusable:
+            // A partially configured SaveService should not make a pipe unusable:
             // include items already visible in the local chain and inventory as a fallback.
             AddPipeItems(pipe.Source?.OutputInventory, seen);
             AddPipeItems(pipe.Transit, seen);

@@ -22,7 +22,7 @@ namespace CultivationGame.Systems
         public static Vector3 DestinationPosition;
         public static float DestinationRotationY;
         public static bool HasPendingDestination;
-        // Saved positions are applied by SaveManager, never by a scene's portal spawn.
+        // Saved positions are applied by SaveService, never by a scene's portal spawn.
         public static bool RestoringSave;
 
         // Minor Realm — biome and generation seed

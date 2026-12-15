@@ -86,7 +86,7 @@ namespace CultivationGame.UI
         }
         private void BuildFactory(Vector3 origin)
         {
-            var save = SaveManager.Instance;
+            var save = SaveService.Instance;
             var crusher = save.allMachines.First(m=>m.name=="Crusher");
             var furnace = save.allMachines.First(m=>m.name=="Furnace");
             var conduit = save.allMachines.First(m=>m.machineType==CultivationGame.Core.MachineType.QiConduit);

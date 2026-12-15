@@ -86,31 +86,31 @@ namespace CultivationGame.UI
 
         private void OnSave()
         {
-            if (SaveManager.Instance != null)
+            if (SaveService.Instance != null)
             {
-                SaveManager.Instance.Save();
+                SaveService.Instance.Save();
                 GameStateMachine.Instance?.Resume();
             }
         }
 
         private void OnLoad()
         {
-            if (SaveManager.Instance != null)
+            if (SaveService.Instance != null)
             {
-                SaveManager.Instance.Load();
+                SaveService.Instance.Load();
                 GameStateMachine.Instance?.Resume();
             }
         }
 
         private void OnNewGame()
         {
-            if (SaveManager.Instance != null)
+            if (SaveService.Instance != null)
             {
-                SaveManager.Instance.NewGame();
+                SaveService.Instance.NewGame();
                 return;
             }
 
-            // Fallback when no SaveManager exists (e.g. testing a sub-scene directly)
+            // Fallback when no SaveService exists (e.g. testing a sub-scene directly)
             CultivationGame.Player.PlayerPersistence.RetireCurrentPlayer();
             SaveSystem.DeleteSave();
             WorldState.Clear();
@@ -123,7 +123,7 @@ namespace CultivationGame.UI
         /// <summary>Saves and returns to the title screen, where slots and options live.</summary>
         private void OnMainMenu()
         {
-            if (SaveManager.Instance != null) { SaveManager.Instance.ReturnToTitle(); return; }
+            if (SaveService.Instance != null) { SaveService.Instance.ReturnToTitle(); return; }
             Time.timeScale = 1f;
             SceneLoader.Load("TitleScreen");
         }

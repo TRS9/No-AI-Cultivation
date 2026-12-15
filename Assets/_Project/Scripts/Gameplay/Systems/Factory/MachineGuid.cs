@@ -4,9 +4,9 @@ namespace CultivationGame.Systems
 {
     /// <summary>
     /// Persistent unique identifier for a placed machine instance.
-    /// Added at runtime by PlacementController (new machines) or SaveManager (loaded machines).
+    /// Added at runtime by PlacementController (new machines) or SaveService (loaded machines).
     /// </summary>
-    public class MachineGuid : MonoBehaviour
+    public partial class MachineGuid : MonoBehaviour
     {
         [SerializeField] private string guid;
 
@@ -18,6 +18,13 @@ namespace CultivationGame.Systems
         private void OnDisable() => active.Remove(this);
 
         public string Guid => guid;
+
+        public static MachineGuid Ensure(GameObject owner)
+        {
+            if (!owner.TryGetComponent<MachineGuid>(out var identity)) identity = owner.AddComponent<MachineGuid>();
+            if (string.IsNullOrEmpty(identity.Guid)) identity.AssignNewGuid();
+            return identity;
+        }
 
         public void AssignNewGuid()
         {

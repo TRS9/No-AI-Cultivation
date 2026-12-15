@@ -388,8 +388,8 @@ namespace CultivationGame.Editor
                 conduit.ghostPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/CraftingStations/P_MachineGhost.prefab");
                 EditorUtility.SetDirty(conduit);
             }
-            // SaveManager machine list includes every MachineData
-            var save = Object.FindFirstObjectByType<SaveManager>();
+            // SaveService machine list includes every MachineData
+            var save = Object.FindFirstObjectByType<SaveService>();
             if (save != null)
             {
                 save.allMachines = AssetDatabase.FindAssets("t:MachineData").Select(g => AssetDatabase.LoadAssetAtPath<MachineData>(AssetDatabase.GUIDToAssetPath(g))).Where(m => m != null).ToList();

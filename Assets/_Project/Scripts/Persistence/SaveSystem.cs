@@ -56,8 +56,7 @@ namespace CultivationGame.Systems
             if (_writeBlocked) { Debug.LogWarning("Save was not overwritten because it could not be loaded. Start New Game to replace it."); return; }
             try
             {
-                data.schemaVersion = SaveData.CurrentVersion;
-                string json = JsonUtility.ToJson(data, true);
+                string json = SaveArchive.Write(data);
 
                 // Write to temp file first, then rename atomically
                 // so a crash mid-write never corrupts the existing save.
@@ -94,9 +93,7 @@ namespace CultivationGame.Systems
             try
             {
                 string json = File.ReadAllText(SavePath);
-                var data = JsonUtility.FromJson<SaveData>(json);
-                Validate(data);
-                return data;
+                return SaveArchive.Read(json);
             }
             catch (Exception e)
             {
@@ -128,8 +125,7 @@ namespace CultivationGame.Systems
             info.Exists = true;
             try
             {
-                var data = JsonUtility.FromJson<SaveData>(File.ReadAllText(path));
-                Validate(data);
+                var data = SaveArchive.Read(File.ReadAllText(path));
                 info.RealmIndex = data.currentRealmIndex;
                 info.RealmName = data.realmName;
                 info.Cultivation = data.cultivationProgress;
@@ -191,7 +187,7 @@ namespace CultivationGame.Systems
     }
 
     /// <summary>
-    /// What the title screen asked for, handed across the scene load to the SaveManager that
+    /// What the title screen asked for, handed across the scene load to the SaveService that
     /// wakes up in the world scene. Direct means the world was opened without the title (from
     /// the editor or a test) and keeps the old behaviour: load the active slot if it exists.
     /// </summary>

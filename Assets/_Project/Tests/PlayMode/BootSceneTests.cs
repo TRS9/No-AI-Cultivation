@@ -64,7 +64,7 @@ namespace CultivationGame.Tests
             Assert.AreEqual(1, Object.FindObjectsByType<UIManager>(FindObjectsSortMode.None).Length);
             Assert.IsNotNull(Camera.main);
             Assert.IsNotNull(GameStateMachine.Instance);
-            Assert.IsNotNull(SaveManager.Instance);
+            Assert.IsNotNull(SaveService.Instance);
         }
 
         [UnityTest]
@@ -93,11 +93,11 @@ namespace CultivationGame.Tests
                 AssertRig();
                 Assert.AreSame(player, PlayerPersistence.Current);
             }
-            SaveManager.Instance.ReturnToTitle();
+            SaveService.Instance.ReturnToTitle();
             yield return WaitFor("TitleScreen");
             Assert.IsNull(PlayerPersistence.Current);
             Assert.IsNull(UIManager.Instance);
-            Assert.IsNull(SaveManager.Instance);
+            Assert.IsNull(SaveService.Instance);
             Assert.IsNotNull(SoundManager.Instance);
         }
     }

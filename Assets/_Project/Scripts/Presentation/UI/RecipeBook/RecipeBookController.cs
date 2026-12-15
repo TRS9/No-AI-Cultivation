@@ -169,7 +169,7 @@ namespace CultivationGame.UI
         {
             _products.Clear();
             _productByItem.Clear();
-            var database = SaveManager.Instance != null ? SaveManager.Instance.recipeDatabase : null;
+            var database = SaveService.Instance != null ? SaveService.Instance.recipeDatabase : null;
             if (database?.allRecipes == null) return;
             foreach (var recipe in database.allRecipes.Where(r => r != null && r.IsValid && !r.hideFromPlayerMenu).Distinct())
             {

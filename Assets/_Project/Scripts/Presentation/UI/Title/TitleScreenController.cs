@@ -13,7 +13,7 @@ namespace CultivationGame.UI
     /// <summary>
     /// The first screen of the game: continue the latest save, start a new game in a slot,
     /// load any slot, change options, or quit. It owns no world — the choice is handed to
-    /// the world scene's SaveManager through <see cref="GameLaunch"/>.
+    /// the world scene's SaveService through <see cref="GameLaunch"/>.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
     public class TitleScreenController : MonoBehaviour

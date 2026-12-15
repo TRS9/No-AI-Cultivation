@@ -7,7 +7,7 @@ namespace CultivationGame.Systems
     /// <summary>
     /// Shared helper that assigns a MachineData asset to whichever machine
     /// component a placed prefab carries. Used by PlacementController (placement)
-    /// and SaveManager (loading) so the component list only exists once.
+    /// and SaveService (loading) so the component list only exists once.
     /// </summary>
     public static class MachineWiring
     {
@@ -28,6 +28,7 @@ namespace CultivationGame.Systems
 
             if (placed.GetComponent<IMachineDataReceiver>() is not IMachineDataReceiver receiver) return false;
             receiver.SetMachineData(data);
+            if (Application.isPlaying) MachineGuid.Ensure(placed);
             return true;
         }
 

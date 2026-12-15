@@ -4,9 +4,9 @@ namespace CultivationGame.Systems
 {
     /// <summary>
     /// Place one instance of this in every scene that can be entered via a Portal.
-    /// Runs in Start (after SaveManager.Awake) and teleports the player to the
+    /// Runs in Start (after SaveService.Awake) and teleports the player to the
     /// position stored by SceneTransitionData when entering through a portal.
-    /// Does nothing when loading from a save file (SaveManager handles that path).
+    /// Does nothing when loading from a save file (SaveService handles that path).
     /// </summary>
     public class SceneEntryPoint : MonoBehaviour
     {

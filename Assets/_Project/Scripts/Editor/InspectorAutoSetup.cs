@@ -127,7 +127,7 @@ namespace CultivationGame.Editor
                 Commit(so, fix, bt);
             }
 
-            foreach (var save in Object.FindObjectsByType<SaveManager>(FindObjectsSortMode.None))
+            foreach (var save in Object.FindObjectsByType<SaveService>(FindObjectsSortMode.None))
             {
                 var so = new SerializedObject(save);
                 ApplyObject(so, "playerStats", playerStats, ref fixedCount, ref issueCount, fix);

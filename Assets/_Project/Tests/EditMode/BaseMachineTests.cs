@@ -140,7 +140,7 @@ namespace CultivationGame.Tests
         }
 
         [Test]
-        public void SaveManagerRoundTripKeepsActiveAndSelectedRecipesSeparate()
+        public void MachineSnapshotRoundTripKeepsActiveAndSelectedRecipesSeparate()
         {
             _machine.AddInput(_ore, 2);
             Invoke(_machine, "TryStartProcessing");
@@ -148,16 +148,16 @@ namespace CultivationGame.Tests
             var next = MakeRecipe(_pill);
             next.name = "NextRecipe";
             _machine.SetRecipe(next);
-            var manager = Keep(new GameObject("Save coordinator test")).AddComponent<SaveManager>();
-            manager.allItems = new List<ItemData> { _ore, _ingot, _pill };
-            manager.recipeDatabase = Keep(RecipeTestHelper.CreateDatabase(_recipe, next));
+            var identity = _machine.gameObject.AddComponent<MachineGuid>();
+            identity.SetGuid("test-guid");
             var data = new SaveData();
-            typeof(SaveManager).GetMethod("SaveMachineInventory", BindingFlags.Instance | BindingFlags.NonPublic)
-                .Invoke(manager, new object[] { data, _machine, "test-guid" });
-            var loaded = JsonUtility.FromJson<SaveData>(JsonUtility.ToJson(data));
+            data.machineInventories.Add((MachineInventorySaveEntry)identity.Capture());
+            var loaded = SaveArchive.Read(SaveArchive.Write(data));
             var restored = MakeMachine();
-            typeof(SaveManager).GetMethod("RestoreMachineInventories", BindingFlags.Instance | BindingFlags.NonPublic)
-                .Invoke(manager, new object[] { loaded, new Dictionary<string, IMachineConnectable> { { "test-guid", restored } } });
+            var receiver = restored.gameObject.AddComponent<MachineGuid>();
+            receiver.SetGuid(identity.Guid);
+            receiver.BindCatalog(new List<ItemData> { _ore, _ingot, _pill }, Keep(RecipeTestHelper.CreateDatabase(_recipe, next)));
+            receiver.Restore(loaded.machineInventories[0]);
             Assert.That(restored.CurrentRecipe, Is.SameAs(next));
             Assert.That(restored.ProcessingRecipe, Is.SameAs(_recipe));
             Assert.That(restored.ProcessingTimer, Is.EqualTo(2f));

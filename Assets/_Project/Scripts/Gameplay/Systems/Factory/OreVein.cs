@@ -11,7 +11,7 @@ namespace CultivationGame.Systems
     /// Follows the EssenceSpawner pattern for respawn and persistence.
     /// </summary>
     [RequireComponent(typeof(MeshRenderer), typeof(Collider))]
-    public class OreVein : MonoBehaviour, IInteractable, IInteractPrompt, IInteractGesture
+    public class OreVein : MonoBehaviour, IInteractable, IInteractPrompt, IInteractGesture, ISaveable
     {
         public InteractGesture Gesture => _isDepleted ? InteractGesture.None : InteractGesture.Mine;
 
@@ -54,9 +54,27 @@ namespace CultivationGame.Systems
         public int RemainingYield => _remainingYield;
         public bool IsDepleted => _isDepleted;
         public string UniqueId => uniqueId;
+        private static readonly System.Collections.Generic.HashSet<OreVein> active = new();
+        public static System.Collections.Generic.IReadOnlyCollection<OreVein> Active => active;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetRegistry() => active.Clear();
+        private void OnEnable() => active.Add(this);
+        private void OnDisable() => active.Remove(this);
+
+        public string SaveKey => "ore/" + uniqueId;
+        public int Order => 10;
+        public object Capture() => new OreVeinSaveEntry { veinId = uniqueId, remainingYield = RemainingYield };
+
+        public void Restore(object snapshot)
+        {
+            if (snapshot is not OreVeinSaveEntry entry || entry.veinId != uniqueId)
+                throw new System.ArgumentException("Wrong deposit snapshot for " + SaveKey);
+            LoadRemainingYield(entry.remainingYield);
+        }
 
         /// <summary>
-        /// Restores the persisted yield. Called by SaveManager before Start();
+        /// Restores the persisted yield. Called by SaveService before Start();
         /// Start() must not overwrite this state again.
         /// </summary>
         public void LoadRemainingYield(int yield)

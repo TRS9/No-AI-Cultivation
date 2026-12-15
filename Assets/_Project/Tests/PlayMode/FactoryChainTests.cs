@@ -29,7 +29,7 @@ namespace CultivationGame.Tests
         private PlayerStats _stats;
         private PlacementController _placement;
         private BuildGrid _grid;
-        private SaveManager _save;
+        private SaveService _save;
         private RawMaterialData _ore, _dust, _ingot;
         private MachineData _extractorData, _crusherData, _furnaceData, _storageData, _pipeData, _conduitData;
         private RecipeData _crush, _smelt;
@@ -86,10 +86,10 @@ namespace CultivationGame.Tests
             _vein.transform.localScale = new Vector3(1.5f, .6f, 1.5f); _vein.layer = 7;
             var vein = _vein.AddComponent<OreVein>(); vein.veinData = veinData; vein.Initialize(veinData, "test_vein");
 
-            // Save coordinator (SaveManager is DontDestroyOnLoad; we destroy it explicitly in teardown)
-            var saveGo = Track(new GameObject("SaveManager"));
+            // Save coordinator (SaveService is DontDestroyOnLoad; we destroy it explicitly in teardown)
+            var saveGo = Track(new GameObject("SaveService"));
             saveGo.SetActive(false);
-            _save = saveGo.AddComponent<SaveManager>();
+            _save = saveGo.AddComponent<SaveService>();
             _save.playerStats = _stats; _save.playerInventory = _inventory; _save.playerTransform = _player.transform; _save.playerRigidbody = _player.GetComponent<Rigidbody>();
             _save.allRealms = new List<RealmDefinition> { realm };
             _save.allItems = new List<ItemData> { _ore, _dust, _ingot };
