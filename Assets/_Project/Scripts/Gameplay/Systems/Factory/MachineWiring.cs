@@ -110,14 +110,22 @@ namespace CultivationGame.Systems
         private static void EnsureNavObstacle(GameObject placed)
         {
             if (placed.GetComponent<UnityEngine.AI.NavMeshObstacle>() != null) return;
-            var col = placed.GetComponentInChildren<Collider>();
-            if (col == null) return;
+            var shapes = placed.GetComponentsInChildren<Collider>();
             // Placement/ground settling just moved the collider. Its physics bounds
             // must match that pose before sizing and centering the navigation obstacle.
             Physics.SyncTransforms();
+            Bounds b = default;
+            bool found = false;
+            foreach (var shape in shapes)
+            {
+                if (!shape.enabled || shape.isTrigger) continue;
+                if (!found) b = shape.bounds;
+                else b.Encapsulate(shape.bounds);
+                found = true;
+            }
+            if (!found) return;
             var obstacle = placed.AddComponent<UnityEngine.AI.NavMeshObstacle>();
             obstacle.shape = UnityEngine.AI.NavMeshObstacleShape.Box;
-            Bounds b = col.bounds;
             obstacle.center = placed.transform.InverseTransformPoint(b.center);
             Vector3 size = placed.transform.InverseTransformVector(b.size);
             obstacle.size = new Vector3(Mathf.Abs(size.x), Mathf.Abs(size.y), Mathf.Abs(size.z));

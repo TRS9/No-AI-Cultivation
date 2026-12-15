@@ -58,8 +58,32 @@ namespace CultivationGame.Systems
                 var local=new Bounds(transform.InverseTransformPoint(bounds.center),Vector3.zero);
                 for(int i=0;i<8;i++)local.Encapsulate(transform.InverseTransformPoint(bounds.center+Vector3.Scale(bounds.extents,new Vector3((i&1)==0?-1:1,(i&2)==0?-1:1,(i&4)==0?-1:1))));
                 box.center=local.center;box.size=local.size;
+                box.isTrigger = true;
+                gameObject.layer = PhysicsLayers.Interactable;
+                FitRock(group, hostMesh.bounds, crownMesh.bounds);
             }
             SetTint(tint,glow);
+        }
+
+        private static void FitRock(Transform parent, Bounds stone, Bounds mineral)
+        {
+            // Work in the metre-scale display frame, independent of the imported anchor's axes.
+            void Piece(string name, Vector3 center, Vector3 size)
+            {
+                var part = parent.Find(name);
+                if (!part)
+                {
+                    part = new GameObject(name).transform;
+                    part.SetParent(parent, false);
+                    part.gameObject.AddComponent<BoxCollider>();
+                }
+                part.gameObject.layer = PhysicsLayers.Environment;
+                part.localPosition = center;
+                part.GetComponent<BoxCollider>().size = size;
+            }
+            Piece("Rock base", stone.center, Vector3.Scale(stone.size, new Vector3(.91f, .9f, .64f)));
+            Piece("Rock ridge", stone.center, Vector3.Scale(stone.size, new Vector3(.61f, .79f, .93f)));
+            Piece("Mineral cluster", mineral.center, Vector3.Scale(mineral.size, new Vector3(.79f, .96f, .72f)));
         }
         MeshRenderer Part(Transform parent,string name,Mesh mesh,Material material)
         {

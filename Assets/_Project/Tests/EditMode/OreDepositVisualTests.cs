@@ -36,6 +36,10 @@ namespace CultivationGame.Tests
             Assert.That(crown.bounds.size.y,Is.InRange(.25f,1.5f));
             Assert.That(crown.bounds.size.x,Is.InRange(.5f,3f));
             var collider=deposit.GetComponent<BoxCollider>();
+            Assert.IsTrue(collider.isTrigger);
+            Assert.That(group.GetComponentsInChildren<Collider>().Length, Is.EqualTo(3));
+            Assert.That(group.GetComponentsInChildren<Collider>(), Has.All.Matches<Collider>(
+                c => !c.isTrigger && c.gameObject.layer == LayerMask.NameToLayer("Environment")));
             foreach(var filter in group.GetComponentsInChildren<MeshFilter>())
                 foreach(var vertex in filter.sharedMesh.vertices)
                 {
@@ -64,6 +68,10 @@ namespace CultivationGame.Tests
             // Normal MonoBehaviour Awake is not invoked by AddComponent in EditMode.
             typeof(OreVein).GetMethod("Awake",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).Invoke(vein,null);vein.Initialize(data,"visual-depletion-test");visual.Build();
             vein.LoadRemainingYield(0);
+            var snapshot = vein.Capture();
+            vein.LoadRemainingYield(9);
+            vein.Restore(snapshot);
+            Assert.That(vein.RemainingYield, Is.Zero);
             var block=new MaterialPropertyBlock();var group=deposit.transform.Find("Anime deposit");
             group.Find("Mineral crown").GetComponent<Renderer>().GetPropertyBlock(block);
             Assert.That(Vector4.Distance(data.veinColor*.3f,block.GetColor("_BaseColor")),Is.LessThan(.00001f));
