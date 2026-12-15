@@ -123,6 +123,7 @@ namespace CultivationGame.Systems
                 return;
             }
             Services.Register(this);
+            FactoryTicker.Ensure();
 
             ResolveQiSource();
         }
@@ -182,7 +183,7 @@ namespace CultivationGame.Systems
 
         // Placement previews need updated coverage in the frame that a conduit was built.
         // Never bill here. Work is accounted for only by the simulation clock.
-        private void LateUpdate()
+        internal void RefreshIfDirty()
         {
             if (_networkDirty) RefreshPower(0);
         }

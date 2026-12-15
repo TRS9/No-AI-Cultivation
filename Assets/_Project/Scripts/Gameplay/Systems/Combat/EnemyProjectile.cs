@@ -30,15 +30,8 @@ namespace CultivationGame.Systems
             if (dir.sqrMagnitude < 0.001f) return;
             dir.Normalize();
 
-            var go = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-            go.name = "QiBolt";
-            go.transform.position = origin;
-            go.transform.localScale = Vector3.one * (Radius * 2f);
-            // The bolt does its own sweeping; a physical collider would shove the player.
-            Object.Destroy(go.GetComponent<Collider>());
-            go.layer = CultivationGame.Core.PhysicsLayers.Projectile;
-
-            var bolt = go.AddComponent<EnemyProjectile>();
+            var bolt = PoolService.Rent<EnemyProjectile>(CreateBolt, origin);
+            bolt.name = "QiBolt";
             bolt._direction = dir;
             bolt._speed = Mathf.Max(1f, speed);
             bolt._damage = Mathf.Max(0f, damage);
@@ -52,6 +45,21 @@ namespace CultivationGame.Systems
             bolt.Paint(color);
         }
 
+        private static GameObject CreateBolt()
+        {
+            var go = new GameObject("QiBolt", typeof(MeshFilter), typeof(MeshRenderer), typeof(EnemyProjectile));
+            go.GetComponent<MeshFilter>().sharedMesh = Resources.GetBuiltinResource<Mesh>("Sphere.fbx");
+            go.transform.localScale = Vector3.one * (Radius * 2f);
+            go.layer = PhysicsLayers.Projectile;
+            return go;
+        }
+
+        private void Retire()
+        {
+            _owner = null;
+            PoolService.Return(gameObject);
+        }
+
         private void Paint(Color color)
         {
             var renderer = GetComponent<Renderer>();
@@ -61,21 +69,22 @@ namespace CultivationGame.Systems
             var template = VisualLibrary.Current.QiBolt;
             if (template != null)
             {
-                _ownedMaterial = new Material(template);
+                if (!_ownedMaterial) _ownedMaterial = new Material(template);
                 _ownedMaterial.SetColor(ShaderIds.BaseColor, color * 1.8f); // authored colours are LDR; push into bloom
             }
             else
             {
                 var shader = Shader.Find("Universal Render Pipeline/Unlit");
                 if (shader == null) return;
-                _ownedMaterial = new Material(shader);
+                if (!_ownedMaterial) _ownedMaterial = new Material(shader);
                 _ownedMaterial.SetColor(ShaderIds.BaseColor, color);
             }
             renderer.sharedMaterial = _ownedMaterial;
             renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
 
             // A short fading streak makes the bolt's path readable, so it can be dodged.
-            var trail = gameObject.AddComponent<TrailRenderer>();
+            var trail = GetComponent<TrailRenderer>() ?? gameObject.AddComponent<TrailRenderer>();
+            trail.Clear();
             trail.sharedMaterial = ParticleEffects.AdditiveMaterial;
             trail.time = 0.22f;
             trail.startWidth = Radius * 2.2f;
@@ -96,7 +105,7 @@ namespace CultivationGame.Systems
 
         private void Update()
         {
-            if (Time.time >= _expireAt) { Destroy(gameObject); return; }
+            if (Time.time >= _expireAt) { Retire(); return; }
 
             float step = _speed * Time.deltaTime;
             if (Physics.SphereCast(transform.position, Radius, _direction, out RaycastHit hit, step,
@@ -121,7 +130,7 @@ namespace CultivationGame.Systems
                 damageable.TakeDamage(_damage, _owner);
             }
 
-            Destroy(gameObject);
+            Retire();
             return false;
         }
     }

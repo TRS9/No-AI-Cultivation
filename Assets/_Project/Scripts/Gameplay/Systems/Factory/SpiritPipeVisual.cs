@@ -47,7 +47,15 @@ namespace CultivationGame.Systems
             }
             return bounds;
         }
-        public void SetPreviewMaterials(Material good,Material bad){preview=true;previewValid=good;previewInvalid=bad;}
+        public void SetPreviewMaterials(Material good, Material bad)
+        {
+            preview = true;
+            valid = true;
+            route = null;
+            previewValid = good;
+            previewInvalid = bad;
+            if (surface) ApplyMaterials();
+        }
         public void SetPreviewValid(bool value){if(valid==value&&surface)return;valid=value;ApplyMaterials();}
         public void Layout(MonoBehaviour source,MonoBehaviour destination)
             => Layout(source, destination, PipeRoutingMode.Rounded);
@@ -103,7 +111,16 @@ namespace CultivationGame.Systems
             if(!preview)FitColliders(local);
         }
         public void Pulse()=>pulse=1;
-        void Update()
+        private void OnEnable()
+        {
+            if (!Application.isPlaying) return;
+            FactoryTicker.Ensure();
+            SceneRegistry<SpiritPipeVisual>.Register(this);
+        }
+
+        private void OnDisable() => SceneRegistry<SpiritPipeVisual>.Unregister(this);
+
+        internal void RefreshFlow(float delta)
         {
             if(preview||!surface)return;
             if(fittingVersion!=SpiritPipe.LayoutVersion)
@@ -112,7 +129,7 @@ namespace CultivationGame.Systems
                 if(fittingMask!=FittingMask()) { var points=route;route=null;Layout(points); }
             }
             if(pulse<=0)return;
-            pulse=Mathf.Max(0,pulse-Time.deltaTime*.8f);
+            pulse=Mathf.Max(0,pulse-delta*.8f);
             block??=new MaterialPropertyBlock();surface.GetPropertyBlock(block);block.SetFloat(FlowId,pulse);surface.SetPropertyBlock(block);
         }
         int FittingMask()

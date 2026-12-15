@@ -32,11 +32,16 @@ namespace CultivationGame.Systems
 
         private void OnDestroy() => Services.Unregister(this);
 
+        internal static FactoryTicker Ensure()
+        {
+            var ticker = Services.Get<FactoryTicker>();
+            return ticker ? ticker : new GameObject("Factory clock").AddComponent<FactoryTicker>();
+        }
+
         public static void Register(IFactoryNode node)
         {
             if (!Application.isPlaying) return;
-            var ticker = Services.Get<FactoryTicker>();
-            if (!ticker) ticker = new GameObject("Factory clock").AddComponent<FactoryTicker>();
+            var ticker = Ensure();
             if (!ticker._nodes.Contains(node)) ticker._nodes.Add(node);
         }
 
@@ -44,6 +49,15 @@ namespace CultivationGame.Systems
         {
             var ticker = Services.Get<FactoryTicker>();
             if (ticker) ticker._nodes.Remove(node);
+        }
+
+        private void LateUpdate()
+        {
+            var network = Services.Get<QiNetwork>();
+            if (network && network.isActiveAndEnabled) network.RefreshIfDirty();
+            var visuals = SceneRegistry<SpiritPipeVisual>.All;
+            for (int i = visuals.Count - 1; i >= 0; --i)
+                if (visuals[i]) visuals[i].RefreshFlow(Time.deltaTime);
         }
 
         private void Update()

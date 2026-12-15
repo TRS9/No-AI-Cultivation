@@ -51,6 +51,47 @@ namespace CultivationGame.Core
             return pool;
         }
 
+        // A runtime template stays inactive with the owning service. Detached
+        // instances live in the active content scene, so portals retire them too.
+        private readonly Dictionary<Type, GameObject> templates = new();
+
+        public static T Rent<T>(Func<GameObject> create, Vector3 position, Transform parent = null)
+            where T : Component
+        {
+            var service = Services.Get<PoolService>();
+            GameObject go;
+            if (service)
+            {
+                if (!service.templates.TryGetValue(typeof(T), out var template) || !template)
+                {
+                    template = create();
+                    template.SetActive(false);
+                    template.transform.SetParent(service._storage, false);
+                    service.templates[typeof(T)] = template;
+                }
+                go = service.Spawn(template, position, Quaternion.identity, parent);
+                if (!parent)
+                {
+                    go.transform.SetParent(null, true);
+                    var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+                    if (go.scene != scene) UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(go, scene);
+                }
+            }
+            else
+            {
+                go = create();
+                go.transform.SetParent(parent, false);
+                go.transform.SetPositionAndRotation(position, Quaternion.identity);
+            }
+            return go.GetComponent<T>();
+        }
+
+        public static void Return(GameObject instance)
+        {
+            var service = Services.Get<PoolService>();
+            if (!service || !service.Despawn(instance)) Destroy(instance);
+        }
+
         public void Prewarm(GameObject prefab, int count)
         {
             var pool = For(prefab);

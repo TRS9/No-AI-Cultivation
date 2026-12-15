@@ -56,9 +56,11 @@ namespace CultivationGame.Systems
             build._lastRaisedBlock = PlacementBlock.None;
             build._lastRaisedDetail = null;
 
-            var go = new GameObject("PipePreview");
+            _pipePreview = CultivationGame.Core.PoolService.Rent<SpiritPipeVisual>(
+                () => new GameObject("PipePreview", typeof(SpiritPipeVisual)), Vector3.zero);
+            var go = _pipePreview.gameObject;
+            go.name = "PipePreview";
             go.layer = LayerMask.NameToLayer("Ignore Raycast");
-            _pipePreview = go.AddComponent<SpiritPipeVisual>();
             _pipePreview.SetPreviewMaterials(build.ghostValidMaterial, build.ghostInvalidMaterial);
             go.SetActive(false);
 
@@ -334,7 +336,7 @@ namespace CultivationGame.Systems
 
         internal void Reset()
         {
-            if (_pipePreview) Object.Destroy(_pipePreview.gameObject);
+            if (_pipePreview) CultivationGame.Core.PoolService.Return(_pipePreview.gameObject);
             ClearTint();
             _pipePreview = null;
             _pipeSource = _pipeHover = null;

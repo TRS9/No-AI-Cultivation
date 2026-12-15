@@ -1,3 +1,4 @@
+using CultivationGame.Core;
 using UnityEngine;
 
 namespace CultivationGame.Systems
@@ -43,27 +44,29 @@ namespace CultivationGame.Systems
             }
         }
 
+        private static GameObject CreateSurface() =>
+            new GameObject("Rune", typeof(MeshFilter), typeof(MeshRenderer), typeof(GroundRune));
+
         public static GroundRune Create(string name, Transform parent, Vector3 worldPosition, Color tint, float size)
         {
             if (Template == null) return null;
-            // Author the mesh directly: no temporary physics shape under the player.
-            var go = new GameObject(name, typeof(MeshFilter), typeof(MeshRenderer));
-            if (parent != null) go.transform.SetParent(parent, false);
-            go.transform.position = worldPosition;
-            go.transform.rotation = Quaternion.identity;
+            var rune = PoolService.Rent<GroundRune>(CreateSurface, worldPosition, parent);
+            var go = rune.gameObject;
+            go.name = name;
             go.layer = LayerMask.NameToLayer("Ignore Raycast");
-
-            var rune = go.AddComponent<GroundRune>();
+            rune._isPulse = false;
+            rune._age = rune._intensity = rune._target = rune._surfaceAt = 0f;
             rune._renderer = go.GetComponent<Renderer>();
             rune._renderer.sharedMaterial = Template;
             rune._renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             rune._renderer.receiveShadows = false;
-            rune._block = new MaterialPropertyBlock();
+            rune._block ??= new MaterialPropertyBlock();
+            rune._block.Clear();
             rune._tint = tint;
             rune._owner = parent != null ? parent.root : null;
             rune._size = size;
             rune._block.SetFloat(RingSpeedId, .25f);
-            rune.BuildMesh();
+            if (!rune._mesh) rune.BuildMesh();
             rune.Conform();
             rune.Apply(0f);
             return rune;
@@ -109,7 +112,7 @@ namespace CultivationGame.Systems
                 // Sample terrain at a modest rate, but expand smoothly every frame.
                 float scale = _size / Mathf.Max(.001f, _surfaceSize);
                 transform.localScale = new Vector3(scale, 1, scale);
-                if (t >= 1f) Destroy(gameObject);
+                if (t >= 1f) PoolService.Return(gameObject);
                 return;
             }
 
