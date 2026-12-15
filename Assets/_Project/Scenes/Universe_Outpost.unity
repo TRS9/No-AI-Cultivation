@@ -183,6 +183,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 22
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -223,6 +227,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -8327413707301596721, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+--- !u!23 &12196889 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+  m_PrefabInstance: {fileID: 12196885}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &13413318
 GameObject:
   m_ObjectHideFlags: 0
@@ -403,6 +412,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 22
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -443,6 +456,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 2165319005052015511, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+--- !u!23 &22879022 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+  m_PrefabInstance: {fileID: 22879018}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &27868436
 GameObject:
   m_ObjectHideFlags: 0
@@ -564,6 +582,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 29074594}
+  - component: {fileID: 29074595}
   m_Layer: 6
   m_Name: MossyStone0
   m_TagString: Untagged
@@ -587,6 +606,25 @@ Transform:
   - {fileID: 1916461016}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &29074595
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 29074593}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.048603773, y: 0.55037504, z: -0.06392315}
+  m_Size: 3.146461
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1916461019}
+  m_Enabled: 1
 --- !u!1001 &30691118
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -662,6 +700,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 39463021}
+  - component: {fileID: 39463022}
   m_Layer: 6
   m_Name: Cliff1 dressing
   m_TagString: Untagged
@@ -685,6 +724,25 @@ Transform:
   - {fileID: 2123394882}
   m_Father: {fileID: 1427138574}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &39463022
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 39463020}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.25490808, y: 3.252967, z: 0.23876715}
+  m_Size: 6.9830694
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 2123394883}
+  m_Enabled: 1
 --- !u!1001 &53017911
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -828,6 +886,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 22
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -868,6 +930,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 2165319005052015511, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+--- !u!23 &55489090 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+  m_PrefabInstance: {fileID: 55489086}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &57121889
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -998,6 +1065,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 7446588088868545117, guid: 8712e460380923a4eb14983a43e3c307, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 8075874104637709979, guid: 8712e460380923a4eb14983a43e3c307, type: 3}
       propertyPath: m_Name
       value: WayLantern
@@ -1127,6 +1198,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
   m_PrefabInstance: {fileID: 60194527}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &60194529 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
+  m_PrefabInstance: {fileID: 60194527}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &62205520
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1191,6 +1267,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1231,6 +1311,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 2165319005052015511, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+--- !u!23 &62205524 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+  m_PrefabInstance: {fileID: 62205520}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &76763705
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1295,6 +1380,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1335,6 +1424,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 2165319005052015511, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+--- !u!23 &76763709 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+  m_PrefabInstance: {fileID: 76763705}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &80920941
 GameObject:
   m_ObjectHideFlags: 0
@@ -1344,6 +1438,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 80920942}
+  - component: {fileID: 80920943}
   m_Layer: 6
   m_Name: MossyStone1
   m_TagString: Untagged
@@ -1367,6 +1462,25 @@ Transform:
   - {fileID: 62205521}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &80920943
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 80920941}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.07022548, y: 0.7237921, z: -0.079125404}
+  m_Size: 4.0589166
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 62205524}
+  m_Enabled: 1
 --- !u!1001 &100563487
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1447,6 +1561,11 @@ PrefabInstance:
 --- !u!4 &100563488 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
+  m_PrefabInstance: {fileID: 100563487}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &100563489 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
   m_PrefabInstance: {fileID: 100563487}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &107901098
@@ -1614,6 +1733,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 112503466}
+  - component: {fileID: 112503467}
   m_Layer: 6
   m_Name: LotusPads
   m_TagString: Untagged
@@ -1637,6 +1757,25 @@ Transform:
   - {fileID: 474295111}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &112503467
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 112503465}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.35150015, y: 0.15414016, z: 0.004303932}
+  m_Size: 2.7112556
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.018
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 474295112}
+  m_Enabled: 1
 --- !u!1001 &118332533
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1767,6 +1906,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 22
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1807,6 +1950,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 2165319005052015511, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+--- !u!23 &124731836 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+  m_PrefabInstance: {fileID: 124731832}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &130018160
 GameObject:
   m_ObjectHideFlags: 0
@@ -2134,6 +2282,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2174,6 +2326,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -3452111177892295125, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+--- !u!23 &169154707 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+  m_PrefabInstance: {fileID: 169154703}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &170567786
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2304,6 +2461,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 3823364004481597737, guid: b1acb6db345aa084aafabf837282d440, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 22
+      objectReference: {fileID: 0}
     - target: {fileID: 6307925073587911603, guid: b1acb6db345aa084aafabf837282d440, type: 3}
       propertyPath: m_Name
       value: CourtyardWall
@@ -2341,6 +2502,10 @@ PrefabInstance:
     - target: {fileID: 2749189043847281903, guid: 7c5449c696dbf594c8de73d86dbc2a01, type: 3}
       propertyPath: m_Layer
       value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2749189043847281903, guid: 7c5449c696dbf594c8de73d86dbc2a01, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 22
       objectReference: {fileID: 0}
     - target: {fileID: 4718852199034092284, guid: 7c5449c696dbf594c8de73d86dbc2a01, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2390,6 +2555,11 @@ PrefabInstance:
 --- !u!4 &189194310 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4718852199034092284, guid: 7c5449c696dbf594c8de73d86dbc2a01, type: 3}
+  m_PrefabInstance: {fileID: 189194309}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &189194311 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 3830509769284315863, guid: 7c5449c696dbf594c8de73d86dbc2a01, type: 3}
   m_PrefabInstance: {fileID: 189194309}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &191241869
@@ -2645,6 +2815,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 2154158957462258968, guid: 81b3a5bc38ffe9d469083fcecd1142d7, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 4005885026610853103, guid: 81b3a5bc38ffe9d469083fcecd1142d7, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -2693,6 +2867,11 @@ PrefabInstance:
 --- !u!4 &207199698 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4005885026610853103, guid: 81b3a5bc38ffe9d469083fcecd1142d7, type: 3}
+  m_PrefabInstance: {fileID: 207199697}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &207199699 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 2299848350096714173, guid: 81b3a5bc38ffe9d469083fcecd1142d7, type: 3}
   m_PrefabInstance: {fileID: 207199697}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &208559143
@@ -2777,6 +2956,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
   m_PrefabInstance: {fileID: 208559143}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &208559145 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
+  m_PrefabInstance: {fileID: 208559143}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &213683891
 GameObject:
   m_ObjectHideFlags: 0
@@ -2786,6 +2970,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 213683892}
+  - component: {fileID: 213683893}
   m_Layer: 6
   m_Name: MossyStone2
   m_TagString: Untagged
@@ -2809,6 +2994,25 @@ Transform:
   - {fileID: 1549614386}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &213683893
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 213683891}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.20915079, y: 0.90338117, z: -0.022405863}
+  m_Size: 4.754032
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1549614389}
+  m_Enabled: 1
 --- !u!1 &225058922
 GameObject:
   m_ObjectHideFlags: 0
@@ -2818,6 +3022,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 225058923}
+  - component: {fileID: 225058924}
   m_Layer: 6
   m_Name: MossyStone1
   m_TagString: Untagged
@@ -2841,6 +3046,25 @@ Transform:
   - {fileID: 976236631}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &225058924
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 225058922}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.07022548, y: 0.7237919, z: -0.07912552}
+  m_Size: 4.058916
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 976236634}
+  m_Enabled: 1
 --- !u!1 &225936959
 GameObject:
   m_ObjectHideFlags: 0
@@ -2962,6 +3186,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 229438425}
+  - component: {fileID: 229438426}
   m_Layer: 6
   m_Name: LotusPads
   m_TagString: Untagged
@@ -2985,6 +3210,25 @@ Transform:
   - {fileID: 969329721}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &229438426
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 229438424}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.35154176, y: 0.15413946, z: 0.004303932}
+  m_Size: 2.711255
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.018
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 969329722}
+  m_Enabled: 1
 --- !u!1001 &235359094
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3049,6 +3293,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3089,6 +3337,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -3452111177892295125, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+--- !u!23 &235359098 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+  m_PrefabInstance: {fileID: 235359094}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &235569197
 GameObject:
   m_ObjectHideFlags: 0
@@ -3098,6 +3351,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 235569198}
+  - component: {fileID: 235569199}
   m_Layer: 6
   m_Name: MossyStone1
   m_TagString: Untagged
@@ -3121,6 +3375,25 @@ Transform:
   - {fileID: 1798779789}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &235569199
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 235569197}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.07015395, y: 0.7237918, z: -0.07912254}
+  m_Size: 4.058917
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1798779792}
+  m_Enabled: 1
 --- !u!1 &239116380
 GameObject:
   m_ObjectHideFlags: 0
@@ -3130,6 +3403,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 239116381}
+  - component: {fileID: 239116382}
   m_Layer: 6
   m_Name: MossyStone0
   m_TagString: Untagged
@@ -3153,6 +3427,25 @@ Transform:
   - {fileID: 169154704}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &239116382
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 239116380}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.048603773, y: 0.55037504, z: -0.06392315}
+  m_Size: 3.146461
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 169154707}
+  m_Enabled: 1
 --- !u!1 &242562718
 GameObject:
   m_ObjectHideFlags: 0
@@ -3162,6 +3455,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 242562719}
+  - component: {fileID: 242562720}
   m_Layer: 6
   m_Name: LotusPads
   m_TagString: Untagged
@@ -3185,6 +3479,25 @@ Transform:
   - {fileID: 1214458218}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &242562720
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 242562718}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.3514942, y: 0.15413944, z: 0.004303932}
+  m_Size: 2.7112558
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.018
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1214458219}
+  m_Enabled: 1
 --- !u!1001 &251075138
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3273,6 +3586,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 258008357}
+  - component: {fileID: 258008358}
   m_Layer: 6
   m_Name: MossyStone1
   m_TagString: Untagged
@@ -3296,6 +3610,25 @@ Transform:
   - {fileID: 913064901}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &258008358
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 258008356}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.070201635, y: 0.7237918, z: -0.07907498}
+  m_Size: 4.0589185
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 913064904}
+  m_Enabled: 1
 --- !u!1001 &260194860
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3439,6 +3772,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3479,6 +3816,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -3452111177892295125, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+--- !u!23 &274550514 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+  m_PrefabInstance: {fileID: 274550510}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &274865822
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3530,6 +3872,10 @@ PrefabInstance:
     - target: {fileID: 7446588088868545117, guid: 8712e460380923a4eb14983a43e3c307, type: 3}
       propertyPath: m_Layer
       value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7446588088868545117, guid: 8712e460380923a4eb14983a43e3c307, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 8075874104637709979, guid: 8712e460380923a4eb14983a43e3c307, type: 3}
       propertyPath: m_Name
@@ -3587,6 +3933,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 275341761}
+  - component: {fileID: 275341762}
   m_Layer: 6
   m_Name: Cliff0 dressing
   m_TagString: Untagged
@@ -3610,6 +3957,25 @@ Transform:
   - {fileID: 1775435607}
   m_Father: {fileID: 1427138574}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &275341762
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 275341760}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.02422905, y: 3.2393403, z: 0.2322936}
+  m_Size: 6.9271193
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1775435608}
+  m_Enabled: 1
 --- !u!1 &279849538
 GameObject:
   m_ObjectHideFlags: 0
@@ -3732,6 +4098,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 288352819}
+  - component: {fileID: 288352820}
   m_Layer: 6
   m_Name: MossyStone0
   m_TagString: Untagged
@@ -3755,6 +4122,25 @@ Transform:
   - {fileID: 1044419621}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &288352820
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 288352818}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.048651338, y: 0.550375, z: -0.06395888}
+  m_Size: 3.1464603
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1044419624}
+  m_Enabled: 1
 --- !u!1001 &301693033
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3819,6 +4205,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3859,6 +4249,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -3452111177892295125, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+--- !u!23 &301693037 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+  m_PrefabInstance: {fileID: 301693033}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &317201107
 GameObject:
   m_ObjectHideFlags: 0
@@ -3868,6 +4263,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 317201108}
+  - component: {fileID: 317201109}
   m_Layer: 6
   m_Name: Outcrop3 dressing
   m_TagString: Untagged
@@ -3891,6 +4287,25 @@ Transform:
   - {fileID: 1678342998}
   m_Father: {fileID: 1427138574}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &317201109
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 317201107}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.041965008, y: 1.4717369, z: 0.13594937}
+  m_Size: 5.9348993
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1678342999}
+  m_Enabled: 1
 --- !u!1001 &320201258
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3973,6 +4388,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
   m_PrefabInstance: {fileID: 320201258}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &320201260 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
+  m_PrefabInstance: {fileID: 320201258}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &326366397
 GameObject:
   m_ObjectHideFlags: 0
@@ -3982,6 +4402,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 326366398}
+  - component: {fileID: 326366399}
   m_Layer: 6
   m_Name: Cliff0 dressing
   m_TagString: Untagged
@@ -4005,6 +4426,25 @@ Transform:
   - {fileID: 671083185}
   m_Father: {fileID: 1427138574}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &326366399
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 326366397}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.024240732, y: 3.2393403, z: 0.23231745}
+  m_Size: 6.9271197
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 671083186}
+  m_Enabled: 1
 --- !u!1001 &342931362
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4095,6 +4535,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 5218882097197474837, guid: ce9423a6ca0a888458793dfd2fc7bbd1, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 22
+      objectReference: {fileID: 0}
     - target: {fileID: 7782891236609519682, guid: ce9423a6ca0a888458793dfd2fc7bbd1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -4151,6 +4595,11 @@ PrefabInstance:
 --- !u!4 &348483403 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7782891236609519682, guid: ce9423a6ca0a888458793dfd2fc7bbd1, type: 3}
+  m_PrefabInstance: {fileID: 348483402}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &348483404 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 8967467215092045538, guid: ce9423a6ca0a888458793dfd2fc7bbd1, type: 3}
   m_PrefabInstance: {fileID: 348483402}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &352999723
@@ -4366,6 +4815,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 7446588088868545117, guid: 8712e460380923a4eb14983a43e3c307, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 8075874104637709979, guid: 8712e460380923a4eb14983a43e3c307, type: 3}
       propertyPath: m_Name
       value: WayLantern
@@ -4560,6 +5013,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 22
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4600,6 +5057,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -8327413707301596721, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+--- !u!23 &367283748 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+  m_PrefabInstance: {fileID: 367283744}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &367604589
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4688,6 +5150,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 369639893}
+  - component: {fileID: 369639894}
   m_Layer: 6
   m_Name: MossyStone0
   m_TagString: Untagged
@@ -4711,6 +5174,25 @@ Transform:
   - {fileID: 301693034}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &369639894
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 369639892}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.048591733, y: 0.55037534, z: -0.06392315}
+  m_Size: 3.1464603
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 301693037}
+  m_Enabled: 1
 --- !u!1001 &380488781
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4762,6 +5244,10 @@ PrefabInstance:
     - target: {fileID: 3823364004481597737, guid: b1acb6db345aa084aafabf837282d440, type: 3}
       propertyPath: m_Layer
       value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3823364004481597737, guid: b1acb6db345aa084aafabf837282d440, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 22
       objectReference: {fileID: 0}
     - target: {fileID: 6307925073587911603, guid: b1acb6db345aa084aafabf837282d440, type: 3}
       propertyPath: m_Name
@@ -4832,6 +5318,10 @@ PrefabInstance:
     - target: {fileID: 3823364004481597737, guid: b1acb6db345aa084aafabf837282d440, type: 3}
       propertyPath: m_Layer
       value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3823364004481597737, guid: b1acb6db345aa084aafabf837282d440, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 22
       objectReference: {fileID: 0}
     - target: {fileID: 6307925073587911603, guid: b1acb6db345aa084aafabf837282d440, type: 3}
       propertyPath: m_Name
@@ -4943,6 +5433,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 390649233}
+  - component: {fileID: 390649234}
   m_Layer: 6
   m_Name: MossyStone0
   m_TagString: Untagged
@@ -4966,6 +5457,25 @@ Transform:
   - {fileID: 1129948825}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &390649234
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 390649232}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.048603773, y: 0.55037504, z: -0.06389928}
+  m_Size: 3.1464596
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1129948828}
+  m_Enabled: 1
 --- !u!1001 &394372879
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5030,6 +5540,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 22
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5070,6 +5584,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -8327413707301596721, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+--- !u!23 &394372883 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+  m_PrefabInstance: {fileID: 394372879}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &395633859
 GameObject:
   m_ObjectHideFlags: 0
@@ -5193,6 +5712,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 402019631}
+  - component: {fileID: 402019632}
   m_Layer: 6
   m_Name: Cliff0 dressing
   m_TagString: Untagged
@@ -5216,6 +5736,25 @@ Transform:
   - {fileID: 189194310}
   m_Father: {fileID: 1427138574}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &402019632
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 402019630}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.024217129, y: 3.2393408, z: 0.23232031}
+  m_Size: 6.9271183
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 189194311}
+  m_Enabled: 1
 --- !u!1 &402347610
 GameObject:
   m_ObjectHideFlags: 0
@@ -5225,6 +5764,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 402347611}
+  - component: {fileID: 402347612}
   m_Layer: 6
   m_Name: MossyStone2
   m_TagString: Untagged
@@ -5248,6 +5788,25 @@ Transform:
   - {fileID: 961091201}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &402347612
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 402347610}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.20910311, y: 0.9033813, z: -0.022382021}
+  m_Size: 4.754032
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 961091204}
+  m_Enabled: 1
 --- !u!1001 &409842534
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5389,6 +5948,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 417572784}
+  - component: {fileID: 417572785}
   m_Layer: 6
   m_Name: MossyStone1
   m_TagString: Untagged
@@ -5412,6 +5972,25 @@ Transform:
   - {fileID: 1628655710}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &417572785
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 417572783}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.070201635, y: 0.7237919, z: -0.07912254}
+  m_Size: 4.058916
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1628655713}
+  m_Enabled: 1
 --- !u!1 &419307715
 GameObject:
   m_ObjectHideFlags: 0
@@ -5421,6 +6000,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 419307716}
+  - component: {fileID: 419307717}
   m_Layer: 6
   m_Name: LotusPads
   m_TagString: Untagged
@@ -5444,6 +6024,25 @@ Transform:
   - {fileID: 100563488}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &419307717
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 419307715}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.35149407, y: 0.15413944, z: 0.0042800903}
+  m_Size: 2.7112546
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.018
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 100563489}
+  m_Enabled: 1
 --- !u!1 &436847383
 GameObject:
   m_ObjectHideFlags: 0
@@ -5453,6 +6052,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 436847384}
+  - component: {fileID: 436847385}
   m_Layer: 6
   m_Name: LotusPads
   m_TagString: Untagged
@@ -5476,6 +6076,25 @@ Transform:
   - {fileID: 573493887}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &436847385
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 436847383}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.35149407, y: 0.15413983, z: 0.0042979717}
+  m_Size: 2.711255
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.018
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 573493888}
+  m_Enabled: 1
 --- !u!1 &457114881
 GameObject:
   m_ObjectHideFlags: 0
@@ -5485,6 +6104,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 457114882}
+  - component: {fileID: 457114883}
   m_Layer: 6
   m_Name: MossyStone2
   m_TagString: Untagged
@@ -5508,6 +6128,25 @@ Transform:
   - {fileID: 12196886}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &457114883
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 457114881}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.20911503, y: 0.9033814, z: -0.022405863}
+  m_Size: 4.75403
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 12196889}
+  m_Enabled: 1
 --- !u!1 &461160926
 GameObject:
   m_ObjectHideFlags: 0
@@ -5517,6 +6156,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 461160927}
+  - component: {fileID: 461160928}
   m_Layer: 6
   m_Name: MossyStone2
   m_TagString: Untagged
@@ -5540,6 +6180,25 @@ Transform:
   - {fileID: 1891962142}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &461160928
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 461160926}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.2091744, y: 0.90338117, z: -0.022429705}
+  m_Size: 4.7540307
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1891962145}
+  m_Enabled: 1
 --- !u!1 &463217763
 GameObject:
   m_ObjectHideFlags: 0
@@ -5549,6 +6208,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 463217764}
+  - component: {fileID: 463217765}
   m_Layer: 6
   m_Name: MossyStone2
   m_TagString: Untagged
@@ -5572,6 +6232,25 @@ Transform:
   - {fileID: 367283745}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &463217765
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 463217763}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.20907927, y: 0.9033813, z: -0.022405863}
+  m_Size: 4.75403
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 367283748}
+  m_Enabled: 1
 --- !u!1 &467501143
 GameObject:
   m_ObjectHideFlags: 0
@@ -5581,6 +6260,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 467501144}
+  - component: {fileID: 467501145}
   m_Layer: 6
   m_Name: Outcrop0 dressing
   m_TagString: Untagged
@@ -5604,6 +6284,25 @@ Transform:
   - {fileID: 1222594856}
   m_Father: {fileID: 1427138574}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &467501145
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 467501143}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.0020649433, y: 0.7160692, z: -0.04489714}
+  m_Size: 2.4190717
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1222594857}
+  m_Enabled: 1
 --- !u!1001 &472120100
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5668,6 +6367,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 22
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5708,6 +6411,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -8327413707301596721, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+--- !u!23 &472120104 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+  m_PrefabInstance: {fileID: 472120100}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &474295110
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5788,6 +6496,11 @@ PrefabInstance:
 --- !u!4 &474295111 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
+  m_PrefabInstance: {fileID: 474295110}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &474295112 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
   m_PrefabInstance: {fileID: 474295110}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &477874226
@@ -5918,6 +6631,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 1624944681054040190, guid: 8d8b05723e88109418dfb0906bc883fe, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 5775286867231054028, guid: 8d8b05723e88109418dfb0906bc883fe, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -5966,6 +6683,11 @@ PrefabInstance:
 --- !u!4 &486920031 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5775286867231054028, guid: 8d8b05723e88109418dfb0906bc883fe, type: 3}
+  m_PrefabInstance: {fileID: 486920030}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &486920032 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 8167000820127496807, guid: 8d8b05723e88109418dfb0906bc883fe, type: 3}
   m_PrefabInstance: {fileID: 486920030}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &497661573
@@ -6032,6 +6754,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6072,6 +6798,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -3452111177892295125, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+--- !u!23 &497661577 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+  m_PrefabInstance: {fileID: 497661573}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &497720858
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6243,6 +6974,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 514039272}
+  - component: {fileID: 514039273}
   m_Layer: 6
   m_Name: MossyStone1
   m_TagString: Untagged
@@ -6266,6 +6998,25 @@ Transform:
   - {fileID: 1551808551}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &514039273
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 514039271}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.070201635, y: 0.7237917, z: -0.07912254}
+  m_Size: 4.058916
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1551808554}
+  m_Enabled: 1
 --- !u!1001 &514831444
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6409,6 +7160,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6449,6 +7204,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -8327413707301596721, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+--- !u!23 &514864963 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+  m_PrefabInstance: {fileID: 514864959}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &518787053
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6500,6 +7260,10 @@ PrefabInstance:
     - target: {fileID: 3823364004481597737, guid: b1acb6db345aa084aafabf837282d440, type: 3}
       propertyPath: m_Layer
       value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3823364004481597737, guid: b1acb6db345aa084aafabf837282d440, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 22
       objectReference: {fileID: 0}
     - target: {fileID: 6307925073587911603, guid: b1acb6db345aa084aafabf837282d440, type: 3}
       propertyPath: m_Name
@@ -6594,6 +7358,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 527531835}
+  - component: {fileID: 527531836}
   m_Layer: 6
   m_Name: MossyStone2
   m_TagString: Untagged
@@ -6617,6 +7382,25 @@ Transform:
   - {fileID: 1074843647}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &527531836
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 527531834}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.20919847, y: 0.90338117, z: -0.022429705}
+  m_Size: 4.75403
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1074843650}
+  m_Enabled: 1
 --- !u!1 &530665731
 GameObject:
   m_ObjectHideFlags: 0
@@ -6626,6 +7410,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 530665732}
+  - component: {fileID: 530665733}
   m_Layer: 6
   m_Name: MossyStone0
   m_TagString: Untagged
@@ -6649,6 +7434,25 @@ Transform:
   - {fileID: 274550511}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &530665733
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 530665731}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.048615575, y: 0.55037504, z: -0.063970834}
+  m_Size: 3.1464608
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 274550514}
+  m_Enabled: 1
 --- !u!1001 &536398093
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6700,6 +7504,10 @@ PrefabInstance:
     - target: {fileID: 3823364004481597737, guid: b1acb6db345aa084aafabf837282d440, type: 3}
       propertyPath: m_Layer
       value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3823364004481597737, guid: b1acb6db345aa084aafabf837282d440, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 22
       objectReference: {fileID: 0}
     - target: {fileID: 6307925073587911603, guid: b1acb6db345aa084aafabf837282d440, type: 3}
       propertyPath: m_Name
@@ -6929,6 +7737,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 2749189043847281903, guid: 7c5449c696dbf594c8de73d86dbc2a01, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 22
+      objectReference: {fileID: 0}
     - target: {fileID: 4718852199034092284, guid: 7c5449c696dbf594c8de73d86dbc2a01, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -6977,6 +7789,11 @@ PrefabInstance:
 --- !u!4 &567332034 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4718852199034092284, guid: 7c5449c696dbf594c8de73d86dbc2a01, type: 3}
+  m_PrefabInstance: {fileID: 567332033}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &567332035 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 3830509769284315863, guid: 7c5449c696dbf594c8de73d86dbc2a01, type: 3}
   m_PrefabInstance: {fileID: 567332033}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &568017759
@@ -7066,6 +7883,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 569749954}
+  - component: {fileID: 569749955}
   m_Layer: 6
   m_Name: MossyStone0
   m_TagString: Untagged
@@ -7089,6 +7907,25 @@ Transform:
   - {fileID: 2058822373}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &569749955
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 569749953}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.048603654, y: 0.55037576, z: -0.06392312}
+  m_Size: 3.146459
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 2058822376}
+  m_Enabled: 1
 --- !u!1001 &572349628
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7254,6 +8091,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
   m_PrefabInstance: {fileID: 573493886}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &573493888 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
+  m_PrefabInstance: {fileID: 573493886}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &582312756
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7329,6 +8171,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 582444550}
+  - component: {fileID: 582444551}
   m_Layer: 6
   m_Name: LotusPads
   m_TagString: Untagged
@@ -7352,6 +8195,25 @@ Transform:
   - {fileID: 1899895185}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &582444551
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 582444549}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.3515178, y: 0.15413983, z: 0.004327655}
+  m_Size: 2.7112544
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.018
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1899895186}
+  m_Enabled: 1
 --- !u!1001 &589855379
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7440,6 +8302,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 594435038}
+  - component: {fileID: 594435039}
   m_Layer: 6
   m_Name: MossyStone1
   m_TagString: Untagged
@@ -7463,6 +8326,25 @@ Transform:
   - {fileID: 1613328568}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &594435039
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 594435037}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.07022548, y: 0.72379225, z: -0.07912254}
+  m_Size: 4.0589166
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1613328571}
+  m_Enabled: 1
 --- !u!1 &607036468
 GameObject:
   m_ObjectHideFlags: 0
@@ -7472,6 +8354,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 607036469}
+  - component: {fileID: 607036470}
   m_Layer: 6
   m_Name: MossyStone1
   m_TagString: Untagged
@@ -7495,6 +8378,25 @@ Transform:
   - {fileID: 22879019}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &607036470
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 607036468}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.07015395, y: 0.7237919, z: -0.07912254}
+  m_Size: 4.058918
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 22879022}
+  m_Enabled: 1
 --- !u!1001 &626437190
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7551,6 +8453,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 2573445445072067727, guid: acead32fcfe7e974b8fbcb40b4f505d5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7559,6 +8465,11 @@ PrefabInstance:
 --- !u!4 &626437191 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1627706281959592225, guid: acead32fcfe7e974b8fbcb40b4f505d5, type: 3}
+  m_PrefabInstance: {fileID: 626437190}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &626437192 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 7703287276524228626, guid: acead32fcfe7e974b8fbcb40b4f505d5, type: 3}
   m_PrefabInstance: {fileID: 626437190}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &635376497
@@ -7570,6 +8481,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 635376498}
+  - component: {fileID: 635376499}
   m_Layer: 6
   m_Name: MossyStone1
   m_TagString: Untagged
@@ -7593,6 +8505,25 @@ Transform:
   - {fileID: 55489087}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &635376499
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 635376497}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.070186615, y: 0.7237915, z: -0.07912254}
+  m_Size: 4.0589185
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 55489090}
+  m_Enabled: 1
 --- !u!1001 &639948479
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7853,6 +8784,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 663879305}
+  - component: {fileID: 663879306}
   m_Layer: 6
   m_Name: MossyStone0
   m_TagString: Untagged
@@ -7876,6 +8808,25 @@ Transform:
   - {fileID: 710444538}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &663879306
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 663879304}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.048603773, y: 0.55037504, z: -0.06392014}
+  m_Size: 3.146461
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 710444541}
+  m_Enabled: 1
 --- !u!1001 &669005053
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7974,6 +8925,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 2749189043847281903, guid: 7c5449c696dbf594c8de73d86dbc2a01, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 22
+      objectReference: {fileID: 0}
     - target: {fileID: 4718852199034092284, guid: 7c5449c696dbf594c8de73d86dbc2a01, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -8022,6 +8977,11 @@ PrefabInstance:
 --- !u!4 &671083185 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4718852199034092284, guid: 7c5449c696dbf594c8de73d86dbc2a01, type: 3}
+  m_PrefabInstance: {fileID: 671083184}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &671083186 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 3830509769284315863, guid: 7c5449c696dbf594c8de73d86dbc2a01, type: 3}
   m_PrefabInstance: {fileID: 671083184}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &672005530
@@ -8328,6 +9288,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
   m_PrefabInstance: {fileID: 687108777}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &687108779 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
+  m_PrefabInstance: {fileID: 687108777}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &695627680
 GameObject:
   m_ObjectHideFlags: 0
@@ -8337,6 +9302,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 695627681}
+  - component: {fileID: 695627682}
   m_Layer: 6
   m_Name: MossyStone2
   m_TagString: Untagged
@@ -8360,6 +9326,25 @@ Transform:
   - {fileID: 472120101}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &695627682
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 695627680}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.20910287, y: 0.9033814, z: -0.022405863}
+  m_Size: 4.7540307
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 472120104}
+  m_Enabled: 1
 --- !u!1001 &710444537
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8424,6 +9409,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8464,6 +9453,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -3452111177892295125, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+--- !u!23 &710444541 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+  m_PrefabInstance: {fileID: 710444537}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &716471471
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8528,6 +9522,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8568,6 +9566,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 2165319005052015511, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+--- !u!23 &716471475 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+  m_PrefabInstance: {fileID: 716471471}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &722174373
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8734,6 +9737,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 727247180}
+  - component: {fileID: 727247181}
   m_Layer: 6
   m_Name: LotusPads
   m_TagString: Untagged
@@ -8757,6 +9761,25 @@ Transform:
   - {fileID: 1617211218}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &727247181
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 727247179}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.35144615, y: 0.15413979, z: 0.0043218136}
+  m_Size: 2.7112536
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.018
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1617211219}
+  m_Enabled: 1
 --- !u!1001 &731922374
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8821,6 +9844,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 22
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8861,6 +9888,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -8327413707301596721, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+--- !u!23 &731922378 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+  m_PrefabInstance: {fileID: 731922374}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &732492493
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8991,6 +10023,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9031,6 +10067,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -3452111177892295125, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+--- !u!23 &745026862 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+  m_PrefabInstance: {fileID: 745026858}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &757710556
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9432,6 +10473,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 3823364004481597737, guid: b1acb6db345aa084aafabf837282d440, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 22
+      objectReference: {fileID: 0}
     - target: {fileID: 6307925073587911603, guid: b1acb6db345aa084aafabf837282d440, type: 3}
       propertyPath: m_Name
       value: CourtyardWall
@@ -9646,6 +10691,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 22
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9686,6 +10735,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -8327413707301596721, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+--- !u!23 &807634966 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+  m_PrefabInstance: {fileID: 807634962}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &820542788
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9766,6 +10820,11 @@ PrefabInstance:
 --- !u!4 &820542789 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
+  m_PrefabInstance: {fileID: 820542788}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &820542790 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
   m_PrefabInstance: {fileID: 820542788}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &822705087
@@ -9915,6 +10974,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9955,6 +11018,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 2165319005052015511, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+--- !u!23 &832318574 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+  m_PrefabInstance: {fileID: 832318570}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &835559556
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10006,6 +11074,10 @@ PrefabInstance:
     - target: {fileID: 7446588088868545117, guid: 8712e460380923a4eb14983a43e3c307, type: 3}
       propertyPath: m_Layer
       value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7446588088868545117, guid: 8712e460380923a4eb14983a43e3c307, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 8075874104637709979, guid: 8712e460380923a4eb14983a43e3c307, type: 3}
       propertyPath: m_Name
@@ -10118,6 +11190,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10158,6 +11234,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -3452111177892295125, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+--- !u!23 &837914436 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+  m_PrefabInstance: {fileID: 837914432}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &849724515
 GameObject:
   m_ObjectHideFlags: 0
@@ -10447,6 +11528,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 2749189043847281903, guid: 7c5449c696dbf594c8de73d86dbc2a01, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 22
+      objectReference: {fileID: 0}
     - target: {fileID: 4718852199034092284, guid: 7c5449c696dbf594c8de73d86dbc2a01, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -10495,6 +11580,11 @@ PrefabInstance:
 --- !u!4 &869539800 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4718852199034092284, guid: 7c5449c696dbf594c8de73d86dbc2a01, type: 3}
+  m_PrefabInstance: {fileID: 869539799}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &869539801 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 3830509769284315863, guid: 7c5449c696dbf594c8de73d86dbc2a01, type: 3}
   m_PrefabInstance: {fileID: 869539799}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &872546763
@@ -10765,6 +11855,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 5218882097197474837, guid: ce9423a6ca0a888458793dfd2fc7bbd1, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 22
+      objectReference: {fileID: 0}
     - target: {fileID: 7782891236609519682, guid: ce9423a6ca0a888458793dfd2fc7bbd1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -10821,6 +11915,11 @@ PrefabInstance:
 --- !u!4 &885416281 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7782891236609519682, guid: ce9423a6ca0a888458793dfd2fc7bbd1, type: 3}
+  m_PrefabInstance: {fileID: 885416280}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &885416282 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 8967467215092045538, guid: ce9423a6ca0a888458793dfd2fc7bbd1, type: 3}
   m_PrefabInstance: {fileID: 885416280}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &887796165
@@ -11019,6 +12118,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 7446588088868545117, guid: 8712e460380923a4eb14983a43e3c307, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 8075874104637709979, guid: 8712e460380923a4eb14983a43e3c307, type: 3}
       propertyPath: m_Name
       value: WayLantern
@@ -11075,6 +12178,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 899102658}
+  - component: {fileID: 899102659}
   m_Layer: 6
   m_Name: LotusPads
   m_TagString: Untagged
@@ -11098,6 +12202,25 @@ Transform:
   - {fileID: 687108778}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &899102659
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 899102657}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.35147023, y: 0.1541402, z: 0.004303932}
+  m_Size: 2.7112546
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.018
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 687108779}
+  m_Enabled: 1
 --- !u!1 &903110648
 GameObject:
   m_ObjectHideFlags: 0
@@ -11387,6 +12510,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11427,6 +12554,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 2165319005052015511, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+--- !u!23 &913064904 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+  m_PrefabInstance: {fileID: 913064900}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &920583139
 GameObject:
   m_ObjectHideFlags: 0
@@ -11436,6 +12568,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 920583140}
+  - component: {fileID: 920583141}
   m_Layer: 6
   m_Name: LotusPads
   m_TagString: Untagged
@@ -11459,6 +12592,25 @@ Transform:
   - {fileID: 1367632860}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &920583141
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 920583139}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.351506, y: 0.15413944, z: 0.004303813}
+  m_Size: 2.7112556
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.018
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1367632861}
+  m_Enabled: 1
 --- !u!1001 &924374892
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11523,6 +12675,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11563,6 +12719,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 2165319005052015511, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+--- !u!23 &924374896 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+  m_PrefabInstance: {fileID: 924374892}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &927048270
 GameObject:
   m_ObjectHideFlags: 0
@@ -11572,6 +12733,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 927048271}
+  - component: {fileID: 927048272}
   m_Layer: 6
   m_Name: MossyStone0
   m_TagString: Untagged
@@ -11595,6 +12757,25 @@ Transform:
   - {fileID: 1585850206}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &927048272
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 927048270}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.04856789, y: 0.55037487, z: -0.06387544}
+  m_Size: 3.146459
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1585850209}
+  m_Enabled: 1
 --- !u!1001 &927938953
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11647,6 +12828,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 3823364004481597737, guid: b1acb6db345aa084aafabf837282d440, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 22
+      objectReference: {fileID: 0}
     - target: {fileID: 6307925073587911603, guid: b1acb6db345aa084aafabf837282d440, type: 3}
       propertyPath: m_Name
       value: CourtyardWall
@@ -11674,6 +12859,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 935145741}
+  - component: {fileID: 935145742}
   m_Layer: 6
   m_Name: Cliff0 dressing
   m_TagString: Untagged
@@ -11697,6 +12883,25 @@ Transform:
   - {fileID: 869539800}
   m_Father: {fileID: 1427138574}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &935145742
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 935145740}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.02424097, y: 3.2393415, z: 0.23232937}
+  m_Size: 6.9271183
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 869539801}
+  m_Enabled: 1
 --- !u!1 &940398337
 GameObject:
   m_ObjectHideFlags: 0
@@ -11706,6 +12911,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 940398338}
+  - component: {fileID: 940398339}
   m_Layer: 6
   m_Name: LotusPads
   m_TagString: Untagged
@@ -11729,6 +12935,25 @@ Transform:
   - {fileID: 208559144}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &940398339
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 940398337}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.35147023, y: 0.15413982, z: 0.004327774}
+  m_Size: 2.7112546
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.018
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 208559145}
+  m_Enabled: 1
 --- !u!1001 &961091200
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11793,6 +13018,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 22
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11833,6 +13062,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -8327413707301596721, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+--- !u!23 &961091204 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+  m_PrefabInstance: {fileID: 961091200}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &969329720
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11915,6 +13149,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
   m_PrefabInstance: {fileID: 969329720}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &969329722 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
+  m_PrefabInstance: {fileID: 969329720}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &974176236
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11979,6 +13218,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 22
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -12019,6 +13262,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -8327413707301596721, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+--- !u!23 &974176240 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+  m_PrefabInstance: {fileID: 974176236}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &976236630
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12083,6 +13331,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 22
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -12123,6 +13375,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 2165319005052015511, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+--- !u!23 &976236634 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+  m_PrefabInstance: {fileID: 976236630}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &982034312
 GameObject:
   m_ObjectHideFlags: 0
@@ -12357,6 +13614,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1002392433}
+  - component: {fileID: 1002392434}
   m_Layer: 6
   m_Name: MossyStone0
   m_TagString: Untagged
@@ -12380,6 +13638,25 @@ Transform:
   - {fileID: 745026859}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1002392434
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1002392432}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.048603654, y: 0.55037504, z: -0.06389931}
+  m_Size: 3.1464603
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 745026862}
+  m_Enabled: 1
 --- !u!1 &1009486133
 GameObject:
   m_ObjectHideFlags: 0
@@ -12512,6 +13789,10 @@ PrefabInstance:
     - target: {fileID: 7446588088868545117, guid: 8712e460380923a4eb14983a43e3c307, type: 3}
       propertyPath: m_Layer
       value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7446588088868545117, guid: 8712e460380923a4eb14983a43e3c307, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 8075874104637709979, guid: 8712e460380923a4eb14983a43e3c307, type: 3}
       propertyPath: m_Name
@@ -12768,6 +14049,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -12808,6 +14093,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -3452111177892295125, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+--- !u!23 &1044419624 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+  m_PrefabInstance: {fileID: 1044419620}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1050518919
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13290,6 +14580,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -13330,6 +14624,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -8327413707301596721, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+--- !u!23 &1074843650 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+  m_PrefabInstance: {fileID: 1074843646}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1075468754
 GameObject:
   m_ObjectHideFlags: 0
@@ -13339,6 +14638,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1075468755}
+  - component: {fileID: 1075468756}
   m_Layer: 6
   m_Name: MossyStone2
   m_TagString: Untagged
@@ -13362,6 +14662,25 @@ Transform:
   - {fileID: 807634963}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1075468756
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1075468754}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.20909119, y: 0.9033813, z: -0.022405863}
+  m_Size: 4.75403
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 807634966}
+  m_Enabled: 1
 --- !u!1 &1079857336
 GameObject:
   m_ObjectHideFlags: 0
@@ -13469,6 +14788,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1096655109}
+  - component: {fileID: 1096655110}
   m_Layer: 6
   m_Name: MossyStone2
   m_TagString: Untagged
@@ -13492,6 +14812,25 @@ Transform:
   - {fileID: 394372880}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1096655110
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1096655108}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.20905542, y: 0.9033813, z: -0.022405863}
+  m_Size: 4.754031
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 394372883}
+  m_Enabled: 1
 --- !u!1001 &1108979167
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13572,6 +14911,11 @@ PrefabInstance:
 --- !u!4 &1108979168 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
+  m_PrefabInstance: {fileID: 1108979167}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &1108979169 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
   m_PrefabInstance: {fileID: 1108979167}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1117724634
@@ -13815,6 +15159,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
   m_PrefabInstance: {fileID: 1122804607}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &1122804609 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
+  m_PrefabInstance: {fileID: 1122804607}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1125569849
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13903,6 +15252,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1126380266}
+  - component: {fileID: 1126380267}
   m_Layer: 6
   m_Name: Cliff1 dressing
   m_TagString: Untagged
@@ -13926,6 +15276,25 @@ Transform:
   - {fileID: 348483403}
   m_Father: {fileID: 1427138574}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1126380267
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1126380265}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.25488424, y: 3.2529683, z: 0.23876715}
+  m_Size: 6.9830675
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 348483404}
+  m_Enabled: 1
 --- !u!1001 &1129948824
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13990,6 +15359,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -14030,6 +15403,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -3452111177892295125, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+--- !u!23 &1129948828 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+  m_PrefabInstance: {fileID: 1129948824}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1137794891
 GameObject:
   m_ObjectHideFlags: 0
@@ -14290,6 +15668,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
   m_PrefabInstance: {fileID: 1144023864}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &1144023866 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
+  m_PrefabInstance: {fileID: 1144023864}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1148354038
 GameObject:
   m_ObjectHideFlags: 0
@@ -14299,6 +15682,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1148354039}
+  - component: {fileID: 1148354040}
   m_Layer: 6
   m_Name: MossyStone0
   m_TagString: Untagged
@@ -14322,6 +15706,25 @@ Transform:
   - {fileID: 235359095}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1148354040
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1148354038}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.048603654, y: 0.550375, z: -0.06389928}
+  m_Size: 3.1464603
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 235359098}
+  m_Enabled: 1
 --- !u!1 &1149236573
 GameObject:
   m_ObjectHideFlags: 0
@@ -14331,6 +15734,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1149236574}
+  - component: {fileID: 1149236575}
   m_Layer: 6
   m_Name: Outcrop5 dressing
   m_TagString: Untagged
@@ -14354,6 +15758,25 @@ Transform:
   - {fileID: 486920031}
   m_Father: {fileID: 1427138574}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1149236575
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1149236573}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.10247278, y: 2.2408557, z: -0.03679633}
+  m_Size: 8.633091
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 486920032}
+  m_Enabled: 1
 --- !u!1 &1156469315
 GameObject:
   m_ObjectHideFlags: 0
@@ -14363,6 +15786,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1156469316}
+  - component: {fileID: 1156469317}
   m_Layer: 6
   m_Name: Outcrop4 dressing
   m_TagString: Untagged
@@ -14386,6 +15810,25 @@ Transform:
   - {fileID: 207199698}
   m_Father: {fileID: 1427138574}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1156469317
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1156469315}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.12503004, y: 1.8688788, z: -0.035593748}
+  m_Size: 7.036971
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 207199699}
+  m_Enabled: 1
 --- !u!1 &1165220438
 GameObject:
   m_ObjectHideFlags: 0
@@ -14395,6 +15838,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1165220439}
+  - component: {fileID: 1165220440}
   m_Layer: 6
   m_Name: LotusPads
   m_TagString: Untagged
@@ -14418,6 +15862,25 @@ Transform:
   - {fileID: 1108979168}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1165220440
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1165220438}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.35154176, y: 0.15413985, z: 0.004327774}
+  m_Size: 2.711255
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.018
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1108979169}
+  m_Enabled: 1
 --- !u!1001 &1169997746
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14505,6 +15968,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1184290419}
+  - component: {fileID: 1184290420}
   m_Layer: 6
   m_Name: MossyStone1
   m_TagString: Untagged
@@ -14528,6 +15992,25 @@ Transform:
   - {fileID: 716471472}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1184290420
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1184290418}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.070201635, y: 0.72379184, z: -0.07917023}
+  m_Size: 4.058916
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 716471475}
+  m_Enabled: 1
 --- !u!1001 &1191517596
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14580,6 +16063,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 3823364004481597737, guid: b1acb6db345aa084aafabf837282d440, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 22
+      objectReference: {fileID: 0}
     - target: {fileID: 6307925073587911603, guid: b1acb6db345aa084aafabf837282d440, type: 3}
       propertyPath: m_Name
       value: CourtyardWall
@@ -14607,6 +16094,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1199882995}
+  - component: {fileID: 1199882996}
   m_Layer: 6
   m_Name: LotusPads
   m_TagString: Untagged
@@ -14630,6 +16118,25 @@ Transform:
   - {fileID: 1513834532}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1199882996
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1199882994}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.35149407, y: 0.15413946, z: 0.004303932}
+  m_Size: 2.7112546
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.018
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1513834533}
+  m_Enabled: 1
 --- !u!1 &1201122561
 GameObject:
   m_ObjectHideFlags: 0
@@ -14777,6 +16284,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
   m_PrefabInstance: {fileID: 1214458217}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &1214458219 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
+  m_PrefabInstance: {fileID: 1214458217}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1220431826
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14911,6 +16423,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 2573445445072067727, guid: acead32fcfe7e974b8fbcb40b4f505d5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -14919,6 +16435,11 @@ PrefabInstance:
 --- !u!4 &1222594856 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1627706281959592225, guid: acead32fcfe7e974b8fbcb40b4f505d5, type: 3}
+  m_PrefabInstance: {fileID: 1222594855}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &1222594857 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 7703287276524228626, guid: acead32fcfe7e974b8fbcb40b4f505d5, type: 3}
   m_PrefabInstance: {fileID: 1222594855}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1230423046
@@ -14930,6 +16451,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1230423047}
+  - component: {fileID: 1230423048}
   m_Layer: 6
   m_Name: LotusPads
   m_TagString: Untagged
@@ -14953,6 +16475,25 @@ Transform:
   - {fileID: 1232338448}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1230423048
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1230423046}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.35151792, y: 0.15413983, z: 0.004303932}
+  m_Size: 2.711256
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.018
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1232338449}
+  m_Enabled: 1
 --- !u!1001 &1232338447
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15035,6 +16576,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
   m_PrefabInstance: {fileID: 1232338447}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &1232338449 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
+  m_PrefabInstance: {fileID: 1232338447}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1235405802
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15087,6 +16633,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 3823364004481597737, guid: b1acb6db345aa084aafabf837282d440, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 22
+      objectReference: {fileID: 0}
     - target: {fileID: 6307925073587911603, guid: b1acb6db345aa084aafabf837282d440, type: 3}
       propertyPath: m_Name
       value: CourtyardWall
@@ -15114,6 +16664,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1237032836}
+  - component: {fileID: 1237032837}
   m_Layer: 6
   m_Name: LotusPads
   m_TagString: Untagged
@@ -15137,6 +16688,25 @@ Transform:
   - {fileID: 320201259}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1237032837
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1237032835}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.35154164, y: 0.15413944, z: 0.004303932}
+  m_Size: 2.7112544
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.018
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 320201260}
+  m_Enabled: 1
 --- !u!1 &1262058800
 GameObject:
   m_ObjectHideFlags: 0
@@ -15146,6 +16716,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1262058801}
+  - component: {fileID: 1262058802}
   m_Layer: 6
   m_Name: MossyStone0
   m_TagString: Untagged
@@ -15169,6 +16740,25 @@ Transform:
   - {fileID: 497661574}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1262058802
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1262058800}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.048603773, y: 0.5503754, z: -0.06392324}
+  m_Size: 3.1464624
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 497661577}
+  m_Enabled: 1
 --- !u!1001 &1264514115
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15567,6 +17157,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -15607,6 +17201,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 2165319005052015511, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+--- !u!23 &1282303480 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+  m_PrefabInstance: {fileID: 1282303476}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1288325654
 GameObject:
   m_ObjectHideFlags: 0
@@ -15616,6 +17215,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1288325655}
+  - component: {fileID: 1288325656}
   m_Layer: 6
   m_Name: Cliff1 dressing
   m_TagString: Untagged
@@ -15639,6 +17239,25 @@ Transform:
   - {fileID: 1964018175}
   m_Father: {fileID: 1427138574}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1288325656
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1288325654}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.2548604, y: 3.252967, z: 0.23871946}
+  m_Size: 6.9830675
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1964018176}
+  m_Enabled: 1
 --- !u!1001 &1291275780
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15690,6 +17309,10 @@ PrefabInstance:
     - target: {fileID: 7446588088868545117, guid: 8712e460380923a4eb14983a43e3c307, type: 3}
       propertyPath: m_Layer
       value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7446588088868545117, guid: 8712e460380923a4eb14983a43e3c307, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 8075874104637709979, guid: 8712e460380923a4eb14983a43e3c307, type: 3}
       propertyPath: m_Name
@@ -15747,6 +17370,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1293453636}
+  - component: {fileID: 1293453637}
   m_Layer: 6
   m_Name: Cliff1 dressing
   m_TagString: Untagged
@@ -15770,6 +17394,25 @@ Transform:
   - {fileID: 885416281}
   m_Father: {fileID: 1427138574}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1293453637
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1293453635}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.25488472, y: 3.2529683, z: 0.23876715}
+  m_Size: 6.9830704
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 885416282}
+  m_Enabled: 1
 --- !u!1 &1293918184
 GameObject:
   m_ObjectHideFlags: 0
@@ -15779,6 +17422,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1293918185}
+  - component: {fileID: 1293918186}
   m_Layer: 6
   m_Name: LotusPads
   m_TagString: Untagged
@@ -15802,6 +17446,25 @@ Transform:
   - {fileID: 2001123787}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1293918186
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1293918184}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.35149395, y: 0.15413979, z: 0.004303932}
+  m_Size: 2.711254
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.018
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 2001123788}
+  m_Enabled: 1
 --- !u!1 &1301919931
 GameObject:
   m_ObjectHideFlags: 0
@@ -15811,6 +17474,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1301919932}
+  - component: {fileID: 1301919933}
   m_Layer: 6
   m_Name: MossyStone0
   m_TagString: Untagged
@@ -15834,6 +17498,25 @@ Transform:
   - {fileID: 837914433}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1301919933
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1301919931}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.048591733, y: 0.5503754, z: -0.06392312}
+  m_Size: 3.1464603
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 837914436}
+  m_Enabled: 1
 --- !u!1 &1302247345
 GameObject:
   m_ObjectHideFlags: 0
@@ -15966,6 +17649,10 @@ PrefabInstance:
     - target: {fileID: 7446588088868545117, guid: 8712e460380923a4eb14983a43e3c307, type: 3}
       propertyPath: m_Layer
       value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7446588088868545117, guid: 8712e460380923a4eb14983a43e3c307, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 8075874104637709979, guid: 8712e460380923a4eb14983a43e3c307, type: 3}
       propertyPath: m_Name
@@ -16324,6 +18011,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
   m_PrefabInstance: {fileID: 1367632859}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &1367632861 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
+  m_PrefabInstance: {fileID: 1367632859}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1383445256
 GameObject:
   m_ObjectHideFlags: 0
@@ -16333,6 +18025,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1383445257}
+  - component: {fileID: 1383445258}
   m_Layer: 6
   m_Name: MossyStone1
   m_TagString: Untagged
@@ -16356,6 +18049,25 @@ Transform:
   - {fileID: 832318571}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1383445258
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1383445256}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.070201635, y: 0.7237919, z: -0.07917023}
+  m_Size: 4.0589166
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 832318574}
+  m_Enabled: 1
 --- !u!1 &1398214569
 GameObject:
   m_ObjectHideFlags: 0
@@ -16501,6 +18213,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -16541,6 +18257,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -3452111177892295125, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+--- !u!23 &1414118111 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+  m_PrefabInstance: {fileID: 1414118107}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1420095784
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16995,6 +18716,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1442163518}
+  - component: {fileID: 1442163519}
   m_Layer: 6
   m_Name: MossyStone1
   m_TagString: Untagged
@@ -17018,6 +18740,25 @@ Transform:
   - {fileID: 1282303477}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1442163519
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1442163517}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.0702253, y: 0.7237919, z: -0.07912254}
+  m_Size: 4.058915
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1282303480}
+  m_Enabled: 1
 --- !u!1001 &1448200392
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17069,6 +18810,10 @@ PrefabInstance:
     - target: {fileID: 7446588088868545117, guid: 8712e460380923a4eb14983a43e3c307, type: 3}
       propertyPath: m_Layer
       value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7446588088868545117, guid: 8712e460380923a4eb14983a43e3c307, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 8075874104637709979, guid: 8712e460380923a4eb14983a43e3c307, type: 3}
       propertyPath: m_Name
@@ -17251,6 +18996,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 2983586817687365363, guid: cea5085bdf45c0f48aa9316dea64bd9a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -17259,6 +19008,11 @@ PrefabInstance:
 --- !u!4 &1458395291 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2465553952230269805, guid: cea5085bdf45c0f48aa9316dea64bd9a, type: 3}
+  m_PrefabInstance: {fileID: 1458395290}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &1458395292 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 6236508688236356523, guid: cea5085bdf45c0f48aa9316dea64bd9a, type: 3}
   m_PrefabInstance: {fileID: 1458395290}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1481992415
@@ -17693,6 +19447,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
   m_PrefabInstance: {fileID: 1513834531}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &1513834533 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
+  m_PrefabInstance: {fileID: 1513834531}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1522580449
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18115,6 +19874,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1543954825}
+  - component: {fileID: 1543954826}
   m_Layer: 6
   m_Name: LotusPads
   m_TagString: Untagged
@@ -18138,6 +19898,25 @@ Transform:
   - {fileID: 1579993899}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1543954826
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1543954824}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.35149407, y: 0.15413982, z: 0.0043046474}
+  m_Size: 2.7112546
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.018
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1579993900}
+  m_Enabled: 1
 --- !u!1 &1545760975
 GameObject:
   m_ObjectHideFlags: 0
@@ -18147,6 +19926,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1545760976}
+  - component: {fileID: 1545760977}
   m_Layer: 6
   m_Name: MossyStone1
   m_TagString: Untagged
@@ -18170,6 +19950,25 @@ Transform:
   - {fileID: 76763706}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1545760977
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1545760975}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.07022548, y: 0.7237919, z: -0.07912254}
+  m_Size: 4.0589166
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 76763709}
+  m_Enabled: 1
 --- !u!1001 &1549205625
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18300,6 +20099,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -18340,6 +20143,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -8327413707301596721, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+--- !u!23 &1549614389 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+  m_PrefabInstance: {fileID: 1549614385}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1551808550
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18404,6 +20212,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -18444,6 +20256,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 2165319005052015511, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+--- !u!23 &1551808554 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+  m_PrefabInstance: {fileID: 1551808550}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1578763081
 GameObject:
   m_ObjectHideFlags: 0
@@ -18607,6 +20424,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
   m_PrefabInstance: {fileID: 1579993898}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &1579993900 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
+  m_PrefabInstance: {fileID: 1579993898}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1585850205
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18671,6 +20493,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -18711,6 +20537,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -3452111177892295125, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+--- !u!23 &1585850209 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+  m_PrefabInstance: {fileID: 1585850205}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1588476681
 GameObject:
   m_ObjectHideFlags: 0
@@ -18720,6 +20551,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1588476682}
+  - component: {fileID: 1588476683}
   m_Layer: 6
   m_Name: Outcrop1 dressing
   m_TagString: Untagged
@@ -18743,6 +20575,25 @@ Transform:
   - {fileID: 1696666151}
   m_Father: {fileID: 1427138574}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1588476683
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1588476681}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.10912287, y: 1.0469267, z: -0.035699725}
+  m_Size: 3.67062
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1696666152}
+  m_Enabled: 1
 --- !u!1001 &1594678306
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18818,6 +20669,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1600479713}
+  - component: {fileID: 1600479714}
   m_Layer: 6
   m_Name: Cliff0 dressing
   m_TagString: Untagged
@@ -18841,6 +20693,25 @@ Transform:
   - {fileID: 567332034}
   m_Father: {fileID: 1427138574}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1600479714
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1600479712}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.024193048, y: 3.2393408, z: 0.23231745}
+  m_Size: 6.9271197
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 567332035}
+  m_Enabled: 1
 --- !u!1001 &1613328567
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18905,6 +20776,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 22
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -18945,6 +20820,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 2165319005052015511, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+--- !u!23 &1613328571 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+  m_PrefabInstance: {fileID: 1613328567}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1615483785
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19097,6 +20977,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
   m_PrefabInstance: {fileID: 1617211217}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &1617211219 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
+  m_PrefabInstance: {fileID: 1617211217}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1623001508
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19239,6 +21124,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 22
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -19279,6 +21168,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 2165319005052015511, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+--- !u!23 &1628655713 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+  m_PrefabInstance: {fileID: 1628655709}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1631845344
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19354,6 +21248,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1641169304}
+  - component: {fileID: 1641169305}
   m_Layer: 6
   m_Name: LotusPads
   m_TagString: Untagged
@@ -19377,6 +21272,25 @@ Transform:
   - {fileID: 2082337399}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1641169305
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1641169303}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.35154176, y: 0.15413943, z: 0.004327774}
+  m_Size: 2.7112546
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.018
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 2082337400}
+  m_Enabled: 1
 --- !u!1 &1643812153
 GameObject:
   m_ObjectHideFlags: 0
@@ -19386,6 +21300,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1643812154}
+  - component: {fileID: 1643812155}
   m_Layer: 6
   m_Name: MossyStone1
   m_TagString: Untagged
@@ -19409,6 +21324,25 @@ Transform:
   - {fileID: 924374893}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1643812155
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1643812153}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.07022548, y: 0.72379196, z: -0.07912254}
+  m_Size: 4.058919
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 924374896}
+  m_Enabled: 1
 --- !u!1001 &1647590448
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19496,6 +21430,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1668780116}
+  - component: {fileID: 1668780117}
   m_Layer: 6
   m_Name: LotusPads
   m_TagString: Untagged
@@ -19519,6 +21454,25 @@ Transform:
   - {fileID: 60194528}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1668780117
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1668780115}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.3514942, y: 0.15413983, z: 0.004303813}
+  m_Size: 2.7112558
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.018
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 60194529}
+  m_Enabled: 1
 --- !u!1001 &1678342997
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19534,6 +21488,10 @@ PrefabInstance:
     - target: {fileID: 2436193297682959628, guid: b6bf76dceb432c14484fcf726ca37bf3, type: 3}
       propertyPath: m_Layer
       value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2436193297682959628, guid: b6bf76dceb432c14484fcf726ca37bf3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 3129616651406145452, guid: b6bf76dceb432c14484fcf726ca37bf3, type: 3}
       propertyPath: m_LocalPosition.x
@@ -19583,6 +21541,11 @@ PrefabInstance:
 --- !u!4 &1678342998 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3129616651406145452, guid: b6bf76dceb432c14484fcf726ca37bf3, type: 3}
+  m_PrefabInstance: {fileID: 1678342997}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &1678342999 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 7318925253439330356, guid: b6bf76dceb432c14484fcf726ca37bf3, type: 3}
   m_PrefabInstance: {fileID: 1678342997}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1696666150
@@ -19641,6 +21604,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 6518611050403170986, guid: b661e577669129a45b34186c9e954b25, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -19649,6 +21616,11 @@ PrefabInstance:
 --- !u!4 &1696666151 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2546018665607088303, guid: b661e577669129a45b34186c9e954b25, type: 3}
+  m_PrefabInstance: {fileID: 1696666150}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &1696666152 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 7648295969582111346, guid: b661e577669129a45b34186c9e954b25, type: 3}
   m_PrefabInstance: {fileID: 1696666150}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1698754529
@@ -19660,6 +21632,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1698754530}
+  - component: {fileID: 1698754531}
   m_Layer: 6
   m_Name: Outcrop2 dressing
   m_TagString: Untagged
@@ -19683,6 +21656,25 @@ Transform:
   - {fileID: 1458395291}
   m_Father: {fileID: 1427138574}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1698754531
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1698754529}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.18817997, y: 1.2749339, z: 0.08547497}
+  m_Size: 4.6830354
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1458395292}
+  m_Enabled: 1
 --- !u!1001 &1712994558
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19747,6 +21739,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -19787,6 +21783,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -8327413707301596721, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+--- !u!23 &1712994562 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+  m_PrefabInstance: {fileID: 1712994558}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1715717663
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19851,6 +21852,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -19891,6 +21896,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -3452111177892295125, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+--- !u!23 &1715717667 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+  m_PrefabInstance: {fileID: 1715717663}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1716783825
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19902,6 +21912,10 @@ PrefabInstance:
     - target: {fileID: 5218882097197474837, guid: ce9423a6ca0a888458793dfd2fc7bbd1, type: 3}
       propertyPath: m_Layer
       value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5218882097197474837, guid: ce9423a6ca0a888458793dfd2fc7bbd1, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 22
       objectReference: {fileID: 0}
     - target: {fileID: 7782891236609519682, guid: ce9423a6ca0a888458793dfd2fc7bbd1, type: 3}
       propertyPath: m_LocalPosition.x
@@ -19961,6 +21975,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7782891236609519682, guid: ce9423a6ca0a888458793dfd2fc7bbd1, type: 3}
   m_PrefabInstance: {fileID: 1716783825}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &1716783827 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 8967467215092045538, guid: ce9423a6ca0a888458793dfd2fc7bbd1, type: 3}
+  m_PrefabInstance: {fileID: 1716783825}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1717266639
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20012,6 +22031,10 @@ PrefabInstance:
     - target: {fileID: 3823364004481597737, guid: b1acb6db345aa084aafabf837282d440, type: 3}
       propertyPath: m_Layer
       value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3823364004481597737, guid: b1acb6db345aa084aafabf837282d440, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 22
       objectReference: {fileID: 0}
     - target: {fileID: 6307925073587911603, guid: b1acb6db345aa084aafabf837282d440, type: 3}
       propertyPath: m_Name
@@ -20196,6 +22219,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1751389910}
+  - component: {fileID: 1751389911}
   m_Layer: 6
   m_Name: Outcrop0 dressing
   m_TagString: Untagged
@@ -20219,6 +22243,25 @@ Transform:
   - {fileID: 626437191}
   m_Father: {fileID: 1427138574}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1751389911
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1751389909}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.002064824, y: 0.7160692, z: -0.04489714}
+  m_Size: 2.4190712
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 626437192}
+  m_Enabled: 1
 --- !u!1001 &1763236971
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20306,6 +22349,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1773233682}
+  - component: {fileID: 1773233683}
   m_Layer: 6
   m_Name: LotusPads
   m_TagString: Untagged
@@ -20329,6 +22373,25 @@ Transform:
   - {fileID: 820542789}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1773233683
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1773233681}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.35148203, y: 0.15413982, z: 0.004303813}
+  m_Size: 2.7112544
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.018
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 820542790}
+  m_Enabled: 1
 --- !u!1001 &1775435606
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20348,6 +22411,10 @@ PrefabInstance:
     - target: {fileID: 2749189043847281903, guid: 7c5449c696dbf594c8de73d86dbc2a01, type: 3}
       propertyPath: m_Layer
       value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2749189043847281903, guid: 7c5449c696dbf594c8de73d86dbc2a01, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 22
       objectReference: {fileID: 0}
     - target: {fileID: 4718852199034092284, guid: 7c5449c696dbf594c8de73d86dbc2a01, type: 3}
       propertyPath: m_LocalPosition.x
@@ -20397,6 +22464,11 @@ PrefabInstance:
 --- !u!4 &1775435607 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4718852199034092284, guid: 7c5449c696dbf594c8de73d86dbc2a01, type: 3}
+  m_PrefabInstance: {fileID: 1775435606}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &1775435608 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 3830509769284315863, guid: 7c5449c696dbf594c8de73d86dbc2a01, type: 3}
   m_PrefabInstance: {fileID: 1775435606}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1778365597
@@ -20463,6 +22535,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -20503,6 +22579,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -8327413707301596721, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+--- !u!23 &1778365601 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+  m_PrefabInstance: {fileID: 1778365597}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1781096079
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20554,6 +22635,10 @@ PrefabInstance:
     - target: {fileID: 7446588088868545117, guid: 8712e460380923a4eb14983a43e3c307, type: 3}
       propertyPath: m_Layer
       value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7446588088868545117, guid: 8712e460380923a4eb14983a43e3c307, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 8075874104637709979, guid: 8712e460380923a4eb14983a43e3c307, type: 3}
       propertyPath: m_Name
@@ -20611,6 +22696,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1792955718}
+  - component: {fileID: 1792955719}
   m_Layer: 6
   m_Name: MossyStone1
   m_TagString: Untagged
@@ -20634,6 +22720,25 @@ Transform:
   - {fileID: 124731833}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1792955719
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1792955717}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.070201635, y: 0.7237919, z: -0.079146385}
+  m_Size: 4.0589156
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 124731836}
+  m_Enabled: 1
 --- !u!1001 &1793418281
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20764,6 +22869,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -20804,6 +22913,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 2165319005052015511, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+--- !u!23 &1798779792 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 362b9a58b37c7a3408de296189a76445, type: 3}
+  m_PrefabInstance: {fileID: 1798779788}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1805178205
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21215,6 +23329,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 7446588088868545117, guid: 8712e460380923a4eb14983a43e3c307, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 8075874104637709979, guid: 8712e460380923a4eb14983a43e3c307, type: 3}
       propertyPath: m_Name
       value: WayLantern
@@ -21313,6 +23431,10 @@ PrefabInstance:
     - target: {fileID: 7446588088868545117, guid: 8712e460380923a4eb14983a43e3c307, type: 3}
       propertyPath: m_Layer
       value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7446588088868545117, guid: 8712e460380923a4eb14983a43e3c307, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 8075874104637709979, guid: 8712e460380923a4eb14983a43e3c307, type: 3}
       propertyPath: m_Name
@@ -21527,6 +23649,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1860015361}
+  - component: {fileID: 1860015362}
   m_Layer: 6
   m_Name: LotusPads
   m_TagString: Untagged
@@ -21550,6 +23673,25 @@ Transform:
   - {fileID: 1122804608}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1860015362
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1860015360}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.35148203, y: 0.15414016, z: 0.004351616}
+  m_Size: 2.7112544
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.018
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1122804609}
+  m_Enabled: 1
 --- !u!1001 &1862655294
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21625,6 +23767,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1869458227}
+  - component: {fileID: 1869458228}
   m_Layer: 6
   m_Name: MossyStone2
   m_TagString: Untagged
@@ -21648,6 +23791,25 @@ Transform:
   - {fileID: 1712994559}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1869458228
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1869458226}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.20910287, y: 0.9033797, z: -0.02235818}
+  m_Size: 4.7540307
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1712994562}
+  m_Enabled: 1
 --- !u!1 &1871214890
 GameObject:
   m_ObjectHideFlags: 0
@@ -21849,6 +24011,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1885055554}
+  - component: {fileID: 1885055555}
   m_Layer: 6
   m_Name: MossyStone2
   m_TagString: Untagged
@@ -21872,6 +24035,25 @@ Transform:
   - {fileID: 514864960}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1885055555
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1885055553}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.20910311, y: 0.9033808, z: -0.022429705}
+  m_Size: 4.7540293
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 514864963}
+  m_Enabled: 1
 --- !u!1 &1886579251
 GameObject:
   m_ObjectHideFlags: 0
@@ -21881,6 +24063,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1886579252}
+  - component: {fileID: 1886579253}
   m_Layer: 6
   m_Name: MossyStone0
   m_TagString: Untagged
@@ -21904,6 +24087,25 @@ Transform:
   - {fileID: 1715717664}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1886579253
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1886579251}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.048603773, y: 0.550375, z: -0.06392312}
+  m_Size: 3.14646
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1715717667}
+  m_Enabled: 1
 --- !u!1 &1887925628
 GameObject:
   m_ObjectHideFlags: 0
@@ -22146,6 +24348,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 22
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -22186,6 +24392,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -8327413707301596721, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+--- !u!23 &1891962145 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 5eb3131f72a626143816061655daec5c, type: 3}
+  m_PrefabInstance: {fileID: 1891962141}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1894334830
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22334,6 +24545,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
   m_PrefabInstance: {fileID: 1899895184}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &1899895186 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
+  m_PrefabInstance: {fileID: 1899895184}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1902483028
 GameObject:
   m_ObjectHideFlags: 0
@@ -22343,6 +24559,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1902483029}
+  - component: {fileID: 1902483030}
   m_Layer: 6
   m_Name: MossyStone2
   m_TagString: Untagged
@@ -22366,6 +24583,25 @@ Transform:
   - {fileID: 974176237}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1902483030
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1902483028}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.20910311, y: 0.9033814, z: -0.022382021}
+  m_Size: 4.7540336
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 974176240}
+  m_Enabled: 1
 --- !u!1001 &1913448476
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22508,6 +24744,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -22548,6 +24788,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -3452111177892295125, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+--- !u!23 &1916461019 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+  m_PrefabInstance: {fileID: 1916461015}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1936733103
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22856,6 +25101,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 5218882097197474837, guid: ce9423a6ca0a888458793dfd2fc7bbd1, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 22
+      objectReference: {fileID: 0}
     - target: {fileID: 7782891236609519682, guid: ce9423a6ca0a888458793dfd2fc7bbd1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -22912,6 +25161,11 @@ PrefabInstance:
 --- !u!4 &1964018175 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7782891236609519682, guid: ce9423a6ca0a888458793dfd2fc7bbd1, type: 3}
+  m_PrefabInstance: {fileID: 1964018174}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &1964018176 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 8967467215092045538, guid: ce9423a6ca0a888458793dfd2fc7bbd1, type: 3}
   m_PrefabInstance: {fileID: 1964018174}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1986237120
@@ -23001,6 +25255,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1988254867}
+  - component: {fileID: 1988254868}
   m_Layer: 6
   m_Name: MossyStone2
   m_TagString: Untagged
@@ -23024,6 +25279,25 @@ Transform:
   - {fileID: 1778365598}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1988254868
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1988254866}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.20910311, y: 0.9033827, z: -0.022405863}
+  m_Size: 4.754032
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1778365601}
+  m_Enabled: 1
 --- !u!1 &1994292882
 GameObject:
   m_ObjectHideFlags: 0
@@ -23033,6 +25307,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1994292883}
+  - component: {fileID: 1994292884}
   m_Layer: 6
   m_Name: MossyStone0
   m_TagString: Untagged
@@ -23056,6 +25331,25 @@ Transform:
   - {fileID: 1414118108}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1994292884
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1994292882}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.048615694, y: 0.55037504, z: -0.06389931}
+  m_Size: 3.1464624
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1414118111}
+  m_Enabled: 1
 --- !u!1001 &1996241166
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -23217,6 +25511,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
   m_PrefabInstance: {fileID: 2001123786}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &2001123788 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
+  m_PrefabInstance: {fileID: 2001123786}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2005690031
 GameObject:
   m_ObjectHideFlags: 0
@@ -23258,6 +25557,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2014861150}
+  - component: {fileID: 2014861151}
   m_Layer: 6
   m_Name: MossyStone2
   m_TagString: Untagged
@@ -23281,6 +25581,25 @@ Transform:
   - {fileID: 731922375}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &2014861151
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2014861149}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.20910287, y: 0.9033813, z: -0.022406101}
+  m_Size: 4.7540307
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 731922378}
+  m_Enabled: 1
 --- !u!1001 &2041891276
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -23423,6 +25742,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 20
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -23463,6 +25786,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -3452111177892295125, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+--- !u!23 &2058822376 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: ad61567f8543c3747a44c510e46c1978, type: 3}
+  m_PrefabInstance: {fileID: 2058822372}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2063597964
 GameObject:
   m_ObjectHideFlags: 0
@@ -23472,6 +25800,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2063597965}
+  - component: {fileID: 2063597966}
   m_Layer: 6
   m_Name: Cliff1 dressing
   m_TagString: Untagged
@@ -23495,6 +25824,25 @@ Transform:
   - {fileID: 1716783826}
   m_Father: {fileID: 1427138574}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &2063597966
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2063597964}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.25488472, y: 3.2529683, z: 0.23877144}
+  m_Size: 6.9830704
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1716783827}
+  m_Enabled: 1
 --- !u!1 &2067523105
 GameObject:
   m_ObjectHideFlags: 0
@@ -23504,6 +25852,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2067523106}
+  - component: {fileID: 2067523107}
   m_Layer: 6
   m_Name: LotusPads
   m_TagString: Untagged
@@ -23527,6 +25876,25 @@ Transform:
   - {fileID: 1144023865}
   m_Father: {fileID: 990757503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &2067523107
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2067523105}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.351542, y: 0.15413983, z: 0.004279852}
+  m_Size: 2.7112565
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.018
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1144023866}
+  m_Enabled: 1
 --- !u!1001 &2076026641
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -23692,6 +26060,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
   m_PrefabInstance: {fileID: 2082337398}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &2082337400 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: d9e5d1bb1bade804e876e98622d5734b, type: 3}
+  m_PrefabInstance: {fileID: 2082337398}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2123394881
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -23703,6 +26076,10 @@ PrefabInstance:
     - target: {fileID: 5218882097197474837, guid: ce9423a6ca0a888458793dfd2fc7bbd1, type: 3}
       propertyPath: m_Layer
       value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5218882097197474837, guid: ce9423a6ca0a888458793dfd2fc7bbd1, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 22
       objectReference: {fileID: 0}
     - target: {fileID: 7782891236609519682, guid: ce9423a6ca0a888458793dfd2fc7bbd1, type: 3}
       propertyPath: m_LocalPosition.x
@@ -23760,6 +26137,11 @@ PrefabInstance:
 --- !u!4 &2123394882 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7782891236609519682, guid: ce9423a6ca0a888458793dfd2fc7bbd1, type: 3}
+  m_PrefabInstance: {fileID: 2123394881}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &2123394883 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 8967467215092045538, guid: ce9423a6ca0a888458793dfd2fc7bbd1, type: 3}
   m_PrefabInstance: {fileID: 2123394881}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2125689289
