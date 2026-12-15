@@ -21,13 +21,40 @@ namespace CultivationGame.Core
     public static class EventBus<T> where T : struct, IGameEvent
     {
         private static event Action<T> Handlers;
+        private static Delegate[] snapshot = Array.Empty<Delegate>();
 
         static EventBus() => EventBus.Register(Clear);
 
-        private static void Clear() => Handlers = null;
-        public static void Subscribe(Action<T> handler) => Handlers += handler;
-        public static void Unsubscribe(Action<T> handler) => Handlers -= handler;
-        public static void Raise(T value) => Handlers?.Invoke(value);
+        private static void Clear()
+        {
+            Handlers = null;
+            snapshot = Array.Empty<Delegate>();
+        }
+
+        public static void Subscribe(Action<T> handler)
+        {
+            Handlers += handler;
+            snapshot = Handlers?.GetInvocationList() ?? Array.Empty<Delegate>();
+        }
+
+        public static void Unsubscribe(Action<T> handler)
+        {
+            Handlers -= handler;
+            snapshot = Handlers?.GetInvocationList() ?? Array.Empty<Delegate>();
+        }
+
+        public static void Raise(T value)
+        {
+            // Changes to subscriptions during dispatch take effect on the next raise.
+            foreach (Action<T> handler in snapshot)
+            {
+                try { handler(value); }
+                catch (Exception error)
+                {
+                    Debug.LogError($"Event {typeof(T).FullName} failed in {handler.Method.Name}\n{error}");
+                }
+            }
+        }
     }
 
     /// <summary>Session-local reference for synchronous signals. Never serialize into a save.</summary>

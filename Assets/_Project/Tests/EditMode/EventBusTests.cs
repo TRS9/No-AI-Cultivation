@@ -41,6 +41,45 @@ namespace CultivationGame.Tests
         }
 
         [Test]
+        public void FaultyListenerDoesNotSuppressLaterListeners()
+        {
+            int total = 0;
+            void Fail(Signal _) => throw new System.InvalidOperationException("test failure");
+            void Record(Signal s) => total += s.Value;
+            EventBus<Signal>.Subscribe(Fail);
+            EventBus<Signal>.Subscribe(Record);
+            try
+            {
+                UnityEngine.TestTools.LogAssert.Expect(UnityEngine.LogType.Error, new Regex(@"Event .*Signal failed in"));
+                EventBus<Signal>.Raise(new Signal(3));
+                Assert.AreEqual(3, total);
+            }
+            finally
+            {
+                EventBus<Signal>.Unsubscribe(Fail);
+                EventBus<Signal>.Unsubscribe(Record);
+            }
+        }
+
+        [Test]
+        public void StableDispatchDoesNotAllocate()
+        {
+            int total = 0;
+            void Record(Signal s) => total += s.Value;
+            EventBus<Signal>.Subscribe(Record);
+            try
+            {
+                EventBus<Signal>.Raise(new Signal(1));
+                long start = System.GC.GetAllocatedBytesForCurrentThread();
+                for (int i = 0; i < 1000; i++) EventBus<Signal>.Raise(new Signal(1));
+                long bytes = System.GC.GetAllocatedBytesForCurrentThread() - start;
+                Assert.AreEqual(0, bytes);
+                Assert.AreEqual(1001, total);
+            }
+            finally { EventBus<Signal>.Unsubscribe(Record); }
+        }
+
+        [Test]
         public void RuntimeSubscriptionsHaveMatchingUnsubscriptions()
         {
             var subscription = new Regex(@"EventBus<(?<type>\w+)>\.Subscribe\((?<handler>\w+)\);");
