@@ -6,8 +6,9 @@ using CultivationGame.Data;
 namespace CultivationGame.UI
 {
     /// <summary>
-    /// Displays a short "+N Item Name" notification whenever a resource is extracted,
-    /// giving the player immediate feedback for both manual and automated collection.
+    /// Displays a short "+N Item Name" notification whenever the player collects something:
+    /// mining by hand, pickups, essences, loot, or taking items out of a machine or chest.
+    /// Machines producing, extracting or piping items never raise it.
     /// </summary>
     public class ResourcePickupNotificationUI : MonoBehaviour
     {
@@ -30,7 +31,7 @@ namespace CultivationGame.UI
         {
             if (_container == null || resource == null || amount <= 0) return;
 
-            string itemName = GetItemDisplayName(resource);
+            string itemName = resource.DisplayName;
             StartCoroutine(ShowNotification($"+{amount} {itemName}"));
         }
 
@@ -54,11 +55,5 @@ namespace CultivationGame.UI
             label.RemoveFromHierarchy();
         }
 
-        private static string GetItemDisplayName(ItemData item)
-        {
-            if (item is RawMaterialData raw && !string.IsNullOrEmpty(raw.materialName))
-                return raw.materialName;
-            return item.name;
-        }
     }
 }

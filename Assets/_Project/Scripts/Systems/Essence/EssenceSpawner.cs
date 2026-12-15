@@ -25,7 +25,11 @@ namespace CultivationGame.Systems
         }
 
         private void Start()
+            => RestoreWorldState();
+
+        public void RestoreWorldState()
         {
+            StopAllCoroutines();
             float remaining = WorldState.GetRemainingRespawn(uniqueId, respawnTimeSeconds);
             isAvailable = remaining <= 0f;
 

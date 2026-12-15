@@ -142,8 +142,13 @@ namespace CultivationGame.Systems
             for (int x = 0; x < resX; x++)
             {
                 float h = heights[z, x];
-                float stepped = Mathf.Floor(h * steps) / steps;
-                heights[z, x] = Mathf.Lerp(h, stepped, sharpness);
+                float scaled = h * steps;
+                float step = Mathf.Floor(scaled);
+                float fraction = scaled - step;
+                // A continuous shelf profile: both sides meet at the same height.
+                // Floor-only quantization produced cliffs even after several blur passes.
+                float shelf = fraction * fraction * (3f - 2f * fraction);
+                heights[z, x] = (step + Mathf.Lerp(fraction, shelf, Mathf.Clamp01(sharpness))) / steps;
             }
         }
 
@@ -198,12 +203,12 @@ namespace CultivationGame.Systems
 
                     if (distSq >= radiusSq) continue;
 
-                    float t = Mathf.Sqrt(distSq) / lakeRadius; // 0 at center, 1 at edge
-                    t = t * t * (3f - 2f * t); // smoothstep — smooth bowl shape
-
-                    // Carve down: center of lake is deepest, edges blend back to original
-                    float target = waterLevel - lakeDepth * (1f - t);
-                    heights[z, x] = Mathf.Min(heights[z, x], target);
+                    float t = Mathf.Sqrt(distSq) / lakeRadius;
+                    float blend = t * t * t * (t * (t * 6f - 15f) + 10f);
+                    float bed = Mathf.Max(0f, waterLevel - lakeDepth);
+                    // Match the original surface, including its derivative, at the rim.
+                    // The old Min(original, waterLevel) cut a vertical wall at radius.
+                    heights[z, x] = Mathf.Lerp(Mathf.Min(heights[z, x], bed), heights[z, x], blend);
                 }
             }
         }
@@ -248,8 +253,8 @@ namespace CultivationGame.Systems
             cellIndices  = new int[resolution, resolution];
             blendWeights = new float[resolution, resolution, cellCount];
 
-            // Blend radius in normalized [0,1] space — NOT squared
-            float blendRadiusNorm = blendRadius / (float)(resolution - 1);
+            float blendRadiusNorm = Mathf.Max(1, blendRadius) / (float)(resolution - 1);
+            var distances = new float[cellCount];
 
             for (int z = 0; z < resolution; z++)
             for (int x = 0; x < resolution; x++)
@@ -258,9 +263,7 @@ namespace CultivationGame.Systems
                 float nz = (float)z / (resolution - 1);
 
                 float minDist  = float.MaxValue;
-                float minDist2 = float.MaxValue;
                 int   nearest  = 0;
-                int   second   = 0;
 
                 for (int c = 0; c < cellCount; c++)
                 {
@@ -268,37 +271,27 @@ namespace CultivationGame.Systems
                     float dz = nz - cellCenters[c].y;
                     float dist = Mathf.Sqrt(dx * dx + dz * dz); // actual Euclidean distance
 
+                    distances[c] = dist;
                     if (dist < minDist)
                     {
-                        minDist2 = minDist; second  = nearest;
                         minDist  = dist;    nearest = c;
-                    }
-                    else if (dist < minDist2)
-                    {
-                        minDist2 = dist; second = c;
                     }
                 }
 
                 cellIndices[z, x] = nearest;
 
-                // True distance to the Voronoi boundary between the two nearest cells.
-                // The boundary is where d1 == d2, so boundary distance = (d2 - d1) / 2.
-                float boundaryDist = (minDist2 - minDist) * 0.5f;
-
-                if (cellCount == 1 || boundaryDist >= blendRadiusNorm)
+                // Include every nearby cell. At a two-way border both contribute
+                // equally; at a junction three or more can meet without a seam.
+                float total = 0f;
+                for (int c = 0; c < cellCount; c++)
                 {
-                    // Deep inside a cell — pure nearest biome, no blending
-                    blendWeights[z, x, nearest] = 1f;
+                    float t = Mathf.Clamp01(1f - (distances[c] - minDist) / (2f * blendRadiusNorm));
+                    float weight = t * t * (3f - 2f * t);
+                    blendWeights[z, x, c] = weight;
+                    total += weight;
                 }
-                else
-                {
-                    // Near a boundary — smooth blend between ONLY the two nearest cells.
-                    // t=0 at boundary, t=1 at full interior; smoothstep gives S-curve gradient.
-                    float t = boundaryDist / blendRadiusNorm;
-                    t = t * t * (3f - 2f * t); // smoothstep
-                    blendWeights[z, x, nearest] = t;
-                    blendWeights[z, x, second]  = 1f - t;
-                }
+                for (int c = 0; c < cellCount; c++)
+                    blendWeights[z, x, c] /= total;
             }
         }
 

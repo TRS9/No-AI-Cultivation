@@ -54,17 +54,21 @@ namespace CultivationGame.UI
         public void RebuildItems()
         {
             Items.Clear();
-            if (PlayerInventory == null) return;
+            if (PlayerInventory == null)
+            {
+                Notify(nameof(Items));
+                return;
+            }
 
             foreach (var kvp in PlayerInventory.GetItems())
             {
-                if (kvp.Value <= 0) continue;
+                if (kvp.Key == null || kvp.Value <= 0) continue;
                 Items.Add(new InventorySlotData
                 {
                     Item = kvp.Key,
                     Quantity = kvp.Value,
                     Icon = kvp.Key.icon,
-                    Name = kvp.Key.name,
+                    Name = kvp.Key.DisplayName,
                     ItemType = kvp.Key.itemType
                 });
             }

@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 249dc837571f2914c87bd740b5bb575c, type: 3}
+  m_Name: PressCelestialPill
+  m_EditorClassIdentifier: Game.Data::CultivationGame.Data.RecipeData
+  recipeId: 83baac974415ed041b461cd7d5622933
+  legacySaveName: PressCelestialPill
+  recipeName: Press Celestial Pill
+  description: 'Cultivation production: Press Celestial Pill. Feed this stage from
+    storage or an upstream machine.'
+  hideFromPlayerMenu: 0
+  inputs:
+  - item: {fileID: 11400000, guid: f921bbd9157ca2e47b1dadb1188d39ec, type: 2}
+    amount: 2
+  - item: {fileID: 11400000, guid: b5af48bc23a5c0645b3c5d35b76a29a4, type: 2}
+    amount: 5
+  - item: {fileID: 11400000, guid: da9e791fb6be681469e1ea815aff1af3, type: 2}
+    amount: 3
+  outputs:
+  - item: {fileID: 11400000, guid: fa76a116ead08a7469b5f7fc344df7f5, type: 2}
+    amount: 1
+  craftingDuration: 80
+  requiredMachine: 6
+  requiredRealm: {fileID: 11400000, guid: 92a12cad9a87beb46b360cef58e05afd, type: 2}
+  successRate: 1
+  qiCost: 0

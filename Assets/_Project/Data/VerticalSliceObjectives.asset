@@ -1,0 +1,163 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a1f2c3d4e5f60718293a4b5c6d7e8f9, type: 3}
+  m_Name: VerticalSliceObjectives
+  m_EditorClassIdentifier: 
+  steps:
+  - id: fd60eab5bd2347cab2e722fff980ad02
+    title: Mine 10 Iron Ore
+    hint: Walk to the grey iron veins west of the Alchemy Table and press E to mine
+      them (3 per swing). Sprint with Shift. Machines cost ore, so mine generously.
+    condition: 0
+    item: {fileID: 11400000, guid: 98407529277e04a42886f1dc6beb7720, type: 2}
+    amount: 10
+    machine: {fileID: 0}
+    recipe: {fileID: 0}
+    triggerId: 
+    realm: {fileID: 0}
+  - id: 12fd739e86b14744b2fa9841fbaa665e
+    title: Gather 2 Spirit Herbs
+    hint: Pale glowing herbs grow around the clearing. Press E to gather them.
+    condition: 0
+    item: {fileID: 11400000, guid: 24387b31d928e3b4999891665b716bb4, type: 2}
+    amount: 2
+    machine: {fileID: 0}
+    recipe: {fileID: 0}
+    triggerId: 
+    realm: {fileID: 0}
+  - id: 3a1f200522264eaa985a77a43b978b0f
+    title: Build a Qi Conduit
+    hint: Press B for build mode, Q for the catalogue, click Qi Conduit and left-click
+      to place it within 12 m of the Alchemy Table. Its ground ring turns green when
+      it is linked. Already built one? It counts.
+    condition: 1
+    item: {fileID: 0}
+    amount: 1
+    machine: {fileID: 11400000, guid: c12ecf5806584262afed1b92a25e5c55, type: 2}
+    recipe: {fileID: 0}
+    triggerId: 
+    realm: {fileID: 0}
+  - id: ed1276cb161e43738f043778ae63a855
+    title: Place a Resource Extractor on an Iron Vein
+    hint: Costs 6 Iron Ore. Place it right on top of a grey iron vein (or within
+      4 m of one). R rotates the preview.
+    condition: 1
+    item: {fileID: 0}
+    amount: 1
+    machine: {fileID: 11400000, guid: f5ceedbbfbe046c5b118568038054b75, type: 2}
+    recipe: {fileID: 0}
+    triggerId: 
+    realm: {fileID: 0}
+  - id: 01227e5f9e3f44ad8a45d10955747fec
+    title: Build a Crusher near the conduit
+    hint: Costs 8 Iron Ore. Short on ore? Press E on the Extractor and Take all,
+      or mine more. Build it inside the conduit's green ring (8 m) so it has Qi.
+    condition: 1
+    item: {fileID: 0}
+    amount: 1
+    machine: {fileID: 11400000, guid: 49faeffc41264b2bbed58a3fec3a6100, type: 2}
+    recipe: {fileID: 0}
+    triggerId: 
+    realm: {fileID: 0}
+  - id: 24db9235989d44d5a21dee40dda70c1b
+    title: Build a Furnace next to the Crusher
+    hint: Costs 8 Iron Ore. Its status lamp turns green once it has Qi and input.
+    condition: 1
+    item: {fileID: 0}
+    amount: 1
+    machine: {fileID: 11400000, guid: 9c4d0c8e21364c9c86e37a6fd50fd627, type: 2}
+    recipe: {fileID: 0}
+    triggerId: 
+    realm: {fileID: 0}
+  - id: 199d557fb2174648ad10456eeb3fbb18
+    title: Connect the chain with Spirit Pipes
+    hint: Select Spirit Pipe in build mode, click the Extractor (source), then click
+      the Crusher (destination). Lay a second pipe Crusher to Furnace. Pipes cost
+      1 Iron Ore per 4 m. Machines only run while you have Qi - meditate with G (3
+      Qi/s; the two machines draw 1.4 Qi/s).
+    condition: 2
+    item: {fileID: 11400000, guid: 82d1bc56afc746ecac9946bd85a39065, type: 2}
+    amount: 2
+    machine: {fileID: 0}
+    recipe: {fileID: 0}
+    triggerId: 
+    realm: {fileID: 0}
+  - id: ddbbeb99cf3c4e5bb6fd924c54de8367
+    title: Collect 2 Iron Ingots
+    hint: Press E on the Furnace and use Take All. Or pipe the ingots into a Storage.
+    condition: 0
+    item: {fileID: 11400000, guid: 82d1bc56afc746ecac9946bd85a39065, type: 2}
+    amount: 2
+    machine: {fileID: 0}
+    recipe: {fileID: 0}
+    triggerId: 
+    realm: {fileID: 0}
+  - id: af98dcbf4ae14751903bdec74e2d15f8
+    title: Refine an Iron Marrow Pill
+    hint: Press E at the Alchemy Table, choose Refine Iron Marrow Pill and craft
+      it.
+    condition: 3
+    item: {fileID: 0}
+    amount: 1
+    machine: {fileID: 0}
+    recipe: {fileID: 11400000, guid: d5912e8c16b646f6ad0ec7985b351e89, type: 2}
+    triggerId: 
+    realm: {fileID: 0}
+  - id: b9879e1b5a5c4ef1b472330efb815b2a
+    title: Consume the pill
+    hint: Use Iron Marrow Pill from your inventory for +240 permanent cultivation.
+      Keep producing pills for the next realm.
+    condition: 4
+    item: {fileID: 11400000, guid: 31e6f939e6674ecba55ea1392465740b, type: 2}
+    amount: 1
+    machine: {fileID: 0}
+    recipe: {fileID: 0}
+    triggerId: 
+    realm: {fileID: 0}
+  - id: ce20f3690e094c6a8e7eaa4869b99fe7
+    title: Break through to Qi Refinement I
+    hint: Refine and consume cultivation pills until the cultivation meter is full.
+      Keep 20% of your Qi reserve available, then attempt a breakthrough. Running
+      machines do not consume cultivation.
+    condition: 5
+    item: {fileID: 0}
+    amount: 1
+    machine: {fileID: 0}
+    recipe: {fileID: 0}
+    triggerId: 
+    realm: {fileID: 11400000, guid: efb29ca98e5dd554e9c07598585fd7a4, type: 2}
+  - id: ed8570fafb6d4976a31ffb73d922067f
+    title: Pass the Spirit Gate to the north
+    hint: Your new realm opens the gate. Beyond it lies the Jade Terrace - press
+      Jump twice to Qi Leap onto the ledge.
+    condition: 6
+    item: {fileID: 0}
+    amount: 1
+    machine: {fileID: 0}
+    recipe: {fileID: 0}
+    triggerId: jade_terrace
+    realm: {fileID: 0}
+  - id: enter_minor_realm
+    title: Step through the Realm Portal
+    hint: "The jade arch stands north-east of the Alchemy Table. Press E to travel
+      to a minor realm. Realms hold ore veins, spirit essence and hostiles \u2014
+      and the Qi you absorb from a kill is the fastest way to refill after a failed
+      breakthrough. Deeper realms open as you cultivate."
+    condition: 6
+    item: {fileID: 0}
+    amount: 1
+    machine: {fileID: 0}
+    recipe: {fileID: 0}
+    triggerId: minor_realm_entered
+    realm: {fileID: 0}
+  completionMessage: Vertical slice complete. The Jade Terrace holds copper, spirit
+    stones and the Grotto portal.

@@ -39,7 +39,7 @@
                     "id": "852140f2-7766-474d-8707-702459ba45f3",
                     "expectedControlType": "",
                     "processors": "",
-                    "interactions": "Hold",
+                    "interactions": "",
                     "initialStateCheck": false
                 },
                 {
@@ -636,6 +636,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "Controls",
+                    "type": "Button",
+                    "id": "6dfccc5a-f7f3-4827-aff8-68dd1f084017",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -1089,6 +1098,17 @@
                     "action": "Cataloge",
                     "isComposite": false,
                     "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "1d0bf1fb-48c0-4fe8-9aef-876454a346f8",
+                    "path": "<Keyboard>/f1",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Controls",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 }
             ]
         },
@@ -1172,6 +1192,15 @@
                     "name": "LayerDown",
                     "type": "Button",
                     "id": "a7b8c9d0-e1f2-3456-abcd-567890123456",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Remove",
+                    "type": "Button",
+                    "id": "e729d3e4-c222-4ca5-bee0-75691fc52037",
                     "expectedControlType": "Button",
                     "processors": "",
                     "interactions": "",
@@ -1313,17 +1342,6 @@
                 },
                 {
                     "name": "",
-                    "id": "a1b2c3d4-0006-4000-8000-000000000006",
-                    "path": "<Keyboard>/escape",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Keyboard&Mouse",
-                    "action": "Cancel",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "a1b2c3d4-0007-4000-8000-000000000007",
                     "path": "<Keyboard>/r",
                     "interactions": "",
@@ -1335,12 +1353,12 @@
                 },
                 {
                     "name": "",
-                    "id": "a1b2c3d4-0004-4000-8000-000000000004",
-                    "path": "<Mouse>/leftButton",
+                    "id": "c128f7b7-6eed-4787-9530-d8888c1bb934",
+                    "path": "<Keyboard>/x",
                     "interactions": "",
                     "processors": "",
-                    "groups": ";Keyboard&Mouse",
-                    "action": "LayerDown",
+                    "groups": "",
+                    "action": "Remove",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

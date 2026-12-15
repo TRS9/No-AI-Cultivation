@@ -52,7 +52,7 @@ namespace CultivationGame.UI
         private string _meditationBonusText = "";
         private bool _meditationBonusVisible;
         private float _healthPercent = 100f;
-        private string _healthLabel = "HP 0/0";
+        private string _healthLabel = "0/0";
 
         // Active buff tracking
         private readonly List<ActiveBuff> _activeBuffs = new();
@@ -201,9 +201,9 @@ namespace CultivationGame.UI
 
         public void Subscribe()
         {
+            GameEvents.OnCultivationChanged += HandleCultivation;
             GameEvents.OnStaminaChanged += HandleStamina;
             GameEvents.OnQiChanged += HandleQi;
-            GameEvents.OnQiMax += HandleQiMax;
             GameEvents.OnAfterRealmBreakthrough += HandleBreakthrough;
             GameEvents.OnRealmChanged += HandleRealmChanged;
             GameEvents.OnMeditationBonusApplied += HandleMeditationBonus;
@@ -216,9 +216,9 @@ namespace CultivationGame.UI
 
         public void Unsubscribe()
         {
+            GameEvents.OnCultivationChanged -= HandleCultivation;
             GameEvents.OnStaminaChanged -= HandleStamina;
             GameEvents.OnQiChanged -= HandleQi;
-            GameEvents.OnQiMax -= HandleQiMax;
             GameEvents.OnAfterRealmBreakthrough -= HandleBreakthrough;
             GameEvents.OnRealmChanged -= HandleRealmChanged;
             GameEvents.OnMeditationBonusApplied -= HandleMeditationBonus;
@@ -240,8 +240,13 @@ namespace CultivationGame.UI
             _interactPromptVisible = false;
             _meditationBonusVisible = false;
             _healthPercent = 100f;
-            _healthLabel = "HP 0/0";
+            _healthLabel = "0/0";
+            var removedBuffs = _activeBuffs.ToArray();
             _activeBuffs.Clear();
+            foreach (var buff in removedBuffs) OnBuffRemoved?.Invoke(buff);
+            foreach (string property in new[] { nameof(StaminaPercent), nameof(QiProgress), nameof(QiLabel),
+                nameof(BreakthroughReady), nameof(RealmName), nameof(SubStage), nameof(InteractPromptVisible),
+                nameof(MeditationBonusVisible), nameof(HealthPercent), nameof(HealthLabel) }) Notify(property);
         }
 
         private void HandleStamina(float current, float max)
@@ -253,27 +258,26 @@ namespace CultivationGame.UI
         {
             QiProgress = maxQi > 0 ? (float)(currentQi / maxQi) : 0f;
             QiLabel = $"Qi\n{currentQi:F0}/{maxQi:F0}";
-            // Derive readiness from the value itself so a save loaded at full qi
-            // shows the breakthrough button without waiting for a QiMax event.
-            BreakthroughReady = maxQi > 0 && currentQi >= maxQi;
-        }
-
-        private void HandleQiMax()
-        {
-            BreakthroughReady = true;
+            // Qi reserves and permanent cultivation jointly determine readiness.
+            RefreshReadiness();
         }
 
         private void HandleBreakthrough()
         {
-            BreakthroughReady = false;
+            RefreshReadiness();
+        }
+
+        private void HandleCultivation(double current, double required) => RefreshReadiness();
+        private void RefreshReadiness()
+        {
+            var player = CultivationGame.Player.PlayerPersistence.Current;
+            BreakthroughReady = player != null && player.GetComponent<CultivationGame.Player.PlayerStats>()?.CanBreakthrough == true;
         }
 
         private void HandleRealmChanged(string realmName, string subStage)
         {
             RealmName = realmName;
             SubStage = subStage;
-            QiProgress = 0f;
-            QiLabel = "Qi\n0/0";
         }
 
         private void HandleMeditationBonus(float multiplier)
@@ -295,13 +299,13 @@ namespace CultivationGame.UI
         private void HandleHealth(float current, float max)
         {
             HealthPercent = max > 0f ? (current / max) * 100f : 0f;
-            HealthLabel = $"HP {current:F0}/{max:F0}";
+            HealthLabel = $"{current:F0}/{max:F0}";
         }
 
         private void HandlePlayerDied()
         {
             HealthPercent = 0f;
-            HealthLabel = "HP 0/0";
+            HealthLabel = "0/0";
         }
 
         private void HandleBuffStarted(string buffName, string pillName, float duration)

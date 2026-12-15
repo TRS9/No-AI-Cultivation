@@ -12,16 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 12b62cd31f2c4ed3a97ec43a420e2e59, type: 3}
   m_Name: Storage
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.MachineData
+  machineId: a68412cd46924593b5adb43e48e47bba
   machineName: Storage
-  description: 
-  icon: {fileID: 0}
+  description: A chest with 30 slots. Open it to sort by hand; pipes fill and drain
+    the same slots.
+  icon: {fileID: 21300000, guid: 934a09ce613147246b04bb141a75a5d9, type: 3}
   machineType: 7
-  prefab: {fileID: 6974972899614872742, guid: e337de8fa3e3287428ed9aa7ce6d885c, type: 3}
+  prefab: {fileID: 993562034460616759, guid: 5a6aee75a0af3e74aafd1492da833a37, type: 3}
   ghostPrefab: {fileID: 5113866121212887693, guid: 1272555552051f047b718b4af6a35f34, type: 3}
   gridSize: {x: 2, y: 2}
-  buildCost: []
+  buildCost:
+  - item: {fileID: 11400000, guid: 98407529277e04a42886f1dc6beb7720, type: 2}
+    amount: 4
   requiredCultivationRealm: {fileID: 0}
   processingSpeed: 1
   inputSlots: 4
   outputSlots: 4
+  defaultRecipe: {fileID: 0}
   qiConsumptionRate: 0

@@ -16,10 +16,15 @@ MonoBehaviour:
   realmIndex: 5
   description: Basic qi accumulation.
   qiCapacity: 150
-  baseQiRate: 2
+  cultivationRequired: 3220
+  meditationCultivationRate: 0.32525252525252524
+  baseQiRate: 1.81
   breakthroughSuccessRate: 1
   spiritSenseRange: 40
   subStage: 5
   baseDamage: 30
   baseDefense: 10
+  staminaBonus: 20
+  grantsQiLeap: 0
+  unlockText: 
   nextRealm: {fileID: 11400000, guid: 54831a34d23287c4f8a22d541ca7b6eb, type: 2}

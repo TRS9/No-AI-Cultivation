@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: BarrenWastes
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.MinorRealmConfig
   biome: 2
+  displayName: Barren Wastes
+  requiredRealm: {fileID: 11400000, guid: d2bcfcf8e0982854e938e83fd2424e41, type: 2}
   shapeProfile:
     octaves:
     - frequency: 2.5
@@ -28,7 +30,7 @@ MonoBehaviour:
     heightFloor: 0.05
     heightCeiling: 0.95
   terrainLayers:
-  - {fileID: 8574412962073106934, guid: 6bbcdbe267cecd046b51631ddbc1b80f, type: 2}
+  - {fileID: 8574412962073106934, guid: 6cf851a7061eda441aa08c6d0832ada3, type: 2}
   - {fileID: 8574412962073106934, guid: f041b019e404aec46a63fb18b41ed893, type: 2}
   - {fileID: 8574412962073106934, guid: 1f1afa5323f139146a4d43b332d42578, type: 2}
   maxHeight: 60
@@ -39,8 +41,8 @@ MonoBehaviour:
     beachBandWidth: 0.02
     beachFlattenStrength: 0.3
     lakeCount: 1
-    lakeRadius: 0.07
-    lakeDepth: 0.18
+    lakeRadius: 0.105
+    lakeDepth: 0.065
   caves:
     cavePrefabs: []
     caveCount: 0
@@ -53,7 +55,7 @@ MonoBehaviour:
     multiBiomeChance: 1
     secondaryBiomes: 0400000005000000
     voronoiCellCount: 5
-    blendRadius: 12
+    blendRadius: 28
   decorationPrefabs:
   - {fileID: 5021019533324017855, guid: f118de423776fb74db3099f1a7f50f23, type: 3}
   - {fileID: 7130778701912122503, guid: 4f3ee02b021449840850e6ac58443a40, type: 3}
@@ -82,13 +84,48 @@ MonoBehaviour:
   clusterSpread: 3
   essencePrefabs: []
   essenceCount: 5
+  availableResources:
+  - oreVeinData: {fileID: 11400000, guid: bd64461442d1cf641be33c6b470c57b2, type: 2}
+    minCount: 3
+    maxCount: 5
+    spawnWeight: 0.8
+  - oreVeinData: {fileID: 11400000, guid: 0196dc4bbb7c8af4f8de544d15a20a93, type: 2}
+    minCount: 5
+    maxCount: 8
+    spawnWeight: 1.1
+  - oreVeinData: {fileID: 11400000, guid: 39c7de957052f3146aa5478f366e6344, type: 2}
+    minCount: 1
+    maxCount: 2
+    spawnWeight: 0.35
+  availableEnemies:
+  - enemyData: {fileID: 11400000, guid: 93783d2cbdd80e847a23c1bd6e4e72d8, type: 2}
+    prefabOverride: {fileID: 4507884116570376267, guid: 40fb8343c11d5b3449a986cb4169fb6a, type: 3}
+    minCount: 2
+    maxCount: 4
+    respawnSeconds: 45
+  - enemyData: {fileID: 11400000, guid: 91ad82fd267910c765f097d2c7953885, type: 2}
+    prefabOverride: {fileID: 4507884116570376267, guid: 40fb8343c11d5b3449a986cb4169fb6a, type: 3}
+    minCount: 2
+    maxCount: 3
+    respawnSeconds: 75
+  - enemyData: {fileID: 11400000, guid: 56b4e3ed228bbba48a04345e74766bc5, type: 2}
+    prefabOverride: {fileID: 4507884116570376267, guid: 40fb8343c11d5b3449a986cb4169fb6a, type: 3}
+    minCount: 1
+    maxCount: 1
+    respawnSeconds: 120
+  enemySpawnClearance: 35
+  minEnemySpacing: 18
+  minVeinSpacing: 5
+  maxVeinSlopeDegrees: 30
   smoothingIterations: 3
   postTerraceSmoothIterations: 1
-  slopeTextureThreshold: 30
-  slopeBlendRange: 10
-  cliffTerrainLayer: {fileID: 8574412962073106934, guid: 735c383f20b1bd04e9c427d0aa612006, type: 2}
+  slopeTextureThreshold: 25
+  slopeBlendRange: 18
+  cliffTerrainLayer: {fileID: 8574412962073106934, guid: 8397cc83d1c34f045a945297604eb031, type: 2}
+  trailTerrainLayer: {fileID: 8574412962073106934, guid: a82cb10cb5e447e4daf25964b71b2398, type: 2}
+  waterMaterial: {fileID: 2100000, guid: 721897d6d4396de4b884ce10f2f5a98c, type: 2}
+  skyboxMaterial: {fileID: 2100000, guid: 733572329bc2016488bebcb8f390ce52, type: 2}
   edgeFalloffWidth: 0.25
-  fogColor: {r: 1, g: 0.9576455, b: 0.5330188, a: 1}
-  fogDensity: 0
+  fogColor: {r: 0.68, g: 0.81, b: 0.88, a: 1}
+  fogDensity: 0.0015
   ambientLight: {r: 1, g: 1, b: 1, a: 1}
-  availableResources: []

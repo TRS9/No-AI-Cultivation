@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 249dc837571f2914c87bd740b5bb575c, type: 3}
+  m_Name: MixBreakthroughBase
+  m_EditorClassIdentifier: Game.Data::CultivationGame.Data.RecipeData
+  recipeId: 
+  legacySaveName: 
+  recipeName: Mix Breakthrough Base
+  description: Crystal, jade and lightning held in suspension. Handle quickly.
+  hideFromPlayerMenu: 0
+  inputs:
+  - item: {fileID: 11400000, guid: df17d67ba526ec27d44d0c72728cffe9, type: 2}
+    amount: 2
+  - item: {fileID: 11400000, guid: 00f769632049efa4c897eef27151929a, type: 2}
+    amount: 1
+  - item: {fileID: 11400000, guid: 8e20201c989e6114fb810ec78fa1e69f, type: 2}
+    amount: 1
+  outputs:
+  - item: {fileID: 11400000, guid: 0933ff0915957ac4282d669053b07c32, type: 2}
+    amount: 1
+  craftingDuration: 40
+  requiredMachine: 3
+  requiredRealm: {fileID: 11400000, guid: 1261313d9f2fe38479762c4b810e6546, type: 2}
+  successRate: 1
+  qiCost: 0

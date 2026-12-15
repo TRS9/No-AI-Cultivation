@@ -12,16 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 12b62cd31f2c4ed3a97ec43a420e2e59, type: 3}
   m_Name: ResourceExtractor
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.MachineData
-  machineName: ResourceExtractor
-  description: 
-  icon: {fileID: 0}
+  machineId: f5ceedbbfbe046c5b118568038054b75
+  machineName: Resource Extractor
+  description: Drills an ore vein within 4 m and buffers the ore. Needs no Qi.
+  icon: {fileID: 21300000, guid: eae4e52a282b00644ae694d86e78537a, type: 3}
   machineType: 9
-  prefab: {fileID: 3656423946786601571, guid: 9c1d3fe75dba3d94bb15cf1682e71e14, type: 3}
+  prefab: {fileID: 6885736441710309717, guid: eb86cbdbb2a593846a46728b30daef19, type: 3}
   ghostPrefab: {fileID: 5113866121212887693, guid: 1272555552051f047b718b4af6a35f34, type: 3}
   gridSize: {x: 2, y: 2}
-  buildCost: []
+  buildCost:
+  - item: {fileID: 11400000, guid: 98407529277e04a42886f1dc6beb7720, type: 2}
+    amount: 6
   requiredCultivationRealm: {fileID: 0}
   processingSpeed: 1
   inputSlots: 0
   outputSlots: 1
-  qiConsumptionRate: 2
+  defaultRecipe: {fileID: 0}
+  qiConsumptionRate: 0

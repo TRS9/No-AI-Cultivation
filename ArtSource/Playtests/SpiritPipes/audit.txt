@@ -1,0 +1,289 @@
+Furnace (341.00, 0.00, 263.00) rot=(0.00, 0.00, 0.00) type=BaseMachine
+ visual=WorkshopVisual local=(0.02, -0.01, 0.00) rot=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+  Body bounds=Center: (341.00, 1.10, 263.00), Extents: (1.40, 1.10, 1.40) parent=Furnace
+  Bands bounds=Center: (341.00, 1.10, 263.00), Extents: (1.45, 0.15, 1.45) parent=Furnace
+  Mouth bounds=Center: (341.00, 0.70, 264.42), Extents: (0.60, 0.40, 0.05) parent=Furnace
+  Chimney bounds=Center: (341.70, 2.90, 262.30), Extents: (0.35, 0.70, 0.35) parent=Furnace
+  Roof bounds=Center: (341.00, 2.30, 263.00), Extents: (1.50, 0.10, 1.50) parent=Furnace
+  OutTray bounds=Center: (342.70, 0.35, 263.00), Extents: (0.30, 0.15, 0.60) parent=Furnace
+  StatusLens bounds=Center: (339.43, 1.00, 263.00), Extents: (0.13, 0.17, 0.17) parent=Furnace
+  WorkshopBody bounds=Center: (341.01, 1.63, 263.00), Extents: (1.69, 1.63, 1.67) parent=Furnace
+Qi Conduit (336.00, 3.20, 334.00) rot=(0.00, 0.00, 0.00) type=QiConduit
+ visual=WorkshopVisual local=(0.00, -0.01, 0.00) rot=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+  Pole bounds=Center: (336.00, 4.60, 334.00), Extents: (0.13, 1.40, 0.13) parent=Qi Conduit
+  Foot bounds=Center: (336.00, 3.35, 334.00), Extents: (0.45, 0.15, 0.45) parent=Qi Conduit
+  Orb bounds=Center: (336.00, 6.20, 334.00), Extents: (0.40, 0.40, 0.40) parent=Qi Conduit
+  Cradle bounds=Center: (336.00, 5.75, 334.00), Extents: (0.30, 0.08, 0.30) parent=Qi Conduit
+  Orbit_X_Ring bounds=Center: (336.00, 5.59, 334.00), Extents: (0.04, 0.59, 0.59) parent=QiConduit
+  Orbit_Y_Ring bounds=Center: (336.00, 5.59, 334.00), Extents: (0.68, 0.68, 0.04) parent=QiConduit
+  StatusLens.009 bounds=Center: (336.00, 5.59, 334.00), Extents: (0.30, 0.30, 0.30) parent=QiConduit
+  WorkshopBody.009 bounds=Center: (336.00, 4.20, 334.00), Extents: (0.71, 1.00, 0.71) parent=QiConduit
+Storage (331.00, 3.20, 331.00) rot=(0.00, 0.00, 0.00) type=StorageContainer
+ visual=WorkshopVisual local=(0.00, -0.01, 0.00) rot=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+  Crate bounds=Center: (331.00, 4.20, 331.00), Extents: (1.60, 1.00, 1.60) parent=Storage
+  BandA bounds=Center: (331.00, 3.70, 331.00), Extents: (1.65, 0.10, 1.65) parent=Storage
+  BandB bounds=Center: (331.00, 4.70, 331.00), Extents: (1.65, 0.10, 1.65) parent=Storage
+  Seal bounds=Center: (331.00, 4.30, 332.62), Extents: (0.40, 0.40, 0.04) parent=Storage
+  StatusLens.007 bounds=Center: (331.00, 4.42, 332.31), Extents: (0.26, 0.26, 0.06) parent=Storage
+  WorkshopBody.007 bounds=Center: (331.00, 4.26, 331.00), Extents: (1.48, 1.06, 1.48) parent=Storage
+Qi Conduit (330.00, 0.00, 272.00) rot=(0.00, 0.00, 0.00) type=QiConduit
+ visual=WorkshopVisual local=(0.00, -0.01, 0.00) rot=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+  Pole bounds=Center: (330.00, 1.40, 272.00), Extents: (0.13, 1.40, 0.13) parent=Qi Conduit
+  Foot bounds=Center: (330.00, 0.15, 272.00), Extents: (0.45, 0.15, 0.45) parent=Qi Conduit
+  Orb bounds=Center: (330.00, 3.00, 272.00), Extents: (0.40, 0.40, 0.40) parent=Qi Conduit
+  Cradle bounds=Center: (330.00, 2.55, 272.00), Extents: (0.30, 0.08, 0.30) parent=Qi Conduit
+  Orbit_X_Ring bounds=Center: (330.00, 2.39, 272.00), Extents: (0.04, 0.59, 0.59) parent=QiConduit
+  Orbit_Y_Ring bounds=Center: (330.00, 2.39, 272.00), Extents: (0.68, 0.68, 0.04) parent=QiConduit
+  StatusLens.009 bounds=Center: (330.00, 2.39, 272.00), Extents: (0.30, 0.30, 0.30) parent=QiConduit
+  WorkshopBody.009 bounds=Center: (330.00, 1.00, 272.00), Extents: (0.71, 1.00, 0.71) parent=QiConduit
+Resource Extractor (345.00, 3.20, 338.00) rot=(0.00, 0.00, 0.00) type=ResourceExtractor
+ visual=WorkshopVisual local=(0.00, 0.01, 0.00) rot=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+  Base bounds=Center: (345.00, 3.40, 338.00), Extents: (1.60, 0.20, 1.60) parent=Resource Extractor
+  Leg0 bounds=Center: (346.10, 4.80, 338.00), Extents: (0.86, 1.11, 0.11) parent=Resource Extractor
+  Leg1 bounds=Center: (344.45, 4.80, 338.95), Extents: (0.52, 1.11, 0.80) parent=Resource Extractor
+  Leg2 bounds=Center: (344.45, 4.80, 337.05), Extents: (0.52, 1.11, 0.80) parent=Resource Extractor
+  Head bounds=Center: (345.00, 6.20, 338.00), Extents: (0.70, 0.25, 0.70) parent=Resource Extractor
+  Shaft bounds=Center: (345.00, 4.80, 338.00), Extents: (0.15, 1.30, 0.15) parent=Resource Extractor
+  DrillBit bounds=Center: (345.00, 3.75, 338.00), Extents: (0.35, 0.25, 0.35) parent=Resource Extractor
+  Hopper bounds=Center: (346.30, 3.95, 336.80), Extents: (0.45, 0.35, 0.45) parent=Resource Extractor
+  Spin_Z_Auger bounds=Center: (344.99, 4.47, 338.01), Extents: (0.45, 1.27, 0.44) parent=ResourceExtractor
+  StatusLens bounds=Center: (343.51, 4.15, 338.00), Extents: (0.12, 0.16, 0.16) parent=ResourceExtractor
+  WorkshopBody bounds=Center: (344.68, 4.75, 338.00), Extents: (1.31, 1.53, 1.46) parent=ResourceExtractor
+Resource Extractor (335.00, 3.20, 340.00) rot=(0.00, 0.00, 0.00) type=ResourceExtractor
+ visual=WorkshopVisual local=(0.00, 0.01, 0.00) rot=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+  Base bounds=Center: (335.00, 3.40, 340.00), Extents: (1.60, 0.20, 1.60) parent=Resource Extractor
+  Leg0 bounds=Center: (336.10, 4.80, 340.00), Extents: (0.86, 1.11, 0.11) parent=Resource Extractor
+  Leg1 bounds=Center: (334.45, 4.80, 340.95), Extents: (0.52, 1.11, 0.80) parent=Resource Extractor
+  Leg2 bounds=Center: (334.45, 4.80, 339.05), Extents: (0.52, 1.11, 0.80) parent=Resource Extractor
+  Head bounds=Center: (335.00, 6.20, 340.00), Extents: (0.70, 0.25, 0.70) parent=Resource Extractor
+  Shaft bounds=Center: (335.00, 4.80, 340.00), Extents: (0.15, 1.30, 0.15) parent=Resource Extractor
+  DrillBit bounds=Center: (335.00, 3.75, 340.00), Extents: (0.35, 0.25, 0.35) parent=Resource Extractor
+  Hopper bounds=Center: (336.30, 3.95, 338.80), Extents: (0.45, 0.35, 0.45) parent=Resource Extractor
+  Spin_Z_Auger bounds=Center: (334.99, 4.47, 340.01), Extents: (0.45, 1.27, 0.44) parent=ResourceExtractor
+  StatusLens bounds=Center: (333.51, 4.15, 340.00), Extents: (0.12, 0.16, 0.16) parent=ResourceExtractor
+  WorkshopBody bounds=Center: (334.68, 4.75, 340.00), Extents: (1.31, 1.53, 1.46) parent=ResourceExtractor
+Resource Extractor (327.41, 0.00, 273.33) rot=(0.00, 0.00, 0.00) type=ResourceExtractor
+ visual=WorkshopVisual local=(0.00, 0.01, 0.00) rot=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+  Base bounds=Center: (327.41, 0.20, 273.33), Extents: (1.60, 0.20, 1.60) parent=Resource Extractor
+  Leg0 bounds=Center: (328.51, 1.60, 273.33), Extents: (0.86, 1.11, 0.11) parent=Resource Extractor
+  Leg1 bounds=Center: (326.86, 1.60, 274.29), Extents: (0.52, 1.11, 0.80) parent=Resource Extractor
+  Leg2 bounds=Center: (326.86, 1.60, 272.38), Extents: (0.52, 1.11, 0.80) parent=Resource Extractor
+  Head bounds=Center: (327.41, 3.00, 273.33), Extents: (0.70, 0.25, 0.70) parent=Resource Extractor
+  Shaft bounds=Center: (327.41, 1.60, 273.33), Extents: (0.15, 1.30, 0.15) parent=Resource Extractor
+  DrillBit bounds=Center: (327.41, 0.55, 273.33), Extents: (0.35, 0.25, 0.35) parent=Resource Extractor
+  Hopper bounds=Center: (328.71, 0.75, 272.13), Extents: (0.45, 0.35, 0.45) parent=Resource Extractor
+  Spin_Z_Auger bounds=Center: (327.40, 1.27, 273.35), Extents: (0.45, 1.27, 0.44) parent=ResourceExtractor
+  StatusLens bounds=Center: (325.92, 0.95, 273.33), Extents: (0.12, 0.16, 0.16) parent=ResourceExtractor
+  WorkshopBody bounds=Center: (327.09, 1.55, 273.33), Extents: (1.31, 1.53, 1.46) parent=ResourceExtractor
+Crusher (335.00, 0.00, 267.00) rot=(0.00, 0.00, 0.00) type=BaseMachine
+ visual=WorkshopVisual local=(0.00, -0.01, 0.00) rot=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+  Body bounds=Center: (335.00, 0.90, 267.00), Extents: (1.60, 0.90, 1.20) parent=Crusher
+  Frame bounds=Center: (335.00, 0.20, 267.00), Extents: (1.70, 0.20, 1.70) parent=Crusher
+  DrumL bounds=Center: (334.45, 2.05, 267.00), Extents: (0.50, 0.50, 1.10) parent=Crusher
+  DrumR bounds=Center: (335.55, 2.05, 267.00), Extents: (0.50, 0.50, 1.10) parent=Crusher
+  InChute bounds=Center: (333.50, 1.30, 267.00), Extents: (0.25, 0.35, 0.70) parent=Crusher
+  OutChute bounds=Center: (336.50, 0.60, 267.00), Extents: (0.25, 0.25, 0.70) parent=Crusher
+  Spin_Y_Gear bounds=Center: (335.51, 1.60, 268.08), Extents: (0.44, 0.44, 0.09) parent=Crusher
+  Spin_Y_Gear.001 bounds=Center: (334.49, 1.60, 268.08), Extents: (0.44, 0.44, 0.09) parent=Crusher
+  Spin_Y_Roller bounds=Center: (335.51, 1.60, 267.00), Extents: (0.47, 0.47, 0.88) parent=Crusher
+  Spin_Y_Roller.001 bounds=Center: (334.49, 1.60, 267.00), Extents: (0.47, 0.47, 0.88) parent=Crusher
+  StatusLens.001 bounds=Center: (335.00, 0.92, 267.00), Extents: (1.58, 0.16, 0.16) parent=Crusher
+  WorkshopBody.001 bounds=Center: (335.00, 1.15, 267.00), Extents: (1.57, 1.15, 1.54) parent=Crusher
+Resource Extractor (332.41, 0.00, 276.64) rot=(0.00, 0.00, 0.00) type=ResourceExtractor
+ visual=WorkshopVisual local=(0.00, 0.01, 0.00) rot=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+  Base bounds=Center: (332.41, 0.20, 276.64), Extents: (1.60, 0.20, 1.60) parent=Resource Extractor
+  Leg0 bounds=Center: (333.51, 1.60, 276.64), Extents: (0.86, 1.11, 0.11) parent=Resource Extractor
+  Leg1 bounds=Center: (331.86, 1.60, 277.59), Extents: (0.52, 1.11, 0.80) parent=Resource Extractor
+  Leg2 bounds=Center: (331.86, 1.60, 275.69), Extents: (0.52, 1.11, 0.80) parent=Resource Extractor
+  Head bounds=Center: (332.41, 3.00, 276.64), Extents: (0.70, 0.25, 0.70) parent=Resource Extractor
+  Shaft bounds=Center: (332.41, 1.60, 276.64), Extents: (0.15, 1.30, 0.15) parent=Resource Extractor
+  DrillBit bounds=Center: (332.41, 0.55, 276.64), Extents: (0.35, 0.25, 0.35) parent=Resource Extractor
+  Hopper bounds=Center: (333.71, 0.75, 275.44), Extents: (0.45, 0.35, 0.45) parent=Resource Extractor
+  Spin_Z_Auger bounds=Center: (332.40, 1.27, 276.65), Extents: (0.44, 1.27, 0.42) parent=ResourceExtractor
+  StatusLens bounds=Center: (330.92, 0.95, 276.64), Extents: (0.12, 0.16, 0.16) parent=ResourceExtractor
+  WorkshopBody bounds=Center: (332.09, 1.55, 276.64), Extents: (1.31, 1.53, 1.46) parent=ResourceExtractor
+Resource Extractor (323.00, 0.00, 264.00) rot=(0.00, 0.00, 0.00) type=ResourceExtractor
+ visual=WorkshopVisual local=(0.00, 0.01, 0.00) rot=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+  Base bounds=Center: (323.00, 0.20, 264.00), Extents: (1.60, 0.20, 1.60) parent=Resource Extractor
+  Leg0 bounds=Center: (324.10, 1.60, 264.00), Extents: (0.86, 1.11, 0.11) parent=Resource Extractor
+  Leg1 bounds=Center: (322.45, 1.60, 264.95), Extents: (0.52, 1.11, 0.80) parent=Resource Extractor
+  Leg2 bounds=Center: (322.45, 1.60, 263.05), Extents: (0.52, 1.11, 0.80) parent=Resource Extractor
+  Head bounds=Center: (323.00, 3.00, 264.00), Extents: (0.70, 0.25, 0.70) parent=Resource Extractor
+  Shaft bounds=Center: (323.00, 1.60, 264.00), Extents: (0.15, 1.30, 0.15) parent=Resource Extractor
+  DrillBit bounds=Center: (323.00, 0.55, 264.00), Extents: (0.35, 0.25, 0.35) parent=Resource Extractor
+  Hopper bounds=Center: (324.30, 0.75, 262.80), Extents: (0.45, 0.35, 0.45) parent=Resource Extractor
+  Spin_Z_Auger bounds=Center: (322.99, 1.27, 264.01), Extents: (0.45, 1.27, 0.44) parent=ResourceExtractor
+  StatusLens bounds=Center: (321.51, 0.95, 264.00), Extents: (0.12, 0.16, 0.16) parent=ResourceExtractor
+  WorkshopBody bounds=Center: (322.68, 1.55, 264.00), Extents: (1.31, 1.53, 1.46) parent=ResourceExtractor
+Storage (339.00, 0.00, 273.00) rot=(0.00, 0.00, 0.00) type=StorageContainer
+ visual=WorkshopVisual local=(0.00, -0.01, 0.00) rot=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+  Crate bounds=Center: (339.00, 1.00, 273.00), Extents: (1.60, 1.00, 1.60) parent=Storage
+  BandA bounds=Center: (339.00, 0.50, 273.00), Extents: (1.65, 0.10, 1.65) parent=Storage
+  BandB bounds=Center: (339.00, 1.50, 273.00), Extents: (1.65, 0.10, 1.65) parent=Storage
+  Seal bounds=Center: (339.00, 1.10, 274.62), Extents: (0.40, 0.40, 0.04) parent=Storage
+  StatusLens.007 bounds=Center: (339.00, 1.22, 274.31), Extents: (0.26, 0.26, 0.06) parent=Storage
+  WorkshopBody.007 bounds=Center: (339.00, 1.06, 273.00), Extents: (1.48, 1.06, 1.48) parent=Storage
+Crusher (333.00, 0.00, 263.00) rot=(0.00, 0.00, 0.00) type=BaseMachine
+ visual=WorkshopVisual local=(0.00, -0.01, 0.00) rot=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+  Body bounds=Center: (333.00, 0.90, 263.00), Extents: (1.60, 0.90, 1.20) parent=Crusher
+  Frame bounds=Center: (333.00, 0.20, 263.00), Extents: (1.70, 0.20, 1.70) parent=Crusher
+  DrumL bounds=Center: (332.45, 2.05, 263.00), Extents: (0.50, 0.50, 1.10) parent=Crusher
+  DrumR bounds=Center: (333.55, 2.05, 263.00), Extents: (0.50, 0.50, 1.10) parent=Crusher
+  InChute bounds=Center: (331.50, 1.30, 263.00), Extents: (0.25, 0.35, 0.70) parent=Crusher
+  OutChute bounds=Center: (334.50, 0.60, 263.00), Extents: (0.25, 0.25, 0.70) parent=Crusher
+  Spin_Y_Gear bounds=Center: (333.51, 1.60, 264.08), Extents: (0.44, 0.44, 0.09) parent=Crusher
+  Spin_Y_Gear.001 bounds=Center: (332.49, 1.60, 264.08), Extents: (0.44, 0.44, 0.09) parent=Crusher
+  Spin_Y_Roller bounds=Center: (333.51, 1.60, 263.00), Extents: (0.47, 0.47, 0.88) parent=Crusher
+  Spin_Y_Roller.001 bounds=Center: (332.49, 1.60, 263.00), Extents: (0.47, 0.47, 0.88) parent=Crusher
+  StatusLens.001 bounds=Center: (333.00, 0.92, 263.00), Extents: (1.58, 0.16, 0.16) parent=Crusher
+  WorkshopBody.001 bounds=Center: (333.00, 1.15, 263.00), Extents: (1.57, 1.15, 1.54) parent=Crusher
+Qi Conduit (338.00, 0.00, 264.00) rot=(0.00, 0.00, 0.00) type=QiConduit
+ visual=WorkshopVisual local=(0.00, -0.01, 0.00) rot=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+  Pole bounds=Center: (338.00, 1.40, 264.00), Extents: (0.13, 1.40, 0.13) parent=Qi Conduit
+  Foot bounds=Center: (338.00, 0.15, 264.00), Extents: (0.45, 0.15, 0.45) parent=Qi Conduit
+  Orb bounds=Center: (338.00, 3.00, 264.00), Extents: (0.40, 0.40, 0.40) parent=Qi Conduit
+  Cradle bounds=Center: (338.00, 2.55, 264.00), Extents: (0.30, 0.08, 0.30) parent=Qi Conduit
+  Orbit_X_Ring bounds=Center: (338.00, 2.39, 264.00), Extents: (0.04, 0.59, 0.59) parent=QiConduit
+  Orbit_Y_Ring bounds=Center: (338.00, 2.39, 264.00), Extents: (0.68, 0.68, 0.04) parent=QiConduit
+  StatusLens.009 bounds=Center: (338.00, 2.39, 264.00), Extents: (0.30, 0.30, 0.30) parent=QiConduit
+  WorkshopBody.009 bounds=Center: (338.00, 1.00, 264.00), Extents: (0.71, 1.00, 0.71) parent=QiConduit
+Storage (341.00, 3.20, 335.00) rot=(0.00, 0.00, 0.00) type=StorageContainer
+ visual=WorkshopVisual local=(0.00, -0.01, 0.00) rot=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+  Crate bounds=Center: (341.00, 4.20, 335.00), Extents: (1.60, 1.00, 1.60) parent=Storage
+  BandA bounds=Center: (341.00, 3.70, 335.00), Extents: (1.65, 0.10, 1.65) parent=Storage
+  BandB bounds=Center: (341.00, 4.70, 335.00), Extents: (1.65, 0.10, 1.65) parent=Storage
+  Seal bounds=Center: (341.00, 4.30, 336.62), Extents: (0.40, 0.40, 0.04) parent=Storage
+  StatusLens.007 bounds=Center: (341.00, 4.42, 336.31), Extents: (0.26, 0.26, 0.06) parent=Storage
+  WorkshopBody.007 bounds=Center: (341.00, 4.26, 335.00), Extents: (1.48, 1.06, 1.48) parent=Storage
+Resource Extractor (330.53, 0.00, 267.10) rot=(0.00, 0.00, 0.00) type=ResourceExtractor
+ visual=WorkshopVisual local=(0.00, 0.01, 0.00) rot=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+  Base bounds=Center: (330.53, 0.20, 267.10), Extents: (1.60, 0.20, 1.60) parent=Resource Extractor
+  Leg0 bounds=Center: (331.63, 1.60, 267.10), Extents: (0.86, 1.11, 0.11) parent=Resource Extractor
+  Leg1 bounds=Center: (329.98, 1.60, 268.05), Extents: (0.52, 1.11, 0.80) parent=Resource Extractor
+  Leg2 bounds=Center: (329.98, 1.60, 266.14), Extents: (0.52, 1.11, 0.80) parent=Resource Extractor
+  Head bounds=Center: (330.53, 3.00, 267.10), Extents: (0.70, 0.25, 0.70) parent=Resource Extractor
+  Shaft bounds=Center: (330.53, 1.60, 267.10), Extents: (0.15, 1.30, 0.15) parent=Resource Extractor
+  DrillBit bounds=Center: (330.53, 0.55, 267.10), Extents: (0.35, 0.25, 0.35) parent=Resource Extractor
+  Hopper bounds=Center: (331.83, 0.75, 265.90), Extents: (0.45, 0.35, 0.45) parent=Resource Extractor
+  Spin_Z_Auger bounds=Center: (330.51, 1.27, 267.11), Extents: (0.44, 1.27, 0.42) parent=ResourceExtractor
+  StatusLens bounds=Center: (329.04, 0.95, 267.10), Extents: (0.12, 0.16, 0.16) parent=ResourceExtractor
+  WorkshopBody bounds=Center: (330.21, 1.55, 267.10), Extents: (1.31, 1.53, 1.46) parent=ResourceExtractor
+Qi Conduit (340.00, 3.20, 326.00) rot=(0.00, 0.00, 0.00) type=QiConduit
+ visual=WorkshopVisual local=(0.00, -0.01, 0.00) rot=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+  Pole bounds=Center: (340.00, 4.60, 326.00), Extents: (0.13, 1.40, 0.13) parent=Qi Conduit
+  Foot bounds=Center: (340.00, 3.35, 326.00), Extents: (0.45, 0.15, 0.45) parent=Qi Conduit
+  Orb bounds=Center: (340.00, 6.20, 326.00), Extents: (0.40, 0.40, 0.40) parent=Qi Conduit
+  Cradle bounds=Center: (340.00, 5.75, 326.00), Extents: (0.30, 0.08, 0.30) parent=Qi Conduit
+  Orbit_X_Ring bounds=Center: (340.00, 5.59, 326.00), Extents: (0.04, 0.59, 0.59) parent=QiConduit
+  Orbit_Y_Ring bounds=Center: (340.00, 5.59, 326.00), Extents: (0.68, 0.68, 0.04) parent=QiConduit
+  StatusLens.009 bounds=Center: (340.00, 5.59, 326.00), Extents: (0.30, 0.30, 0.30) parent=QiConduit
+  WorkshopBody.009 bounds=Center: (340.00, 4.20, 326.00), Extents: (0.71, 1.00, 0.71) parent=QiConduit
+Qi Conduit (344.00, 0.00, 276.00) rot=(0.00, 0.00, 0.00) type=QiConduit
+ visual=WorkshopVisual local=(0.00, -0.01, 0.00) rot=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+  Pole bounds=Center: (344.00, 1.40, 276.00), Extents: (0.13, 1.40, 0.13) parent=Qi Conduit
+  Foot bounds=Center: (344.00, 0.15, 276.00), Extents: (0.45, 0.15, 0.45) parent=Qi Conduit
+  Orb bounds=Center: (344.00, 3.00, 276.00), Extents: (0.40, 0.40, 0.40) parent=Qi Conduit
+  Cradle bounds=Center: (344.00, 2.55, 276.00), Extents: (0.30, 0.08, 0.30) parent=Qi Conduit
+  Orbit_X_Ring bounds=Center: (344.00, 2.39, 276.00), Extents: (0.04, 0.59, 0.59) parent=QiConduit
+  Orbit_Y_Ring bounds=Center: (344.00, 2.39, 276.00), Extents: (0.68, 0.68, 0.04) parent=QiConduit
+  StatusLens.009 bounds=Center: (344.00, 2.39, 276.00), Extents: (0.30, 0.30, 0.30) parent=QiConduit
+  WorkshopBody.009 bounds=Center: (344.00, 1.00, 276.00), Extents: (0.71, 1.00, 0.71) parent=QiConduit
+Resource Extractor (331.00, 3.20, 336.00) rot=(0.00, 0.00, 0.00) type=ResourceExtractor
+ visual=WorkshopVisual local=(0.00, 0.01, 0.00) rot=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+  Base bounds=Center: (331.00, 3.40, 336.00), Extents: (1.60, 0.20, 1.60) parent=Resource Extractor
+  Leg0 bounds=Center: (332.10, 4.80, 336.00), Extents: (0.86, 1.11, 0.11) parent=Resource Extractor
+  Leg1 bounds=Center: (330.45, 4.80, 336.95), Extents: (0.52, 1.11, 0.80) parent=Resource Extractor
+  Leg2 bounds=Center: (330.45, 4.80, 335.05), Extents: (0.52, 1.11, 0.80) parent=Resource Extractor
+  Head bounds=Center: (331.00, 6.20, 336.00), Extents: (0.70, 0.25, 0.70) parent=Resource Extractor
+  Shaft bounds=Center: (331.00, 4.80, 336.00), Extents: (0.15, 1.30, 0.15) parent=Resource Extractor
+  DrillBit bounds=Center: (331.00, 3.75, 336.00), Extents: (0.35, 0.25, 0.35) parent=Resource Extractor
+  Hopper bounds=Center: (332.30, 3.95, 334.80), Extents: (0.45, 0.35, 0.45) parent=Resource Extractor
+  Spin_Z_Auger bounds=Center: (330.99, 4.47, 336.01), Extents: (0.45, 1.27, 0.44) parent=ResourceExtractor
+  StatusLens bounds=Center: (329.51, 4.15, 336.00), Extents: (0.12, 0.16, 0.16) parent=ResourceExtractor
+  WorkshopBody bounds=Center: (330.68, 4.75, 336.00), Extents: (1.31, 1.53, 1.46) parent=ResourceExtractor
+Furnace (339.00, 0.00, 267.00) rot=(0.00, 0.00, 0.00) type=BaseMachine
+ visual=WorkshopVisual local=(0.02, -0.01, 0.00) rot=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+  Body bounds=Center: (339.00, 1.10, 267.00), Extents: (1.40, 1.10, 1.40) parent=Furnace
+  Bands bounds=Center: (339.00, 1.10, 267.00), Extents: (1.45, 0.15, 1.45) parent=Furnace
+  Mouth bounds=Center: (339.00, 0.70, 268.42), Extents: (0.60, 0.40, 0.05) parent=Furnace
+  Chimney bounds=Center: (339.70, 2.90, 266.30), Extents: (0.35, 0.70, 0.35) parent=Furnace
+  Roof bounds=Center: (339.00, 2.30, 267.00), Extents: (1.50, 0.10, 1.50) parent=Furnace
+  OutTray bounds=Center: (340.70, 0.35, 267.00), Extents: (0.30, 0.15, 0.60) parent=Furnace
+  StatusLens bounds=Center: (337.43, 1.00, 267.00), Extents: (0.13, 0.17, 0.17) parent=Furnace
+  WorkshopBody bounds=Center: (339.01, 1.63, 267.00), Extents: (1.69, 1.63, 1.67) parent=Furnace
+Qi Conduit (346.00, 0.00, 304.00) rot=(0.00, 0.00, 0.00) type=QiConduit
+ visual=WorkshopVisual local=(0.00, -0.01, 0.00) rot=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+  Pole bounds=Center: (346.00, 1.40, 304.00), Extents: (0.13, 1.40, 0.13) parent=Qi Conduit
+  Foot bounds=Center: (346.00, 0.15, 304.00), Extents: (0.45, 0.15, 0.45) parent=Qi Conduit
+  Orb bounds=Center: (346.00, 3.00, 304.00), Extents: (0.40, 0.40, 0.40) parent=Qi Conduit
+  Cradle bounds=Center: (346.00, 2.55, 304.00), Extents: (0.30, 0.08, 0.30) parent=Qi Conduit
+  Orbit_X_Ring bounds=Center: (346.00, 2.39, 304.00), Extents: (0.04, 0.59, 0.59) parent=QiConduit
+  Orbit_Y_Ring bounds=Center: (346.00, 2.39, 304.00), Extents: (0.68, 0.68, 0.04) parent=QiConduit
+  StatusLens.009 bounds=Center: (346.00, 2.39, 304.00), Extents: (0.30, 0.30, 0.30) parent=QiConduit
+  WorkshopBody.009 bounds=Center: (346.00, 1.00, 304.00), Extents: (0.71, 1.00, 0.71) parent=QiConduit
+Qi Conduit (346.00, 0.00, 286.00) rot=(0.00, 0.00, 0.00) type=QiConduit
+ visual=WorkshopVisual local=(0.00, -0.01, 0.00) rot=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+  Pole bounds=Center: (346.00, 1.40, 286.00), Extents: (0.13, 1.40, 0.13) parent=Qi Conduit
+  Foot bounds=Center: (346.00, 0.15, 286.00), Extents: (0.45, 0.15, 0.45) parent=Qi Conduit
+  Orb bounds=Center: (346.00, 3.00, 286.00), Extents: (0.40, 0.40, 0.40) parent=Qi Conduit
+  Cradle bounds=Center: (346.00, 2.55, 286.00), Extents: (0.30, 0.08, 0.30) parent=Qi Conduit
+  Orbit_X_Ring bounds=Center: (346.00, 2.39, 286.00), Extents: (0.04, 0.59, 0.59) parent=QiConduit
+  Orbit_Y_Ring bounds=Center: (346.00, 2.39, 286.00), Extents: (0.68, 0.68, 0.04) parent=QiConduit
+  StatusLens.009 bounds=Center: (346.00, 2.39, 286.00), Extents: (0.30, 0.30, 0.30) parent=QiConduit
+  WorkshopBody.009 bounds=Center: (346.00, 1.00, 286.00), Extents: (0.71, 1.00, 0.71) parent=QiConduit
+Storage (337.00, 0.00, 293.00) rot=(0.00, 0.00, 0.00) type=StorageContainer
+ visual=WorkshopVisual local=(0.00, -0.01, 0.00) rot=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+  Crate bounds=Center: (337.00, 1.00, 293.00), Extents: (1.60, 1.00, 1.60) parent=Storage
+  BandA bounds=Center: (337.00, 0.50, 293.00), Extents: (1.65, 0.10, 1.65) parent=Storage
+  BandB bounds=Center: (337.00, 1.50, 293.00), Extents: (1.65, 0.10, 1.65) parent=Storage
+  Seal bounds=Center: (337.00, 1.10, 294.62), Extents: (0.40, 0.40, 0.04) parent=Storage
+  StatusLens.007 bounds=Center: (337.00, 1.22, 294.31), Extents: (0.26, 0.26, 0.06) parent=Storage
+  WorkshopBody.007 bounds=Center: (337.00, 1.06, 293.00), Extents: (1.48, 1.06, 1.48) parent=Storage
+Qi Conduit (344.00, 0.00, 314.00) rot=(0.00, 0.00, 0.00) type=QiConduit
+ visual=WorkshopVisual local=(0.00, -0.01, 0.00) rot=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+  Pole bounds=Center: (344.00, 1.40, 314.00), Extents: (0.13, 1.40, 0.13) parent=Qi Conduit
+  Foot bounds=Center: (344.00, 0.15, 314.00), Extents: (0.45, 0.15, 0.45) parent=Qi Conduit
+  Orb bounds=Center: (344.00, 3.00, 314.00), Extents: (0.40, 0.40, 0.40) parent=Qi Conduit
+  Cradle bounds=Center: (344.00, 2.55, 314.00), Extents: (0.30, 0.08, 0.30) parent=Qi Conduit
+  Orbit_X_Ring bounds=Center: (344.00, 2.39, 314.00), Extents: (0.04, 0.59, 0.59) parent=QiConduit
+  Orbit_Y_Ring bounds=Center: (344.00, 2.39, 314.00), Extents: (0.68, 0.68, 0.04) parent=QiConduit
+  StatusLens.009 bounds=Center: (344.00, 2.39, 314.00), Extents: (0.30, 0.30, 0.30) parent=QiConduit
+  WorkshopBody.009 bounds=Center: (344.00, 1.00, 314.00), Extents: (0.71, 1.00, 0.71) parent=QiConduit
+Storage (337.00, 0.00, 317.00) rot=(0.00, 0.00, 0.00) type=StorageContainer
+ visual=WorkshopVisual local=(0.00, -0.01, 0.00) rot=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+  Crate bounds=Center: (337.00, 1.00, 317.00), Extents: (1.60, 1.00, 1.60) parent=Storage
+  BandA bounds=Center: (337.00, 0.50, 317.00), Extents: (1.65, 0.10, 1.65) parent=Storage
+  BandB bounds=Center: (337.00, 1.50, 317.00), Extents: (1.65, 0.10, 1.65) parent=Storage
+  Seal bounds=Center: (337.00, 1.10, 318.62), Extents: (0.40, 0.40, 0.04) parent=Storage
+  StatusLens.007 bounds=Center: (337.00, 1.22, 318.31), Extents: (0.26, 0.26, 0.06) parent=Storage
+  WorkshopBody.007 bounds=Center: (337.00, 1.06, 317.00), Extents: (1.48, 1.06, 1.48) parent=Storage
+Qi Conduit (328.00, 0.00, 264.00) rot=(0.00, 0.00, 0.00) type=QiConduit
+ visual=WorkshopVisual local=(0.00, -0.01, 0.00) rot=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+  Pole bounds=Center: (328.00, 1.40, 264.00), Extents: (0.13, 1.40, 0.13) parent=Qi Conduit
+  Foot bounds=Center: (328.00, 0.15, 264.00), Extents: (0.45, 0.15, 0.45) parent=Qi Conduit
+  Orb bounds=Center: (328.00, 3.00, 264.00), Extents: (0.40, 0.40, 0.40) parent=Qi Conduit
+  Cradle bounds=Center: (328.00, 2.55, 264.00), Extents: (0.30, 0.08, 0.30) parent=Qi Conduit
+  Orbit_X_Ring bounds=Center: (328.00, 2.39, 264.00), Extents: (0.04, 0.59, 0.59) parent=QiConduit
+  Orbit_Y_Ring bounds=Center: (328.00, 2.39, 264.00), Extents: (0.68, 0.68, 0.04) parent=QiConduit
+  StatusLens.009 bounds=Center: (328.00, 2.39, 264.00), Extents: (0.30, 0.30, 0.30) parent=QiConduit
+  WorkshopBody.009 bounds=Center: (328.00, 1.00, 264.00), Extents: (0.71, 1.00, 0.71) parent=QiConduit
+Qi Conduit (348.00, 0.00, 294.00) rot=(0.00, 0.00, 0.00) type=QiConduit
+ visual=WorkshopVisual local=(0.00, -0.01, 0.00) rot=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+  Pole bounds=Center: (348.00, 1.40, 294.00), Extents: (0.13, 1.40, 0.13) parent=Qi Conduit
+  Foot bounds=Center: (348.00, 0.15, 294.00), Extents: (0.45, 0.15, 0.45) parent=Qi Conduit
+  Orb bounds=Center: (348.00, 3.00, 294.00), Extents: (0.40, 0.40, 0.40) parent=Qi Conduit
+  Cradle bounds=Center: (348.00, 2.55, 294.00), Extents: (0.30, 0.08, 0.30) parent=Qi Conduit
+  Orbit_X_Ring bounds=Center: (348.00, 2.39, 294.00), Extents: (0.04, 0.59, 0.59) parent=QiConduit
+  Orbit_Y_Ring bounds=Center: (348.00, 2.39, 294.00), Extents: (0.68, 0.68, 0.04) parent=QiConduit
+  StatusLens.009 bounds=Center: (348.00, 2.39, 294.00), Extents: (0.30, 0.30, 0.30) parent=QiConduit
+  WorkshopBody.009 bounds=Center: (348.00, 1.00, 294.00), Extents: (0.71, 1.00, 0.71) parent=QiConduit
+Qi Conduit (342.00, 0.00, 320.00) rot=(0.00, 0.00, 0.00) type=QiConduit
+ visual=WorkshopVisual local=(0.00, -0.01, 0.00) rot=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+  Pole bounds=Center: (342.00, 1.40, 320.00), Extents: (0.13, 1.40, 0.13) parent=Qi Conduit
+  Foot bounds=Center: (342.00, 0.15, 320.00), Extents: (0.45, 0.15, 0.45) parent=Qi Conduit
+  Orb bounds=Center: (342.00, 3.00, 320.00), Extents: (0.40, 0.40, 0.40) parent=Qi Conduit
+  Cradle bounds=Center: (342.00, 2.55, 320.00), Extents: (0.30, 0.08, 0.30) parent=Qi Conduit
+  Orbit_X_Ring bounds=Center: (342.00, 2.39, 320.00), Extents: (0.04, 0.59, 0.59) parent=QiConduit
+  Orbit_Y_Ring bounds=Center: (342.00, 2.39, 320.00), Extents: (0.68, 0.68, 0.04) parent=QiConduit
+  StatusLens.009 bounds=Center: (342.00, 2.39, 320.00), Extents: (0.30, 0.30, 0.30) parent=QiConduit
+  WorkshopBody.009 bounds=Center: (342.00, 1.00, 320.00), Extents: (0.71, 1.00, 0.71) parent=QiConduit

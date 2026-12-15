@@ -16,6 +16,8 @@ namespace CultivationGame.UI
         private VisualElement[] _slotElements = new VisualElement[10];
         private int _selectedIndex = -1;
 
+        public HotbarDataSource DataSource => dataSource;
+
         private static readonly string[] SlotLabels = { "1", "2", "3", "4", "5", "6", "7", "8", "9", "0" };
 
         // ------------------------------------------------------------------ //
@@ -38,6 +40,8 @@ namespace CultivationGame.UI
 
             GameEvents.OnBuildModeToggled -= OnBuildModeToggled;
             GameEvents.OnBuildModeToggled += OnBuildModeToggled;
+            GameEvents.OnPlayerSpawned -= OnPlayerSpawned;
+            GameEvents.OnPlayerSpawned += OnPlayerSpawned;
 
             if (dataSource != null)
             {
@@ -49,6 +53,7 @@ namespace CultivationGame.UI
         private void OnDisable()
         {
             GameEvents.OnBuildModeToggled -= OnBuildModeToggled;
+            GameEvents.OnPlayerSpawned -= OnPlayerSpawned;
 
             if (dataSource != null)
                 dataSource.OnSlotChanged -= OnSlotDataChanged;
@@ -91,6 +96,7 @@ namespace CultivationGame.UI
             if (dataSource == null) return;
 
             var machineData = dataSource.GetSlot(index);
+            if (placementController == null) placementController = FindFirstObjectByType<PlacementController>();
             if (machineData != null && placementController != null)
                 placementController.StartPlacement(machineData);
         }
@@ -111,6 +117,12 @@ namespace CultivationGame.UI
                     _slotElements[_selectedIndex].RemoveFromClassList("hotbar-slot--selected");
                 _selectedIndex = -1;
             }
+        }
+
+        /// <summary>The UI outlives scene loads; the placement controller does not.</summary>
+        private void OnPlayerSpawned(GameObject player)
+        {
+            placementController = FindFirstObjectByType<PlacementController>();
         }
 
         private void OnSlotDataChanged(int index)
@@ -172,11 +184,10 @@ namespace CultivationGame.UI
                 }
                 else
                 {
+                    // Icon-less fallback: reuse the catalogue's label style rather than
+                    // an inline colour, which would outrank the stylesheet.
                     var name = new Label(machineData.machineName);
-                    name.style.whiteSpace = WhiteSpace.Normal;
-                    name.style.fontSize = 11;
-                    name.style.color = new Color(.95f, .85f, .6f);
-                    name.style.unityTextAlign = TextAnchor.MiddleCenter;
+                    name.AddToClassList("catalogue-slot__label");
                     name.style.flexGrow = 1;
                     slot.Add(name);
                 }

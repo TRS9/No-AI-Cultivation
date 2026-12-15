@@ -1,0 +1,622 @@
+{
+  "status": "completed",
+  "duration": 431.54,
+  "summary": {
+    "total": 87,
+    "passed": 65,
+    "failed": 22,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Chain_ExtractorCrusherFurnaceStorage_ProducesIngotsWhenPowered",
+      "Status": "Passed",
+      "Duration": 6.888706,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Chest_SaveLoadPreservesSlotPositionsAndDoesNotDuplicateSharedBuffer",
+      "Status": "Passed",
+      "Duration": 0.4305329,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Conduit_ReportsLinkAndPowerCoverage",
+      "Status": "Passed",
+      "Duration": 0.074716,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Dashboard_ReportsActualBatchBlockedOutputAndQiSupply",
+      "Status": "Passed",
+      "Duration": 0.9693406,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Extractor_MayCoverItsVeinAndNeedsOne",
+      "Status": "Passed",
+      "Duration": 0.0885102,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Extractor_SnapsToNonGridVeinCenterAndCannotMineBesideIt",
+      "Status": "Passed",
+      "Duration": 0.9713298,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Grid_EvenFootprintsAreCentredOnTheirCells",
+      "Status": "Passed",
+      "Duration": 0.0769864,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.LimitedVein_StillDepletesAndReportsRemaining",
+      "Status": "Passed",
+      "Duration": 0.0688591,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.MachineFeedback_UsesCombinedIngredientsAndDetectsFullOutputBeforeStarting",
+      "Status": "Passed",
+      "Duration": 0.066628,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.MeditationHealing_OnlyChargesForMissingHealth",
+      "Status": "Passed",
+      "Duration": 0.3117775,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.PassiveQi_SustainsAffordableMachines_AndExcessDemandDrainsReserve",
+      "Status": "Passed",
+      "Duration": 2.5582429,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Pipe_MixedChestSkipsBlockedItemAndFillsExistingStack",
+      "Status": "Passed",
+      "Duration": 0.4663796,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.PipeChain_CarriesItemsPastOneRun_OneWayOnly_AndSurvivesSaveLoad",
+      "Status": "Passed",
+      "Duration": 0.120236,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.PipeChain_DismantlingARunLeavesTheFeedOpenAndRefundsWhatItCarried",
+      "Status": "Passed",
+      "Duration": 0.1026132,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Pipes_ChargePerLengthRejectDuplicatesAndRefund",
+      "Status": "Passed",
+      "Duration": 1.0775801,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Pipes_FitRotatedSocketsFollowMovedMachinesAndKeepCurvedUVs",
+      "Status": "Passed",
+      "Duration": 0.3550139,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Pipes_SharedSocketFittingSurvivesDismantlingFirstRun",
+      "Status": "Passed",
+      "Duration": 0.4507949,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Placement_RejectsObstructionSlopeRangeAndMissingResources",
+      "Status": "Passed",
+      "Duration": 0.0916826,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.PlacementTool_GhostFollowsAimAndConfirmPlaces_ThenPipeToolPicksSource",
+      "Status": "Passed",
+      "Duration": 0.6085184,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.RecipeRealmRequirement_PreservesInputsAndUnlocksWithoutInteraction",
+      "Status": "Passed",
+      "Duration": 1.7159747,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.RepeatPlacementKeepsPreviewAndRechecksOccupiedCellsAndCosts",
+      "Status": "Passed",
+      "Duration": 0.0992771,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.RoutingJunctions_LegacyMergerOutputIsRestoredWithoutLoss",
+      "Status": "Passed",
+      "Duration": 0.0999247,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.RoutingJunctions_MergesTwoInputsAndReturnsARejectedDelivery",
+      "Status": "Passed",
+      "Duration": 0.0767867,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.RoutingJunctions_SplitterAlternatesAndSkipsBlockedOrFilteredBranches",
+      "Status": "Passed",
+      "Duration": 0.046324,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.RoutingJunctions_WorkWithNormalPlacementAndRoundTripSharedBuffers",
+      "Status": "Passed",
+      "Duration": 0.095095,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.SaveLoad_RestoresEveryMachinePipeAndBuffer",
+      "Status": "Passed",
+      "Duration": 0.1288553,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Standby_PreservesPaidBatchAcrossSaveAndStopsQiDrain",
+      "Status": "Passed",
+      "Duration": 2.4745096,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.UnlimitedVein_NeverDepletesAndAlwaysFillsTheRequest",
+      "Status": "Passed",
+      "Duration": 0.0509461,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.VeinLoad_ReplacesPendingRespawnTimer",
+      "Status": "Passed",
+      "Duration": 0.8741846,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.VeinValidation_DefersParticleCreationAndRefreshesOnlyOnce",
+      "Status": "Passed",
+      "Duration": 0.0631723,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.Backstab_RequiresPositionBehindTargetAndImpactCannotRepeat",
+      "Status": "Passed",
+      "Duration": 0.6518054,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.DeepWater_FloatsMovesAndRespectsMeditationBlocking",
+      "Status": "Failed",
+      "Duration": 3.424065,
+      "Message": "  Expected: greater than 1\r\n  But was:  0.0f\r\n",
+      "StackTrace": "at CultivationGame.Tests.PlayerMovementTests+<DeepWater_FloatsMovesAndRespectsMeditationBlocking>d__12.MoveNext () [0x00221] in C:\\Users\\trs13\\OneDrive\\Dokumente\\Cultivation Games\\Unity\\No AI Cultivation\\Assets\\_Project\\Tests\\PlayMode\\PlayerMovementTests.cs:77\r\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\\Library\\PackageCache\\com.unity.test-framework@0b7a23ab2e1d\\UnityEngine.TestRunner\\NUnitExtensions\\Attributes\\TestEnumerator.cs:44\r\n"
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.FloatingBody_SettlesAndFallsWhenWaterIsRemoved",
+      "Status": "Passed",
+      "Duration": 3.6885243,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.HardLanding_PlantsFeetDespiteHeldForwardInput",
+      "Status": "Failed",
+      "Duration": 1.4233967,
+      "Message": "  Movement should resume after recovery.\r\n  Expected: greater than 0.200000003f\r\n  But was:  0.0f\r\n",
+      "StackTrace": "at CultivationGame.Tests.PlayerMovementTests+<HardLanding_PlantsFeetDespiteHeldForwardInput>d__26.MoveNext () [0x001e8] in C:\\Users\\trs13\\OneDrive\\Dokumente\\Cultivation Games\\Unity\\No AI Cultivation\\Assets\\_Project\\Tests\\PlayMode\\PlayerMovementTests.cs:401\r\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\\Library\\PackageCache\\com.unity.test-framework@0b7a23ab2e1d\\UnityEngine.TestRunner\\NUnitExtensions\\Attributes\\TestEnumerator.cs:44\r\n"
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.HeavyAttack_BlockedInputCancelsChargeAndAReleasedChargePaysOnce",
+      "Status": "Failed",
+      "Duration": 0.6469966,
+      "Message": "  Expected: greater than 0.100000001f\r\n  But was:  0.0f\r\n",
+      "StackTrace": "at CultivationGame.Tests.PlayerMovementTests+<HeavyAttack_BlockedInputCancelsChargeAndAReleasedChargePaysOnce>d__16.MoveNext () [0x00146] in C:\\Users\\trs13\\OneDrive\\Dokumente\\Cultivation Games\\Unity\\No AI Cultivation\\Assets\\_Project\\Tests\\PlayMode\\PlayerMovementTests.cs:167\r\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\\Library\\PackageCache\\com.unity.test-framework@0b7a23ab2e1d\\UnityEngine.TestRunner\\NUnitExtensions\\Attributes\\TestEnumerator.cs:44\r\n"
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.Jump_HasBoundedHeight_AndSettlesWithoutHorizontalDrift",
+      "Status": "Failed",
+      "Duration": 1.6860977,
+      "Message": "  Expected: in range (1,45,1,95)\r\n  But was:  0.0f\r\n",
+      "StackTrace": "at CultivationGame.Tests.PlayerMovementTests+<Jump_HasBoundedHeight_AndSettlesWithoutHorizontalDrift>d__22.MoveNext () [0x000cc] in C:\\Users\\trs13\\OneDrive\\Dokumente\\Cultivation Games\\Unity\\No AI Cultivation\\Assets\\_Project\\Tests\\PlayMode\\PlayerMovementTests.cs:334\r\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\\Library\\PackageCache\\com.unity.test-framework@0b7a23ab2e1d\\UnityEngine.TestRunner\\NUnitExtensions\\Attributes\\TestEnumerator.cs:44\r\n"
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.MeditationAndDeath_BlockMovementAndJump_UntilBothAreCleared",
+      "Status": "Passed",
+      "Duration": 0.4952071,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.PerfectDodge_OnlyRefundsOnceAndOnlyInsideItsInvulnerabilityWindow",
+      "Status": "Failed",
+      "Duration": 0.2509749,
+      "Message": "  Expected: True\r\n  But was:  False\r\n",
+      "StackTrace": "at CultivationGame.Tests.PlayerMovementTests+<PerfectDodge_OnlyRefundsOnceAndOnlyInsideItsInvulnerabilityWindow>d__17.MoveNext () [0x00128] in C:\\Users\\trs13\\OneDrive\\Dokumente\\Cultivation Games\\Unity\\No AI Cultivation\\Assets\\_Project\\Tests\\PlayMode\\PlayerMovementTests.cs:205\r\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\\Library\\PackageCache\\com.unity.test-framework@0b7a23ab2e1d\\UnityEngine.TestRunner\\NUnitExtensions\\Attributes\\TestEnumerator.cs:44\r\n"
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.QiLeap_PersistsAboveFirstStage_AndAllowsOnlyOneAirJump",
+      "Status": "Failed",
+      "Duration": 0.7312294,
+      "Message": "  The second press must launch upward.\r\n  Expected: greater than 5\r\n  But was:  0.0f\r\n",
+      "StackTrace": "at CultivationGame.Tests.PlayerMovementTests+<QiLeap_PersistsAboveFirstStage_AndAllowsOnlyOneAirJump>d__20.MoveNext () [0x00226] in C:\\Users\\trs13\\OneDrive\\Dokumente\\Cultivation Games\\Unity\\No AI Cultivation\\Assets\\_Project\\Tests\\PlayMode\\PlayerMovementTests.cs:288\r\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\\Library\\PackageCache\\com.unity.test-framework@0b7a23ab2e1d\\UnityEngine.TestRunner\\NUnitExtensions\\Attributes\\TestEnumerator.cs:44\r\n"
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.QiLeap_WithoutQi_DoesNotFireAndLeavesTheFallIntact",
+      "Status": "Passed",
+      "Duration": 0.7157021,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.RangedBolt_ReachesAnElevatedTargetAndStopsAtCover",
+      "Status": "Passed",
+      "Duration": 0.9872893,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.ShallowWater_WadesOnTheFloorWithoutTreatingWaterAsGround",
+      "Status": "Failed",
+      "Duration": 1.2101348,
+      "Message": "  Expected: in range (1,4,1,7)\r\n  But was:  0.0f\r\n",
+      "StackTrace": "at CultivationGame.Tests.PlayerMovementTests+<ShallowWater_WadesOnTheFloorWithoutTreatingWaterAsGround>d__13.MoveNext () [0x0015f] in C:\\Users\\trs13\\OneDrive\\Dokumente\\Cultivation Games\\Unity\\No AI Cultivation\\Assets\\_Project\\Tests\\PlayMode\\PlayerMovementTests.cs:96\r\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\\Library\\PackageCache\\com.unity.test-framework@0b7a23ab2e1d\\UnityEngine.TestRunner\\NUnitExtensions\\Attributes\\TestEnumerator.cs:44\r\n"
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.SprintRelease_BrakesWithinPointThreeFiveMetres",
+      "Status": "Failed",
+      "Duration": 0.697261,
+      "Message": "  position=(0.00, 1.00, 0.00), velocity=(0.00, 0.00, 0.00), ground=True, move=(0.00, 0.00), sprint=False, stamina=100, camera=(0.00, 0.00, 0.00), blocked=False\r\n  Expected: greater than 4.5f\r\n  But was:  0.0f\r\n",
+      "StackTrace": "at CultivationGame.Tests.PlayerMovementTests+<SprintRelease_BrakesWithinPointThreeFiveMetres>d__23.MoveNext () [0x0007d] in C:\\Users\\trs13\\OneDrive\\Dokumente\\Cultivation Games\\Unity\\No AI Cultivation\\Assets\\_Project\\Tests\\PlayMode\\PlayerMovementTests.cs:345\r\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\\Library\\PackageCache\\com.unity.test-framework@0b7a23ab2e1d\\UnityEngine.TestRunner\\NUnitExtensions\\Attributes\\TestEnumerator.cs:44\r\n"
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.UphillSprint_StaysGrounded",
+      "Status": "Failed",
+      "Duration": 1.3860857,
+      "Message": "  Expected: greater than 0.400000006f\r\n  But was:  0.0f\r\n",
+      "StackTrace": "at CultivationGame.Tests.PlayerMovementTests+<UphillSprint_StaysGrounded>d__24.MoveNext () [0x0013c] in C:\\Users\\trs13\\OneDrive\\Dokumente\\Cultivation Games\\Unity\\No AI Cultivation\\Assets\\_Project\\Tests\\PlayMode\\PlayerMovementTests.cs:368\r\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\\Library\\PackageCache\\com.unity.test-framework@0b7a23ab2e1d\\UnityEngine.TestRunner\\NUnitExtensions\\Attributes\\TestEnumerator.cs:44\r\n"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.Alchemy_ButtonReenablesAfterCraftAndRefreshesQiAndReopening",
+      "Status": "Passed",
+      "Duration": 77.8149187,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.BuildUi_BreakthroughIsCenteredExclusiveAndCancelsOldResultTimers",
+      "Status": "Passed",
+      "Duration": 7.1493709,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.BuildUi_KeepsHotbarCenteredAndPlacementStatusCompact",
+      "Status": "Passed",
+      "Duration": 3.5679257,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.BuildUi_MachineHoverUsesGraphRespectsOcclusionAndClears",
+      "Status": "Failed",
+      "Duration": 2.4217293,
+      "Message": "  Expected: same as <Crusher(Clone) (CultivationGame.Systems.BaseMachine)>\r\n  But was:  null\r\n",
+      "StackTrace": "at CultivationGame.Tests.SessionLifecycleTests+<BuildUi_MachineHoverUsesGraphRespectsOcclusionAndClears>d__40.MoveNext () [0x0058e] in C:\\Users\\trs13\\OneDrive\\Dokumente\\Cultivation Games\\Unity\\No AI Cultivation\\Assets\\_Project\\Tests\\PlayMode\\SessionLifecycleTests.cs:1309\r\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\\Library\\PackageCache\\com.unity.test-framework@0b7a23ab2e1d\\UnityEngine.TestRunner\\NUnitExtensions\\Attributes\\TestEnumerator.cs:44\r\n"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.ColdLoad_GrottoBootstrapsRigAndRetainsReturnTicket",
+      "Status": "Passed",
+      "Duration": 16.3716394,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.CultivationEconomy_AllNewNectarAndPillBatchesProcessOnRealMachines",
+      "Status": "Passed",
+      "Duration": 7.5018385,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.CultivationEconomy_FullQiDoesNotUnlockBreakthroughAndSuccessPreservesOverflow",
+      "Status": "Passed",
+      "Duration": 2.8493299,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.CultivationEconomy_PillsRemainPotentAndProgressSurvivesSaveLoad",
+      "Status": "Passed",
+      "Duration": 2.352325,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.CultivationEconomy_ProgressSurvivesReloadAndNewGameResetsIt",
+      "Status": "Passed",
+      "Duration": 3.3923676,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.EffectsPolish_FullBodyActionsSuppressUpperBodyOverride",
+      "Status": "Passed",
+      "Duration": 2.1927901,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.EffectsPolish_RuneFollowsSlopeFadesAndReleasesMesh",
+      "Status": "Passed",
+      "Duration": 3.0466642,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.FactoryOverview_KeepsStylesFitsBelowObjectiveAndTabsStayInteractive",
+      "Status": "Failed",
+      "Duration": 3.561316,
+      "Message": "  Factory panel must block world input underneath it.\r\n  Expected: True\r\n  But was:  False\r\n",
+      "StackTrace": "at CultivationGame.Tests.SessionLifecycleTests+<FactoryOverview_KeepsStylesFitsBelowObjectiveAndTabsStayInteractive>d__37.MoveNext () [0x002ad] in C:\\Users\\trs13\\OneDrive\\Dokumente\\Cultivation Games\\Unity\\No AI Cultivation\\Assets\\_Project\\Tests\\PlayMode\\SessionLifecycleTests.cs:1163\r\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\\Library\\PackageCache\\com.unity.test-framework@0b7a23ab2e1d\\UnityEngine.TestRunner\\NUnitExtensions\\Attributes\\TestEnumerator.cs:44\r\n"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.GeneratedRealms_HaveDryConnectedTrailsWaterAndWorkingEnemies",
+      "Status": "Passed",
+      "Duration": 16.2468551,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.Grotto_PreservesCameraGroundPauseExitAndNewGame",
+      "Status": "Failed",
+      "Duration": 4.4371894,
+      "Message": "  Escape must still reach the pause controller in Grotto.\r\n  Expected: True\r\n  But was:  False\r\n",
+      "StackTrace": "at CultivationGame.Tests.SessionLifecycleTests+<Grotto_PreservesCameraGroundPauseExitAndNewGame>d__19.MoveNext () [0x00328] in C:\\Users\\trs13\\OneDrive\\Dokumente\\Cultivation Games\\Unity\\No AI Cultivation\\Assets\\_Project\\Tests\\PlayMode\\SessionLifecycleTests.cs:414\r\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\\Library\\PackageCache\\com.unity.test-framework@0b7a23ab2e1d\\UnityEngine.TestRunner\\NUnitExtensions\\Attributes\\TestEnumerator.cs:44\r\n"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.GrottoExit_RecoversMissingReturnTicket",
+      "Status": "Passed",
+      "Duration": 6.5949934,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.Inventory_FirstOpenAndReopenShowAllItemsWithoutTabClick",
+      "Status": "Passed",
+      "Duration": 2.1926998,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.Load_RestoresGatheredPickupAndClosesPreviouslyOpenedGate",
+      "Status": "Passed",
+      "Duration": 4.2877764,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.MachineInspector_ContainsRowsAndHidesDashboard",
+      "Status": "Passed",
+      "Duration": 3.0455488,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.MeditationMovement_RealmHoverPreservesPhysicsAndCancels",
+      "Status": "Passed",
+      "Duration": 10.1133676,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.MinorRealm_SaveAndPortalReturnPreserveInventoryAndSeed",
+      "Status": "Passed",
+      "Duration": 8.9096793,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.MountainArrival_AvoidsCliffEdge",
+      "Status": "Passed",
+      "Duration": 8.6775809,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.NewGameButton_Twice_ResetsPlayerTutorialAndLiveUI",
+      "Status": "Passed",
+      "Duration": 10.7540649,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.PillEffectsAndToleranceSurviveGrottoPortalRoundTripAndLoad",
+      "Status": "Passed",
+      "Duration": 7.1658259,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.PillHUD_GroupsTwoDosesAndClearsOnReset",
+      "Status": "Passed",
+      "Duration": 2.8343115,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.RealmPortalEntry_CompletesObjectiveAcrossReturn",
+      "Status": "Passed",
+      "Duration": 14.0112401,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.RecipeBook_OnePagePerProductTracesChainsAndOpensFromInventory",
+      "Status": "Passed",
+      "Duration": 2.8712242,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.StatsPage_ShowsLiveRealmRates_AndTableGeometryMatchesStation",
+      "Status": "Passed",
+      "Duration": 4.1179145,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.StorageScreen_DepositAndTakeAllConserveItems",
+      "Status": "Passed",
+      "Duration": 3.4182817,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.StyleCast_EnemyVariantsKeepMaterialColoursAndCombatLifecycle",
+      "Status": "Passed",
+      "Duration": 16.6327511,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.StyleCast_PlayerUsesOwnSkeletonAndDialogueClosesCleanly",
+      "Status": "Passed",
+      "Duration": 2.9337516,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.Tutorial_OutOfOrderEvidenceAndPartialProgressSurviveLoad",
+      "Status": "Passed",
+      "Duration": 2.6871164,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.TutorialCompletion_HidesAndDoesNotReappearUntilNewTutorial",
+      "Status": "Passed",
+      "Duration": 8.4395385,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.Workshop_CommissionSurvivesTravelAndRewardsOnlyOnce",
+      "Status": "Passed",
+      "Duration": 61.7315835,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.TraversalCourseTests.Beam_NarrowPathWithGap_IsCrossedWithOneJump",
+      "Status": "Failed",
+      "Duration": 17.2348191,
+      "Message": "  Did not reach the far platform.\r\n  Expected: greater than 120.0f\r\n  But was:  104.0f\r\n",
+      "StackTrace": "at CultivationGame.Tests.TraversalCourseTests+<Beam_NarrowPathWithGap_IsCrossedWithOneJump>d__24.MoveNext () [0x001a1] in C:\\Users\\trs13\\OneDrive\\Dokumente\\Cultivation Games\\Unity\\No AI Cultivation\\Assets\\_Project\\Tests\\PlayMode\\TraversalCourseTests.cs:321\r\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\\Library\\PackageCache\\com.unity.test-framework@0b7a23ab2e1d\\UnityEngine.TestRunner\\NUnitExtensions\\Attributes\\TestEnumerator.cs:44\r\n"
+    },
+    {
+      "FullName": "CultivationGame.Tests.TraversalCourseTests.Downhill30_StaysGroundedWithoutFallFlicker",
+      "Status": "Failed",
+      "Duration": 2.6013762,
+      "Message": "  Did not walk down the ramp.\nf5: p=(27,50,1,73) v=(0,00,0,00) g=True not moving\nf10: p=(27,50,1,73) v=(0,00,0,00) g=True not moving\nf15: p=(27,50,1,73) v=(0,00,0,00) g=True not moving\nf20: p=(27,50,1,73) v=(0,00,0,00) g=True not moving\nf25: p=(27,50,1,73) v=(0,00,0,00) g=True not moving\nf30: p=(27,50,1,73) v=(0,00,0,00) g=True not moving\nf35: p=(27,50,1,73) v=(0,00,0,00) g=True not moving\nf40: p=(27,50,1,73) v=(0,00,0,00) g=True not moving\nf45: p=(27,50,1,73) v=(0,00,0,00) g=True not moving\nf50: p=(27,50,1,73) v=(0,00,0,00) g=True not moving\nf55: p=(27,50,1,73) v=(0,00,0,00) g=True not moving\nf60: p=(27,50,1,73) v=(0,00,0,00) g=True not moving\nf65: p=(27,50,1,73) v=(0,00,0,00) g=True not moving\nf70: p=(27,50,1,73) v=(0,00,0,00) g=True not moving\nf75: p=(27,50,1,73) v=(0,00,0,00) g=True not moving\nf80: p=(27,50,1,73) v=(0,00,0,00) g=True not moving\nf85: p=(27,50,1,73) v=(0,00,0,00) g=True not moving\nf90: p=(27,50,1,73) v=(0,00,0,00) g=True not moving\nf95: p=(27,50,1,73) v=(0,00,0,00) g=True not moving\nf100: p=(27,50,1,73) v=(0,00,0,00) g=True not moving\nf105: p=(27,50,1,73) v=(0,00,0,00) g=True not moving\nf110: p=(27,50,1,73) v=(0,00,0,00) g=True not moving\r\n  Expected: less than 1.20000005f\r\n  But was:  2.7320509f\r\n",
+      "StackTrace": "at CultivationGame.Tests.TraversalCourseTests+<Downhill30_StaysGroundedWithoutFallFlicker>d__22.MoveNext () [0x0014b] in C:\\Users\\trs13\\OneDrive\\Dokumente\\Cultivation Games\\Unity\\No AI Cultivation\\Assets\\_Project\\Tests\\PlayMode\\TraversalCourseTests.cs:274\r\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\\Library\\PackageCache\\com.unity.test-framework@0b7a23ab2e1d\\UnityEngine.TestRunner\\NUnitExtensions\\Attributes\\TestEnumerator.cs:44\r\n"
+    },
+    {
+      "FullName": "CultivationGame.Tests.TraversalCourseTests.Jump_WorksWhileStandingOnAPlacedMachine",
+      "Status": "Failed",
+      "Duration": 1.0982689,
+      "Message": "  Jumping from on top of a machine did nothing. pos=(130.00, 2.50, 88.00) vel=(0.00, 0.00, 0.00) grounded=True step='not moving'\r\n  Expected: greater than 0.800000012f\r\n  But was:  0.0f\r\n",
+      "StackTrace": "at CultivationGame.Tests.TraversalCourseTests+<Jump_WorksWhileStandingOnAPlacedMachine>d__20.MoveNext () [0x00233] in C:\\Users\\trs13\\OneDrive\\Dokumente\\Cultivation Games\\Unity\\No AI Cultivation\\Assets\\_Project\\Tests\\PlayMode\\TraversalCourseTests.cs:221\r\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\\Library\\PackageCache\\com.unity.test-framework@0b7a23ab2e1d\\UnityEngine.TestRunner\\NUnitExtensions\\Attributes\\TestEnumerator.cs:44\r\n"
+    },
+    {
+      "FullName": "CultivationGame.Tests.TraversalCourseTests.Ledges_DropsLandSafely_And_TowerDropIsHardLanding",
+      "Status": "Failed",
+      "Duration": 9.383934,
+      "Message": "  Should have walked down every ledge to the ground.\r\n  Expected: 1.0f +/- 0.150000006f\r\n  But was:  4.5f\r\n",
+      "StackTrace": "at CultivationGame.Tests.TraversalCourseTests+<Ledges_DropsLandSafely_And_TowerDropIsHardLanding>d__23.MoveNext () [0x0012a] in C:\\Users\\trs13\\OneDrive\\Dokumente\\Cultivation Games\\Unity\\No AI Cultivation\\Assets\\_Project\\Tests\\PlayMode\\TraversalCourseTests.cs:286\r\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\\Library\\PackageCache\\com.unity.test-framework@0b7a23ab2e1d\\UnityEngine.TestRunner\\NUnitExtensions\\Attributes\\TestEnumerator.cs:44\r\n"
+    },
+    {
+      "FullName": "CultivationGame.Tests.TraversalCourseTests.Slopes_UpTo40Degrees_AreClimbed_And50DegreesIsNot",
+      "Status": "Failed",
+      "Duration": 4.2955863,
+      "Message": "  10°: did not reach the plateau (peak 0,00 of 0,53). pos=(101.20, 1.00, 110.00) vel=(0.00, 0.00, 0.00) grounded=True step='not moving'\nf70: p=(1,20,0,00) v=(0,00,0,00) g=True st=100 not moving\nf80: p=(1,20,0,00) v=(0,00,0,00) g=True st=100 not moving\nf90: p=(1,20,0,00) v=(0,00,0,00) g=True st=100 not moving\nf100: p=(1,20,0,00) v=(0,00,0,00) g=True st=100 not moving\nf110: p=(1,20,0,00) v=(0,00,0,00) g=True st=100 not moving\nf120: p=(1,20,0,00) v=(0,00,0,00) g=True st=100 not moving\nf130: p=(1,20,0,00) v=(0,00,0,00) g=True st=100 not moving\nf140: p=(1,20,0,00) v=(0,00,0,00) g=True st=100 not moving\nf150: p=(1,20,0,00) v=(0,00,0,00) g=True st=100 not moving\nf160: p=(1,20,0,00) v=(0,00,0,00) g=True st=100 not moving\nf170: p=(1,20,0,00) v=(0,00,0,00) g=True st=100 not moving\nf180: p=(1,20,0,00) v=(0,00,0,00) g=True st=100 not moving\nf190: p=(1,20,0,00) v=(0,00,0,00) g=True st=100 not moving\nf200: p=(1,20,0,00) v=(0,00,0,00) g=True st=100 not moving\r\n  Expected: greater than or equal to 0.428980917f\r\n  But was:  0.0f\r\n",
+      "StackTrace": "at CultivationGame.Tests.TraversalCourseTests+<Slopes_UpTo40Degrees_AreClimbed_And50DegreesIsNot>d__21.MoveNext () [0x001ca] in C:\\Users\\trs13\\OneDrive\\Dokumente\\Cultivation Games\\Unity\\No AI Cultivation\\Assets\\_Project\\Tests\\PlayMode\\TraversalCourseTests.cs:248\r\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\\Library\\PackageCache\\com.unity.test-framework@0b7a23ab2e1d\\UnityEngine.TestRunner\\NUnitExtensions\\Attributes\\TestEnumerator.cs:44\r\n"
+    },
+    {
+      "FullName": "CultivationGame.Tests.TraversalCourseTests.Stairs_EveryClimbableStepHeight_IsClimbedWhileSprinting",
+      "Status": "Failed",
+      "Duration": 3.2991359,
+      "Message": "  Step height 0,15: sprinting got stuck on the stairs (peak 0,00 of 0,75). pos=(100.00, 1.00, 102.00) vel=(0.00, 0.00, 0.00) grounded=True step='not moving'\nf5: x=-1,50 y=0,00 vx=0,00 g=True not moving\nf10: x=-1,50 y=0,00 vx=0,00 g=True not moving\nf15: x=-1,50 y=0,00 vx=0,00 g=True not moving\nf20: x=-1,50 y=0,00 vx=0,00 g=True not moving\nf25: x=-1,50 y=0,00 vx=0,00 g=True not moving\nf30: x=-1,50 y=0,00 vx=0,00 g=True not moving\nf35: x=-1,50 y=0,00 vx=0,00 g=True not moving\nf40: x=-1,50 y=0,00 vx=0,00 g=True not moving\nf45: x=-1,50 y=0,00 vx=0,00 g=True not moving\nf50: x=-1,50 y=0,00 vx=0,00 g=True not moving\nf55: x=-1,50 y=0,00 vx=0,00 g=True not moving\nf60: x=-1,50 y=0,00 vx=0,00 g=True not moving\nf65: x=-1,50 y=0,00 vx=0,00 g=True not moving\nf70: x=-1,50 y=0,00 vx=0,00 g=True not moving\nf75: x=-1,50 y=0,00 vx=0,00 g=True not moving\nf80: x=-1,50 y=0,00 vx=0,00 g=True not moving\nf85: x=-1,50 y=0,00 vx=0,00 g=True not moving\nf90: x=-1,50 y=0,00 vx=0,00 g=True not moving\nf95: x=-1,50 y=0,00 vx=0,00 g=True not moving\nf100: x=-1,50 y=0,00 vx=0,00 g=True not moving\nf105: x=-1,50 y=0,00 vx=0,00 g=True not moving\nf110: x=-1,50 y=0,00 vx=0,00 g=True not moving\nf115: x=-1,50 y=0,00 vx=0,00 g=True not moving\nf120: x=-1,50 y=0,00 vx=0,00 g=True not moving\r\n  Expected: greater than or equal to 0.670000017f\r\n  But was:  0.0f\r\n",
+      "StackTrace": "at CultivationGame.Tests.TraversalCourseTests+<Stairs_EveryClimbableStepHeight_IsClimbedWhileSprinting>d__18.MoveNext () [0x001ed] in C:\\Users\\trs13\\OneDrive\\Dokumente\\Cultivation Games\\Unity\\No AI Cultivation\\Assets\\_Project\\Tests\\PlayMode\\TraversalCourseTests.cs:146\r\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\\Library\\PackageCache\\com.unity.test-framework@0b7a23ab2e1d\\UnityEngine.TestRunner\\NUnitExtensions\\Attributes\\TestEnumerator.cs:44\r\n"
+    },
+    {
+      "FullName": "CultivationGame.Tests.TraversalCourseTests.Stairs_EveryStepHeight_IsClimbedAndDescendedWithoutJumping",
+      "Status": "Failed",
+      "Duration": 5.8017343,
+      "Message": "  Step height 0,15: did not reach the landing (peak 0,00 of 0,75). pos=(101.00, 1.00, 102.00) vel=(0.00, 0.00, 0.00) grounded=True step='not moving'\r\n  Expected: greater than or equal to 0.670000017f\r\n  But was:  0.0f\r\n",
+      "StackTrace": "at CultivationGame.Tests.TraversalCourseTests+<Stairs_EveryStepHeight_IsClimbedAndDescendedWithoutJumping>d__17.MoveNext () [0x00182] in C:\\Users\\trs13\\OneDrive\\Dokumente\\Cultivation Games\\Unity\\No AI Cultivation\\Assets\\_Project\\Tests\\PlayMode\\TraversalCourseTests.cs:117\r\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\\Library\\PackageCache\\com.unity.test-framework@0b7a23ab2e1d\\UnityEngine.TestRunner\\NUnitExtensions\\Attributes\\TestEnumerator.cs:44\r\n"
+    },
+    {
+      "FullName": "CultivationGame.Tests.TraversalCourseTests.StandingStill_OnStairsAndSlope_DoesNotSlide",
+      "Status": "Failed",
+      "Duration": 7.7196289,
+      "Message": "  stairs 0,25: did not stop partway up. pos=(109.00, 1.00, 102.00) vel=(0.00, 0.00, 0.00) grounded=True step='not moving'\r\n  Expected: greater than 0.3125f\r\n  But was:  0.0f\r\n",
+      "StackTrace": "at CultivationGame.Tests.TraversalCourseTests+<StandingStill_OnStairsAndSlope_DoesNotSlide>d__19.MoveNext () [0x00325] in C:\\Users\\trs13\\OneDrive\\Dokumente\\Cultivation Games\\Unity\\No AI Cultivation\\Assets\\_Project\\Tests\\PlayMode\\TraversalCourseTests.cs:198\r\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\\Library\\PackageCache\\com.unity.test-framework@0b7a23ab2e1d\\UnityEngine.TestRunner\\NUnitExtensions\\Attributes\\TestEnumerator.cs:44\r\n"
+    },
+    {
+      "FullName": "CultivationGame.Tests.TraversalCourseTests.TurnInPlace_ReversesFacingQuicklyWithoutDrift",
+      "Status": "Failed",
+      "Duration": 0.9330148,
+      "Message": "  A 180° input while standing should trigger the turn-in-place step.\r\n  Expected: True\r\n  But was:  False\r\n",
+      "StackTrace": "at CultivationGame.Tests.TraversalCourseTests+<TurnInPlace_ReversesFacingQuicklyWithoutDrift>d__25.MoveNext () [0x00117] in C:\\Users\\trs13\\OneDrive\\Dokumente\\Cultivation Games\\Unity\\No AI Cultivation\\Assets\\_Project\\Tests\\PlayMode\\TraversalCourseTests.cs:333\r\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\\Library\\PackageCache\\com.unity.test-framework@0b7a23ab2e1d\\UnityEngine.TestRunner\\NUnitExtensions\\Attributes\\TestEnumerator.cs:44\r\n"
+    },
+    {
+      "FullName": "CultivationGame.Tests.TraversalCourseTests.Walls_HalfMetreWallBlocksWalking_AndIsJumpedOver",
+      "Status": "Failed",
+      "Duration": 4.9512256,
+      "Message": "  Jumping should clear the 0.5 m wall.\r\n  Expected: greater than 103.300003f\r\n  But was:  101.0f\r\n",
+      "StackTrace": "at CultivationGame.Tests.TraversalCourseTests+<Walls_HalfMetreWallBlocksWalking_AndIsJumpedOver>d__26.MoveNext () [0x00193] in C:\\Users\\trs13\\OneDrive\\Dokumente\\Cultivation Games\\Unity\\No AI Cultivation\\Assets\\_Project\\Tests\\PlayMode\\TraversalCourseTests.cs:350\r\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\\Library\\PackageCache\\com.unity.test-framework@0b7a23ab2e1d\\UnityEngine.TestRunner\\NUnitExtensions\\Attributes\\TestEnumerator.cs:44\r\n"
+    }
+  ]
+}

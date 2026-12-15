@@ -95,12 +95,20 @@ namespace CultivationGame.UI
             // Event subscriptions (unsubscribe first to prevent double-registration)
             GameEvents.OnBuildModeToggled -= OnBuildModeToggled;
             GameEvents.OnBuildModeToggled += OnBuildModeToggled;
+            GameEvents.OnPlayerSpawned -= OnPlayerSpawned;
+            GameEvents.OnPlayerSpawned += OnPlayerSpawned;
 
             if (catalogueToggleAction != null)
             {
                 catalogueToggleAction.action.performed -= OnToggleInput;
                 catalogueToggleAction.action.performed += OnToggleInput;
             }
+
+            // Escape must close this panel rather than fall through to the pause menu.
+            // The catalogue deliberately stays out of GameStateManager's panel set (see
+            // the class summary), so it claims the key through the router instead.
+            EscapeRouter.Unregister(TryCloseOnEscape);
+            EscapeRouter.Register(TryCloseOnEscape);
 
             // Root-level pointer tracking for drag move and drop
             _root.UnregisterCallback<PointerMoveEvent>(OnPointerMove);
@@ -109,9 +117,19 @@ namespace CultivationGame.UI
             _root.RegisterCallback<PointerUpEvent>(OnPointerUp);
         }
 
+        /// <summary>Claims Escape only while the catalogue is actually open.</summary>
+        private bool TryCloseOnEscape()
+        {
+            if (!_isOpen) return false;
+            Close();
+            return true;
+        }
+
         private void OnDisable()
         {
             GameEvents.OnBuildModeToggled -= OnBuildModeToggled;
+            GameEvents.OnPlayerSpawned -= OnPlayerSpawned;
+            EscapeRouter.Unregister(TryCloseOnEscape);
 
             if (catalogueToggleAction != null)
                 catalogueToggleAction.action.performed -= OnToggleInput;
@@ -133,6 +151,14 @@ namespace CultivationGame.UI
             if (_isOpen) Close(); else Open();
         }
 
+        /// <summary>New Game reloads the scene under this persistent UI: re-resolve scene objects.</summary>
+        private void OnPlayerSpawned(GameObject player)
+        {
+            _placement = FindFirstObjectByType<PlacementController>();
+            playerInventory = player != null ? player.GetComponent<PlayerInventory>() : FindFirstObjectByType<PlayerInventory>();
+            if (_isOpen) RebuildGrid();
+        }
+
         private void OnBuildModeToggled(bool isBuildMode)
         {
             _inBuildMode = isBuildMode;
@@ -152,8 +178,7 @@ namespace CultivationGame.UI
             _panel.style.display = DisplayStyle.Flex;
 
             // Free cursor so the player can click and drag
-            UnityEngine.Cursor.visible = true;
-            UnityEngine.Cursor.lockState = CursorLockMode.None;
+            CursorState.Free();
 
             // Tell CameraSystem to pause camera look input
             GameEvents.RaisePanelStateChanged(PanelId, true);
@@ -167,9 +192,8 @@ namespace CultivationGame.UI
             CancelDrag();
             _panel.style.display = DisplayStyle.None;
 
-            // Re-lock cursor (build mode keeps the cursor locked)
-            UnityEngine.Cursor.visible = false;
-            UnityEngine.Cursor.lockState = CursorLockMode.Locked;
+            // Back to the mode's default (locked in third person, free in Spirit Sense)
+            CursorState.ApplyDefault();
 
             // Tell CameraSystem to resume camera look input
             GameEvents.RaisePanelStateChanged(PanelId, false);
@@ -214,10 +238,18 @@ namespace CultivationGame.UI
                 var label = new Label(data.Name);
                 label.AddToClassList("catalogue-slot__label");
                 slot.Add(label);
-                slot.tooltip = "Click to place; drag to a hotbar slot. " +
-                    (machine.buildCost == null || machine.buildCost.Length == 0 ? "No material cost." :
+
+                // Cost and power at a glance
+                string costText = machine.buildCost == null || machine.buildCost.Length == 0 ? "free" :
                     string.Join(", ", System.Array.ConvertAll(machine.buildCost, cost =>
-                        cost.item != null ? cost.amount + " " + cost.item.name : "")));
+                        cost.item != null ? cost.amount + " " + cost.item.DisplayName : ""));
+                var costLabel = new Label(costText + (machine.qiConsumptionRate > 0f ? $"  ⚡{machine.qiConsumptionRate:0.#}/s" : ""));
+                costLabel.AddToClassList("catalogue-slot__cost");
+                if (!canAfford) costLabel.AddToClassList("catalogue-slot__cost--missing");
+                slot.Add(costLabel);
+                slot.tooltip = (string.IsNullOrEmpty(machine.description) ? "" : machine.description + "\n") +
+                    "Cost: " + costText + (machine.qiConsumptionRate > 0f ? $"\nDraws {machine.qiConsumptionRate:0.#} Qi/s while working" : "\nNeeds no Qi") +
+                    "\nClick to place · drag to a hotbar slot";
 
                 // Drag start
                 var captured = machine;
@@ -276,7 +308,8 @@ namespace CultivationGame.UI
             {
                 var machine = _dragPayload;
                 Close();
-                _placement?.StartPlacement(machine);
+                if (_placement == null) _placement = FindFirstObjectByType<PlacementController>();
+                if (_placement != null) _placement.StartPlacement(machine);
                 return;
             }
 
@@ -357,12 +390,16 @@ namespace CultivationGame.UI
         {
             if (machine == null || machine.buildCost == null || machine.buildCost.Length == 0)
                 return true;
+            if (playerInventory == null) playerInventory = FindFirstObjectByType<PlayerInventory>();
             if (playerInventory == null) return true;
 
             foreach (var cost in machine.buildCost)
             {
                 if (cost.item == null) continue;
-                if (!playerInventory.HasItem(cost.item, cost.amount))
+                long total = 0;
+                foreach (var other in machine.buildCost)
+                    if (other.item == cost.item) total += other.amount;
+                if (total > int.MaxValue || !playerInventory.HasItem(cost.item, (int)total))
                     return false;
             }
             return true;

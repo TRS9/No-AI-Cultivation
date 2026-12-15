@@ -17,10 +17,15 @@ MonoBehaviour:
   description: Internalizing power; the domain collapses into a highly efficient
     self.
   qiCapacity: 2180
-  baseQiRate: 9
-  breakthroughSuccessRate: 0.22
+  cultivationRequired: 502240
+  meditationCultivationRate: 9.300740740740741
+  baseQiRate: 10.69
+  breakthroughSuccessRate: 0.9
   spiritSenseRange: 110
   subStage: 1
   baseDamage: 210
   baseDefense: 80
+  staminaBonus: 160
+  grantsQiLeap: 0
+  unlockText: 
   nextRealm: {fileID: 11400000, guid: 13f575a6a3a9db0498b82f4c1268f886, type: 2}

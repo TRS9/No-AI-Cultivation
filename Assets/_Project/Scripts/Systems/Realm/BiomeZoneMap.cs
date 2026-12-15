@@ -16,6 +16,8 @@ namespace CultivationGame.Systems
         private readonly BiomeType[] _cellBiomes;
         private readonly int _resolution;
         private readonly int _cellCount;
+        private readonly float[] _sampleWeights;
+        private readonly Dictionary<BiomeType, float> _coverage = new Dictionary<BiomeType, float>();
 
         public BiomeZoneMap(int[,] cellIndices, float[,,] blendWeights, BiomeType[] cellBiomes,
                             int resolution)
@@ -25,6 +27,29 @@ namespace CultivationGame.Systems
             _cellBiomes   = cellBiomes;
             _resolution   = resolution;
             _cellCount    = cellBiomes.Length;
+            _sampleWeights = new float[_cellCount];
+            int samples = 0;
+            for (int z = 0; z < resolution; z += 8)
+            for (int x = 0; x < resolution; x += 8)
+            {
+                samples++;
+                for (int c = 0; c < _cellCount; c++)
+                {
+                    _coverage.TryGetValue(cellBiomes[c], out float total);
+                    _coverage[cellBiomes[c]] = total + blendWeights[z, x, c];
+                }
+            }
+            foreach (var biome in GetUniqueBiomes()) _coverage[biome] /= samples;
+        }
+
+        public float Coverage(BiomeType biome) => _coverage.TryGetValue(biome, out var fraction) ? fraction : 0f;
+
+        public float WeightAt(BiomeType biome, Vector2 position, float halfSize)
+        {
+            GetBlendWeightsAt(position.x, position.y, halfSize, _sampleWeights);
+            float result = 0f;
+            for (int i = 0; i < _cellCount; i++) if (_cellBiomes[i] == biome) result += _sampleWeights[i];
+            return result;
         }
 
         /// <summary>

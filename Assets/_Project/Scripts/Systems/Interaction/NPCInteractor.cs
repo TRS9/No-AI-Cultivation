@@ -9,10 +9,16 @@ namespace CultivationGame.Systems
     /// Place on an NPC GameObject (Interactable layer, with a collider) and
     /// assign the NPCData asset. DialogueUI listens for the raised event.
     /// </summary>
-    public class NPCInteractor : MonoBehaviour, IInteractable
+    public class NPCInteractor : MonoBehaviour, IInteractable, IInteractPrompt
     {
         [SerializeField] [Tooltip("NPC identity and dialogue entry point shown when the player interacts.")]
         private NPCData npcData;
+        public bool OffersSeals => npcData && npcData.offersSeals;
+        private void Start()
+        {
+            if (OffersSeals && !GetComponent<GuideMotion>()) gameObject.AddComponent<GuideMotion>();
+        }
+        public string InteractPrompt => npcData != null ? $"{npcData.npcName} — Talk" : "Talk";
 
         public void Interact(GameObject user)
         {

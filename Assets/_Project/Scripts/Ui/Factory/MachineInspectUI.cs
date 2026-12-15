@@ -10,8 +10,9 @@ namespace CultivationGame.UI
 {
     /// <summary>
     /// Inspect panel that opens when a player presses E on a placed machine.
-    /// Shows real-time status (powered/unpowered), processing progress with time,
-    /// input/output inventories, recipe switching, and a "Leeren" (empty) button.
+    /// Shows live status (with the reason a machine is not working), Qi draw,
+    /// processing progress and time, input/output inventories with recipe
+    /// requirements (have/need), recipe switching, "Insert" and "Take all".
     /// Managed by GameStateManager with panel ID "MachineInspect".
     /// </summary>
     public class MachineInspectUI : MonoBehaviour
@@ -25,22 +26,34 @@ namespace CultivationGame.UI
         private VisualElement _panel;
         private Label _machineNameLabel;
         private Label _statusLabel;
+        private Label _powerLabel;
         private ProgressBar _progressBar;
         private Label _recipeLabel;
         private Label _timeLabel;
         private VisualElement _inputContainer;
         private VisualElement _outputContainer;
         private DropdownField _recipeDropdown;
+        private VisualElement _pipeControls;
+        private DropdownField _pipeFilterDropdown;
+        private Button _pipeClearButton;
+        private Label _pipeRouteLabel, _inputHeading;
+        private VisualElement _outputColumn;
         private Button _emptyButton;
         private Button _transferInButton;
         private Button _closeButton;
+        private Button _standbyButton;
 
         // --- State ---
         private IMachineConnectable _currentConnectable;   // any machine type
         private BaseMachine _currentMachine;               // null for non-BaseMachine types
         private List<RecipeData> _availableRecipes = new();
+        private readonly List<ItemData> _pipeFilterItems = new();
         private bool _slotsDirty;
         private VisualElement _root;                       // cached for lazy panel retry
+        private float _statusTimer;
+        private int _lastPercent = int.MinValue;
+        private int _lastTimeTenths = int.MinValue;
+        private int _openedFrame;
 
         // ------------------------------------------------------------------ //
         //  Lifecycle
@@ -56,20 +69,41 @@ namespace CultivationGame.UI
         {
             GameDataEvents.OnMachineInteracted -= OnMachineInteracted;
             GameEvents.OnPanelStateChanged -= OnPanelStateChanged;
+            GameEvents.OnInventoryChanged -= MarkSlotsDirty;
             GameDataEvents.OnMachineInteracted += OnMachineInteracted;
             GameEvents.OnPanelStateChanged += OnPanelStateChanged;
+            GameEvents.OnInventoryChanged += MarkSlotsDirty;
+            GameEvents.OnPlayerSpawned -= OnPlayerSpawned;
+            GameEvents.OnPlayerSpawned += OnPlayerSpawned;
+            GameEvents.OnRealmChanged += OnRealmChanged;
+        }
+
+        private void OnRealmChanged(string realm, string stage)
+        {
+            if (_currentMachine == null) return;
+            PopulateRecipes(); UpdateStatus();
+        }
+
+        private void OnPlayerSpawned(GameObject player)
+        {
+            playerInventory = player != null ? player.GetComponent<PlayerInventory>() : null;
+            if (_currentConnectable != null) Close(); // the inspected machine belonged to the old scene
         }
 
         private void Start()
         {
             if (_panel == null)
                 TryBindPanel();
+            if (playerInventory == null) playerInventory = FindFirstObjectByType<PlayerInventory>();
         }
 
         private void OnDisable()
         {
             GameDataEvents.OnMachineInteracted -= OnMachineInteracted;
             GameEvents.OnPanelStateChanged -= OnPanelStateChanged;
+            GameEvents.OnInventoryChanged -= MarkSlotsDirty;
+            GameEvents.OnPlayerSpawned -= OnPlayerSpawned;
+            GameEvents.OnRealmChanged -= OnRealmChanged;
             UnsubscribeFromMachine();
         }
 
@@ -94,20 +128,44 @@ namespace CultivationGame.UI
 
             _machineNameLabel = _panel.Q<Label>("InspectMachineName");
             _statusLabel = _panel.Q<Label>("InspectStatus");
+            _powerLabel = _panel.Q<Label>("InspectPower");
             _progressBar = _panel.Q<ProgressBar>("InspectProgress");
             _recipeLabel = _panel.Q<Label>("InspectRecipe");
             _timeLabel = _panel.Q<Label>("InspectTime");
             _inputContainer = _panel.Q<VisualElement>("InspectInputSlots");
             _outputContainer = _panel.Q<VisualElement>("InspectOutputSlots");
             _recipeDropdown = _panel.Q<DropdownField>("InspectRecipeDropdown");
+            _pipeControls = _panel.Q<VisualElement>("InspectPipeControls");
+            _pipeFilterDropdown = _panel.Q<DropdownField>("InspectPipeFilterDropdown");
+            _pipeClearButton = _panel.Q<Button>("InspectPipeClearButton");
+            _pipeRouteLabel = _panel.Q<Label>("InspectPipeRoute");
+            _inputHeading = _panel.Q<Label>("InspectInputHeading");
+            _outputColumn = _panel.Q<VisualElement>("InspectOutputColumn");
             _emptyButton = _panel.Q<Button>("InspectEmptyButton");
             _transferInButton = _panel.Q<Button>("InspectTransferIn");
             _closeButton = _panel.Q<Button>("InspectCloseButton");
+            _standbyButton = _panel.Q<Button>("InspectStandby");
+            if (_standbyButton != null) _standbyButton.clicked += ToggleStandby;
+
+            // Fallback for older markup that lacks the power row — styled by class,
+            // not inline, so it matches the authored one exactly.
+            if (_powerLabel == null && _statusLabel != null)
+            {
+                _powerLabel = new Label { name = "InspectPower" };
+                _powerLabel.AddToClassList("inspect-power");
+                _statusLabel.parent.Insert(_statusLabel.parent.IndexOf(_statusLabel) + 1, _powerLabel);
+            }
+            if (_recipeDropdown != null) _recipeDropdown.label = "Recipe";
+            if (_transferInButton != null) _transferInButton.text = "+  Insert inputs";
+            if (_emptyButton != null) _emptyButton.text = "Take all";
 
             _panel.style.display = DisplayStyle.None;
 
             if (_closeButton != null)
+            {
                 _closeButton.clicked += RequestClose;
+                _closeButton.BringToFront();
+            }
 
             if (_emptyButton != null)
                 _emptyButton.clicked += EmptyAllToPlayer;
@@ -117,6 +175,11 @@ namespace CultivationGame.UI
 
             if (_recipeDropdown != null)
                 _recipeDropdown.RegisterValueChangedCallback(OnRecipeSelected);
+
+            if (_pipeFilterDropdown != null)
+                _pipeFilterDropdown.RegisterValueChangedCallback(OnPipeFilterSelected);
+            if (_pipeClearButton != null)
+                _pipeClearButton.clicked += ClearPipeFilter;
 
             return true;
         }
@@ -133,7 +196,8 @@ namespace CultivationGame.UI
                 return;
             }
 
-            UpdateStatus();
+            _statusTimer -= Time.unscaledDeltaTime;
+            if (_statusTimer <= 0f) { _statusTimer = 0.2f; UpdateStatus(); }
             if (_currentMachine != null)
             {
                 UpdateProgress();
@@ -153,13 +217,21 @@ namespace CultivationGame.UI
 
         private void OnMachineInteracted(MonoBehaviour machine)
         {
+            // A chest opens its own screen; this panel is for machines with a process.
+            if (machine is StorageContainer) return;
+
             if (_panel == null)
                 TryBindPanel();
 
             if (machine is IMachineConnectable connectable)
             {
+                // Close first: OpenPanel closes an existing inspector synchronously,
+                // and its Close callback must not erase the new selection.
+                GameStateManager.Instance?.ClosePanel(PanelId);
+                UnsubscribeFromMachine();
                 _currentConnectable = connectable;
                 _currentMachine = machine as BaseMachine; // null for Splitter, Merger, etc.
+                _lastPercent = _lastTimeTenths = int.MinValue; // force a redraw for the new machine
                 GameStateManager.Instance?.OpenPanel(PanelId);
             }
         }
@@ -183,10 +255,40 @@ namespace CultivationGame.UI
             {
                 _currentMachine.SetRecipe(_availableRecipes[index]);
                 UpdateRecipeLabel();
+                _slotsDirty = true;
             }
         }
 
+        private void OnPipeFilterSelected(ChangeEvent<string> evt)
+        {
+            if (_currentConnectable is not SpiritPipe pipe || _pipeFilterDropdown == null) return;
+            int index = _pipeFilterDropdown.index;
+            if (index < 0 || index > _pipeFilterItems.Count) return;
+            pipe.SetFilter(index > 0 ? _pipeFilterItems[index - 1] : null);
+            SaveManager.Instance?.Save();
+            UpdatePipeFilterUI();
+            GameEvents.RaiseNotification(pipe.FilterItem != null
+                ? $"Pipe filter: {pipe.FilterItem.DisplayName}"
+                : "Pipe filter cleared", NotificationKind.Info);
+        }
+
+        private void ClearPipeFilter()
+        {
+            if (_currentConnectable is not SpiritPipe pipe) return;
+            pipe.SetFilter(null);
+            SaveManager.Instance?.Save();
+            UpdatePipeFilterUI();
+            GameEvents.RaiseNotification("Pipe filter cleared", NotificationKind.Info);
+        }
+
         private void MarkSlotsDirty() => _slotsDirty = true;
+
+        private void ToggleStandby()
+        {
+            if (_currentMachine == null) return;
+            _currentMachine.SetStandby(!_currentMachine.IsStandby);
+            UpdateStatus();
+        }
 
         // ------------------------------------------------------------------ //
         //  Open / Close
@@ -198,6 +300,7 @@ namespace CultivationGame.UI
                 return;
 
             _panel.style.display = DisplayStyle.Flex;
+            _openedFrame = Time.frameCount;
 
             if (_machineNameLabel != null)
             {
@@ -209,11 +312,18 @@ namespace CultivationGame.UI
 
             // Processing UI is only meaningful for BaseMachine
             bool isBaseMachine = _currentMachine != null;
+            bool isPipe = _currentConnectable is SpiritPipe;
+            if (_inputHeading != null) _inputHeading.text = isPipe ? "IN TRANSIT" : "INPUT";
+            if (_outputColumn != null) _outputColumn.style.display = isPipe ? DisplayStyle.None : DisplayStyle.Flex;
+            if (_standbyButton != null) _standbyButton.style.display = isBaseMachine ? DisplayStyle.Flex : DisplayStyle.None;
             if (_progressBar != null)    _progressBar.style.display    = isBaseMachine ? DisplayStyle.Flex : DisplayStyle.None;
             if (_recipeLabel != null)    _recipeLabel.style.display    = isBaseMachine ? DisplayStyle.Flex : DisplayStyle.None;
             if (_timeLabel != null)      _timeLabel.style.display      = isBaseMachine ? DisplayStyle.Flex : DisplayStyle.None;
             if (_recipeDropdown != null) _recipeDropdown.style.display = isBaseMachine ? DisplayStyle.Flex : DisplayStyle.None;
+            if (_pipeControls != null) _pipeControls.style.display = isPipe ? DisplayStyle.Flex : DisplayStyle.None;
             if (_transferInButton != null) _transferInButton.style.display = isBaseMachine ? DisplayStyle.Flex : DisplayStyle.None;
+            bool hasInventory = _currentConnectable.InputInventory != null || _currentConnectable.OutputInventory != null;
+            if (_emptyButton != null) _emptyButton.style.display = hasInventory ? DisplayStyle.Flex : DisplayStyle.None;
 
             SubscribeToMachine();
             if (isBaseMachine)
@@ -221,6 +331,7 @@ namespace CultivationGame.UI
                 PopulateRecipes();
                 UpdateRecipeLabel();
             }
+            if (isPipe) PopulatePipeFilters();
             UpdateStatus();
             UpdateProgress();
             UpdateTime();
@@ -228,6 +339,66 @@ namespace CultivationGame.UI
             _slotsDirty = true;
             UpdateSlots();
             _slotsDirty = false;
+        }
+
+        private void PopulatePipeFilters()
+        {
+            if (_pipeFilterDropdown == null || _currentConnectable is not SpiritPipe pipe) return;
+
+            _pipeFilterItems.Clear();
+            var seen = new HashSet<ItemData>();
+            if (SaveManager.Instance != null && SaveManager.Instance.allItems != null)
+            {
+                foreach (var item in SaveManager.Instance.allItems)
+                    if (item != null && seen.Add(item)) _pipeFilterItems.Add(item);
+            }
+            // A partially configured SaveManager should not make a pipe unusable:
+            // include items already visible in the local chain and inventory as a fallback.
+            AddPipeItems(pipe.Source?.OutputInventory, seen);
+            AddPipeItems(pipe.Transit, seen);
+            if (pipe.FilterItem != null && seen.Add(pipe.FilterItem)) _pipeFilterItems.Add(pipe.FilterItem);
+            if (pipe.Destination is BaseMachine destination && destination.CurrentRecipe != null)
+                foreach (var ingredient in destination.CurrentRecipe.inputs)
+                    if (ingredient.item != null && seen.Add(ingredient.item)) _pipeFilterItems.Add(ingredient.item);
+            if (playerInventory != null)
+                foreach (var item in playerInventory.GetItems().Keys)
+                    if (item != null && seen.Add(item)) _pipeFilterItems.Add(item);
+            _pipeFilterItems.Sort((a, b) => string.Compare(a.DisplayName, b.DisplayName, System.StringComparison.OrdinalIgnoreCase));
+
+            var choices = new List<string>(_pipeFilterItems.Count + 1) { "Any item" };
+            var nameCounts = new Dictionary<string, int>();
+            foreach (var item in _pipeFilterItems)
+            {
+                nameCounts.TryGetValue(item.DisplayName, out int count);
+                nameCounts[item.DisplayName] = count + 1;
+            }
+            foreach (var item in _pipeFilterItems)
+                choices.Add(nameCounts[item.DisplayName] > 1 || item.DisplayName == "Any item"
+                    ? $"{item.DisplayName} ({item.ItemId})" : item.DisplayName);
+            _pipeFilterDropdown.choices = choices;
+            UpdatePipeFilterUI();
+        }
+
+        private void AddPipeItems(IItemBuffer buffer, HashSet<ItemData> seen)
+        {
+            if (buffer == null) return;
+            foreach (var item in buffer.Items.Keys)
+                if (item != null && seen.Add(item)) _pipeFilterItems.Add(item);
+        }
+
+        private void UpdatePipeFilterUI()
+        {
+            if (_pipeFilterDropdown == null || _currentConnectable is not SpiritPipe pipe) return;
+            int selected = 0;
+            if (pipe.FilterItem != null)
+            {
+                int index = _pipeFilterItems.IndexOf(pipe.FilterItem);
+                if (index >= 0) selected = index + 1;
+            }
+            if (_pipeFilterDropdown.choices != null && _pipeFilterDropdown.choices.Count > selected)
+                _pipeFilterDropdown.SetValueWithoutNotify(_pipeFilterDropdown.choices[selected]);
+            _pipeClearButton?.SetEnabled(pipe.FilterItem != null);
+            UpdateStatus();
         }
 
         private void Close()
@@ -251,9 +422,10 @@ namespace CultivationGame.UI
             if (_currentConnectable == null) return;
             if (_currentConnectable.InputInventory != null)
                 _currentConnectable.InputInventory.OnChanged += MarkSlotsDirty;
-            // Avoid double-subscribe when InputInventory and OutputInventory are the same object (StorageContainer)
+            // A chest hands out one store as both input and output; subscribing twice
+            // would run the handler twice per change.
             if (_currentConnectable.OutputInventory != null
-                && _currentConnectable.OutputInventory != _currentConnectable.InputInventory)
+                && !ReferenceEquals(_currentConnectable.OutputInventory, _currentConnectable.InputInventory))
                 _currentConnectable.OutputInventory.OnChanged += MarkSlotsDirty;
         }
 
@@ -263,7 +435,7 @@ namespace CultivationGame.UI
             if (_currentConnectable.InputInventory != null)
                 _currentConnectable.InputInventory.OnChanged -= MarkSlotsDirty;
             if (_currentConnectable.OutputInventory != null
-                && _currentConnectable.OutputInventory != _currentConnectable.InputInventory)
+                && !ReferenceEquals(_currentConnectable.OutputInventory, _currentConnectable.InputInventory))
                 _currentConnectable.OutputInventory.OnChanged -= MarkSlotsDirty;
         }
 
@@ -275,26 +447,67 @@ namespace CultivationGame.UI
         {
             if (_statusLabel == null || _currentConnectable == null) return;
 
+            var mono = _currentConnectable as MonoBehaviour;
+            var feedback = mono != null ? mono.GetComponent<MachineFeedback>() : null;
+            string status;
             if (_currentMachine != null)
             {
-                string powerIcon = _currentMachine.IsPowered ? "\u26A1" : "\u2B1C";
-                if (_currentMachine.IsWaitingForOutput)
-                    _statusLabel.text = "Status: Ausgabe voll";
-                else if (_currentMachine.IsProcessing)
-                    _statusLabel.text = $"Status: {powerIcon} Verarbeitet...";
-                else if (!_currentMachine.IsPowered)
-                    _statusLabel.text = $"Status: {powerIcon} Kein Strom";
-                else
-                    _statusLabel.text = $"Status: {powerIcon} Bereit";
+                var state = MachineFeedback.EvaluateProduction(_currentMachine);
+                status = MachineFeedback.Describe(state, _currentMachine);
+                // The progress bar owns the live percentage. Repeating it here on
+                // the slower status refresh made the two numbers disagree.
+                if (state == MachineFeedback.Status.Running) status = "Running";
+                if (state == MachineFeedback.Status.NoInput)
+                    status = "Waiting for input — " + MissingInputSummary(_currentMachine);
+            }
+            else if (_currentConnectable is SpiritPipe pipe)
+            {
+                status = pipe.FlowStatus;
+                if (_pipeRouteLabel != null)
+                    _pipeRouteLabel.text = $"{pipe.ConnectionSummary}\n{SpiritPipeRoute.ModeLabel(pipe.RoutingMode)} · {pipe.Length:0.#} m";
+            }
+            else if (feedback != null)
+            {
+                status = MachineFeedback.Describe(feedback.CurrentStatus, _currentMachine);
             }
             else if (_currentConnectable is ResourceExtractor ext)
-            {
-                _statusLabel.text = ext.HasTarget ? "Status: \u26cf Extrahiert" : "Status: \u2B1C Kein Vorkommen";
-            }
+                status = ext.HasTarget ? "Mining" : "No vein beneath the drill";
             else
+                status = "Active";
+
+            _statusLabel.text = $"Status: {status}";
+            if (_standbyButton != null && _currentMachine != null)
+                _standbyButton.text = _currentMachine.IsStandby ? "Resume machine" : "Standby";
+
+            if (_powerLabel != null)
             {
-                _statusLabel.text = "Status: \u2713 Aktiv";
+                var data = _currentConnectable.MachineData;
+                float rate = data != null ? data.qiConsumptionRate : 0f;
+                if (rate <= 0f) _powerLabel.text = "Power: none needed";
+                else
+                {
+                    bool powered = _currentMachine != null && _currentMachine.IsPowered;
+                    bool drawing = powered && _currentMachine.IsProcessing && !_currentMachine.IsWaitingForOutput && !_currentMachine.IsStandby;
+                    string supply = powered ? (drawing ? "drawing Qi" : "connected") : MachineFeedback.PowerProblem(_currentMachine);
+                    if (_currentMachine != null && _currentMachine.IsStandby) supply = "standby — no Qi draw";
+                    _powerLabel.text = $"Power: {rate:0.#} Qi/s while working  ·  {supply}";
+                }
             }
+        }
+
+        private string MissingInputSummary(BaseMachine machine)
+        {
+            var recipe = machine.CurrentRecipe;
+            if (recipe == null || recipe.inputs == null) return "";
+            var parts = new List<string>();
+            foreach (var input in recipe.inputs)
+            {
+                if (input.item == null) continue;
+                int have = 0;
+                if (machine.InputInventory != null && machine.InputInventory.Items.TryGetValue(input.item, out int c)) have = c;
+                if (have < input.amount) parts.Add($"{input.item.DisplayName} {have}/{input.amount}");
+            }
+            return parts.Count == 0 ? "output space" : "need " + string.Join(", ", parts);
         }
 
         private void UpdateProgress()
@@ -303,25 +516,27 @@ namespace CultivationGame.UI
 
             float progress = _currentMachine.ProcessingProgress;
             _progressBar.value = progress * 100f;
-            _progressBar.title = _currentMachine.IsProcessing
-                ? $"{Mathf.RoundToInt(progress * 100)}%"
-                : "Idle";
+
+            // The bar slides every frame, but its caption takes at most 101 distinct
+            // values per batch — so only build the string when one of them changes.
+            int percent = _currentMachine.IsProcessing ? Mathf.RoundToInt(progress * 100f) : -1;
+            if (percent == _lastPercent) return;
+            _lastPercent = percent;
+            _progressBar.title = percent >= 0 ? $"{percent}%" : "Idle";
         }
 
         private void UpdateTime()
         {
             if (_timeLabel == null || _currentMachine == null) return;
 
-            if (_currentMachine.IsProcessing)
-            {
-                float current = _currentMachine.ProcessingTimer;
-                float total = _currentMachine.ProcessingDuration;
-                _timeLabel.text = $"Zeit: {current:F1}s / {total:F1}s";
-            }
-            else
-            {
-                _timeLabel.text = "Zeit: --";
-            }
+            // Shown to a tenth of a second, so it can only change ten times a second.
+            int tenths = _currentMachine.IsProcessing
+                ? Mathf.RoundToInt(_currentMachine.ProcessingTimer * 10f) : -1;
+            if (tenths == _lastTimeTenths) return;
+            _lastTimeTenths = tenths;
+            _timeLabel.text = tenths >= 0
+                ? $"Time: {_currentMachine.ProcessingTimer:F1}s / {_currentMachine.ProcessingDuration:F1}s"
+                : "Time: --";
         }
 
         private void UpdateRecipeLabel()
@@ -331,13 +546,13 @@ namespace CultivationGame.UI
             var recipe = _currentMachine.CurrentRecipe;
             if (recipe == null)
             {
-                _recipeLabel.text = "Rezept: ---";
+                _recipeLabel.text = "Recipe: none selected";
                 return;
             }
 
             string inputNames = BuildIngredientNames(recipe.inputs);
             string outputNames = BuildIngredientNames(recipe.outputs);
-            _recipeLabel.text = $"Rezept: {inputNames} \u2192 {outputNames}";
+            _recipeLabel.text = $"Recipe: {inputNames} → {outputNames}  ({recipe.craftingDuration:0.#}s)";
         }
 
         private static string BuildIngredientNames(List<RecipeIngredient> ingredients)
@@ -349,8 +564,7 @@ namespace CultivationGame.UI
             {
                 if (i > 0) sb.Append(", ");
                 var ing = ingredients[i];
-                string name = ing.item != null ? ing.item.name : "?";
-                sb.Append(name);
+                sb.Append(ing.amount).Append("× ").Append((ing.item != null ? ing.item.DisplayName : "?"));
             }
             return sb.ToString();
         }
@@ -367,22 +581,21 @@ namespace CultivationGame.UI
 
             if (recipeDatabase != null && _currentMachine.MachineData != null)
                 _availableRecipes = recipeDatabase.GetRecipesForMachine(
-                    _currentMachine.MachineData.machineType);
+                    _currentMachine.MachineData.machineType).FindAll(r => r.IsValid && !r.hideFromPlayerMenu);
 
             var choices = new List<string>();
             int selectedIndex = -1;
 
             for (int i = 0; i < _availableRecipes.Count; i++)
             {
-                choices.Add(_availableRecipes[i].recipeName);
+                var recipe = _availableRecipes[i];
+                choices.Add(recipe.recipeName + (_currentMachine.IsRecipeUnlocked(recipe) ? "" : $" — requires {recipe.requiredRealm.realmName}"));
                 if (_currentMachine.CurrentRecipe == _availableRecipes[i])
                     selectedIndex = i;
             }
 
             _recipeDropdown.choices = choices;
-            _recipeDropdown.index = selectedIndex >= 0
-                ? selectedIndex
-                : (choices.Count > 0 ? 0 : -1);
+            _recipeDropdown.SetValueWithoutNotify(selectedIndex >= 0 ? choices[selectedIndex] : (choices.Count > 0 ? choices[0] : ""));
 
             // Auto-select first recipe if none is set
             if (_currentMachine.CurrentRecipe == null && _availableRecipes.Count > 0)
@@ -396,114 +609,157 @@ namespace CultivationGame.UI
         private void UpdateSlots()
         {
             if (_currentConnectable == null) return;
-            RebuildSlotContainer(_inputContainer, _currentConnectable.InputInventory);
-            RebuildSlotContainer(_outputContainer, _currentConnectable.OutputInventory);
+            RebuildSlotContainer(_inputContainer, _currentConnectable.InputInventory, true);
+            if (_outputContainer != null && _currentConnectable.InputInventory != null &&
+                ReferenceEquals(_currentConnectable.InputInventory, _currentConnectable.OutputInventory))
+            {
+                _outputContainer.Clear();
+                var shared = new Label("Outgoing pipes draw from the same buffer.");
+                shared.AddToClassList("inspect-slot__empty");
+                _outputContainer.Add(shared);
+                return;
+            }
+            RebuildSlotContainer(_outputContainer, _currentConnectable.OutputInventory, false);
         }
 
-        private void RebuildSlotContainer(VisualElement container, MachineInventory inventory)
+        private void RebuildSlotContainer(VisualElement container, IItemBuffer inventory, bool isInput)
         {
-            if (container == null || inventory == null) return;
+            if (container == null) return;
             container.Clear();
-
-            var snapshot = inventory.GetSnapshot();
-            int capacity = inventory.MaxCapacity;
-
-            foreach (var kv in snapshot)
+            if (inventory == null)
             {
-                var slot = new VisualElement();
-                slot.AddToClassList("inspect-slot");
-
-                if (kv.Key.icon != null)
-                {
-                    var icon = new VisualElement();
-                    icon.AddToClassList("inspect-slot__icon");
-                    icon.style.backgroundImage = new StyleBackground(kv.Key.icon);
-                    slot.Add(icon);
-                }
-
-                string text = capacity > 0
-                    ? $"{kv.Key.name}  x{kv.Value}/{capacity}"
-                    : $"{kv.Key.name}  x{kv.Value}";
-
-                var label = new Label(text);
-                label.AddToClassList("inspect-slot__label");
-                slot.Add(label);
-
-                container.Add(slot);
+                var none = new Label(isInput ? "(no input)" : "(no output)");
+                none.AddToClassList("inspect-slot__empty");
+                container.Add(none);
+                return;
             }
 
-            if (snapshot.Count == 0)
+            var snapshot = inventory.Items;
+            int capacity = inventory.MaxCapacity;
+            var listed = new HashSet<ItemData>();
+
+            // Recipe requirements first (have/need), then whatever else is stored.
+            if (isInput && _currentMachine != null && _currentMachine.CurrentRecipe != null && _currentMachine.CurrentRecipe.inputs != null)
             {
-                var empty = new Label("(leer)");
+                foreach (var req in _currentMachine.CurrentRecipe.inputs)
+                {
+                    if (req.item == null || !listed.Add(req.item)) continue;
+                    snapshot.TryGetValue(req.item, out int have);
+                    int playerHas = 0;
+                    if (playerInventory != null) playerInventory.GetItems().TryGetValue(req.item, out playerHas);
+                    AddSlot(container, req.item, $"{req.item.DisplayName}\nIn machine: {have} / {req.amount} per batch\nYou carry: {playerHas}", have >= req.amount);
+                }
+            }
+            foreach (var kv in snapshot)
+            {
+                if (listed.Contains(kv.Key)) continue;
+                AddSlot(container, kv.Key, capacity > 0 ? $"{kv.Key.DisplayName} ×{kv.Value}\nBuffer: {inventory.TotalCount()}/{capacity}"
+                    : $"{kv.Key.DisplayName}  ×{kv.Value}", true);
+            }
+
+            if (container.childCount == 0)
+            {
+                var empty = new Label("(empty)");
                 empty.AddToClassList("inspect-slot__empty");
                 container.Add(empty);
             }
         }
 
+        private static void AddSlot(VisualElement container, ItemData item, string text, bool satisfied)
+        {
+            var slot = new VisualElement();
+            slot.AddToClassList("inspect-slot");
+            if (item != null && item.icon != null)
+            {
+                var icon = new VisualElement();
+                icon.AddToClassList("inspect-slot__icon");
+                icon.style.backgroundImage = new StyleBackground(item.icon);
+                slot.Add(icon);
+            }
+            var label = new Label(text);
+            label.AddToClassList("inspect-slot__label");
+            // Missing ingredient — the shared "blocked" red, not a one-off orange.
+            if (!satisfied) label.AddToClassList("is-bad");
+            slot.Add(label);
+            container.Add(slot);
+        }
+
         // ------------------------------------------------------------------ //
-        //  "Leeren" – empty all items to player
+        //  "Take all" – empty all items to player
         // ------------------------------------------------------------------ //
 
-        /// <summary>
-        /// Transfers all items from both input and output inventories to the player.
-        /// </summary>
         private void EmptyAllToPlayer()
         {
-            if (_currentConnectable == null || playerInventory == null) return;
+            if (_currentConnectable == null) return;
+            if (playerInventory == null) playerInventory = FindFirstObjectByType<PlayerInventory>();
+            if (playerInventory == null) return;
 
-            var inputInv  = _currentConnectable.InputInventory;
-            var outputInv = _currentConnectable.OutputInventory;
-            TransferAllFromInventory(inputInv);
-            // Skip outputInv if it is the same object as inputInv (StorageContainer)
-            if (outputInv != null && outputInv != inputInv)
-                TransferAllFromInventory(outputInv);
+            int moved = TransferAllFromInventory(_currentConnectable.InputInventory);
+            if (!ReferenceEquals(_currentConnectable.InputInventory, _currentConnectable.OutputInventory))
+                moved += TransferAllFromInventory(_currentConnectable.OutputInventory);
 
+            if (moved == 0) GameEvents.RaiseNotification("Nothing to take", NotificationKind.Info);
             GameEvents.RaiseInventoryChanged();
             if (_currentConnectable is MonoBehaviour mb)
                 GameDataEvents.RaiseMachineInventoryChanged(mb);
         }
 
         // ------------------------------------------------------------------ //
-        //  "Zuführen" – transfer recipe inputs from player to machine
+        //  "Insert" – transfer recipe inputs from player to machine
         // ------------------------------------------------------------------ //
 
-        /// <summary>
-        /// Transfers one batch of recipe-required items from the player into the machine input.
-        /// </summary>
         private void TransferFromPlayer()
         {
-            if (_currentMachine == null || playerInventory == null) return;
+            if (_currentMachine == null) return;
+            if (playerInventory == null) playerInventory = FindFirstObjectByType<PlayerInventory>();
+            if (playerInventory == null) return;
 
             var recipe = _currentMachine.CurrentRecipe;
-            if (recipe == null || recipe.inputs == null) return;
+            if (recipe == null || recipe.inputs == null)
+            {
+                GameEvents.RaiseNotification("Select a recipe first", NotificationKind.Warning);
+                return;
+            }
 
+            int inserted = 0;
+            var missing = new List<string>();
             foreach (var ingredient in recipe.inputs)
             {
                 if (ingredient.item == null) continue;
 
                 int needed = ingredient.amount;
-                if (!playerInventory.HasItem(ingredient.item, needed)) continue;
+                int have = 0; playerInventory.GetItems().TryGetValue(ingredient.item, out have);
+                int give = Mathf.Min(needed, have);
+                if (give <= 0) { missing.Add($"{needed} {ingredient.item.DisplayName}"); continue; }
 
-                int added = _currentMachine.InputInventory.TryAdd(ingredient.item, needed);
-                if (added > 0)
-                    playerInventory.RemoveItem(ingredient.item, added);
+                int added = _currentMachine.InputInventory.TryAdd(ingredient.item, give);
+                if (added > 0) { playerInventory.RemoveItem(ingredient.item, added); inserted += added; }
+                if (give < needed) missing.Add($"{needed - give} more {ingredient.item.DisplayName}");
             }
+
+            if (missing.Count > 0)
+                GameEvents.RaiseNotification("Missing: " + string.Join(", ", missing), NotificationKind.Warning);
+            else if (inserted > 0)
+                GameEvents.RaiseNotification($"Inserted one batch into {(_currentMachine.MachineData != null ? _currentMachine.MachineData.machineName : "the machine")}", NotificationKind.Info);
 
             GameEvents.RaiseInventoryChanged();
             GameDataEvents.RaiseMachineInventoryChanged(_currentMachine);
         }
 
-        private void TransferAllFromInventory(MachineInventory inventory)
+        private int TransferAllFromInventory(IItemBuffer inventory)
         {
-            if (inventory == null) return;
-
+            if (inventory == null) return 0;
+            int moved = 0;
             var snapshot = inventory.GetSnapshot();
             foreach (var kv in snapshot)
             {
                 int removed = inventory.TryRemove(kv.Key, kv.Value);
-                if (removed > 0)
-                    playerInventory.AddItem(kv.Key, removed); // one event per stack, not per item
+                if (removed <= 0) continue;
+                playerInventory.AddItem(kv.Key, removed); // one event per stack, not per item
+                GameDataEvents.RaiseResourceExtracted(kv.Key, removed); // taken by hand: show "+N item"
+                moved += removed;
             }
+            return moved;
         }
     }
 }

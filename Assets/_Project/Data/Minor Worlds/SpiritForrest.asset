@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: SpiritForrest
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.MinorRealmConfig
   biome: 6
+  displayName: Spirit Forest
+  requiredRealm: {fileID: 11400000, guid: e7bb956c744a6a94eac5ae6388c51a06, type: 2}
   shapeProfile:
     octaves:
     - frequency: 2.5
@@ -30,7 +32,7 @@ MonoBehaviour:
     heightFloor: 0.08
     heightCeiling: 0.9
   terrainLayers:
-  - {fileID: 8574412962073106934, guid: f7ce30ec9b280b34cacb1a1005349890, type: 2}
+  - {fileID: 8574412962073106934, guid: 8d60fd9392a6ed74eb85d45e95d7a4f7, type: 2}
   - {fileID: 8574412962073106934, guid: 52ac57c2c14c60b4d88913beb57dce00, type: 2}
   maxHeight: 50
   water:
@@ -40,8 +42,8 @@ MonoBehaviour:
     beachBandWidth: 0.1105
     beachFlattenStrength: 0.796
     lakeCount: 5
-    lakeRadius: 0.09
-    lakeDepth: 0.2
+    lakeRadius: 0.105
+    lakeDepth: 0.065
   caves:
     cavePrefabs: []
     caveCount: 0
@@ -54,49 +56,14 @@ MonoBehaviour:
     multiBiomeChance: 1
     secondaryBiomes: 0400000005000000
     voronoiCellCount: 5
-    blendRadius: 22
+    blendRadius: 28
   decorationPrefabs:
-  - {fileID: 4944280553967320908, guid: 8bd96f4d3289c1246b943d72ee41d622, type: 3}
-  - {fileID: 6025389439302526993, guid: 16402f43de9da6f43859a010a4d5e239, type: 3}
-  - {fileID: 368329325096245657, guid: a049721a248bbf742a0ba8057c885a34, type: 3}
-  - {fileID: 8613086161171974773, guid: 8ea693ca435c06240afc74a307b5d93e, type: 3}
-  - {fileID: 5853596959982655087, guid: 24d4631ab71189a4eaa128b8679c3509, type: 3}
-  - {fileID: 3127717678723679313, guid: 12e19ab263a24fc4cb540b393623a4b7, type: 3}
-  - {fileID: 7703657488077527746, guid: b6301e92ae67c1d4d98037e95328295e, type: 3}
-  - {fileID: 6116630976365693112, guid: f761645346febec498d81ba6ab902eab, type: 3}
-  - {fileID: 3309342225668747777, guid: 13064d76061f4174daad4369c51c80c5, type: 3}
-  - {fileID: 3663580998063662075, guid: 573a325ed9e49ba4b8167febe352a86c, type: 3}
-  - {fileID: 2358478967120540145, guid: 1f8c878fb44f5c64aa840fa0495a1a45, type: 3}
-  - {fileID: 5391627588080722439, guid: 688dc793c88c2ec44b8ae06c6371af1a, type: 3}
-  - {fileID: 4422540735045612277, guid: 06258f74aeb16dd49b3b296c571c2181, type: 3}
-  - {fileID: 7014262704926446256, guid: b02f38da06b8771438aa5fc13197a1b8, type: 3}
-  - {fileID: 6952572478250835917, guid: c147afb89ee023f41a21235d77c0ec43, type: 3}
-  - {fileID: 2618959593728084839, guid: b7eb1d692f4278e44bde108a6dcae13b, type: 3}
-  - {fileID: 5262242542175549265, guid: 5b459e6169057cf4ba9e85b2aad837b7, type: 3}
-  - {fileID: 1541556110078046999, guid: 1badfa4d070b9e54f868daf0f8ca397b, type: 3}
-  - {fileID: 5468898995146236623, guid: 9c63f9a97b6d80146b2af59e8cd984b0, type: 3}
-  - {fileID: 5142530682963835832, guid: 9f56cf124d407e545b96d0b2bbefed34, type: 3}
-  - {fileID: 7014262704926446256, guid: 1d7dfee3f92514c40befa0ee8690dc22, type: 3}
-  - {fileID: 5468898995146236623, guid: 9c63f9a97b6d80146b2af59e8cd984b0, type: 3}
-  decorationGroups:
-  - label: Bamboo1
-    prefabs:
-    - {fileID: 1776239283755337283, guid: c146131798374a8448678c38c65f6380, type: 3}
-    - {fileID: 2935776773744451764, guid: 55ca892f62a74684a91d13e4cdd5b74a, type: 3}
-    - {fileID: 7562859085174299745, guid: 2b2218bd69e06f14f9697caaa017bdff, type: 3}
-    - {fileID: 8525100563838984193, guid: 75a4172e7b14ab64b9ef0f2867ea43e7, type: 3}
-    minHeight: 0.357
-    maxHeight: 1
-  - label: Bamboo2
-    prefabs:
-    - {fileID: 8471836477426040970, guid: 079b46740f138e2469c3f8c58b16f8b2, type: 3}
-    - {fileID: 7541250299759639816, guid: dc1742d6a2a4006408960207539c84bb, type: 3}
-    - {fileID: 402524150210057409, guid: 152f2e34f54059340b456cd3a7011005, type: 3}
-    - {fileID: 7723881542472486499, guid: 907abd667cd567a4bbf04f04f378af3d, type: 3}
-    minHeight: 0.456
-    maxHeight: 1
-  decorationCount: 600
-  minDecorSpacing: 1.5
+  - {fileID: 6075794999059186035, guid: ab91f882c66209b4fb4096d840f14a7f, type: 3}
+  - {fileID: 1711771980493933981, guid: 0379cdea0729f4c43b31458a57489391, type: 3}
+  - {fileID: 7990151962755034676, guid: c16b9d991af65624b98c6acda6ed69a7, type: 3}
+  decorationGroups: []
+  decorationCount: 270
+  minDecorSpacing: 6.5
   waterDecorationPrefabs: []
   waterDecorationCount: 10
   poiCount: 3
@@ -106,13 +73,43 @@ MonoBehaviour:
   clusterSpread: 5
   essencePrefabs: []
   essenceCount: 5
+  availableResources:
+  - oreVeinData: {fileID: 11400000, guid: 3eb493bb3451a114ca2bfbd72e61e339, type: 2}
+    minCount: 3
+    maxCount: 6
+    spawnWeight: 1
+  - oreVeinData: {fileID: 11400000, guid: bd64461442d1cf641be33c6b470c57b2, type: 2}
+    minCount: 3
+    maxCount: 5
+    spawnWeight: 0.7
+  - oreVeinData: {fileID: 11400000, guid: 0196dc4bbb7c8af4f8de544d15a20a93, type: 2}
+    minCount: 2
+    maxCount: 4
+    spawnWeight: 0.6
+  availableEnemies:
+  - enemyData: {fileID: 11400000, guid: a2896058ea5506458460a5e612743299, type: 2}
+    prefabOverride: {fileID: 4507884116570376267, guid: 40fb8343c11d5b3449a986cb4169fb6a, type: 3}
+    minCount: 3
+    maxCount: 5
+    respawnSeconds: 45
+  - enemyData: {fileID: 11400000, guid: f81a1bba50aa85521c2c0a3a68306509, type: 2}
+    prefabOverride: {fileID: 4507884116570376267, guid: 40fb8343c11d5b3449a986cb4169fb6a, type: 3}
+    minCount: 2
+    maxCount: 3
+    respawnSeconds: 60
+  enemySpawnClearance: 35
+  minEnemySpacing: 18
+  minVeinSpacing: 5
+  maxVeinSlopeDegrees: 30
   smoothingIterations: 3
   postTerraceSmoothIterations: 1
-  slopeTextureThreshold: 30
-  slopeBlendRange: 10
-  cliffTerrainLayer: {fileID: 8574412962073106934, guid: 735c383f20b1bd04e9c427d0aa612006, type: 2}
+  slopeTextureThreshold: 25
+  slopeBlendRange: 18
+  cliffTerrainLayer: {fileID: 8574412962073106934, guid: 8397cc83d1c34f045a945297604eb031, type: 2}
+  trailTerrainLayer: {fileID: 8574412962073106934, guid: a82cb10cb5e447e4daf25964b71b2398, type: 2}
+  waterMaterial: {fileID: 2100000, guid: 721897d6d4396de4b884ce10f2f5a98c, type: 2}
+  skyboxMaterial: {fileID: 2100000, guid: 733572329bc2016488bebcb8f390ce52, type: 2}
   edgeFalloffWidth: 0.25
-  fogColor: {r: 0.7, g: 0.75, b: 0.8, a: 1}
-  fogDensity: 0
+  fogColor: {r: 0.68, g: 0.81, b: 0.88, a: 1}
+  fogDensity: 0.0015
   ambientLight: {r: 1, g: 1, b: 1, a: 1}
-  availableResources: []

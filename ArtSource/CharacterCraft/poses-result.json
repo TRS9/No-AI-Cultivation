@@ -1,0 +1,85 @@
+{
+  "success": true,
+  "command": "command run_script",
+  "data": {
+    "command": "run_script",
+    "parameters": {
+      "file": "AgentScripts/CharacterCraftReview.cs",
+      "entry": "CharacterCraftReview.Poses",
+      "timeout_ms": "60000"
+    },
+    "result": {
+      "diagnostics": [
+        {
+          "severity": "warning",
+          "message": "Assuming assembly reference 'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' used by 'Unity.Plastic.Newtonsoft.Json' matches identity 'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' of 'mscorlib', you may need to supply runtime policy",
+          "line": 0,
+          "column": 0,
+          "id": "CS1701"
+        },
+        {
+          "severity": "warning",
+          "message": "Assuming assembly reference 'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' used by 'Unity.Plastic.Newtonsoft.Json' matches identity 'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' of 'mscorlib', you may need to supply runtime policy",
+          "line": 0,
+          "column": 0,
+          "id": "CS1701"
+        },
+        {
+          "severity": "warning",
+          "message": "Assuming assembly reference 'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' used by 'Unity.Plastic.Newtonsoft.Json' matches identity 'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' of 'mscorlib', you may need to supply runtime policy",
+          "line": 0,
+          "column": 0,
+          "id": "CS1701"
+        },
+        {
+          "severity": "warning",
+          "message": "Assuming assembly reference 'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' used by 'Unity.Plastic.Newtonsoft.Json' matches identity 'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' of 'mscorlib', you may need to supply runtime policy",
+          "line": 0,
+          "column": 0,
+          "id": "CS1701"
+        },
+        {
+          "severity": "warning",
+          "message": "Assuming assembly reference 'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' used by 'Unity.Plastic.Newtonsoft.Json' matches identity 'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' of 'mscorlib', you may need to supply runtime policy",
+          "line": 0,
+          "column": 0,
+          "id": "CS1701"
+        },
+        {
+          "severity": "warning",
+          "message": "Assuming assembly reference 'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' used by 'Unity.Plastic.Newtonsoft.Json' matches identity 'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' of 'mscorlib', you may need to supply runtime policy",
+          "line": 0,
+          "column": 0,
+          "id": "CS1701"
+        },
+        {
+          "severity": "warning",
+          "message": "Assuming assembly reference 'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' used by 'Unity.Plastic.Newtonsoft.Json' matches identity 'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' of 'mscorlib', you may need to supply runtime policy",
+          "line": 0,
+          "column": 0,
+          "id": "CS1701"
+        },
+        {
+          "severity": "warning",
+          "message": "Assuming assembly reference 'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' used by 'Unity.Plastic.Newtonsoft.Json' matches identity 'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' of 'mscorlib', you may need to supply runtime policy",
+          "line": 0,
+          "column": 0,
+          "id": "CS1701"
+        }
+      ],
+      "compileMs": 346,
+      "executeMs": 1859,
+      "assemblyName": "PipelineRunScript_CharacterCraftReview_cba317b79bbc4004ae80b15e27c80ab2",
+      "success": true,
+      "result": "Six player poses, two poses per NPC and four face portraits captured with the imported Unity meshes."
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "C:\\Users\\trs13\\OneDrive\\Dokumente\\Cultivation Games\\Unity\\No AI Cultivation"
+    },
+    "success": true
+  },
+  "errors": [],
+  "warnings": []
+}

@@ -11,7 +11,7 @@ namespace CultivationGame.Systems
     /// Tracks items as a Dictionary&lt;ItemData, int&gt; with an optional capacity limit.
     /// </summary>
     [Serializable]
-    public class MachineInventory
+    public class MachineInventory : IItemBuffer
     {
         [SerializeField] [Tooltip("Maximum total item count this inventory can hold across all item types.")] private int maxCapacity = 100;
 
@@ -42,6 +42,9 @@ namespace CultivationGame.Systems
             return amount >= 0 && (long)_totalCount + amount <=
                 (maxCapacity > 0 ? maxCapacity : int.MaxValue);
         }
+
+        /// <summary>A flat buffer has no per-item limit, so this is just free room.</summary>
+        public bool HasSpaceFor(ItemData item, int amount = 1) => item != null && HasSpace(amount);
 
         public bool HasItem(ItemData item, int amount = 1)
         {
@@ -86,16 +89,6 @@ namespace CultivationGame.Systems
             _totalCount -= removed;
             OnChanged?.Invoke();
             return removed;
-        }
-
-        /// <summary>
-        /// Returns the first available item (for pipes that transfer any item).
-        /// </summary>
-        public ItemData GetFirstItem()
-        {
-            foreach (var kv in _items)
-                if (kv.Value > 0) return kv.Key;
-            return null;
         }
 
         public void Clear()

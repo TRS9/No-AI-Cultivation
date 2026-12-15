@@ -12,11 +12,18 @@ namespace CultivationGame.Data
         public Color pillColor = Color.white;
         public PillGrade grade;
 
+        public override string DisplayName =>
+            string.IsNullOrEmpty(pillName) ? base.DisplayName : pillName;
+
         [Header("Effects")]
         [Tooltip("1-5, matches the Tier hierarchy in the GAMEPLAN")]
         public int pillTier = 1;
         [Tooltip("Immediate Qi gain on consumption")]
         public double qiBoost;
+        [Tooltip("Permanent cultivation per dose. Not reduced by temporary buff tolerance.")]
+        public double cultivationBoost;
+        [Tooltip("Minimum cultivation realm that can safely absorb this pill.")]
+        public RealmDefinition requiredRealm;
         [Tooltip("Multiplier applied to meditationQiRate for buffDuration seconds (1 = no bonus)")]
         public float cultivationSpeedMultiplier = 1f;
         [Tooltip("Additive bonus to breakthroughSuccessRate for buffDuration seconds")]

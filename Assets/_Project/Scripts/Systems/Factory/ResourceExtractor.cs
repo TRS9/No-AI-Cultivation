@@ -5,18 +5,32 @@ using CultivationGame.Data;
 namespace CultivationGame.Systems
 {
     /// <summary>
-    /// A machine placed on or near an OreVein that automatically extracts resources.
+    /// A machine centered on an OreVein that automatically extracts resources.
     /// Extracted items go into the output inventory, which can be connected via Spirit Pipes.
     /// </summary>
-    public class ResourceExtractor : MonoBehaviour, IInteractable, IMachineConnectable
+    public class ResourceExtractor : MonoBehaviour, IInteractable, IMachineConnectable, IMachineDataReceiver, IInteractPrompt
     {
+        public string InteractPrompt
+        {
+            get
+            {
+                string name = machineData != null ? machineData.machineName : "Extractor";
+                if (!HasTarget) return $"{name} — Requires a vein beneath the drill";
+                int stored = _outputInventory != null ? _outputInventory.TotalCount() : 0;
+                string vein = _targetVein.VeinData?.veinName ?? "vein";
+                // Say when the feed is permanent: it is the difference between a line
+                // worth wiring up properly and one that will strand itself in an hour.
+                string life = _targetVein.IsUnlimited ? ", inexhaustible" : $", {_targetVein.RemainingYield} left";
+                return $"{name} — Mining {vein}{life} ({stored} stored)";
+            }
+        }
+
         [Header("Machine Configuration")]
         [SerializeField] [Tooltip("ScriptableObject containing the machine's name, icon, and build cost.")] private MachineData machineData;
 
         [Header("Extraction Settings")]
         [SerializeField] [Tooltip("Seconds between extraction attempts.")] private float extractionInterval = 3f;
         [SerializeField] [Tooltip("Number of items extracted per interval.")] private int amountPerExtraction = 1;
-        [SerializeField] [Tooltip("World-space radius used to detect nearby OreVeins.")] private float detectionRadius = 4f;
 
         [Header("Output")]
         [SerializeField] [Tooltip("Maximum number of items the output inventory can hold.")] private int outputCapacity = 50;
@@ -28,10 +42,10 @@ namespace CultivationGame.Systems
 
         // --- Public API ---
         public MachineData MachineData => machineData;
-        public MachineInventory InputInventory => null; // output-only machine
-        public MachineInventory OutputInventory => _outputInventory;
+        public IItemBuffer InputInventory => null; // output-only machine
+        public IItemBuffer OutputInventory => _outputInventory;
         public OreVein TargetVein => _targetVein;
-        public bool HasTarget => _targetVein != null && !_targetVein.IsDepleted;
+        public bool HasTarget => _targetVein != null && !_targetVein.IsDepleted && OreVeinMount.IsCentered(transform.position, _targetVein);
 
         private void Awake()
         {
@@ -46,7 +60,7 @@ namespace CultivationGame.Systems
 
         private void Update()
         {
-            if (_targetVein == null || _targetVein.IsDepleted)
+            if (!HasTarget)
             {
                 // Try to find a new vein periodically
                 _extractionTimer += Time.deltaTime;
@@ -83,24 +97,7 @@ namespace CultivationGame.Systems
 
         private void FindNearestVein()
         {
-            var colliders = Physics.OverlapSphere(transform.position, detectionRadius);
-            float closestDist = float.MaxValue;
-            OreVein closest = null;
-
-            foreach (var col in colliders)
-            {
-                var vein = col.GetComponentInParent<OreVein>();
-                if (vein == null || vein.IsDepleted) continue;
-
-                float dist = Vector3.Distance(transform.position, col.transform.position);
-                if (dist < closestDist)
-                {
-                    closestDist = dist;
-                    closest = vein;
-                }
-            }
-
-            _targetVein = closest;
+            _targetVein = OreVeinMount.Find(transform.position, OreVeinMount.CenterTolerance);
         }
 
         private void TryExtract()
@@ -111,8 +108,9 @@ namespace CultivationGame.Systems
             int extracted = _targetVein.Extract(amountPerExtraction);
             if (extracted > 0 && _targetVein.VeinData.resource != null)
             {
+                // No ResourceExtracted event: that is the player's "+N item" pickup feedback,
+                // and a machine filling its own buffer is not something the player collected.
                 _outputInventory.TryAdd(_targetVein.VeinData.resource, extracted);
-                GameDataEvents.RaiseResourceExtracted(_targetVein.VeinData.resource, extracted);
             }
         }
     }

@@ -26,19 +26,39 @@ namespace CultivationGame.UI
         private Coroutine _typewriterCoroutine;
         private bool _isTyping;
         private string _fullText;
+        private int _openedFrame;
 
         public void InitializeUI(VisualElement root)
         {
-            BuildUI(root);
+            // Keep the panel inside its UXML template, which owns Dialogue.uss.
+            _dialoguePanel = root.Q<VisualElement>("DialogueOverlay");
+            if (_dialoguePanel != null)
+            {
+                _portraitImage = _dialoguePanel.Q<VisualElement>("DialoguePortrait");
+                _nameLabel = _dialoguePanel.Q<Label>("DialogueSpeakerName");
+                _textLabel = _dialoguePanel.Q<Label>("DialogueText");
+                _choicesContainer = _dialoguePanel.Q<VisualElement>("DialogueChoices");
+                _dialoguePanel.Q<VisualElement>("DialoguePanel")?.AddToClassList("panel-card");
+            }
+            else BuildUI(root);
             Hide();
 
             GameDataEvents.OnDialogueRequested -= HandleDialogueRequested;
             GameDataEvents.OnDialogueRequested += HandleDialogueRequested;
+            GameEvents.OnPanelStateChanged -= HandlePanelStateChanged;
+            GameEvents.OnPanelStateChanged += HandlePanelStateChanged;
         }
 
         private void OnDisable()
         {
             GameDataEvents.OnDialogueRequested -= HandleDialogueRequested;
+            GameEvents.OnPanelStateChanged -= HandlePanelStateChanged;
+            ResetDialogue();
+        }
+
+        private void HandlePanelStateChanged(string panelId, bool open)
+        {
+            if (panelId == PanelId && !open) ResetDialogue();
         }
 
         private void HandleDialogueRequested(NPCData npc)
@@ -51,10 +71,21 @@ namespace CultivationGame.UI
         {
             if (_dialoguePanel == null || _dialoguePanel.style.display == DisplayStyle.None)
                 return;
+            if (Time.frameCount <= _openedFrame) return;
 
             var kb = Keyboard.current;
             if (kb == null) return;
 
+            if (!_isTyping && _currentNode?.choices != null)
+            {
+                int choice = kb.digit1Key.wasPressedThisFrame ? 0 : kb.digit2Key.wasPressedThisFrame ? 1 :
+                    kb.digit3Key.wasPressedThisFrame ? 2 : kb.digit4Key.wasPressedThisFrame ? 3 : -1;
+                if (choice >= 0 && choice < _currentNode.choices.Length)
+                {
+                    OnChoiceSelected(_currentNode.choices[choice].nextNode);
+                    return;
+                }
+            }
             if (kb.spaceKey.wasPressedThisFrame || kb.eKey.wasPressedThisFrame)
             {
                 if (_isTyping)
@@ -77,6 +108,7 @@ namespace CultivationGame.UI
             if (npcData == null || startNode == null) return;
 
             _currentNPC = npcData;
+            _openedFrame = Time.frameCount;
             Show();
             GameStateManager.Instance?.OpenPanel(PanelId);
             GameEvents.RaiseDialogueStateChanged(true);
@@ -113,6 +145,12 @@ namespace CultivationGame.UI
 
             // Start typewriter
             _fullText = node.dialogueText ?? string.Empty;
+            if (node.offersValleyOath)
+            {
+                if (ValleyJourney.TakeOath())
+                    GameEvents.RaiseNotification("Oath of the Five   /   +25% cultivation from meditation", NotificationKind.Success);
+                else _fullText = ValleyJourney.State.oath ? node.completedText : node.waitingText;
+            }
             if (_typewriterCoroutine != null)
                 StopCoroutine(_typewriterCoroutine);
             _typewriterCoroutine = StartCoroutine(TypewriterRoutine());
@@ -124,13 +162,17 @@ namespace CultivationGame.UI
             _textLabel.text = string.Empty;
             _choicesContainer.style.display = DisplayStyle.None;
 
-            var sb = new System.Text.StringBuilder(_fullText.Length);
-            for (int i = 0; i < _fullText.Length; i++)
+            float elapsed = 0;
+            int shown = 0;
+            while (shown < _fullText.Length && typewriterSpeed > 0)
             {
-                sb.Append(_fullText[i]);
-                _textLabel.text = sb.ToString();
-                yield return new WaitForSecondsRealtime(typewriterSpeed);
+                elapsed += Time.unscaledDeltaTime;
+                int next = Mathf.Min(_fullText.Length, 1 + (int)(elapsed / typewriterSpeed));
+                if (next != shown) _textLabel.text = _fullText.Substring(0, next);
+                shown = next;
+                yield return null;
             }
+            _textLabel.text = _fullText;
 
             _isTyping = false;
             ShowChoices();
@@ -164,7 +206,7 @@ namespace CultivationGame.UI
                 var choice = _currentNode.choices[i];
                 var btn = new Button(() => OnChoiceSelected(choice.nextNode))
                 {
-                    text = $"> {choice.choiceText}"
+                    text = $"{i+1}     {choice.choiceText}"
                 };
                 btn.AddToClassList("dialogue-choice-btn");
                 _choicesContainer.Add(btn);
@@ -180,6 +222,13 @@ namespace CultivationGame.UI
 
         private void EndDialogue()
         {
+            if (GameStateManager.Instance != null && GameStateManager.Instance.IsPanelOpen(PanelId))
+                GameStateManager.Instance.ClosePanel(PanelId);
+            else ResetDialogue();
+        }
+
+        private void ResetDialogue()
+        {
             if (_typewriterCoroutine != null)
                 StopCoroutine(_typewriterCoroutine);
 
@@ -188,7 +237,6 @@ namespace CultivationGame.UI
             _isTyping = false;
 
             Hide();
-            GameStateManager.Instance?.ClosePanel(PanelId);
             GameEvents.RaiseDialogueStateChanged(false);
         }
 
@@ -208,39 +256,23 @@ namespace CultivationGame.UI
         //  Programmatic UI Construction
         // ------------------------------------------------------------------ //
 
+        /// <summary>
+        /// Builds the dialogue box. Structure only — every colour, size and spacing
+        /// decision belongs to Dialogue.uss. This method used to set them inline, and
+        /// because inline styles outrank USS, the panel stayed flat grey no matter what
+        /// the stylesheet said.
+        /// </summary>
         private void BuildUI(VisualElement root)
         {
             _dialoguePanel = new VisualElement { name = "DialoguePanel" };
             _dialoguePanel.AddToClassList("dialogue-panel");
-            _dialoguePanel.style.position = Position.Absolute;
-            _dialoguePanel.style.bottom = 32;
-            _dialoguePanel.style.left = new StyleLength(new Length(10, LengthUnit.Percent));
-            _dialoguePanel.style.right = new StyleLength(new Length(10, LengthUnit.Percent));
-            _dialoguePanel.style.backgroundColor = new Color(0.1f, 0.1f, 0.1f, 0.9f);
-            _dialoguePanel.style.borderTopLeftRadius = 8;
-            _dialoguePanel.style.borderTopRightRadius = 8;
-            _dialoguePanel.style.borderBottomLeftRadius = 8;
-            _dialoguePanel.style.borderBottomRightRadius = 8;
-            _dialoguePanel.style.paddingTop = 12;
-            _dialoguePanel.style.paddingBottom = 12;
-            _dialoguePanel.style.paddingLeft = 16;
-            _dialoguePanel.style.paddingRight = 16;
+            _dialoguePanel.AddToClassList("dialogue-panel--anchored");
 
-            // Top section: portrait + text column
             var topSection = new VisualElement { name = "DialogueTop" };
-            topSection.style.flexDirection = FlexDirection.Row;
-            topSection.style.marginBottom = 8;
+            topSection.AddToClassList("dialogue-speaker");
 
             _portraitImage = new VisualElement { name = "Portrait" };
             _portraitImage.AddToClassList("dialogue-portrait");
-            _portraitImage.style.width = 80;
-            _portraitImage.style.height = 80;
-            _portraitImage.style.marginRight = 12;
-            _portraitImage.style.flexShrink = 0;
-            _portraitImage.style.borderTopLeftRadius = 4;
-            _portraitImage.style.borderTopRightRadius = 4;
-            _portraitImage.style.borderBottomLeftRadius = 4;
-            _portraitImage.style.borderBottomRightRadius = 4;
             _portraitImage.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Contain);
 
             var textColumn = new VisualElement { name = "DialogueTextColumn" };
@@ -248,16 +280,9 @@ namespace CultivationGame.UI
 
             _nameLabel = new Label { name = "NPCName" };
             _nameLabel.AddToClassList("dialogue-name");
-            _nameLabel.style.fontSize = 18;
-            _nameLabel.style.unityFontStyleAndWeight = FontStyle.Bold;
-            _nameLabel.style.color = new Color(0.9f, 0.8f, 0.5f);
-            _nameLabel.style.marginBottom = 4;
 
             _textLabel = new Label { name = "DialogueText" };
             _textLabel.AddToClassList("dialogue-text");
-            _textLabel.style.fontSize = 14;
-            _textLabel.style.color = Color.white;
-            _textLabel.style.whiteSpace = WhiteSpace.Normal;
 
             textColumn.Add(_nameLabel);
             textColumn.Add(_textLabel);
@@ -265,12 +290,8 @@ namespace CultivationGame.UI
             topSection.Add(_portraitImage);
             topSection.Add(textColumn);
 
-            // Choices section
             _choicesContainer = new VisualElement { name = "ChoicesContainer" };
             _choicesContainer.AddToClassList("dialogue-choices");
-            _choicesContainer.style.borderTopWidth = 1;
-            _choicesContainer.style.borderTopColor = new Color(0.4f, 0.4f, 0.4f);
-            _choicesContainer.style.paddingTop = 8;
 
             _dialoguePanel.Add(topSection);
             _dialoguePanel.Add(_choicesContainer);

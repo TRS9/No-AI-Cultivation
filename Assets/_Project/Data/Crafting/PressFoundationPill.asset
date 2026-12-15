@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 249dc837571f2914c87bd740b5bb575c, type: 3}
+  m_Name: PressFoundationPill
+  m_EditorClassIdentifier: Game.Data::CultivationGame.Data.RecipeData
+  recipeId: 9d587619eb03d0645bd578dd64e0ffa6
+  legacySaveName: PressFoundationPill
+  recipeName: Press Foundation Pill
+  description: 'Cultivation production: Press Foundation Pill. Feed this stage from
+    storage or an upstream machine.'
+  hideFromPlayerMenu: 0
+  inputs:
+  - item: {fileID: 11400000, guid: 7822801ab7c8d70459de73fb1054f635, type: 2}
+    amount: 2
+  - item: {fileID: 11400000, guid: b5af48bc23a5c0645b3c5d35b76a29a4, type: 2}
+    amount: 2
+  - item: {fileID: 11400000, guid: 6432a538d364a26b5135f270f7f2baea, type: 2}
+    amount: 1
+  outputs:
+  - item: {fileID: 11400000, guid: 95d4caf1a2eacea46b64aa338ccdf7ec, type: 2}
+    amount: 1
+  craftingDuration: 35
+  requiredMachine: 6
+  requiredRealm: {fileID: 11400000, guid: c9e88e3fb7c59cd4689f2746e4b27ac7, type: 2}
+  successRate: 1
+  qiCost: 0

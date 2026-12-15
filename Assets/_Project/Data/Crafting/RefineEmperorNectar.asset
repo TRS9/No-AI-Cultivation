@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 249dc837571f2914c87bd740b5bb575c, type: 3}
+  m_Name: RefineEmperorNectar
+  m_EditorClassIdentifier: Game.Data::CultivationGame.Data.RecipeData
+  recipeId: 89d580f6ae48a824ea94c3a1cd66820b
+  legacySaveName: RefineEmperorNectar
+  recipeName: Refine Emperor Nectar
+  description: 'Cultivation production: Refine Emperor Nectar. Feed this stage from
+    storage or an upstream machine.'
+  hideFromPlayerMenu: 0
+  inputs:
+  - item: {fileID: 11400000, guid: 2c40c0ce600cf094c992c4434ac657f9, type: 2}
+    amount: 2
+  - item: {fileID: 11400000, guid: 8e20201c989e6114fb810ec78fa1e69f, type: 2}
+    amount: 2
+  outputs:
+  - item: {fileID: 11400000, guid: 862599a886d293344bc500fbac5da601, type: 2}
+    amount: 2
+  craftingDuration: 65
+  requiredMachine: 1
+  requiredRealm: {fileID: 11400000, guid: 7473ba3bfeb8fe644bf2009fde01ea5f, type: 2}
+  successRate: 1
+  qiCost: 0

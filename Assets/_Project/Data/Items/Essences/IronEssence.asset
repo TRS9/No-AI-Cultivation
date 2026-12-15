@@ -12,9 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5aab8049ae9030e468fc871036b001fe, type: 3}
   m_Name: IronEssence
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.EssenceData
+  itemId: 6432a538d364a26b5135f270f7f2baea
+  stackSize: 100
   description: A dense metallic essence extracted from ore-rich spirit veins.
   qiValue: 25
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 8bd93dbb24a31a8469f2cdaec1d0e4ab, type: 3}
   collectionEffect: {fileID: 0}
   itemType: 0
   essenceName: Iron Essence

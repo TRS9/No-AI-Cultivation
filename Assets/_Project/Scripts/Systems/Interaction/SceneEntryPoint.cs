@@ -12,6 +12,7 @@ namespace CultivationGame.Systems
     {
         private void Start()
         {
+            if (SceneTransitionData.RestoringSave) return;
             if (!SceneTransitionData.HasPendingDestination && !SceneTransitionData.HasPendingReturn)
                 return;
 
@@ -29,6 +30,9 @@ namespace CultivationGame.Systems
             }
             else
             {
+                // A save loaded inside a side realm retains its return ticket. Only
+                // consume it after actually arriving back in the recorded scene.
+                if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != SceneTransitionData.ReturnScene) return;
                 pos = SceneTransitionData.ReturnPosition;
                 rotY = SceneTransitionData.ReturnRotationY;
                 SceneTransitionData.ClearReturn();

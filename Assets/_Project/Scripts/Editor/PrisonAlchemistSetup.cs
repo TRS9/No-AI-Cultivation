@@ -55,7 +55,7 @@ namespace CultivationGame.Editor
             foreach (var clip in clips)
             {
                 clip.name = clip.takeName.Split('|').Last();
-                clip.loopTime = new[] { "Idle", "Walk", "Run", "Fall", "Meditate", "Craft" }.Contains(clip.name);
+                clip.loopTime = new[] { "Idle", "Walk", "Run", "Fall", "Meditate", "Craft", "HeavyCharge" }.Contains(clip.name);
                 clip.loopPose = clip.loopTime;
                 clip.lockRootRotation = true;
                 clip.lockRootHeightY = true;

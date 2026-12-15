@@ -17,10 +17,15 @@ MonoBehaviour:
   description: True essence liquifies into a sea; the seed of the internal world
     is planted.
   qiCapacity: 640
-  baseQiRate: 5.8
-  breakthroughSuccessRate: 0.62
+  cultivationRequired: 61720
+  meditationCultivationRate: 1.82387706855792
+  baseQiRate: 4.73
+  breakthroughSuccessRate: 0.9
   spiritSenseRange: 78
   subStage: 3
   baseDamage: 125
   baseDefense: 48
+  staminaBonus: 96
+  grantsQiLeap: 0
+  unlockText: 
   nextRealm: {fileID: 11400000, guid: c8b6bc601be2abf489fd8249dec9e64d, type: 2}

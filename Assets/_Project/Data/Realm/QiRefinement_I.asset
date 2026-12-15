@@ -14,12 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.RealmDefinition
   realmName: Qi Refinement I
   realmIndex: 1
-  description: Basic qi accumulation.
+  description: Qi flows through the meridians. The Qi Leap becomes possible.
   qiCapacity: 110
-  baseQiRate: 1.2
+  cultivationRequired: 1200
+  meditationCultivationRate: 0.24691358024691357
+  baseQiRate: 1.47
   breakthroughSuccessRate: 1
   spiritSenseRange: 32
   subStage: 1
   baseDamage: 10
   baseDefense: 2
+  staminaBonus: 4
+  grantsQiLeap: 1
+  unlockText: Qi Leap unlocked. Press Jump again in mid-air to leap higher.
   nextRealm: {fileID: 11400000, guid: 9f9b52f054c97b0409564512b5b57a10, type: 2}

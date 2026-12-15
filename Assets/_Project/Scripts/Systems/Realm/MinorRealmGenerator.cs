@@ -2,6 +2,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using CultivationGame.Core;
 using CultivationGame.Data;
+using Unity.AI.Navigation;
+using UnityEngine.AI;
+using UnityEngine.Rendering;
 
 namespace CultivationGame.Systems
 {
@@ -33,12 +36,32 @@ namespace CultivationGame.Systems
         private int     _terrainLayer;
         private int     _interactableLayer;
         private BiomeZoneMap _zoneMap;
+        private RealmTrailNetwork _trails;
+        private float _waterHeight;
+        private readonly List<Object> _ownedAssets = new List<Object>();
+        public RealmTrailNetwork Trails => _trails;
+        public float BiomeWeightAt(BiomeType biome, Vector2 worldPosition)
+            => _zoneMap != null ? _zoneMap.WeightAt(biome, worldPosition, _halfSize)
+                : (SceneTransitionData.RealmBiome == biome ? 1f : 0f);
 
         // -------------------------------------------------------------------------
 
         private void Awake()
         {
             var config = FindConfig(SceneTransitionData.RealmBiome);
+            // Portals and legacy saves can name biomes that have no authored config
+            // yet. Generate an available biome instead of stranding the player in
+            // an empty scene without an exit, and persist the biome actually used.
+            if (config == null && biomeConfigs != null)
+            {
+                foreach (var candidate in biomeConfigs)
+                    if (candidate != null) { config = candidate; break; }
+                if (config != null)
+                {
+                    Debug.LogWarning($"[MinorRealmGenerator] Biome {SceneTransitionData.RealmBiome} is not configured; using {config.biome}.");
+                    SceneTransitionData.SetRealm(config.biome, SceneTransitionData.RealmSeed);
+                }
+            }
             if (config == null)
             {
                 Debug.LogWarning($"[MinorRealmGenerator] No config found for biome {SceneTransitionData.RealmBiome}");
@@ -46,6 +69,7 @@ namespace CultivationGame.Systems
             }
 
             _halfSize          = terrainSize / 2f;
+            _waterHeight = config.water.enabled ? config.water.waterLevel * config.maxHeight : -1f;
             _terrainLayer      = LayerMask.NameToLayer("Terrain");
             _interactableLayer = LayerMask.NameToLayer("Interactable");
 
@@ -59,13 +83,20 @@ namespace CultivationGame.Systems
             var poiCenters = GeneratePOIs(config);
             GenerateDecorations(config, poiCenters);
 
-            SpawnResources(config);
-
             PlaceExitPortal();
+            CreateTrailLandmarks(config);
+            Physics.SyncTransforms();
+            SpawnResources(config);
+            BuildNavigation();
+            SpawnEnemies(config);
             ApplyAtmosphere(config);
 
+            // Queries below run in Awake, before the first physics tick has seen the
+            // generated terrain and prop transforms.
+            Physics.SyncTransforms();
             Vector3 spawnPos = FindSpawnPosition(config);
             SceneTransitionData.SetDestination(spawnPos);
+
         }
 
         // -------------------------------------------------------------------------
@@ -80,7 +111,7 @@ namespace CultivationGame.Systems
 
             // Try center first
             float centerY = SampleY(0f, 0f);
-            if (centerY > waterHeight && SampleSlope(0f, 0f) < maxSlope
+            if (centerY > waterHeight && HasWalkableArrival(0f, 0f, waterHeight, maxSlope)
                 && !SpawnObstructed(0f, centerY, 0f))
                 return new Vector3(0f, centerY + 1.5f, 0f);
 
@@ -96,7 +127,7 @@ namespace CultivationGame.Systems
 
                     float y = SampleY(x, z);
                     if (y <= waterHeight) continue;
-                    if (SampleSlope(x, z) > maxSlope) continue;
+                    if (!HasWalkableArrival(x, z, waterHeight, maxSlope)) continue;
                     if (SpawnObstructed(x, y, z)) continue;
 
                     return new Vector3(x, y + 1.5f, z);
@@ -115,8 +146,37 @@ namespace CultivationGame.Systems
         /// </summary>
         private bool SpawnObstructed(float x, float groundY, float z)
         {
-            return Physics.CheckSphere(new Vector3(x, groundY + 1.6f, z), 0.9f,
-                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+            foreach (var collider in Physics.OverlapSphere(new Vector3(x, groundY + 3f, z), 2.5f,
+                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+            {
+                // The persistent player still occupies their previous realm's position
+                // during Awake. They must not reject their own arrival clearing.
+                if (collider.GetComponentInParent<CultivationGame.Player.PlayerMovement>() != null) continue;
+                if (collider.gameObject.scene != gameObject.scene) continue;
+                return true;
+            }
+            return false;
+        }
+
+        // A flat pixel on a cliff edge is not a safe arrival. Require room to walk
+        // several steps in every direction before the player meets steep terrain.
+        private bool HasWalkableArrival(float x, float z, float waterHeight, float maxSlope)
+        {
+            float center = SampleY(x, z);
+            if (center <= waterHeight || SampleSlope(x, z) > maxSlope) return false;
+            for (int ring = 1; ring <= 2; ring++)
+            {
+                float radius = ring * 4f;
+                for (int i = 0; i < 8; i++)
+                {
+                    float angle = i * Mathf.PI / 4f;
+                    float sx = x + Mathf.Cos(angle) * radius, sz = z + Mathf.Sin(angle) * radius;
+                    float height = SampleY(sx, sz);
+                    if (height <= waterHeight || Mathf.Abs(height - center) > radius * .45f || SampleSlope(sx, sz) > maxSlope)
+                        return false;
+                }
+            }
+            return true;
         }
 
         // -------------------------------------------------------------------------
@@ -163,6 +223,7 @@ namespace CultivationGame.Systems
                 heightmapResolution = heightmapResolution,
             };
             terrainData.size = new Vector3(terrainSize, config.maxHeight, terrainSize);
+            _ownedAssets.Add(terrainData);
 
             float offX = Random.Range(0f, 1000f);
             float offZ = Random.Range(0f, 1000f);
@@ -210,15 +271,26 @@ namespace CultivationGame.Systems
             // Carve lake basins AFTER edge falloff — Min() always wins over raised edges
             if (config.water.enabled && config.water.lakeCount > 0)
             {
-                var lakeCenters = new Vector2[config.water.lakeCount];
-                for (int i = 0; i < config.water.lakeCount; i++)
-                    lakeCenters[i] = new Vector2(
-                        Random.Range(0.25f, 0.75f),
-                        Random.Range(0.25f, 0.75f));
-
                 float radius = config.water.lakeRadius > 0.01f ? config.water.lakeRadius : 0.08f;
                 float depth  = config.water.lakeDepth  > 0.01f ? config.water.lakeDepth  : 0.15f;
-                HeightmapBuilder.CarveLakeBasins(heights, res, lakeCenters, radius,
+                var lakeCenters = new List<Vector2>();
+                for (int attempt = 0; attempt < config.water.lakeCount * 40 && lakeCenters.Count < config.water.lakeCount; attempt++)
+                {
+                    var p = new Vector2(Random.Range(.18f, .82f), Random.Range(.18f, .82f));
+                    if (Vector2.Distance(p, Vector2.one * .5f) * terrainSize < radius * terrainSize + spawnClearRadius) continue;
+                    bool gentle = true;
+                    for (int ring = 0; ring < 9; ring++)
+                    {
+                        float angle = ring * Mathf.PI / 4f;
+                        var q = p + (ring == 8 ? Vector2.zero : new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * radius);
+                        int x = Mathf.Clamp(Mathf.RoundToInt(q.x * (res - 1)), 0, res - 1);
+                        int z = Mathf.Clamp(Mathf.RoundToInt(q.y * (res - 1)), 0, res - 1);
+                        if ((heights[z, x] - config.water.waterLevel) * config.maxHeight > radius * terrainSize * .38f)
+                            { gentle = false; break; }
+                    }
+                    if (gentle && !HasNeighbour(lakeCenters, p, radius * 1.7f)) lakeCenters.Add(p);
+                }
+                HeightmapBuilder.CarveLakeBasins(heights, res, lakeCenters.ToArray(), radius,
                     config.water.waterLevel, depth);
             }
 
@@ -236,15 +308,15 @@ namespace CultivationGame.Systems
             float wl = config.water.enabled ? config.water.waterLevel : -1f;
             HeightmapBuilder.SmoothHeightmap(heights, config.smoothingIterations, wl);
 
+            _trails = new RealmTrailNetwork(heights, terrainSize, config.maxHeight, _waterHeight,
+                new Vector2(exitPortalOffset.x, exitPortalOffset.z), SceneTransitionData.RealmSeed);
+
             terrainData.SetHeights(0, 0, heights);
 
             // Compute slope map for texture blending
             var slopeMap = HeightmapBuilder.ComputeSlopeMap(heights, res, config.maxHeight, terrainSize);
 
-            if (_zoneMap != null)
-                ApplyMultiBiomeSplatmap(terrainData, config, slopeMap);
-            else
-                ApplySplatmap(terrainData, config, slopeMap);
+            ApplyRealmSplatmap(terrainData, config, slopeMap);
 
             var go = Terrain.CreateTerrainGameObject(terrainData);
             go.name = "Terrain";
@@ -254,149 +326,58 @@ namespace CultivationGame.Systems
             if (_terrainLayer != -1)
                 go.layer = _terrainLayer;
 
-            return go.GetComponent<Terrain>();
+            var terrain = go.GetComponent<Terrain>();
+            terrain.heightmapPixelError = 3f;
+            terrain.basemapDistance = terrainSize * 2f;
+            return terrain;
         }
 
-        /// <summary>
-        /// Single-biome splatmap: base terrain layer + cliff layer on steep slopes.
-        /// </summary>
-        private void ApplySplatmap(TerrainData terrainData, MinorRealmConfig config, float[,] slopeMap)
+        private void ApplyRealmSplatmap(TerrainData data, MinorRealmConfig config, float[,] slopes)
         {
             var layers = new List<TerrainLayer>();
-
-            if (config.terrainLayers != null && config.terrainLayers.Length > 0)
-                layers.Add(config.terrainLayers[0]);
-            else
-                return; // No layers to apply
-
-            int cliffIdx = -1;
-            if (config.cliffTerrainLayer != null)
+            var biomes = _zoneMap != null ? _zoneMap.CellBiomes : new[] { config.biome };
+            var indices = new int[biomes.Length];
+            int AddLayer(TerrainLayer layer)
             {
-                cliffIdx = layers.Count;
-                layers.Add(config.cliffTerrainLayer);
+                if (layer == null) return -1;
+                int index = layers.IndexOf(layer);
+                if (index >= 0) return index;
+                layers.Add(layer); return layers.Count - 1;
             }
-
-            terrainData.terrainLayers = layers.ToArray();
-
-            if (cliffIdx < 0) return; // No cliff layer — nothing to blend
-
-            int alphamapRes = terrainData.alphamapResolution;
-            int layerCount  = layers.Count;
-            var alphamaps    = new float[alphamapRes, alphamapRes, layerCount];
-            int hmRes        = slopeMap.GetLength(0);
-
-            for (int z = 0; z < alphamapRes; z++)
-            for (int x = 0; x < alphamapRes; x++)
+            for (int i = 0; i < biomes.Length; i++)
             {
-                // Map alphamap coords to heightmap coords
-                int hz = Mathf.Clamp(z * (hmRes - 1) / (alphamapRes - 1), 0, hmRes - 1);
-                int hx = Mathf.Clamp(x * (hmRes - 1) / (alphamapRes - 1), 0, hmRes - 1);
-                float slope = slopeMap[hz, hx];
-
-                float cliffBlend = ComputeCliffBlend(slope, config.slopeTextureThreshold, config.slopeBlendRange);
-                alphamaps[z, x, 0]        = 1f - cliffBlend;
-                alphamaps[z, x, cliffIdx] = cliffBlend;
+                var c = FindConfig(biomes[i]) ?? config;
+                var layer = c.terrainLayers != null && c.terrainLayers.Length > 0 ? c.terrainLayers[0] : null;
+                indices[i] = AddLayer(layer);
             }
-
-            terrainData.SetAlphamaps(0, 0, alphamaps);
+            int cliff = AddLayer(config.cliffTerrainLayer), trail = AddLayer(config.trailTerrainLayer);
+            if (layers.Count == 0) return;
+            data.terrainLayers = layers.ToArray();
+            int res = data.alphamapResolution;
+            var maps = new float[res, res, layers.Count];
+            var weights = new float[biomes.Length];
+            int hmRes = slopes.GetLength(0);
+            for (int z = 0; z < res; z++)
+            for (int x = 0; x < res; x++)
+            {
+                float nx = x / (float)(res - 1), nz = z / (float)(res - 1);
+                var p = new Vector2((nx - .5f) * terrainSize, (nz - .5f) * terrainSize);
+                if (_zoneMap != null) _zoneMap.GetBlendWeightsAt(p.x, p.y, _halfSize, weights);
+                else weights[0] = 1f;
+                for (int c = 0; c < weights.Length; c++) maps[z, x, Mathf.Max(0, indices[c])] += weights[c];
+                float hx = nx * (hmRes - 1), hz = nz * (hmRes - 1);
+                int ix = Mathf.Min((int)hx, hmRes - 2), iz = Mathf.Min((int)hz, hmRes - 2);
+                float slope = Mathf.Lerp(Mathf.Lerp(slopes[iz, ix], slopes[iz, ix + 1], hx - ix),
+                    Mathf.Lerp(slopes[iz + 1, ix], slopes[iz + 1, ix + 1], hx - ix), hz - iz);
+                float rock = cliff < 0 ? 0f : ComputeCliffBlend(slope, config.slopeTextureThreshold, config.slopeBlendRange);
+                float path = trail < 0 ? 0f : _trails.PaintAt(p);
+                for (int l = 0; l < layers.Count; l++) maps[z, x, l] *= (1f - rock) * (1f - path);
+                if (cliff >= 0) maps[z, x, cliff] += rock * (1f - path);
+                if (trail >= 0) maps[z, x, trail] += path;
+            }
+            data.SetAlphamaps(0, 0, maps);
         }
 
-        /// <summary>
-        /// Multi-biome splatmap: Voronoi biome blending + cliff layer on steep slopes.
-        /// </summary>
-        private void ApplyMultiBiomeSplatmap(TerrainData terrainData, MinorRealmConfig config, float[,] slopeMap)
-        {
-            var allLayers = new List<TerrainLayer>();
-            var biomeLayerIndex = new Dictionary<BiomeType, int>();
-
-            // Build layer list from all cell biomes
-            var cellBiomes = _zoneMap.CellBiomes;
-            for (int c = 0; c < cellBiomes.Length; c++)
-            {
-                var biome = cellBiomes[c];
-                if (biomeLayerIndex.ContainsKey(biome)) continue;
-
-                var bc = FindConfig(biome);
-                if (bc == null || bc.terrainLayers == null || bc.terrainLayers.Length == 0) continue;
-
-                var layer = bc.terrainLayers[0];
-                if (!allLayers.Contains(layer))
-                    allLayers.Add(layer);
-                biomeLayerIndex[biome] = allLayers.IndexOf(layer);
-            }
-
-            if (allLayers.Count == 0) return;
-
-            // Add cliff layer
-            int cliffIdx = -1;
-            if (config.cliffTerrainLayer != null)
-            {
-                cliffIdx = allLayers.Count;
-                allLayers.Add(config.cliffTerrainLayer);
-            }
-
-            terrainData.terrainLayers = allLayers.ToArray();
-
-            int alphamapRes = terrainData.alphamapResolution;
-            int layerCount  = allLayers.Count;
-            var alphamaps    = new float[alphamapRes, alphamapRes, layerCount];
-            var cellWeights  = new float[_zoneMap.CellCount];
-            int hmRes        = slopeMap.GetLength(0);
-
-            for (int z = 0; z < alphamapRes; z++)
-            for (int x = 0; x < alphamapRes; x++)
-            {
-                float nx = (float)x / (alphamapRes - 1);
-                float nz = (float)z / (alphamapRes - 1);
-
-                float worldX = (nx - 0.5f) * terrainSize;
-                float worldZ = (nz - 0.5f) * terrainSize;
-
-                // Biome blend weights
-                _zoneMap.GetBlendWeightsAt(worldX, worldZ, _halfSize, cellWeights);
-
-                for (int c = 0; c < _zoneMap.CellCount; c++)
-                {
-                    if (cellWeights[c] <= 0f) continue;
-                    var biome = cellBiomes[c];
-                    if (biomeLayerIndex.TryGetValue(biome, out int layerIdx))
-                        alphamaps[z, x, layerIdx] += cellWeights[c];
-                }
-
-                // Blend cliff texture on steep slopes
-                if (cliffIdx >= 0)
-                {
-                    int hz = Mathf.Clamp(z * (hmRes - 1) / (alphamapRes - 1), 0, hmRes - 1);
-                    int hx = Mathf.Clamp(x * (hmRes - 1) / (alphamapRes - 1), 0, hmRes - 1);
-                    float slope = slopeMap[hz, hx];
-                    float cliffBlend = ComputeCliffBlend(slope, config.slopeTextureThreshold, config.slopeBlendRange);
-
-                    if (cliffBlend > 0f)
-                    {
-                        // Scale down existing biome weights proportionally
-                        for (int l = 0; l < layerCount; l++)
-                        {
-                            if (l != cliffIdx)
-                                alphamaps[z, x, l] *= (1f - cliffBlend);
-                        }
-                        alphamaps[z, x, cliffIdx] = cliffBlend;
-                    }
-                }
-
-                // Normalize weights to sum to 1
-                float total = 0f;
-                for (int l = 0; l < layerCount; l++)
-                    total += alphamaps[z, x, l];
-
-                if (total > 0.001f && Mathf.Abs(total - 1f) > 0.001f)
-                    for (int l = 0; l < layerCount; l++)
-                        alphamaps[z, x, l] /= total;
-                else if (total < 0.001f)
-                    alphamaps[z, x, 0] = 1f;
-            }
-
-            terrainData.SetAlphamaps(0, 0, alphamaps);
-        }
 
         private static float ComputeCliffBlend(float slopeDegrees, float threshold, float blendRange)
         {
@@ -419,22 +400,41 @@ namespace CultivationGame.Systems
 
             // Account for prefab's base mesh size (Unity Plane = 10x10, Quad = 1x1).
             // Measure actual renderer bounds to scale correctly.
-            var renderer = water.GetComponent<Renderer>();
+            var renderers = water.GetComponentsInChildren<Renderer>();
+            var renderer = renderers.Length > 0 ? renderers[0] : null;
             if (renderer != null)
             {
-                float meshSizeX = renderer.bounds.size.x / water.transform.localScale.x;
-                float meshSizeZ = renderer.bounds.size.z / water.transform.localScale.z;
-                if (meshSizeX > 0.01f && meshSizeZ > 0.01f)
-                    water.transform.localScale = new Vector3(
-                        terrainSize / meshSizeX,
-                        water.transform.localScale.y,
-                        terrainSize / meshSizeZ);
+                if (config.waterMaterial != null)
+                {
+                    var material = new Material(config.waterMaterial);
+                    var data = _terrain.terrainData;
+                    int res = data.heightmapResolution;
+                    var heights = data.GetHeights(0, 0, res, res);
+                    var texture = new Texture2D(res, res, TextureFormat.RFloat, false, true);
+                    texture.wrapMode = TextureWrapMode.Clamp;
+                    var colors = new Color[res * res];
+                    for (int z = 0; z < res; z++)
+                    for (int x = 0; x < res; x++) colors[z * res + x] = new Color(heights[z, x] * data.size.y, 0, 0, 1);
+                    texture.SetPixels(colors); texture.Apply(false, true);
+                    material.SetTexture("_RealmHeightmap", texture);
+                    material.SetFloat("_RealmSize", terrainSize);
+                    material.SetFloat("_WaterHeight", waterY);
+                    foreach (var surface in renderers) surface.sharedMaterial = material;
+                    _ownedAssets.Add(material); _ownedAssets.Add(texture);
+                }
+                var bounds = renderer.bounds;
+                foreach (var surface in renderers) bounds.Encapsulate(surface.bounds);
+                var scale = water.transform.localScale;
+                if (bounds.size.x > .01f && bounds.size.z > .01f)
+                    water.transform.localScale = new Vector3(scale.x * terrainSize / bounds.size.x,
+                        scale.y, scale.z * terrainSize / bounds.size.z);
             }
             else
             {
                 water.transform.localScale = new Vector3(terrainSize, 1f, terrainSize);
             }
 
+            foreach (var existing in water.GetComponentsInChildren<Collider>()) existing.enabled = false;
             if (water.GetComponent<Collider>() == null)
             {
                 // Trigger only — a solid collider on the ground-check layer would let
@@ -447,6 +447,16 @@ namespace CultivationGame.Systems
 
             // Built-in Water layer (4) — excluded from ground checks and build raycasts.
             SetLayerRecursive(water, 4, -1);
+            // A separate unscaled volume supplies the same wading/swimming physics
+            // as authored lakes, regardless of the imported water mesh dimensions.
+            var physics = new GameObject("Realm water physics");
+            physics.transform.SetParent(transform);
+            physics.transform.position = new Vector3(0, waterY, 0);
+            physics.layer = 4;
+            var volume = physics.AddComponent<WaterVolume>();
+            volume.elliptical = false;
+            volume.size = Vector2.one * terrainSize;
+            volume.depth = Mathf.Max(1, config.maxHeight);
         }
 
         // -------------------------------------------------------------------------
@@ -690,6 +700,7 @@ namespace CultivationGame.Systems
             if (!hasDecorations) return;
 
             int   budget       = biomeConfig.decorationCount;
+            if (_zoneMap != null) budget = Mathf.RoundToInt(budget * _zoneMap.Coverage(biome));
             float minDist      = biomeConfig.minDecorSpacing;
             float safeRadius   = _halfSize - 5f;
             float poiClearDist = 15f;
@@ -711,8 +722,7 @@ namespace CultivationGame.Systems
                 // In multi-biome, only place within this biome's zone
                 if (_zoneMap != null)
                 {
-                    var dominant = _zoneMap.GetBiomeAt(anchor.x, anchor.y, _halfSize);
-                    if (dominant != biome) continue;
+                    if (Random.value > _zoneMap.WeightAt(biome, anchor, _halfSize)) continue;
                 }
 
                 float normalizedHeight = SampleY(anchor.x, anchor.y) / biomeConfig.maxHeight;
@@ -733,7 +743,7 @@ namespace CultivationGame.Systems
 
                     // Skip underwater positions — water decorations are placed separately
                     float nHeight = groundY / biomeConfig.maxHeight;
-                    if (biomeConfig.water.enabled && nHeight < biomeConfig.water.waterLevel) continue;
+                    if (groundY <= _waterHeight) continue;
 
                     // Skip steep slopes (terrace edges, cliff faces) to avoid floating decorations
                     if (SampleSlope(pos2D.x, pos2D.y) > 35f) continue;
@@ -756,6 +766,73 @@ namespace CultivationGame.Systems
         // -------------------------------------------------------------------------
         // Ore Veins — weighted, slope-checked, spacing-enforced resource spawning
         // -------------------------------------------------------------------------
+
+        /// <summary>
+        /// Populates the realm with hostiles. Placed like ore veins — dry, walkable ground,
+        /// clear of other objects — but held well away from the arrival point so entering a
+        /// realm never drops the player straight into a fight.
+        ///
+        /// Each point gets an <see cref="EnemySpawner"/> rather than a bare enemy, so a
+        /// cleared area repopulates and the realm stays worth returning to.
+        /// </summary>
+        private void SpawnEnemies(MinorRealmConfig config)
+        {
+            if (config.availableEnemies == null || config.availableEnemies.Length == 0) return;
+
+            float safeRadius = _halfSize * 0.8f;
+            float waterHeight = config.water.enabled ? config.water.waterLevel * config.maxHeight : -1f;
+            float clearance = Mathf.Max(spawnClearRadius, config.enemySpawnClearance);
+            var placed = new List<Vector2>();
+            int index = 0;
+
+            foreach (var entry in config.availableEnemies)
+            {
+                if (entry.enemyData == null) continue;
+                var prefab = entry.prefabOverride != null ? entry.prefabOverride : entry.enemyData.prefab;
+                if (prefab == null)
+                {
+                    // Loud rather than silent: an unmodelled enemy would otherwise just
+                    // quietly never appear, and the biome would look intentionally empty.
+                    Debug.LogWarning($"[MinorRealm] '{entry.enemyData.name}' has no prefab and no override — no spawn points placed for it.");
+                    continue;
+                }
+
+                int count = Random.Range(entry.minCount, entry.maxCount + 1);
+                int maxAttempts = Mathf.Max(1, count) * 20;
+                int attempts = 0, spawned = 0;
+
+                while (spawned < count && attempts < maxAttempts)
+                {
+                    attempts++;
+                    Vector2 candidate = Random.insideUnitCircle * safeRadius;
+
+                    if (candidate.magnitude < clearance) continue;
+                    if (HasNeighbour(placed, candidate, config.minEnemySpacing)) continue;
+
+                    float groundY = SampleY(candidate.x, candidate.y);
+                    if (groundY <= waterHeight) continue;
+                    if (SampleSlope(candidate.x, candidate.y) > config.maxVeinSlopeDegrees) continue;
+                    if (!NavMesh.SamplePosition(new Vector3(candidate.x, groundY, candidate.y), out var navHit, 2f, NavMesh.AllAreas)) continue;
+
+                    if (Physics.CheckSphere(new Vector3(candidate.x, groundY + 1.6f, candidate.y), 0.9f,
+                            Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+                        continue;
+
+                    var host = new GameObject($"EnemySpawner_{entry.enemyData.name}_{index++}");
+                    host.transform.SetParent(transform, false);
+                    host.transform.position = navHit.position;
+
+                    var spawner = host.AddComponent<EnemySpawner>();
+                    spawner.Configure(prefab, entry.enemyData,
+                        entry.respawnSeconds > 0f ? entry.respawnSeconds : 45f);
+
+                    placed.Add(candidate);
+                    spawned++;
+                }
+            }
+
+            if (index > 0) Debug.Log($"[MinorRealm] placed {index} enemy spawn point(s)");
+        }
 
         private void SpawnResources(MinorRealmConfig config)
         {
@@ -780,7 +857,9 @@ namespace CultivationGame.Systems
                     attempts++;
                     Vector2 candidate = Random.insideUnitCircle * safeRadius;
 
-                    if (candidate.magnitude < spawnClearRadius) continue;
+                    if (candidate.magnitude < spawnClearRadius || _trails.DistanceAt(candidate) < 5f) continue;
+                    // Most veins can be discovered from a trail; a few reward off-path exploration.
+                    if (spawned < Mathf.CeilToInt(count * .7f) && _trails.DistanceAt(candidate) > 24f) continue;
                     if (HasNeighbour(placed, candidate, config.minVeinSpacing)) continue;
 
                     float groundY = SampleY(candidate.x, candidate.y);
@@ -799,11 +878,20 @@ namespace CultivationGame.Systems
                             Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
                         continue;
 
-                    var instance = TryInstantiate(entry.oreVeinData.prefab, worldPos, Quaternion.identity,
+                    // Imported deposits can have a corrective root rotation (e.g. -90 X).
+                    // Replacing that with identity stood flat ore meshes on their edge.
+                    var instance = TryInstantiate(entry.oreVeinData.prefab, worldPos, entry.oreVeinData.prefab.transform.localRotation,
                                                   setTerrainLayer: false);
 
                     if (instance != null)
                     {
+                        var depositRenderers = instance.GetComponentsInChildren<Renderer>();
+                        if (depositRenderers.Length > 0)
+                        {
+                            var depositBounds = depositRenderers[0].bounds;
+                            for (int r = 1; r < depositRenderers.Length; r++) depositBounds.Encapsulate(depositRenderers[r].bounds);
+                            instance.transform.position += Vector3.up * (groundY - .03f - depositBounds.min.y);
+                        }
                         var oreVein = instance.GetComponent<OreVein>();
                         if (oreVein != null)
                         {
@@ -831,11 +919,13 @@ namespace CultivationGame.Systems
 
         private void PlaceExitPortal()
         {
-            if (exitPortalPrefab == null) return;
+            var prefab = Resources.Load<GameObject>("RealmVisuals/ReturnGate") ?? exitPortalPrefab;
+            if (prefab == null) return;
 
-            float groundY = SampleY(exitPortalOffset.x, exitPortalOffset.z);
-            var   pos      = new Vector3(exitPortalOffset.x, groundY, exitPortalOffset.z);
-            var   portal   = Instantiate(exitPortalPrefab, pos, Quaternion.identity, transform);
+            Vector2 exit = _trails.Exit;
+            float groundY = SampleY(exit.x, exit.y);
+            var   pos      = new Vector3(exit.x, groundY, exit.y);
+            var   portal   = Instantiate(prefab, pos, Quaternion.identity, transform);
 
             if (_interactableLayer != -1)
                 SetLayerRecursive(portal, _interactableLayer, -1);
@@ -856,6 +946,20 @@ namespace CultivationGame.Systems
             RenderSettings.fogColor     = config.fogColor;
             RenderSettings.fogDensity   = config.fogDensity;
             RenderSettings.ambientLight = config.ambientLight;
+            RenderSettings.ambientMode = AmbientMode.Trilight;
+            RenderSettings.ambientSkyColor = new Color(.56f, .70f, .87f);
+            RenderSettings.ambientEquatorColor = new Color(.46f, .57f, .61f);
+            RenderSettings.ambientGroundColor = new Color(.29f, .34f, .29f);
+            if (config.skyboxMaterial != null) RenderSettings.skybox = config.skyboxMaterial;
+            foreach (var light in FindObjectsByType<Light>(FindObjectsSortMode.None))
+            {
+                if (light.type != LightType.Directional || light.gameObject.scene != gameObject.scene) continue;
+                light.transform.rotation = Quaternion.Euler(48f, -32f, 0f);
+                light.color = new Color(1f, .94f, .82f);
+                light.intensity = 1.35f;
+                light.shadows = LightShadows.Soft;
+                RenderSettings.sun = light;
+            }
         }
 
         // -------------------------------------------------------------------------
@@ -867,8 +971,9 @@ namespace CultivationGame.Systems
         {
             var instance = Instantiate(prefab, position, rotation, transform);
 
-            if (OverlapsSpawn(instance))
+            if (OverlapsSpawn(instance) || (setTerrainLayer && OverlapsTrail(instance)))
             {
+                instance.SetActive(false);
                 Destroy(instance);
                 return null;
             }
@@ -877,6 +982,90 @@ namespace CultivationGame.Systems
                 SetLayerRecursive(instance, _terrainLayer, _interactableLayer);
 
             return instance;
+        }
+
+        private bool OverlapsTrail(GameObject instance)
+        {
+            foreach (var renderer in instance.GetComponentsInChildren<Renderer>())
+                if (_trails.IsReserved(renderer.bounds)) return true;
+            foreach (var collider in instance.GetComponentsInChildren<Collider>())
+                if (_trails.IsReserved(collider.bounds)) return true;
+            return false;
+        }
+
+        private void BuildNavigation()
+        {
+            Physics.SyncTransforms();
+            // Terrain is generated in world coordinates even when its scene authoring
+            // root has an offset. Keep the NavMesh instance at the same world origin.
+            var navigation = new GameObject("Realm Navigation");
+            navigation.transform.SetParent(transform);
+            navigation.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
+            var surface = navigation.AddComponent<NavMeshSurface>();
+            surface.collectObjects = CollectObjects.Children;
+            surface.useGeometry = NavMeshCollectGeometry.PhysicsColliders;
+            surface.layerMask = ~((1 << 4) | (1 << 2));
+            surface.overrideVoxelSize = true;
+            surface.voxelSize = .3f;
+            var sources = new List<NavMeshBuildSource>();
+            NavMeshBuilder.CollectSources(transform, surface.layerMask, surface.useGeometry, 0,
+                new List<NavMeshBuildMarkup>(), sources);
+            for (int i = 0; i < sources.Count; i++)
+            {
+                var source = sources[i];
+                if (source.component != null && source.component.GetComponentInParent<Portal>() != null)
+                    source.area = 1; // Reach the arch from the ground; its roof is not a destination.
+                sources[i] = source;
+                if (source.shape != NavMeshBuildSourceShape.Mesh || !(source.sourceObject is Mesh mesh) || mesh.isReadable) continue;
+                // Imported meshes can bake in the Editor despite being unreadable in
+                // builds. Use their bounds only for navigation, keeping real colliders intact.
+                source.shape = NavMeshBuildSourceShape.Box;
+                source.transform *= Matrix4x4.Translate(mesh.bounds.center);
+                source.size = mesh.bounds.size;
+                source.sourceObject = null;
+                sources[i] = source;
+            }
+            if (_waterHeight > 0f)
+                sources.Add(new NavMeshBuildSource { shape = NavMeshBuildSourceShape.ModifierBox,
+                    transform = Matrix4x4.Translate(new Vector3(0f, _waterHeight * .5f - .5f, 0f)),
+                    size = new Vector3(terrainSize, _waterHeight + 1f, terrainSize), area = 1 });
+            var bounds = new Bounds(new Vector3(0, _terrain.terrainData.size.y * .5f, 0),
+                new Vector3(terrainSize, _terrain.terrainData.size.y + 20f, terrainSize));
+            surface.navMeshData = NavMeshBuilder.BuildNavMeshData(surface.GetBuildSettings(), sources, bounds,
+                Vector3.zero, Quaternion.identity);
+            surface.AddData();
+            if (surface.navMeshData != null) _ownedAssets.Add(surface.navMeshData);
+        }
+
+        private void CreateTrailLandmarks(MinorRealmConfig config)
+        {
+            // Distinct, low silhouettes leave sightlines open and mark the four loop clearings.
+            var material = Resources.Load<Material>("RealmVisuals/Waystone");
+            if (material == null) return;
+            for (int i = 0; i < _trails.Landmarks.Count; i++)
+            {
+                var p = _trails.Landmarks[i];
+                for (int j = 0; j < 3; j++)
+                {
+                    var stone = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                    stone.name = $"Waystone_{i}_{j}";
+                    stone.transform.SetParent(transform);
+                    Vector2 offset = new Vector2(8f + j * 1.1f, 2f);
+                    if (_trails.DistanceAt(p + offset) < 6f) { Destroy(stone); continue; }
+                    float y = SampleY(p.x + offset.x, p.y + offset.y);
+                    stone.transform.position = new Vector3(p.x + offset.x, y + 1f + j * .45f, p.y + offset.y);
+                    stone.transform.localScale = new Vector3(.65f, 2f + j * .9f, .7f);
+                    stone.transform.rotation = Quaternion.Euler(0f, 20f + i * 37f, -5f + j * 3f);
+                    stone.GetComponent<Renderer>().sharedMaterial = material;
+                    if (_terrainLayer >= 0) stone.layer = _terrainLayer;
+                }
+            }
+        }
+
+        private void OnDestroy()
+        {
+            foreach (var asset in _ownedAssets) if (asset != null) Destroy(asset);
+            _ownedAssets.Clear();
         }
 
         private bool OverlapsSpawn(GameObject instance)

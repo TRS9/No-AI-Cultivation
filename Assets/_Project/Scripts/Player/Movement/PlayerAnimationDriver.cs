@@ -1,9 +1,15 @@
+using System.Collections.Generic;
 using UnityEngine;
 using CultivationGame.Core;
 using CultivationGame.Data;
 
 namespace CultivationGame.Player
 {
+    /// <summary>
+    /// Drives animator parameters from movement/health state and receives the
+    /// animation events authored on the imported clips (attack impact, footsteps,
+    /// landing). Lives on the visual child that owns the Animator.
+    /// </summary>
     [RequireComponent(typeof(Animator))]
     public class PlayerAnimationDriver : MonoBehaviour
     {
@@ -11,18 +17,69 @@ namespace CultivationGame.Player
         private PlayerMovement movement;
         private PlayerStats stats;
         private HealthSystem health;
+        private PlayerCombatController combat;
+        private PlayerInteractor interactor;
         private CapsuleCollider capsule;
         private float previousHealth;
+        private float lastLandingHandled = float.NegativeInfinity;
         private static readonly int VerticalSpeed = Animator.StringToHash("VerticalSpeed");
         private static readonly int LocomotionRate = Animator.StringToHash("LocomotionRate");
+        private static readonly int LandRate = Animator.StringToHash("LandRate");
+        private static readonly int Charging = Animator.StringToHash("Charging");
+        private static readonly int Ascending = Animator.StringToHash("Ascending");
+        private static readonly int Fidget = Animator.StringToHash("Fidget");
+        private static readonly int FidgetVariant = Animator.StringToHash("FidgetVariant");
+        private static readonly int HurtTrigger = Animator.StringToHash("Hurt");
+        private static readonly int BreakthroughTrigger = Animator.StringToHash("Breakthrough");
+        private static readonly int InteractTrigger = Animator.StringToHash("Interact");
+        private static readonly int MineTrigger = Animator.StringToHash("Mine");
+        private static readonly int DrinkPillTrigger = Animator.StringToHash("DrinkPill");
+        private static readonly int CastTrigger = Animator.StringToHash("Cast");
+
+        /// <summary>Action triggers that must not linger: one set during meditation would otherwise fire minutes later.</summary>
+        private static readonly int[] ExpiringTriggers = { HurtTrigger, InteractTrigger, MineTrigger, DrinkPillTrigger, CastTrigger, Fidget };
+        private const float TriggerLifetime = .3f;
+        private const float BreakthroughHold = 1.4f;
+
+        private readonly HashSet<int> parameters = new HashSet<int>();
+        private readonly Dictionary<int, float> triggerExpiry = new Dictionary<int, float>();
+        private float ascendingUntil = float.NegativeInfinity;
+        private float idleTime;
+        private float nextFidget;
+        private Vector3 visualRestPosition;
+        private float hoverHeight;
+        private float hoverVelocity;
+        private float meditationStarted;
+        // The current humanoid retarget leaves the lowest boot vertex 0.396 m above
+        // the capsule floor in Meditate. Blend this out independently of realm hover.
+        [SerializeField, Range(0, .6f)] private float seatedRootOffset = .395f;
+        private sealed class FootContact
+        {
+            public bool planted;
+            public Vector3 localPoint;
+            public Transform surface;
+            public bool releasedForStride;
+        }
+        private readonly FootContact leftContact = new FootContact();
+        private readonly FootContact rightContact = new FootContact();
+        public bool LeftFootPlanted => leftContact.planted;
+        public bool RightFootPlanted => rightContact.planted;
+        // Realm indices enumerate sub-stages: Qi Refinement I-IX occupy 1-9.
+        private const int FoundationEstablishmentIndex = 10;
+        public float MeditationHoverHeight { get; private set; }
 
         private void Awake()
         {
             animator = GetComponent<Animator>();
+            visualRestPosition = transform.localPosition;
             movement = GetComponentInParent<PlayerMovement>();
             stats = GetComponentInParent<PlayerStats>();
             health = GetComponentInParent<HealthSystem>();
+            combat = GetComponentInParent<PlayerCombatController>();
+            interactor = GetComponentInParent<PlayerInteractor>();
             capsule = GetComponentInParent<CapsuleCollider>();
+            foreach (var parameter in animator.parameters) parameters.Add(parameter.nameHash);
+            nextFidget = Random.Range(9f, 15f);
         }
 
         private void OnEnable()
@@ -30,9 +87,13 @@ namespace CultivationGame.Player
             GameEvents.OnMeditationToggled += Meditate;
             GameEvents.OnPlayerDied += Die;
             GameEvents.OnPlayerRespawned += Revive;
+            GameEvents.OnRealmBreakthrough += Breakthrough;
             GameDataEvents.OnCraftingStarted += StartCraft;
             GameDataEvents.OnCraftingCompleted += EndCraft;
             GameDataEvents.OnCraftingFailed += EndCraft;
+            GameDataEvents.OnPillConsumed += DrinkPill;
+            GameDataEvents.OnMachinePlaced += MachinePlaced;
+            if (interactor != null) interactor.Interacted += Interacted;
             if (health != null)
             {
                 previousHealth = health.CurrentHealth;
@@ -42,64 +103,243 @@ namespace CultivationGame.Player
 
         private void OnDisable()
         {
+            ResetHover();
             GameEvents.OnMeditationToggled -= Meditate;
             GameEvents.OnPlayerDied -= Die;
             GameEvents.OnPlayerRespawned -= Revive;
+            GameEvents.OnRealmBreakthrough -= Breakthrough;
             GameDataEvents.OnCraftingStarted -= StartCraft;
             GameDataEvents.OnCraftingCompleted -= EndCraft;
             GameDataEvents.OnCraftingFailed -= EndCraft;
+            GameDataEvents.OnPillConsumed -= DrinkPill;
+            GameDataEvents.OnMachinePlaced -= MachinePlaced;
+            if (interactor != null) interactor.Interacted -= Interacted;
             if (health != null) health.OnHealthChanged -= HealthChanged;
         }
 
         private void Start()
         {
             Meditate(stats != null && stats.isMeditating);
-            animator.SetLayerWeight(1, 0);
+            if (animator.layerCount > 1) animator.SetLayerWeight(1, 0);
         }
+
         private void Update()
         {
             if (movement == null || movement.rb == null) return;
             animator.SetFloat(VerticalSpeed, movement.rb.linearVelocity.y);
             float speed = new Vector2(movement.rb.linearVelocity.x, movement.rb.linearVelocity.z).magnitude;
-            animator.SetFloat(LocomotionRate, speed < .05f ? 1 : speed < movement.moveSpeed ? Mathf.Clamp(speed / movement.moveSpeed, .2f, 1) : 1);
-            // A null-motion override state retains its last pose. Fade the action
-            // layer out completely while locomotion or full-body actions own it.
-            var current = animator.GetCurrentAnimatorStateInfo(1);
-            var next = animator.GetNextAnimatorStateInfo(1);
-            bool action = animator.IsInTransition(1) ? !next.IsName("Empty") : !current.IsName("Empty");
-            float target = action && !animator.GetBool("Dead") && !animator.GetBool("Meditating") ? 1 : 0;
-            animator.SetLayerWeight(1, Mathf.MoveTowards(animator.GetLayerWeight(1), target, Time.deltaTime * 20));
+            // The locomotion tree's last calibrated threshold is 3.6 m/s.
+            // Faster sprinting must advance the stride rather than slide its feet.
+            animator.SetFloat(LocomotionRate, speed < .05f ? 1 : speed < movement.moveSpeed ? Mathf.Clamp(speed / movement.moveSpeed, .2f, 1) : Mathf.Max(1, speed / 3.6f));
+
+            // Soft landings play the Land clip briskly; hard ones linger in the crouch.
+            if (movement.LastLandingTime > lastLandingHandled)
+            {
+                lastLandingHandled = movement.LastLandingTime;
+                animator.SetFloat(LandRate, Mathf.Lerp(1.35f, 0.7f, movement.LastLandingStrength));
+                GameEvents.RaisePlayerLanded(transform.position, movement.LastLandingStrength);
+            }
+
+            // The wind-up pose shows only once a press has become a hold (ChargeProgress stays 0 for a tap).
+            if (parameters.Contains(Charging))
+                animator.SetBool(Charging, combat != null && combat.ChargeProgress > 0f && !combat.IsAttacking && !combat.IsDead);
+            if (parameters.Contains(Ascending))
+                animator.SetBool(Ascending, Time.time < ascendingUntil);
+
+            if (animator.layerCount > 1)
+            {
+                // A null-motion override state retains its last pose. Fade the action
+                // layer out completely while locomotion or full-body actions own it.
+                var current = animator.GetCurrentAnimatorStateInfo(1);
+                var next = animator.GetNextAnimatorStateInfo(1);
+                bool action = animator.IsInTransition(1) ? !next.IsName("Empty") : !current.IsName("Empty");
+                bool fullBody = OwnsFullBody(animator.GetCurrentAnimatorStateInfo(0)) ||
+                    (animator.IsInTransition(0) && OwnsFullBody(animator.GetNextAnimatorStateInfo(0)));
+                float target = action && !fullBody && !animator.GetBool("Dead") && !animator.GetBool("Meditating") ? 1 : 0;
+                animator.SetLayerWeight(1, fullBody ? 0 : Mathf.MoveTowards(animator.GetLayerWeight(1), target, Time.deltaTime * 12));
+            }
+
+            UpdateFidget(speed);
+            ExpireTriggers();
         }
 
-        private void Meditate(bool value) => animator.SetBool("Meditating", value);
+        private static bool OwnsFullBody(AnimatorStateInfo state) => state.IsName("Dodge") || state.IsName("QiLeap") ||
+            state.IsName("Breakthrough") || state.IsName("GetUp") || state.IsName("Death") || state.IsName("Meditate");
+
+        private void LateUpdate()
+        {
+            // Move only the visual child. Physics, interaction reach and the camera
+            // anchor remain attached to the grounded player root.
+            if (movement == null || transform == movement.transform) return;
+            var state = animator.GetCurrentAnimatorStateInfo(0);
+            float poseWeight = state.IsName("Meditate") ? 1 : 0;
+            if (animator.IsInTransition(0))
+            {
+                float blend = Mathf.Clamp01(animator.GetAnimatorTransitionInfo(0).normalizedTime);
+                poseWeight = Mathf.Lerp(poseWeight, animator.GetNextAnimatorStateInfo(0).IsName("Meditate") ? 1 : 0, blend);
+            }
+            int realm = stats != null && stats.currentRealm != null ? stats.currentRealm.realmIndex : 0;
+            bool levitating = stats != null && stats.isMeditating && realm >= FoundationEstablishmentIndex &&
+                              !animator.GetBool("Dead") && Time.time >= ascendingUntil;
+            float target = levitating ? Mathf.Min(.65f, .35f + (realm - FoundationEstablishmentIndex) * .015f) : 0;
+            hoverHeight = Mathf.SmoothDamp(hoverHeight, target, ref hoverVelocity, .55f);
+            float breath = Mathf.Sin((Time.time - meditationStarted) * Mathf.PI * .5f) * .025f;
+            MeditationHoverHeight = Mathf.Max(0, hoverHeight + breath * Mathf.Clamp01(hoverHeight / .35f)) * poseWeight;
+            transform.localPosition = visualRestPosition + Vector3.up *
+                (MeditationHoverHeight - seatedRootOffset * poseWeight);
+        }
+
+        private void ResetHover()
+        {
+            hoverHeight = hoverVelocity = MeditationHoverHeight = 0;
+            transform.localPosition = visualRestPosition;
+        }
+
+        /// <summary>Standing still long enough plays a look-around, on a randomised timer so it never feels scripted.</summary>
+        private void UpdateFidget(float speed)
+        {
+            if (!parameters.Contains(Fidget)) return;
+            bool idle = speed < .05f && movement.IsGrounded() && !movement.IsControlBlocked
+                        && !animator.IsInTransition(0) && animator.GetCurrentAnimatorStateInfo(0).IsName("Movement")
+                        && (animator.layerCount < 2 || animator.GetLayerWeight(1) <= 0f)
+                        && !animator.GetBool("Meditating") && !animator.GetBool("Crafting") && !animator.GetBool("Dead");
+            if (!idle) { idleTime = 0f; return; }
+            idleTime += Time.deltaTime;
+            if (idleTime < nextFidget) return;
+            idleTime = 0f;
+            nextFidget = Random.Range(10f, 18f);
+            if (parameters.Contains(FidgetVariant)) animator.SetFloat(FidgetVariant, Random.Range(0, 3));
+            Trigger(Fidget);
+        }
+
+        private void ExpireTriggers()
+        {
+            if (triggerExpiry.Count == 0) return;
+            foreach (int hash in ExpiringTriggers)
+            {
+                if (triggerExpiry.TryGetValue(hash, out float expiry) && Time.time > expiry)
+                {
+                    animator.ResetTrigger(hash);
+                    triggerExpiry.Remove(hash);
+                }
+            }
+        }
+
+        private void Trigger(int hash)
+        {
+            if (!parameters.Contains(hash) || animator.GetBool("Dead")) return;
+            animator.SetTrigger(hash);
+            triggerExpiry[hash] = Time.time + TriggerLifetime;
+        }
+
+        /// <summary>True when the controller defines the parameter (tests and NPC controllers may not).</summary>
+        public static bool HasParameter(Animator target, string name)
+        {
+            if (target == null || target.runtimeAnimatorController == null) return false;
+            foreach (var parameter in target.parameters)
+                if (parameter.name == name) return true;
+            return false;
+        }
+
+        private void Meditate(bool value)
+        {
+            if (value && !animator.GetBool("Meditating")) meditationStarted = Time.time;
+            animator.SetBool("Meditating", value);
+        }
         private void StartCraft(RecipeData recipe) => animator.SetBool("Crafting", true);
         private void EndCraft(RecipeData recipe) => animator.SetBool("Crafting", false);
-        private void Die() { animator.SetBool("Dead", true); animator.SetBool("Crafting", false); }
-        private void Revive() { animator.SetBool("Dead", false); animator.ResetTrigger("Hurt"); }
+        private void DrinkPill(PillData pill) => Trigger(DrinkPillTrigger);
+        private void MachinePlaced(MachineData machine, Vector3 position, Quaternion rotation) => Trigger(CastTrigger);
+        private void Die() { ResetHover(); animator.SetBool("Dead", true); animator.SetBool("Crafting", false); }
+
+        private void Revive()
+        {
+            ResetHover();
+            animator.SetBool("Dead", false);
+            foreach (int hash in ExpiringTriggers) animator.ResetTrigger(hash);
+            triggerExpiry.Clear();
+            idleTime = 0f;
+        }
+
+        private void Breakthrough(bool success, string realmName)
+        {
+            if (!success) { Trigger(HurtTrigger); return; }
+            if (!parameters.Contains(BreakthroughTrigger)) return;
+            // Holds off the meditation pose until the burst has played out.
+            ascendingUntil = Time.time + BreakthroughHold;
+            if (parameters.Contains(Ascending)) animator.SetBool(Ascending, true);
+            animator.SetTrigger(BreakthroughTrigger);
+        }
+
+        private void Interacted(IInteractable target)
+        {
+            var gesture = target is IInteractGesture custom ? custom.Gesture : InteractGesture.Reach;
+            if (gesture == InteractGesture.None || animator.GetBool("Meditating")) return;
+            Trigger(gesture == InteractGesture.Mine ? MineTrigger : InteractTrigger);
+        }
+
         private void HealthChanged(float value, float max)
         {
-            if (value < previousHealth && value > 0) animator.SetTrigger("Hurt");
+            if (value < previousHealth && value > 0) Trigger(HurtTrigger);
             previousHealth = value;
+        }
+
+        // ------------------------------------------------------------------ //
+        //  Animation events (authored on the imported FBX clips)
+        // ------------------------------------------------------------------ //
+
+        /// <summary>Attack clip contact frame — the swing deals its damage now.</summary>
+        public void OnAttackImpact()
+        {
+            if (combat != null) combat.ApplyAttackHit();
+        }
+
+        public void OnFootstep()
+        {
+            if (movement != null && movement.IsGrounded())
+                GameEvents.RaisePlayerFootstep(transform.position);
         }
 
         private void OnAnimatorIK(int layer)
         {
             if (layer != 0 || movement == null || capsule == null || !movement.IsGrounded() ||
-                movement.IsControlBlocked || !animator.GetCurrentAnimatorStateInfo(0).IsName("Movement")) return;
-            AdjustFoot(AvatarIKGoal.LeftFoot, HumanBodyBones.LeftFoot, animator.leftFeetBottomHeight);
-            AdjustFoot(AvatarIKGoal.RightFoot, HumanBodyBones.RightFoot, animator.rightFeetBottomHeight);
+                movement.IsControlBlocked || !animator.GetCurrentAnimatorStateInfo(0).IsName("Movement"))
+            {
+                leftContact.planted = rightContact.planted = false;
+                leftContact.releasedForStride = rightContact.releasedForStride = false;
+                return;
+            }
+            AdjustFoot(AvatarIKGoal.LeftFoot, HumanBodyBones.LeftFoot, animator.leftFeetBottomHeight, leftContact);
+            AdjustFoot(AvatarIKGoal.RightFoot, HumanBodyBones.RightFoot, animator.rightFeetBottomHeight, rightContact);
         }
 
-        private void AdjustFoot(AvatarIKGoal goal, HumanBodyBones bone, float soleHeight)
+        private void AdjustFoot(AvatarIKGoal goal, HumanBodyBones bone, float soleHeight, FootContact contact)
         {
             Transform foot = animator.GetBoneTransform(bone);
+            if (foot == null) return;
             float lift = foot.position.y - capsule.bounds.min.y - soleHeight;
-            float weight = Mathf.Clamp01(1 - Mathf.Max(0, lift) / .14f);
+            float weight = 1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.015f, .085f, lift));
             if (!Physics.Raycast(foot.position + Vector3.up * .3f, Vector3.down, out var hit,
-                .65f, movement.groundLayer, QueryTriggerInteraction.Ignore)) return;
+                .65f, movement.GroundMask, QueryTriggerInteraction.Ignore))
+            { contact.planted = false; return; }
+            if (weight < .25f) { contact.planted = false; contact.releasedForStride = false; }
+            if (!contact.surface) contact.planted = false;
+            if (contact.planted && Vector3.Distance(contact.surface.TransformPoint(contact.localPoint), foot.position) > .38f)
+            { contact.planted = false; contact.releasedForStride = true; }
+            if (!contact.planted && !contact.releasedForStride && weight > .85f)
+            {
+                contact.surface = hit.collider.transform;
+                contact.localPoint = contact.surface.InverseTransformPoint(hit.point);
+                contact.planted = true;
+            }
+            // A planted sole holds its position on the contacted surface until
+            // the authored foot lifts. Local coordinates also follow platforms.
+            Vector3 point = contact.planted ? contact.surface.TransformPoint(contact.localPoint) : hit.point;
+            // Never pull a foot below the capsule's floor (stair edges) or above the knee.
+            float targetY = Mathf.Clamp(point.y + soleHeight, capsule.bounds.min.y - .05f, capsule.bounds.min.y + .45f);
             animator.SetIKPositionWeight(goal, weight);
             animator.SetIKRotationWeight(goal, weight * .65f);
-            animator.SetIKPosition(goal, hit.point + Vector3.up * soleHeight);
+            animator.SetIKPosition(goal, new Vector3(point.x, targetY, point.z));
             animator.SetIKRotation(goal, Quaternion.FromToRotation(Vector3.up, hit.normal) * animator.GetIKRotation(goal));
         }
     }

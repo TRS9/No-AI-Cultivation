@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5aa2034f99f144428a7e8852f3324579, type: 3}
+  m_Name: ElderShenWelcome
+  m_EditorClassIdentifier: Game.Data::CultivationGame.Data.DialogueNode
+  dialogueText: "Keep your voice down. The wardens count our ingots every night. What they never count is how many of us still remember the way out."
+  choices:
+  - choiceText: I want to take the oath.
+    nextNode: {fileID: 11400000, guid: 6ac495aad31841e3bc88a013b5545a1d, type: 2}
+  - choiceText: How do I keep the furnace lit?
+    nextNode: {fileID: 11400000, guid: 71eb809e30e544d195c2a629d1fdff78, type: 2}
+  - choiceText: Who hid the seals?
+    nextNode: {fileID: 11400000, guid: af7b3a17379644b98b5a0a266d7f04ff, type: 2}
+  - choiceText: Until next time.
+    nextNode: {fileID: 0}

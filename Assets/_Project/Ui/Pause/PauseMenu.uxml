@@ -1,28 +1,47 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="../Global.uss"/>
     <Style src="project://database/Assets/_Project/Ui/Pause/PauseMenu.uss?fileID=7433441132597879392&amp;guid=e1e91b092bf99b540811746d177ae22a&amp;type=3#PauseMenu"/>
+    <!-- The scrim is a child of the panel, sized to the whole screen and painted
+         behind it, so one display toggle in PauseMenuController shows and hides both. -->
     <ui:VisualElement name="PausePanel" class="panel pause-panel" style="display: none;">
+        <ui:VisualElement name="PauseScrim" class="pause-scrim" picking-mode="Ignore"/>
         <ui:VisualElement class="panel-header" style="justify-content: center;">
             <ui:Label text="PAUSED" class="panel-title pause-title"/>
         </ui:VisualElement>
-        <ui:Button text="RESUME" name="ResumeBtn" class="menu-btn"/>
-        <ui:Button text="SAVE" name="SaveBtn" class="menu-btn"/>
-        <ui:Button text="LOAD" name="LoadBtn" class="menu-btn"/>
-        <ui:Button text="NEW GAME" name="NewGameBtn" class="menu-btn"/>
-        <ui:Button text="QUIT" name="QuitBtn" class="menu-btn"/>
-        <ui:VisualElement class="volume-section">
-            <ui:Label text="AUDIO" class="volume-header"/>
-            <ui:VisualElement class="volume-row">
-                <ui:Label text="Master" class="volume-label"/>
-                <ui:Slider name="MasterVolumeSlider" low-value="0" high-value="1" value="1" class="volume-slider"/>
+        <!-- Two columns: one stacked column grew taller than a 720p screen once
+             Main Menu and the settings were added, and the bottom was cut off. -->
+        <ui:VisualElement class="pause-body">
+            <ui:VisualElement class="pause-actions">
+                <ui:Button text="RESUME" name="ResumeBtn" class="menu-btn menu-btn--primary"/>
+                <ui:Button text="SAVE" name="SaveBtn" class="menu-btn"/>
+                <ui:Button text="LOAD" name="LoadBtn" class="menu-btn"/>
+                <ui:Button text="CONTROLS" name="ControlsBtn" class="menu-btn"/>
+                <ui:Button text="MAIN MENU" name="MainMenuBtn" class="menu-btn"/>
+                <ui:VisualElement class="pause-actions__gap"/>
+                <ui:Button text="NEW GAME" name="NewGameBtn" class="menu-btn menu-btn--danger"/>
+                <ui:Button text="QUIT" name="QuitBtn" class="menu-btn menu-btn--danger"/>
             </ui:VisualElement>
-            <ui:VisualElement class="volume-row">
-                <ui:Label text="SFX" class="volume-label"/>
-                <ui:Slider name="SFXVolumeSlider" low-value="0" high-value="1" value="1" class="volume-slider"/>
-            </ui:VisualElement>
-            <ui:VisualElement class="volume-row">
-                <ui:Label text="Music" class="volume-label"/>
-                <ui:Slider name="MusicVolumeSlider" low-value="0" high-value="1" value="1" class="volume-slider"/>
+            <ui:VisualElement class="pause-settings">
+                <ui:VisualElement class="volume-section">
+                    <ui:Label text="AUDIO" class="volume-header"/>
+                    <ui:VisualElement class="volume-row">
+                        <ui:Label text="Master" class="volume-label"/>
+                        <ui:Slider name="MasterVolumeSlider" low-value="0" high-value="1" value="1" class="volume-slider"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="volume-row">
+                        <ui:Label text="Effects" class="volume-label"/>
+                        <ui:Slider name="SFXVolumeSlider" low-value="0" high-value="1" value="1" class="volume-slider"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="volume-row">
+                        <ui:Label text="Music" class="volume-label"/>
+                        <ui:Slider name="MusicVolumeSlider" low-value="0" high-value="1" value="1" class="volume-slider"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="options-section">
+                    <ui:Label text="OPTIONS" class="volume-header"/>
+                    <ui:Toggle name="ControlsStartupToggle" label="Show controls on startup" class="option-toggle"/>
+                    <ui:Toggle name="SprintToggle" label="Toggle sprint (tap Shift)" class="option-toggle"/>
+                </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

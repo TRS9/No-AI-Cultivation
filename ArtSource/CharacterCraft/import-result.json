@@ -1,0 +1,28 @@
+{
+  "success": true,
+  "command": "command run_script",
+  "data": {
+    "command": "run_script",
+    "parameters": {
+      "file": "AgentScripts/StyleCastIntegration.cs",
+      "entry": "StyleCastIntegration.Import",
+      "timeout_ms": "120000"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 651,
+      "executeMs": 11742,
+      "assemblyName": "PipelineRunScript_StyleCastIntegration_7e56453de990407ca7b148f6f128fd27",
+      "success": true,
+      "result": "Four characters imported with valid Humanoid avatars, three mesh LODs and unwrapped surface Shader Graph materials."
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "C:\\Users\\trs13\\OneDrive\\Dokumente\\Cultivation Games\\Unity\\No AI Cultivation"
+    },
+    "success": true
+  },
+  "errors": [],
+  "warnings": []
+}

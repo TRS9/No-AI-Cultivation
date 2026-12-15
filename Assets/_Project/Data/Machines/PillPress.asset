@@ -12,16 +12,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 12b62cd31f2c4ed3a97ec43a420e2e59, type: 3}
   m_Name: PillPress
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.MachineData
-  machineName: PillPress
-  description: 
-  icon: {fileID: 0}
+  machineId: 7de3da4657024cbdb1934fd750bae51c
+  machineName: Pill Press
+  description: Presses pills in batches. Requires Qi Refinement I.
+  icon: {fileID: 21300000, guid: 1bccb2058cca1154080c2951e5163c27, type: 3}
   machineType: 6
-  prefab: {fileID: 1341001637488546584, guid: 5c5d991b4f633ae45be8725c2079a1f7, type: 3}
+  prefab: {fileID: 3821406247560929826, guid: 1a8ae08286981394a81158521721821e, type: 3}
   ghostPrefab: {fileID: 5113866121212887693, guid: 1272555552051f047b718b4af6a35f34, type: 3}
   gridSize: {x: 3, y: 3}
-  buildCost: []
-  requiredCultivationRealm: {fileID: 0}
+  buildCost:
+  - item: {fileID: 11400000, guid: 82d1bc56afc746ecac9946bd85a39065, type: 2}
+    amount: 10
+  - item: {fileID: 11400000, guid: e8367e084be94a42be5554d833557c68, type: 2}
+    amount: 4
+  requiredCultivationRealm: {fileID: 11400000, guid: efb29ca98e5dd554e9c07598585fd7a4, type: 2}
   processingSpeed: 1
   inputSlots: 3
   outputSlots: 1
-  qiConsumptionRate: 8
+  defaultRecipe: {fileID: 11400000, guid: 502426d9b84a43a7b89706616384db8c, type: 2}
+  qiConsumptionRate: 1.5

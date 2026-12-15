@@ -1,26 +1,27 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:cult="CultivationGame.UI" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="../Global.uss"/>
     <Style src="HUD.uss"/>
-    <ui:VisualElement name="HUD" style="position: absolute; top: 0; left: 0; padding: 35px;">
+    <ui:VisualElement name="HUD" style="position: absolute; top: 0; left: 0; padding: 22px;">
         <ui:VisualElement class="bars-row" style="margin-bottom: 12px;">
             <ui:VisualElement class="bar-group">
-                <ui:Label text="HP" class="bar-label"/>
-                <ui:ProgressBar value="100" title="" name="HealthBar" class="hud-bar"/>
+                <ui:Label text="HEALTH" class="bar-label bar-label--health"/>
+                <cult:VitalBar value="100" title="" name="HealthBar" kind="Health" segments="10" class="hud-bar"/>
                 <ui:Label text="HP 0/0" name="HealthLabel" class="bar-value-label"/>
             </ui:VisualElement>
             <ui:VisualElement class="bar-group">
-                <ui:Label text="Stamina" class="bar-label"/>
-                <ui:ProgressBar value="100" title="" name="StaminaBar" class="hud-bar"/>
+                <ui:Label text="STAMINA" class="bar-label bar-label--stamina"/>
+                <cult:VitalBar value="100" title="" name="StaminaBar" kind="Stamina" segments="5" class="hud-bar"/>
             </ui:VisualElement>
         </ui:VisualElement>
-        <cult:LiquidCircle name="QiCircle" style="height: 90px; width: 90px; margin-left: 30px; border-width: 2px; border-color: rgba(180, 140, 50, 0.45);">
-            <ui:Label text="Qi&#10;0/0" name="QiLabel" style="position: absolute; top: 0; left: 0; bottom: 0; right: 0; -unity-text-align: middle-center; -unity-font-style: bold; color: rgb(212, 168, 74); font-size: 12px; letter-spacing: 0.5px;"/>
+        <cult:LiquidCircle name="QiCircle" class="liquid-circle qi-circle">
+            <ui:Label text="Qi&#10;0/0" name="QiLabel" class="qi-circle__label"/>
         </cult:LiquidCircle>
-        <ui:VisualElement style="margin-top: 8px; margin-left: 30px;">
+        <ui:VisualElement class="realm-summary" style="margin-top: 8px; margin-left: 0;">
             <ui:Label text="" name="RealmNameLabel" class="realm-name"/>
-            <ui:Label text="" name="SubStageLabel" class="realm-sub"/>
+            <ui:Label text="" name="CultivationLabel" class="cultivation-label" picking-mode="Ignore"/>
         </ui:VisualElement>
-        <ui:Button text="⬡ Breakthrough" name="BreakthroughBtn" selectable="false" focusable="false" class="breakthrough-btn" style="margin-top: 12px;"/>
+        <ui:Label text="" name="MomentumChip" class="momentum-chip" style="margin-left: 0;"/>
+        <ui:Button text="Breakthrough" name="BreakthroughBtn" selectable="false" focusable="false" class="breakthrough-btn" style="margin-top: 12px;"/>
         <ui:VisualElement name="BuffContainer" class="buff-container"/>
     </ui:VisualElement>
     <ui:Label text="" name="MeditationBonusLabel" class="meditation-bonus"/>
@@ -28,6 +29,22 @@
         <ui:VisualElement class="crosshair__h"/>
         <ui:VisualElement class="crosshair__v"/>
     </ui:VisualElement>
-    <ui:Label text="Press E to Interact" name="InteractPrompt" class="interact-prompt" style="display: none;"/>
+    <ui:Label text="" name="InteractPrompt" class="interact-prompt" style="display: none;"/>
+    <ui:ProgressBar name="HeavyAttackCharge" class="heavy-attack-charge" picking-mode="Ignore" style="display: none;"/>
     <ui:VisualElement name="ResourcePickupContainer" class="resource-pickup-container"/>
+    <ui:VisualElement name="NotificationContainer" class="notification-container" picking-mode="Ignore"/>
+    <ui:VisualElement name="PlacementFeedback" class="placement-feedback" picking-mode="Ignore" style="display: none;">
+        <ui:Label text="" name="PlacementMachine" class="placement-feedback__machine"/>
+        <ui:Label text="" name="PlacementReason" class="placement-feedback__reason"/>
+    </ui:VisualElement>
+    <ui:VisualElement name="ObjectivePanel" class="objective-panel" picking-mode="Ignore" style="display: none;">
+        <ui:Label text="OBJECTIVE" name="ObjectiveCounter" class="objective-panel__counter"/>
+        <ui:Label text="" name="ObjectiveTitle" class="objective-panel__title"/>
+        <ui:Label text="" name="ObjectiveHint" class="objective-panel__hint"/>
+    </ui:VisualElement>
+    <ui:VisualElement name="ControlsOverlay" class="controls-overlay" picking-mode="Ignore" style="display: none;"/>
+    <ui:VisualElement name="ReturnGuidance" class="return-guidance" picking-mode="Ignore" style="display: none;">
+        <ui:Label name="ReturnDistance" class="return-guidance__title" picking-mode="Ignore"/>
+        <ui:Label name="ReturnDirection" class="return-guidance__hint" picking-mode="Ignore"/>
+    </ui:VisualElement>
 </ui:UXML>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-09-14 10:05:33Z" end-time="2026-09-14 10:05:48Z" duration="14,1704675">
+  <test-suite type="TestSuite" id="1069" name="No AI Cultivation" fullname="No AI Cultivation" runstate="Runnable" testcasecount="58" result="Passed" start-time="2026-09-14 10:05:33Z" end-time="2026-09-14 10:05:48Z" duration="14.170468" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1063" name="Game.Movement.Tests.dll" fullname="C:/Users/trs13/OneDrive/Dokumente/Cultivation Games/Unity/No AI Cultivation/Library/ScriptAssemblies/Game.Movement.Tests.dll" runstate="Runnable" testcasecount="58" result="Passed" start-time="2026-09-14 10:05:33Z" end-time="2026-09-14 10:05:48Z" duration="14.137785" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="22092" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1064" name="CultivationGame" fullname="CultivationGame" runstate="Runnable" testcasecount="58" result="Passed" start-time="2026-09-14 10:05:33Z" end-time="2026-09-14 10:05:48Z" duration="14.131979" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1065" name="Tests" fullname="CultivationGame.Tests" runstate="Runnable" testcasecount="58" result="Passed" start-time="2026-09-14 10:05:33Z" end-time="2026-09-14 10:05:48Z" duration="14.124607" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1033" name="SessionLifecycleTests" fullname="CultivationGame.Tests.SessionLifecycleTests" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" testcasecount="21" result="Passed" start-time="2026-09-14 10:05:33Z" end-time="2026-09-14 10:05:48Z" duration="14.118060" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1040" name="GeneratedRealms_HaveDryConnectedTrailsWaterAndWorkingEnemies" fullname="CultivationGame.Tests.SessionLifecycleTests.GeneratedRealms_HaveDryConnectedTrailsWaterAndWorkingEnemies" methodname="GeneratedRealms_HaveDryConnectedTrailsWaterAndWorkingEnemies" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="778879707" result="Passed" start-time="2026-09-14 10:05:34Z" end-time="2026-09-14 10:05:48Z" duration="14.088174" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+[MinorRealm] placed 5 enemy spawn point(s)
+Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+[MinorRealm] placed 6 enemy spawn point(s)
+Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+[MinorRealm] placed 5 enemy spawn point(s)
+Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+[MinorRealm] placed 7 enemy spawn point(s)
+Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+[MinorRealm] placed 5 enemy spawn point(s)
+Saving results to: C:\Users\trs13\OneDrive\Dokumente\Cultivation Games\Unity\No AI Cultivation\ArtSource\Playtests\Tests-PlayMode.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

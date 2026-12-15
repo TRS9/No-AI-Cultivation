@@ -16,10 +16,15 @@ MonoBehaviour:
   realmIndex: 15
   description: Unifying body and qi.
   qiCapacity: 320
-  baseQiRate: 4
-  breakthroughSuccessRate: 0.85
+  cultivationRequired: 18980
+  meditationCultivationRate: 0.8435555555555555
+  baseQiRate: 2.98
+  breakthroughSuccessRate: 0.9
   spiritSenseRange: 60
   subStage: 3
   baseDamage: 80
   baseDefense: 30
+  staminaBonus: 60
+  grantsQiLeap: 0
+  unlockText: 
   nextRealm: {fileID: 11400000, guid: 023e6d3909725be43b4bd2f20b203255, type: 2}

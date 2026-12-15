@@ -1,0 +1,1099 @@
+{
+  "success": true,
+  "command": "command run_tests",
+  "data": {
+    "command": "run_tests",
+    "parameters": {
+      "mode": "editor"
+    },
+    "result": {
+      "Summary": {
+        "Total": 152,
+        "Passed": 152,
+        "Failed": 0,
+        "Skipped": 0,
+        "Inconclusive": 0
+      },
+      "Results": [
+        {
+          "FullName": "CultivationGame.Tests.AuthoredTrailNetworkTests.ClearanceUsesWorldXZAndIncludesTheFeatheredShoulder",
+          "Status": "Passed",
+          "Duration": 0.0331965,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.AuthoredTrailNetworkTests.EndCapsDoNotExtendAnInfiniteStripBeyondThePath",
+          "Status": "Passed",
+          "Duration": 0.0009611,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.AuthoredTrailNetworkTests.JunctionUsesTheNearestTrailRegardlessOfRouteOrder",
+          "Status": "Passed",
+          "Duration": 0.0014153,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.AuthoredTrailNetworkTests.RepeatedPointsDoNotProduceNaN",
+          "Status": "Passed",
+          "Duration": 0.0010109,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.AuthoredTrailNetworkTests.ReplacingRoutesClearsOldBoundsAndSupportsEmptyData",
+          "Status": "Passed",
+          "Duration": 0.001259,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.BaseMachineTests.DuplicateInputsRequireCombinedQuantity",
+          "Status": "Passed",
+          "Duration": 0.0249523,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.BaseMachineTests.FullOutputRetainsBatchUntilSpaceIsAvailable",
+          "Status": "Passed",
+          "Duration": 0.0138215,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.BaseMachineTests.RecipeChangeDoesNotChangePaidBatchOutput",
+          "Status": "Passed",
+          "Duration": 0.010734,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.BaseMachineTests.SaveManagerRoundTripKeepsActiveAndSelectedRecipesSeparate",
+          "Status": "Passed",
+          "Duration": 0.0200505,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.BaseMachineTests.SerializedBatchResumesWithoutPayingTwice",
+          "Status": "Passed",
+          "Duration": 0.0133104,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.BaseMachineTests.WrongMachineOrMissingPowerDoesNotConsumeInputs",
+          "Status": "Passed",
+          "Duration": 0.0076438,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.BuildViewPolishTests.FirstPersonKeepsEyesInsideCapsuleClampsPitchAndRestoresRendering",
+          "Status": "Passed",
+          "Duration": 0.0123945,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.BuildViewPolishTests.GridDoesNotDrawFloatingLinesWhereGroundIsMissing",
+          "Status": "Passed",
+          "Duration": 0.0156632,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.BuildViewPolishTests.GridFollowsRaisedGroundAndUsesTwoMeshesWithFadedEdges",
+          "Status": "Passed",
+          "Duration": 0.0230971,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.BuildViewPolishTests.PipeInteractionRaisesInspectorEvent",
+          "Status": "Passed",
+          "Duration": 0.0017474,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.BuildViewPolishTests.RebindingFirstPersonRestoresOldBodyAndTracksNewPlayer",
+          "Status": "Passed",
+          "Duration": 0.0014144,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.ContentIconTests.EveryItemDataAssetHasAnInventoryIcon",
+          "Status": "Passed",
+          "Duration": 0.1090386,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.CraftingRequirementsTests.IncompleteRecipesAndInsufficientDuplicateIngredientsCannotCraft",
+          "Status": "Passed",
+          "Duration": 0.0101605,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.CultivationEconomyTests.EveryTierHasAnUnlockedAcyclicProductionChainAndUsableMachine",
+          "Status": "Passed",
+          "Duration": 0.235678,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.CultivationEconomyTests.QiDrainCannotEraseCultivationAndOverflowIsBounded",
+          "Status": "Passed",
+          "Duration": 0.0143586,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.CultivationEconomyTests.TenMinutesMeditationCannotAdvanceEvenTheFirstRealm",
+          "Status": "Passed",
+          "Duration": 0.0147431,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.FallDamageTests.HigherCultivation_RaisesSafeHeight_AndMitigatesDamage",
+          "Status": "Passed",
+          "Duration": 0.0023046,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.FallDamageTests.JumpAndQiLeapOffAChest_IsHarmless",
+          "Status": "Passed",
+          "Duration": 0.0010192,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.FallDamageTests.RealDrops_StillHurt_ButNeverOutright",
+          "Status": "Passed",
+          "Duration": 0.0010767,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.LootSystemTests.GenerateLoot_AmountWithinMinMax",
+          "Status": "Passed",
+          "Duration": 0.0084476,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.LootSystemTests.GenerateLoot_EmptyTable_ReturnsEmptyList",
+          "Status": "Passed",
+          "Duration": 0.0044566,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.LootSystemTests.GenerateLoot_EnemyDataNullLootTable_ReturnsEmpty",
+          "Status": "Passed",
+          "Duration": 0.0009212,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.LootSystemTests.GenerateLoot_FromEnemyData_UsesLootTable",
+          "Status": "Passed",
+          "Duration": 0.0047647,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.LootSystemTests.GenerateLoot_GuaranteedDrop_AlwaysReturnsItem",
+          "Status": "Passed",
+          "Duration": 0.0058423,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.LootSystemTests.GenerateLoot_MultipleGuaranteedDrops_ReturnsAll",
+          "Status": "Passed",
+          "Duration": 0.0055079,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.LootSystemTests.GenerateLoot_NullItem_IsSkipped",
+          "Status": "Passed",
+          "Duration": 0.0005144,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.LootSystemTests.GenerateLoot_NullTable_ReturnsEmptyList",
+          "Status": "Passed",
+          "Duration": 0.0002757,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.MachineInventoryTests.CachedTotalStaysCorrectAcrossMutationsAndLoad",
+          "Status": "Passed",
+          "Duration": 0.0064291,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.MachineInventoryTests.CapacityCheckCannotOverflow",
+          "Status": "Passed",
+          "Duration": 0.0066333,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.MachineInventoryTests.Clear_EmptiesInventoryCompletely",
+          "Status": "Passed",
+          "Duration": 0.0042643,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.MachineInventoryTests.GetSnapshot_ReturnsIndependentCopy",
+          "Status": "Passed",
+          "Duration": 0.0086437,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.MachineInventoryTests.GetSnapshot_ThenLoadFrom_RoundTrip_PreservesData",
+          "Status": "Passed",
+          "Duration": 0.0039702,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.MachineInventoryTests.HasSpace_ReturnsCorrectResult",
+          "Status": "Passed",
+          "Duration": 0.0075594,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.MachineInventoryTests.LoadFrom_OnEmptyData_ClearsPreviousContent",
+          "Status": "Passed",
+          "Duration": 0.00817,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.MachineInventoryTests.LoadFrom_RestoresInventoryState",
+          "Status": "Passed",
+          "Duration": 0.0036251,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.MachineInventoryTests.OnChanged_FiresOnAddAndRemove",
+          "Status": "Passed",
+          "Duration": 0.0054874,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.MachineInventoryTests.SequentialAddRemoveAdd_MaintainsCorrectState",
+          "Status": "Passed",
+          "Duration": 0.0029215,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.MachineInventoryTests.TotalCount_MultipleDifferentItems_SumsCorrectly",
+          "Status": "Passed",
+          "Duration": 0.0021782,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.MachineInventoryTests.TryAdd_CapacityZero_TreatsAsUnlimited",
+          "Status": "Passed",
+          "Duration": 0.0015409,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.MachineInventoryTests.TryAdd_ExceedingCapacity_OnlyAddsWhatFits",
+          "Status": "Passed",
+          "Duration": 0.0015083,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.MachineInventoryTests.TryAdd_NullItem_ReturnsZeroAndNoException",
+          "Status": "Passed",
+          "Duration": 0.0047927,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.MachineInventoryTests.TryAdd_SameItem_AccumulatesCount",
+          "Status": "Passed",
+          "Duration": 0.0033325,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.MachineInventoryTests.TryAdd_UntilCapacityFull_DoesNotExceedMaxCapacity",
+          "Status": "Passed",
+          "Duration": 0.0043432,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.MachineInventoryTests.TryRemove_ExceedingAvailable_RemovesOnlyAvailable",
+          "Status": "Passed",
+          "Duration": 0.002741,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.MachineInventoryTests.TryRemove_FromEmptyInventory_ReturnsZero",
+          "Status": "Passed",
+          "Duration": 0.0034059,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.MachineInventoryTests.TryRemove_NullItem_ReturnsZeroAndNoException",
+          "Status": "Passed",
+          "Duration": 0.0039005,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.MachineInventoryTests.TryRemove_WithSufficientItems_RemovesCorrectAmount",
+          "Status": "Passed",
+          "Duration": 0.0023333,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.MachinePipePortTests.HeightChangesKeepSocketLeadsLevelAndUseSmoothGrades",
+          "Status": "Passed",
+          "Duration": 0.0110078,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.MachinePipePortTests.LegacyPortsUseOppositeSidesAndFollowMachineRotation",
+          "Status": "Passed",
+          "Duration": 0.0042927,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.MachinePipePortTests.SameSidePortsDoNotFoldBackAtTheSocket",
+          "Status": "Passed",
+          "Duration": 0.000861,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.MachinePipePortTests.WorkshopPrefabsHaveExclusiveSpatiallySeparatedPorts",
+          "Status": "Passed",
+          "Duration": 0.0088465,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.MachineWiringTests.VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce(Furnace,CultivationGame.Systems.BaseMachine)",
+          "Status": "Passed",
+          "Duration": 0.0040557,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.MachineWiringTests.VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce(Crusher,CultivationGame.Systems.BaseMachine)",
+          "Status": "Passed",
+          "Duration": 0.0004238,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.MachineWiringTests.VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce(Mixer,CultivationGame.Systems.BaseMachine)",
+          "Status": "Passed",
+          "Duration": 0.0002936,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.MachineWiringTests.VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce(Distiller,CultivationGame.Systems.BaseMachine)",
+          "Status": "Passed",
+          "Duration": 0.0002883,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.MachineWiringTests.VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce(Condenser,CultivationGame.Systems.BaseMachine)",
+          "Status": "Passed",
+          "Duration": 0.0004445,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.MachineWiringTests.VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce(PillPress,CultivationGame.Systems.BaseMachine)",
+          "Status": "Passed",
+          "Duration": 0.0007035,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.MachineWiringTests.VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce(Storage,CultivationGame.Systems.StorageContainer)",
+          "Status": "Passed",
+          "Duration": 0.0011313,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.MachineWiringTests.VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce(SpiritPipe,CultivationGame.Systems.SpiritPipe)",
+          "Status": "Passed",
+          "Duration": 0.001614,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.MachineWiringTests.VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce(ResourceExtractor,CultivationGame.Systems.ResourceExtractor)",
+          "Status": "Passed",
+          "Duration": 0.0016571,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.MachineWiringTests.VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce(Splitter,CultivationGame.Systems.Splitter)",
+          "Status": "Passed",
+          "Duration": 0.0010477,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.MachineWiringTests.VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce(Merger,CultivationGame.Systems.Merger)",
+          "Status": "Passed",
+          "Duration": 0.0005826,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.MachineWiringTests.VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce(QiConduit,CultivationGame.Systems.QiConduit)",
+          "Status": "Passed",
+          "Duration": 0.0010462,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.PipePickingPathTests.DenseStraightRunNeedsOnePickingSegment",
+          "Status": "Passed",
+          "Duration": 0.0029504,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.PipePickingPathTests.GradedCurvedRunStaysInsidePickingCapsules",
+          "Status": "Passed",
+          "Duration": 0.0043092,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.PipePickingPathTests.RoutingModesProduceTheExpectedCenterlines",
+          "Status": "Passed",
+          "Duration": 0.0021525,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.PlayerAnimatorTests.ActionState_HasItsClip(\"Base Layer\",\"QiLeap\")",
+          "Status": "Passed",
+          "Duration": 0.0038544,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.PlayerAnimatorTests.ActionState_HasItsClip(\"Base Layer\",\"Breakthrough\")",
+          "Status": "Passed",
+          "Duration": 0.0003476,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.PlayerAnimatorTests.ActionState_HasItsClip(\"Base Layer\",\"GetUp\")",
+          "Status": "Passed",
+          "Duration": 0.000176,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.PlayerAnimatorTests.ActionState_HasItsClip(\"Base Layer\",\"IdleFidget\")",
+          "Status": "Passed",
+          "Duration": 0.000188,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.PlayerAnimatorTests.ActionState_HasItsClip(\"Base Layer\",\"Dodge\")",
+          "Status": "Passed",
+          "Duration": 0.0001599,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.PlayerAnimatorTests.ActionState_HasItsClip(\"Upper Body\",\"Attack2\")",
+          "Status": "Passed",
+          "Duration": 0.0001594,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.PlayerAnimatorTests.ActionState_HasItsClip(\"Upper Body\",\"HeavyCharge\")",
+          "Status": "Passed",
+          "Duration": 0.0001803,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.PlayerAnimatorTests.ActionState_HasItsClip(\"Upper Body\",\"HeavyAttack\")",
+          "Status": "Passed",
+          "Duration": 0.0001724,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.PlayerAnimatorTests.ActionState_HasItsClip(\"Upper Body\",\"Interact\")",
+          "Status": "Passed",
+          "Duration": 0.0001549,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.PlayerAnimatorTests.ActionState_HasItsClip(\"Upper Body\",\"Mine\")",
+          "Status": "Passed",
+          "Duration": 0.0001541,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.PlayerAnimatorTests.ActionState_HasItsClip(\"Upper Body\",\"DrinkPill\")",
+          "Status": "Passed",
+          "Duration": 0.0001871,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.PlayerAnimatorTests.ActionState_HasItsClip(\"Upper Body\",\"Cast\")",
+          "Status": "Passed",
+          "Duration": 0.0001644,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.PlayerAnimatorTests.CodeDrivenParameter_Exists(\"Attack2\")",
+          "Status": "Passed",
+          "Duration": 0.0018108,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.PlayerAnimatorTests.CodeDrivenParameter_Exists(\"HeavyAttack\")",
+          "Status": "Passed",
+          "Duration": 0.0005186,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.PlayerAnimatorTests.CodeDrivenParameter_Exists(\"Interact\")",
+          "Status": "Passed",
+          "Duration": 0.0001799,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.PlayerAnimatorTests.CodeDrivenParameter_Exists(\"Mine\")",
+          "Status": "Passed",
+          "Duration": 0.0001357,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.PlayerAnimatorTests.CodeDrivenParameter_Exists(\"DrinkPill\")",
+          "Status": "Passed",
+          "Duration": 0.0001443,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.PlayerAnimatorTests.CodeDrivenParameter_Exists(\"Cast\")",
+          "Status": "Passed",
+          "Duration": 0.0002081,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.PlayerAnimatorTests.CodeDrivenParameter_Exists(\"Breakthrough\")",
+          "Status": "Passed",
+          "Duration": 0.0001052,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.PlayerAnimatorTests.CodeDrivenParameter_Exists(\"Fidget\")",
+          "Status": "Passed",
+          "Duration": 0.0001063,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.PlayerAnimatorTests.CodeDrivenParameter_Exists(\"Charging\")",
+          "Status": "Passed",
+          "Duration": 0.0001076,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.PlayerAnimatorTests.CodeDrivenParameter_Exists(\"Ascending\")",
+          "Status": "Passed",
+          "Duration": 0.000105,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.PlayerAnimatorTests.HeavyCharge_Loops",
+          "Status": "Passed",
+          "Duration": 0.0288627,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.PlayerAnimatorTests.Meditation_WaitsForBreakthroughBurst",
+          "Status": "Passed",
+          "Duration": 0.0027963,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.PlayerAnimatorTests.Swing_HasImpactEvent(\"Attack\")",
+          "Status": "Passed",
+          "Duration": 0.0036442,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.PlayerAnimatorTests.Swing_HasImpactEvent(\"Attack2\")",
+          "Status": "Passed",
+          "Duration": 0.000492,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.PlayerAnimatorTests.Swing_HasImpactEvent(\"HeavyAttack\")",
+          "Status": "Passed",
+          "Duration": 0.0001774,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.PortalPersistenceTests.PortalsCaptureBeforeChangingSceneIdentity(False,False)",
+          "Status": "Passed",
+          "Duration": 0.0034237,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.PortalPersistenceTests.PortalsCaptureBeforeChangingSceneIdentity(True,False)",
+          "Status": "Passed",
+          "Duration": 0.001349,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.PortalPersistenceTests.PortalsCaptureBeforeChangingSceneIdentity(False,True)",
+          "Status": "Passed",
+          "Duration": 0.0005318,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.RealmGenerationTests.BiomeBoundary_IsEqualAndContinuousAcrossBothSides",
+          "Status": "Passed",
+          "Duration": 0.0195696,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.RealmGenerationTests.BiomeJunction_BlendsEveryEquidistantCell",
+          "Status": "Passed",
+          "Duration": 0.0019094,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.RealmGenerationTests.LakeRim_MeetsOriginalTerrainWithoutCliffOrNegativeBed",
+          "Status": "Passed",
+          "Duration": 0.0040931,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.RealmGenerationTests.TerraceShelves_JoinContinuously(3)",
+          "Status": "Passed",
+          "Duration": 0.0008355,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.RealmGenerationTests.TerraceShelves_JoinContinuously(6)",
+          "Status": "Passed",
+          "Duration": 0.0000933,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.RealmGenerationTests.TerraceShelves_JoinContinuously(12)",
+          "Status": "Passed",
+          "Duration": 0.0000985,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.RealmGenerationTests.TrailCircuit_StaysDryAndLimitsClimbsAcrossMountainTerrain(17)",
+          "Status": "Passed",
+          "Duration": 0.2051222,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.RealmGenerationTests.TrailCircuit_StaysDryAndLimitsClimbsAcrossMountainTerrain(438516744)",
+          "Status": "Passed",
+          "Duration": 0.199896,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.RealmGenerationTests.TrailCircuit_StaysDryAndLimitsClimbsAcrossMountainTerrain(91237)",
+          "Status": "Passed",
+          "Duration": 0.1866983,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.RecipeDatabaseLookupTests.FindRecipe_Duplicates_ReturnsFirstMatch",
+          "Status": "Passed",
+          "Duration": 0.0066324,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.RecipeDatabaseLookupTests.FindRecipe_ExactMatch_ReturnsCorrectRecipe",
+          "Status": "Passed",
+          "Duration": 0.0070126,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.RecipeDatabaseLookupTests.FindRecipe_FewerInputsThanRequired_ReturnsNull",
+          "Status": "Passed",
+          "Duration": 0.0043669,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.RecipeDatabaseLookupTests.FindRecipe_NoMatch_ReturnsNull",
+          "Status": "Passed",
+          "Duration": 0.003237,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.RecipeDatabaseLookupTests.FindRecipe_NullInputs_ReturnsNull",
+          "Status": "Passed",
+          "Duration": 0.002254,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.RecipeDatabaseLookupTests.FindRecipe_SubsetInputs_ReturnsNull",
+          "Status": "Passed",
+          "Duration": 0.0054072,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.RecipeDatabaseLookupTests.FindRecipe_WrongAmounts_ReturnsNull",
+          "Status": "Passed",
+          "Duration": 0.0045443,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.RecipeDatabaseLookupTests.GetAllRecipes_EmptyDatabase_ReturnsEmptyList",
+          "Status": "Passed",
+          "Duration": 0.0072906,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.RecipeDatabaseLookupTests.GetAllRecipes_NullList_ReturnsEmptyList",
+          "Status": "Passed",
+          "Duration": 0.0063305,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.RecipeDatabaseLookupTests.GetAllRecipes_ReturnsCompleteList",
+          "Status": "Passed",
+          "Duration": 0.0036383,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.RecipeDatabaseLookupTests.GetRecipesForMachine_NoMatch_ReturnsEmptyList",
+          "Status": "Passed",
+          "Duration": 0.0028061,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.RecipeDatabaseLookupTests.GetRecipesForMachine_NullAllRecipes_ReturnsEmptyList",
+          "Status": "Passed",
+          "Duration": 0.0063115,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.RecipeDatabaseLookupTests.GetRecipesForMachine_ReturnsOnlyMatchingRecipes",
+          "Status": "Passed",
+          "Duration": 0.0049204,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.RecipeDataValidationTests.IsValid_WithEmptyInputs_ReturnsFalse",
+          "Status": "Passed",
+          "Duration": 0.0050147,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.RecipeDataValidationTests.IsValid_WithNoOutputs_ReturnsFalse",
+          "Status": "Passed",
+          "Duration": 0.0021253,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.RecipeDataValidationTests.IsValid_WithNullInputs_ReturnsFalse",
+          "Status": "Passed",
+          "Duration": 0.0025556,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.RecipeDataValidationTests.IsValid_WithNullOutputs_ReturnsFalse",
+          "Status": "Passed",
+          "Duration": 0.0017751,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.RecipeDataValidationTests.IsValid_WithValidRecipe_ReturnsTrue",
+          "Status": "Passed",
+          "Duration": 0.0013181,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.RecipeDataValidationTests.RequiredMachine_IsCorrectlySet",
+          "Status": "Passed",
+          "Duration": 0.0026113,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.RecipeDataValidationTests.Validate_CraftingDurationNegative_ReturnsWarning",
+          "Status": "Passed",
+          "Duration": 0.0043513,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.RecipeDataValidationTests.Validate_CraftingDurationZero_ReturnsWarning",
+          "Status": "Passed",
+          "Duration": 0.0042119,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.RecipeDataValidationTests.Validate_ValidRecipe_ReturnsNoMessages",
+          "Status": "Passed",
+          "Duration": 0.003173,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.SaveSystemTests.FailedTemporaryWritePreservesExistingSave",
+          "Status": "Passed",
+          "Duration": 0.0105501,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.SaveSystemTests.FirstSaveAndReplacementLeaveCompleteFile",
+          "Status": "Passed",
+          "Duration": 0.0067793,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.SaveValidationTests.MachineIdentitySurvivesRename",
+          "Status": "Passed",
+          "Duration": 0.0007936,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.SaveValidationTests.MissingListsAreFilledIn",
+          "Status": "Passed",
+          "Duration": 0.0006877,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.SaveValidationTests.RoundTripKeepsProgressAndWorldCoordinates",
+          "Status": "Passed",
+          "Duration": 0.0009265,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.SaveValidationTests.UnsupportedFutureVersionIsRejected",
+          "Status": "Passed",
+          "Duration": 0.0006139,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.WaterVolumeTests.DisabledLakeStopsAffectingPhysicsAndMeadowQueries",
+          "Status": "Passed",
+          "Duration": 0.0018339,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.WaterVolumeTests.EllipseRejectsDryCornersAndPointsAboveOrBelowVolume",
+          "Status": "Passed",
+          "Duration": 0.0003902,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.WaterVolumeTests.FootprintRejectsASubmergedCornerWhileRaisedDecksRemainDry",
+          "Status": "Passed",
+          "Duration": 0.0023344,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.WaterVolumeTests.IrregularShorelineMatchesRenderedLakeBoundary",
+          "Status": "Passed",
+          "Duration": 0.0007261,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.WaterVolumeTests.OverlappingLakesUseHighestSurfaceAndUnregisterOnDestruction",
+          "Status": "Passed",
+          "Duration": 0.0008936,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.WaterVolumeTests.RectangularGeneratedRealmSupportsItsCorner",
+          "Status": "Passed",
+          "Duration": 0.0005955,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.WorkshopGameplayTests.FullDestinationRetainsStockAndReportsBlockedFlow",
+          "Status": "Passed",
+          "Duration": 0.0277385,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.WorkshopGameplayTests.LongChainRejectsUnwantedCargoBeforeItEntersTransit",
+          "Status": "Passed",
+          "Duration": 0.0098627,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.WorkshopGameplayTests.MissingRecipeKeepsStockInSourceUntilRecipeIsSelected",
+          "Status": "Passed",
+          "Duration": 0.005339,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.WorkshopGameplayTests.MixedStorageFeedsOnlyIngredientsAndConservesOtherItems",
+          "Status": "Passed",
+          "Duration": 0.0058535,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.WorkshopGameplayTests.PipeTriggerIsSelectableBehindAnUnrelatedTrigger",
+          "Status": "Passed",
+          "Duration": 0.0041822,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.WorkshopGameplayTests.PlayerBodyDoesNotObstructThirdPersonPipeSelection",
+          "Status": "Passed",
+          "Duration": 0.000927,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.WorkshopGameplayTests.PlentifulIngredientCannotCrowdOutMissingRecipeIngredient",
+          "Status": "Passed",
+          "Duration": 0.0052172,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "CultivationGame.Tests.WorkshopGameplayTests.SolidWallBlocksMachineSelection",
+          "Status": "Passed",
+          "Duration": 0.0008423,
+          "Message": null,
+          "StackTrace": null
+        }
+      ],
+      "Duration": 4.08,
+      "StatusPath": null,
+      "Mode": "EditMode",
+      "FilterApplied": null,
+      "success": true,
+      "result": null
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "C:\\Users\\trs13\\OneDrive\\Dokumente\\Cultivation Games\\Unity\\No AI Cultivation"
+    },
+    "success": true
+  },
+  "errors": [],
+  "warnings": []
+}

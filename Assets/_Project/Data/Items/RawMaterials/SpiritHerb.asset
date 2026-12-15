@@ -12,10 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 478acae477139eb409927ed146851227, type: 3}
   m_Name: SpiritHerb
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.RawMaterialData
-  description: Spirit Herb
-  qiValue: 1
-  icon: {fileID: 0}
+  itemId: 24387b31d928e3b4999891665b716bb4
+  stackSize: 100
+  description: A pale herb that hums faintly with Qi. Binds pills together.
+  qiValue: 8
+  icon: {fileID: 21300000, guid: ff92668f9c410084898b8bfc2ccc93ec, type: 3}
   collectionEffect: {fileID: 0}
-  itemType: 0
-  materialName: Herb
+  itemType: 2
+  materialName: Spirit Herb
   materialColor: {r: 0, g: 0.61128855, b: 1, a: 1}

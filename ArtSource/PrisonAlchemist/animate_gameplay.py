@@ -2,7 +2,19 @@
 import bpy, math, json
 from pathlib import Path
 from mathutils import Vector, Quaternion
-SOURCE=Path(r'C:/Users/trs13/OneDrive/Dokumente/Cultivation Games/Unity/No AI Cultivation/ArtSource/PrisonAlchemist')
+def _project_root():
+    # Also works when a script is executed via Blender's text editor or MCP.
+    import bpy
+    import sys
+    script = Path(sys._getframe().f_code.co_filename)
+    for start in (script, Path(bpy.data.filepath), Path.cwd()):
+        for folder in (start, *start.parents):
+            if (folder / "ProjectSettings/ProjectVersion.txt").is_file():
+                return folder.resolve()
+    raise RuntimeError("Run from the Unity project or open a blend file under ArtSource.")
+
+
+SOURCE=(_project_root() / 'ArtSource/PrisonAlchemist')
 # Reuse the anatomical-axis helpers, without regenerating the old actions.
 exec(compile((SOURCE/'animate_character.py').read_text().split('rig.animation_data_create()')[0], 'pose_helpers', 'exec'))
 base_pose=pose

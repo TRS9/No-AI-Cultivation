@@ -10,6 +10,8 @@
     <ui:Template name="FactoryDashboard" src="Factory/FactoryDashboard.uxml"/>
     <ui:Template name="PipeConnection" src="Factory/PipeConnection.uxml"/>
     <ui:Template name="Building" src="Building/Building.uxml"/>
+    <ui:Template name="Storage" src="Storage/Storage.uxml"/>
+    <ui:Template name="RecipeBook" src="RecipeBook/RecipeBook.uxml"/>
 
     <ui:Instance template="HUD" picking-mode="Ignore" style="position: absolute; width: 100%; height: 100%;"/>
     <ui:Instance template="Inventory" picking-mode="Ignore" style="position: absolute; width: 100%; height: 100%;"/>
@@ -21,4 +23,6 @@
     <ui:Instance template="FactoryDashboard" picking-mode="Ignore" style="position: absolute; width: 100%; height: 100%;"/>
     <ui:Instance template="PipeConnection" picking-mode="Ignore" style="position: absolute; width: 100%; height: 100%;"/>
     <ui:Instance template="Building" picking-mode="Ignore" style="position: absolute; width: 100%; height: 100%;"/>
+    <ui:Instance template="Storage" picking-mode="Ignore" style="position: absolute; width: 100%; height: 100%;"/>
+    <ui:Instance template="RecipeBook" picking-mode="Ignore" style="position: absolute; width: 100%; height: 100%;"/>
 </ui:UXML>

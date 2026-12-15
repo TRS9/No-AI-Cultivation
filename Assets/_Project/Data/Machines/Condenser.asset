@@ -12,16 +12,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 12b62cd31f2c4ed3a97ec43a420e2e59, type: 3}
   m_Name: Condenser
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.MachineData
+  machineId: dbc588214d404484b24c1d53484a2cba
   machineName: Condenser
-  description: 
-  icon: {fileID: 0}
+  description: Condenses vapours back into liquids.
+  icon: {fileID: 21300000, guid: e8c97d1f876b9e9478bc2d08f0ee40cc, type: 3}
   machineType: 5
-  prefab: {fileID: 517535066491781790, guid: 81f8dd7d5079ada4aab5873005db138a, type: 3}
+  prefab: {fileID: 6295854745015128818, guid: 6750c52dae5fc8d499a73135f4906592, type: 3}
   ghostPrefab: {fileID: 5113866121212887693, guid: 1272555552051f047b718b4af6a35f34, type: 3}
   gridSize: {x: 2, y: 2}
-  buildCost: []
+  buildCost:
+  - item: {fileID: 11400000, guid: 82d1bc56afc746ecac9946bd85a39065, type: 2}
+    amount: 6
+  - item: {fileID: 11400000, guid: e8367e084be94a42be5554d833557c68, type: 2}
+    amount: 2
   requiredCultivationRealm: {fileID: 0}
   processingSpeed: 1
   inputSlots: 2
   outputSlots: 1
-  qiConsumptionRate: 4
+  defaultRecipe: {fileID: 11400000, guid: edfbd32d6d318e942b942756571dd565, type: 2}
+  qiConsumptionRate: 1.2

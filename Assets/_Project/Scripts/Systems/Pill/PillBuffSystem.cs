@@ -14,7 +14,12 @@ namespace CultivationGame.Systems
     /// </summary>
     public class PillBuffSystem : MonoBehaviour
     {
-        public static PillBuffSystem Instance { get; private set; }
+        private static PillBuffSystem _instance;
+
+        /// <summary>Live instance, or null once destroyed. A plain auto-property here is unsafe:
+        /// callers use Instance?.Foo(), and ?. is reference equality, so a torn-down object
+        /// from the previous scene would still be called. See CraftingSystem.</summary>
+        public static PillBuffSystem Instance => _instance != null ? _instance : null;
 
         private enum BuffType { Meditation, Breakthrough, Damage, Defense, Speed }
 
@@ -29,11 +34,13 @@ namespace CultivationGame.Systems
 
         // Tolerance tracking: pill asset name → session use count
         private readonly Dictionary<string, int> _useCount = new();
+        private readonly Dictionary<string, long> _toleranceWindows = new();
         private readonly List<ActiveBuff> _activeBuffs = new();
 
         private void Awake()
         {
-            if (Instance == null) Instance = this;
+            if (_instance != null && _instance != this) { enabled = false; Destroy(this); return; }
+            _instance = this;
             // This system is the sole owner of CultivationBuffs — start from a clean slate.
             CultivationBuffs.ResetAll();
         }
@@ -43,13 +50,14 @@ namespace CultivationGame.Systems
 
         private void OnDestroy()
         {
+            if (_instance != this) return;
             // Revert everything still active so the static buff state never leaks
             // into the next scene with no system left to expire it.
             for (int i = _activeBuffs.Count - 1; i >= 0; i--)
                 ExpireBuff(i);
 
-            if (Instance == this)
-                Instance = null;
+            if (_instance == this)
+                _instance = null;
         }
 
         private void Update()
@@ -64,7 +72,14 @@ namespace CultivationGame.Systems
 
         private void HandlePillConsumed(PillData pill)
         {
-            string key = pill.name;
+            if (pill == null) return;
+            string key = pill.ItemId;
+            long now = System.DateTime.UtcNow.Ticks;
+            if (!_toleranceWindows.TryGetValue(key, out long start) || now - start >= System.TimeSpan.TicksPerDay)
+            {
+                _toleranceWindows[key] = now;
+                _useCount[key] = 0;
+            }
             _useCount.TryGetValue(key, out int used);
 
             float effectiveness = pill.maxDailyUses <= 0
@@ -75,6 +90,10 @@ namespace CultivationGame.Systems
 
             if (pill.qiBoost > 0)
                 GameEvents.RaiseAddQi(pill.qiBoost * effectiveness);
+
+            var player = CultivationGame.Player.PlayerPersistence.Current;
+            if (player != null && pill.cultivationBoost > 0)
+                player.GetComponent<CultivationGame.Player.PlayerStats>()?.AddCultivation(pill.cultivationBoost);
 
             if (pill.cultivationSpeedMultiplier > 1f && pill.buffDuration > 0f)
                 StartBuff(BuffType.Meditation, "Meditation",
@@ -99,6 +118,7 @@ namespace CultivationGame.Systems
 
         private void StartBuff(BuffType type, string buffName, float delta, PillData pill)
         {
+            if (delta <= 0f) return;
             ApplyDelta(type, delta);
 
             _activeBuffs.Add(new ActiveBuff
@@ -131,6 +151,68 @@ namespace CultivationGame.Systems
                 case BuffType.Defense:      CultivationBuffs.DefenseMultiplier        += delta; break;
                 case BuffType.Speed:        CultivationBuffs.SpeedMultiplier          += delta; break;
             }
+        }
+
+        public static PillBuffSystem EnsureInstance(Transform sessionParent)
+        {
+            if (_instance != null) return _instance;
+            var root = new GameObject("Pill effects");
+            root.transform.SetParent(sessionParent, false);
+            return root.AddComponent<PillBuffSystem>();
+        }
+
+        public List<PillBuffSaveEntry> CaptureBuffs()
+        {
+            var result = new List<PillBuffSaveEntry>();
+            foreach (var buff in _activeBuffs)
+                if (buff.EndTime > Time.time) result.Add(new PillBuffSaveEntry { type = buff.Type.ToString(),
+                    delta = buff.Delta, remaining = buff.EndTime - Time.time, buffName = buff.BuffName, pillName = buff.PillName });
+            return result;
+        }
+
+        public List<PillToleranceSaveEntry> CaptureTolerance()
+        {
+            var result = new List<PillToleranceSaveEntry>();
+            foreach (var pair in _useCount)
+                result.Add(new PillToleranceSaveEntry { pillId = pair.Key, count = pair.Value,
+                    windowStartUtcTicks = _toleranceWindows.TryGetValue(pair.Key, out long start) ? start : System.DateTime.UtcNow.Ticks });
+            return result;
+        }
+
+        public int UseCount(PillData pill) => pill != null && _useCount.TryGetValue(pill.ItemId, out int n) ? n : 0;
+
+        public void ResetSession()
+        {
+            for (int i = _activeBuffs.Count - 1; i >= 0; i--) ExpireBuff(i);
+            _useCount.Clear();
+            _toleranceWindows.Clear();
+            CultivationBuffs.ResetAll();
+        }
+
+        public void RestoreState(List<PillBuffSaveEntry> buffs, List<PillToleranceSaveEntry> tolerance)
+        {
+            ResetSession();
+            if (tolerance != null) foreach (var entry in tolerance)
+            {
+                if (entry == null || string.IsNullOrEmpty(entry.pillId) || System.DateTime.UtcNow.Ticks - entry.windowStartUtcTicks >= System.TimeSpan.TicksPerDay) continue;
+                _useCount[entry.pillId] = Mathf.Max(0, entry.count);
+                _toleranceWindows[entry.pillId] = entry.windowStartUtcTicks;
+            }
+            if (buffs != null) foreach (var entry in buffs)
+            {
+                if (entry == null || entry.remaining <= 0 || float.IsNaN(entry.remaining) || float.IsInfinity(entry.remaining) ||
+                    entry.delta <= 0 || float.IsNaN(entry.delta) || float.IsInfinity(entry.delta) || !System.Enum.TryParse(entry.type, out BuffType type)) continue;
+                ApplyDelta(type, entry.delta);
+                _activeBuffs.Add(new ActiveBuff { Type = type, Delta = entry.delta, EndTime = Time.time + entry.remaining,
+                    BuffName = entry.buffName, PillName = entry.pillName });
+            }
+            PublishActiveBuffs();
+        }
+
+        public void PublishActiveBuffs()
+        {
+            foreach (var buff in _activeBuffs)
+                if (buff.EndTime > Time.time) GameEvents.RaiseBuffStarted(buff.BuffName, buff.PillName, buff.EndTime - Time.time);
         }
     }
 }

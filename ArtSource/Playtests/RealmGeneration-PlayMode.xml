@@ -1,0 +1,749 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="58" result="Passed" total="58" passed="58" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-09-14 09:12:16Z" end-time="2026-09-14 09:16:11Z" duration="235,6146069">
+  <test-suite type="TestSuite" id="1069" name="No AI Cultivation" fullname="No AI Cultivation" runstate="Runnable" testcasecount="58" result="Passed" start-time="2026-09-14 09:12:16Z" end-time="2026-09-14 09:16:11Z" duration="235.614607" total="58" passed="58" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1063" name="Game.Movement.Tests.dll" fullname="C:/Users/trs13/OneDrive/Dokumente/Cultivation Games/Unity/No AI Cultivation/Library/ScriptAssemblies/Game.Movement.Tests.dll" runstate="Runnable" testcasecount="58" result="Passed" start-time="2026-09-14 09:12:16Z" end-time="2026-09-14 09:16:11Z" duration="235.584755" total="58" passed="58" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="22092" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1064" name="CultivationGame" fullname="CultivationGame" runstate="Runnable" testcasecount="58" result="Passed" start-time="2026-09-14 09:12:16Z" end-time="2026-09-14 09:16:11Z" duration="235.578832" total="58" passed="58" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1065" name="Tests" fullname="CultivationGame.Tests" runstate="Runnable" testcasecount="58" result="Passed" start-time="2026-09-14 09:12:16Z" end-time="2026-09-14 09:16:11Z" duration="235.571695" total="58" passed="58" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="FactoryChainTests" fullname="CultivationGame.Tests.FactoryChainTests" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-09-14 09:12:16Z" end-time="2026-09-14 09:12:34Z" duration="18.269804" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1012" name="Chain_ExtractorCrusherFurnaceStorage_ProducesIngotsWhenPowered" fullname="CultivationGame.Tests.FactoryChainTests.Chain_ExtractorCrusherFurnaceStorage_ProducesIngotsWhenPowered" methodname="Chain_ExtractorCrusherFurnaceStorage_ProducesIngotsWhenPowered" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="1728078979" result="Passed" start-time="2026-09-14 09:12:16Z" end-time="2026-09-14 09:12:23Z" duration="6.701962" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1006" name="Chest_SaveLoadPreservesSlotPositionsAndDoesNotDuplicateSharedBuffer" fullname="CultivationGame.Tests.FactoryChainTests.Chest_SaveLoadPreservesSlotPositionsAndDoesNotDuplicateSharedBuffer" methodname="Chest_SaveLoadPreservesSlotPositionsAndDoesNotDuplicateSharedBuffer" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="1465604944" result="Passed" start-time="2026-09-14 09:12:23Z" end-time="2026-09-14 09:12:23Z" duration="0.382437" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+Setting linear velocity of a kinematic body is not supported.
+Setting angular velocity of a kinematic body is not supported.
+]]></output>
+            </test-case>
+            <test-case id="1020" name="Conduit_ReportsLinkAndPowerCoverage" fullname="CultivationGame.Tests.FactoryChainTests.Conduit_ReportsLinkAndPowerCoverage" methodname="Conduit_ReportsLinkAndPowerCoverage" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="1078308329" result="Passed" start-time="2026-09-14 09:12:23Z" end-time="2026-09-14 09:12:23Z" duration="0.056279" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1007" name="Dashboard_ReportsActualBatchBlockedOutputAndQiSupply" fullname="CultivationGame.Tests.FactoryChainTests.Dashboard_ReportsActualBatchBlockedOutputAndQiSupply" methodname="Dashboard_ReportsActualBatchBlockedOutputAndQiSupply" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="1563208437" result="Passed" start-time="2026-09-14 09:12:23Z" end-time="2026-09-14 09:12:24Z" duration="0.945339" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1018" name="Extractor_MayCoverItsVeinAndNeedsOne" fullname="CultivationGame.Tests.FactoryChainTests.Extractor_MayCoverItsVeinAndNeedsOne" methodname="Extractor_MayCoverItsVeinAndNeedsOne" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="70043190" result="Passed" start-time="2026-09-14 09:12:24Z" end-time="2026-09-14 09:12:24Z" duration="0.046646" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1017" name="Grid_EvenFootprintsAreCentredOnTheirCells" fullname="CultivationGame.Tests.FactoryChainTests.Grid_EvenFootprintsAreCentredOnTheirCells" methodname="Grid_EvenFootprintsAreCentredOnTheirCells" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="1792663794" result="Passed" start-time="2026-09-14 09:12:24Z" end-time="2026-09-14 09:12:24Z" duration="0.038150" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1011" name="LimitedVein_StillDepletesAndReportsRemaining" fullname="CultivationGame.Tests.FactoryChainTests.LimitedVein_StillDepletesAndReportsRemaining" methodname="LimitedVein_StillDepletesAndReportsRemaining" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="505762882" result="Passed" start-time="2026-09-14 09:12:24Z" end-time="2026-09-14 09:12:24Z" duration="0.036524" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1008" name="MachineFeedback_UsesCombinedIngredientsAndDetectsFullOutputBeforeStarting" fullname="CultivationGame.Tests.FactoryChainTests.MachineFeedback_UsesCombinedIngredientsAndDetectsFullOutputBeforeStarting" methodname="MachineFeedback_UsesCombinedIngredientsAndDetectsFullOutputBeforeStarting" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="2145818392" result="Passed" start-time="2026-09-14 09:12:24Z" end-time="2026-09-14 09:12:24Z" duration="0.040412" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1004" name="MeditationHealing_OnlyChargesForMissingHealth" fullname="CultivationGame.Tests.FactoryChainTests.MeditationHealing_OnlyChargesForMissingHealth" methodname="MeditationHealing_OnlyChargesForMissingHealth" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="1922135079" result="Passed" start-time="2026-09-14 09:12:24Z" end-time="2026-09-14 09:12:24Z" duration="0.290981" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1014" name="PassiveQi_SustainsAffordableMachines_AndExcessDemandDrainsReserve" fullname="CultivationGame.Tests.FactoryChainTests.PassiveQi_SustainsAffordableMachines_AndExcessDemandDrainsReserve" methodname="PassiveQi_SustainsAffordableMachines_AndExcessDemandDrainsReserve" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="1116794451" result="Passed" start-time="2026-09-14 09:12:24Z" end-time="2026-09-14 09:12:27Z" duration="2.546229" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1005" name="Pipe_MixedChestSkipsBlockedItemAndFillsExistingStack" fullname="CultivationGame.Tests.FactoryChainTests.Pipe_MixedChestSkipsBlockedItemAndFillsExistingStack" methodname="Pipe_MixedChestSkipsBlockedItemAndFillsExistingStack" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="811696612" result="Passed" start-time="2026-09-14 09:12:27Z" end-time="2026-09-14 09:12:27Z" duration="0.447327" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1019" name="Pipes_ChargePerLengthRejectDuplicatesAndRefund" fullname="CultivationGame.Tests.FactoryChainTests.Pipes_ChargePerLengthRejectDuplicatesAndRefund" methodname="Pipes_ChargePerLengthRejectDuplicatesAndRefund" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="2069694855" result="Passed" start-time="2026-09-14 09:12:27Z" end-time="2026-09-14 09:12:28Z" duration="1.041779" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1013" name="Placement_RejectsObstructionSlopeRangeAndMissingResources" fullname="CultivationGame.Tests.FactoryChainTests.Placement_RejectsObstructionSlopeRangeAndMissingResources" methodname="Placement_RejectsObstructionSlopeRangeAndMissingResources" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="1459860095" result="Passed" start-time="2026-09-14 09:12:28Z" end-time="2026-09-14 09:12:29Z" duration="0.060051" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1016" name="PlacementTool_GhostFollowsAimAndConfirmPlaces_ThenPipeToolPicksSource" fullname="CultivationGame.Tests.FactoryChainTests.PlacementTool_GhostFollowsAimAndConfirmPlaces_ThenPipeToolPicksSource" methodname="PlacementTool_GhostFollowsAimAndConfirmPlaces_ThenPipeToolPicksSource" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="1607405228" result="Passed" start-time="2026-09-14 09:12:29Z" end-time="2026-09-14 09:12:29Z" duration="0.465026" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1003" name="RecipeRealmRequirement_PreservesInputsAndUnlocksWithoutInteraction" fullname="CultivationGame.Tests.FactoryChainTests.RecipeRealmRequirement_PreservesInputsAndUnlocksWithoutInteraction" methodname="RecipeRealmRequirement_PreservesInputsAndUnlocksWithoutInteraction" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="1630018304" result="Passed" start-time="2026-09-14 09:12:29Z" end-time="2026-09-14 09:12:31Z" duration="1.696748" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1015" name="SaveLoad_RestoresEveryMachinePipeAndBuffer" fullname="CultivationGame.Tests.FactoryChainTests.SaveLoad_RestoresEveryMachinePipeAndBuffer" methodname="SaveLoad_RestoresEveryMachinePipeAndBuffer" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="2098993229" result="Passed" start-time="2026-09-14 09:12:31Z" end-time="2026-09-14 09:12:31Z" duration="0.088430" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+Setting linear velocity of a kinematic body is not supported.
+Setting angular velocity of a kinematic body is not supported.
+]]></output>
+            </test-case>
+            <test-case id="1002" name="Standby_PreservesPaidBatchAcrossSaveAndStopsQiDrain" fullname="CultivationGame.Tests.FactoryChainTests.Standby_PreservesPaidBatchAcrossSaveAndStopsQiDrain" methodname="Standby_PreservesPaidBatchAcrossSaveAndStopsQiDrain" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="1091827157" result="Passed" start-time="2026-09-14 09:12:31Z" end-time="2026-09-14 09:12:33Z" duration="2.468329" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+Setting linear velocity of a kinematic body is not supported.
+Setting angular velocity of a kinematic body is not supported.
+]]></output>
+            </test-case>
+            <test-case id="1010" name="UnlimitedVein_NeverDepletesAndAlwaysFillsTheRequest" fullname="CultivationGame.Tests.FactoryChainTests.UnlimitedVein_NeverDepletesAndAlwaysFillsTheRequest" methodname="UnlimitedVein_NeverDepletesAndAlwaysFillsTheRequest" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="1187815396" result="Passed" start-time="2026-09-14 09:12:33Z" end-time="2026-09-14 09:12:33Z" duration="0.033062" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1009" name="VeinLoad_ReplacesPendingRespawnTimer" fullname="CultivationGame.Tests.FactoryChainTests.VeinLoad_ReplacesPendingRespawnTimer" methodname="VeinLoad_ReplacesPendingRespawnTimer" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="984154938" result="Passed" start-time="2026-09-14 09:12:33Z" end-time="2026-09-14 09:12:34Z" duration="0.847351" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1021" name="PlayerMovementTests" fullname="CultivationGame.Tests.PlayerMovementTests" classname="CultivationGame.Tests.PlayerMovementTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-09-14 09:12:34Z" end-time="2026-09-14 09:12:46Z" duration="11.635349" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1025" name="Backstab_RequiresPositionBehindTargetAndImpactCannotRepeat" fullname="CultivationGame.Tests.PlayerMovementTests.Backstab_RequiresPositionBehindTargetAndImpactCannotRepeat" methodname="Backstab_RequiresPositionBehindTargetAndImpactCannotRepeat" classname="CultivationGame.Tests.PlayerMovementTests" runstate="Runnable" seed="1157131364" result="Passed" start-time="2026-09-14 09:12:34Z" end-time="2026-09-14 09:12:35Z" duration="0.633197" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1032" name="HardLanding_PlantsFeetDespiteHeldForwardInput" fullname="CultivationGame.Tests.PlayerMovementTests.HardLanding_PlantsFeetDespiteHeldForwardInput" methodname="HardLanding_PlantsFeetDespiteHeldForwardInput" classname="CultivationGame.Tests.PlayerMovementTests" runstate="Runnable" seed="1745755751" result="Passed" start-time="2026-09-14 09:12:35Z" end-time="2026-09-14 09:12:36Z" duration="1.419573" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1023" name="HeavyAttack_BlockedInputCancelsChargeAndAReleasedChargePaysOnce" fullname="CultivationGame.Tests.PlayerMovementTests.HeavyAttack_BlockedInputCancelsChargeAndAReleasedChargePaysOnce" methodname="HeavyAttack_BlockedInputCancelsChargeAndAReleasedChargePaysOnce" classname="CultivationGame.Tests.PlayerMovementTests" runstate="Runnable" seed="1466492020" result="Passed" start-time="2026-09-14 09:12:36Z" end-time="2026-09-14 09:12:38Z" duration="2.117453" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1028" name="Jump_HasBoundedHeight_AndSettlesWithoutHorizontalDrift" fullname="CultivationGame.Tests.PlayerMovementTests.Jump_HasBoundedHeight_AndSettlesWithoutHorizontalDrift" methodname="Jump_HasBoundedHeight_AndSettlesWithoutHorizontalDrift" classname="CultivationGame.Tests.PlayerMovementTests" runstate="Runnable" seed="921296552" result="Passed" start-time="2026-09-14 09:12:38Z" end-time="2026-09-14 09:12:40Z" duration="1.697800" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1031" name="MeditationAndDeath_BlockMovementAndJump_UntilBothAreCleared" fullname="CultivationGame.Tests.PlayerMovementTests.MeditationAndDeath_BlockMovementAndJump_UntilBothAreCleared" methodname="MeditationAndDeath_BlockMovementAndJump_UntilBothAreCleared" classname="CultivationGame.Tests.PlayerMovementTests" runstate="Runnable" seed="20002627" result="Passed" start-time="2026-09-14 09:12:40Z" end-time="2026-09-14 09:12:40Z" duration="0.482265" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1024" name="PerfectDodge_OnlyRefundsOnceAndOnlyInsideItsInvulnerabilityWindow" fullname="CultivationGame.Tests.PlayerMovementTests.PerfectDodge_OnlyRefundsOnceAndOnlyInsideItsInvulnerabilityWindow" methodname="PerfectDodge_OnlyRefundsOnceAndOnlyInsideItsInvulnerabilityWindow" classname="CultivationGame.Tests.PlayerMovementTests" runstate="Runnable" seed="615722331" result="Passed" start-time="2026-09-14 09:12:40Z" end-time="2026-09-14 09:12:41Z" duration="0.446680" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1026" name="QiLeap_PersistsAboveFirstStage_AndAllowsOnlyOneAirJump" fullname="CultivationGame.Tests.PlayerMovementTests.QiLeap_PersistsAboveFirstStage_AndAllowsOnlyOneAirJump" methodname="QiLeap_PersistsAboveFirstStage_AndAllowsOnlyOneAirJump" classname="CultivationGame.Tests.PlayerMovementTests" runstate="Runnable" seed="1827108508" result="Passed" start-time="2026-09-14 09:12:41Z" end-time="2026-09-14 09:12:42Z" duration="0.849744" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1027" name="QiLeap_WithoutQi_DoesNotFireAndLeavesTheFallIntact" fullname="CultivationGame.Tests.PlayerMovementTests.QiLeap_WithoutQi_DoesNotFireAndLeavesTheFallIntact" methodname="QiLeap_WithoutQi_DoesNotFireAndLeavesTheFallIntact" classname="CultivationGame.Tests.PlayerMovementTests" runstate="Runnable" seed="1405880253" result="Passed" start-time="2026-09-14 09:12:42Z" end-time="2026-09-14 09:12:43Z" duration="0.717207" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1022" name="RangedBolt_ReachesAnElevatedTargetAndStopsAtCover" fullname="CultivationGame.Tests.PlayerMovementTests.RangedBolt_ReachesAnElevatedTargetAndStopsAtCover" methodname="RangedBolt_ReachesAnElevatedTargetAndStopsAtCover" classname="CultivationGame.Tests.PlayerMovementTests" runstate="Runnable" seed="1236296282" result="Passed" start-time="2026-09-14 09:12:43Z" end-time="2026-09-14 09:12:43Z" duration="0.983780" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1029" name="SprintRelease_BrakesWithinPointThreeFiveMetres" fullname="CultivationGame.Tests.PlayerMovementTests.SprintRelease_BrakesWithinPointThreeFiveMetres" methodname="SprintRelease_BrakesWithinPointThreeFiveMetres" classname="CultivationGame.Tests.PlayerMovementTests" runstate="Runnable" seed="952294282" result="Passed" start-time="2026-09-14 09:12:43Z" end-time="2026-09-14 09:12:44Z" duration="0.892460" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1030" name="UphillSprint_StaysGrounded" fullname="CultivationGame.Tests.PlayerMovementTests.UphillSprint_StaysGrounded" methodname="UphillSprint_StaysGrounded" classname="CultivationGame.Tests.PlayerMovementTests" runstate="Runnable" seed="1098756881" result="Passed" start-time="2026-09-14 09:12:44Z" end-time="2026-09-14 09:12:46Z" duration="1.383764" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1033" name="SessionLifecycleTests" fullname="CultivationGame.Tests.SessionLifecycleTests" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" testcasecount="21" result="Passed" start-time="2026-09-14 09:12:46Z" end-time="2026-09-14 09:14:55Z" duration="129.462927" total="21" passed="21" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1045" name="Alchemy_ButtonReenablesAfterCraftAndRefreshesQiAndReopening" fullname="CultivationGame.Tests.SessionLifecycleTests.Alchemy_ButtonReenablesAfterCraftAndRefreshesQiAndReopening" methodname="Alchemy_ButtonReenablesAfterCraftAndRefreshesQiAndReopening" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="304723872" result="Passed" start-time="2026-09-14 09:12:46Z" end-time="2026-09-14 09:13:01Z" duration="15.306502" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+]]></output>
+            </test-case>
+            <test-case id="1036" name="ColdLoad_GrottoBootstrapsRigAndRetainsReturnTicket" fullname="CultivationGame.Tests.SessionLifecycleTests.ColdLoad_GrottoBootstrapsRigAndRetainsReturnTicket" methodname="ColdLoad_GrottoBootstrapsRigAndRetainsReturnTicket" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="1108926739" result="Passed" start-time="2026-09-14 09:13:01Z" end-time="2026-09-14 09:13:13Z" duration="11.823846" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+There can be only one active Event System.
+Cannot find matching control scheme for Player (all control schemes are already paired to matching devices)
+]]></output>
+            </test-case>
+            <test-case id="1053" name="FactoryOverview_KeepsStylesFitsBelowObjectiveAndTabsStayInteractive" fullname="CultivationGame.Tests.SessionLifecycleTests.FactoryOverview_KeepsStylesFitsBelowObjectiveAndTabsStayInteractive" methodname="FactoryOverview_KeepsStylesFitsBelowObjectiveAndTabsStayInteractive" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="643049840" result="Passed" start-time="2026-09-14 09:13:13Z" end-time="2026-09-14 09:13:16Z" duration="3.540544" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1040" name="GeneratedRealms_HaveDryConnectedTrailsWaterAndWorkingEnemies" fullname="CultivationGame.Tests.SessionLifecycleTests.GeneratedRealms_HaveDryConnectedTrailsWaterAndWorkingEnemies" methodname="GeneratedRealms_HaveDryConnectedTrailsWaterAndWorkingEnemies" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="1630600244" result="Passed" start-time="2026-09-14 09:13:16Z" end-time="2026-09-14 09:13:28Z" duration="11.463653" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+[MinorRealm] placed 4 enemy spawn point(s)
+Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: P_KnotwoodDead02(Clone)
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina02_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: P_KnotwoodDead02(Clone)
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina02_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina02_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina02_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPinaB03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina02_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: P_KnotwoodDead02(Clone)
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina02_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: P_KnotwoodDead02(Clone)
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPinaB03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: P_KnotwoodDead02(Clone)
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: P_KnotwoodDead02(Clone)
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPinaB03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina02_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPinaB03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPinaB03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPinaB03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina02_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPinaB03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: P_KnotwoodDead02(Clone)
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPinaB03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPinaB03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina02_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: P_KnotwoodDead02(Clone)
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina02_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPinaB03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina02_LOD0
+[MinorRealm] placed 5 enemy spawn point(s)
+Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo3_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo1_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo3_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo1_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo3_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo4_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo4_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo4_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo3_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo3_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo1_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo4_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo4_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPinaB03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo1_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo4_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo4_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo3_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo3_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo3_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo3_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo3_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo3_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo1_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo3_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo3_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo1_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo4_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina02_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo1_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo4_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo1_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo3_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: P_KnotwoodDead02(Clone)
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo4_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo3_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo1_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo4_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo1_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo1_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo3_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo4_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo4_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo1_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo3_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: P_KnotwoodDead02(Clone)
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo4_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo4_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo3_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo3_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo4_LOD0
+[MinorRealm] placed 6 enemy spawn point(s)
+Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+[MinorRealm] placed 7 enemy spawn point(s)
+Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+[MinorRealm] placed 6 enemy spawn point(s)
+]]></output>
+            </test-case>
+            <test-case id="1035" name="Grotto_PreservesCameraGroundPauseExitAndNewGame" fullname="CultivationGame.Tests.SessionLifecycleTests.Grotto_PreservesCameraGroundPauseExitAndNewGame" methodname="Grotto_PreservesCameraGroundPauseExitAndNewGame" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="1673466514" result="Passed" start-time="2026-09-14 09:13:28Z" end-time="2026-09-14 09:13:36Z" duration="7.742552" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+There can be only one active Event System.
+Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+]]></output>
+            </test-case>
+            <test-case id="1039" name="GrottoExit_RecoversMissingReturnTicket" fullname="CultivationGame.Tests.SessionLifecycleTests.GrottoExit_RecoversMissingReturnTicket" methodname="GrottoExit_RecoversMissingReturnTicket" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="888644589" result="Passed" start-time="2026-09-14 09:13:36Z" end-time="2026-09-14 09:13:40Z" duration="3.874870" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+There can be only one active Event System.
+Cannot find matching control scheme for Player (all control schemes are already paired to matching devices)
+]]></output>
+            </test-case>
+            <test-case id="1043" name="Inventory_FirstOpenAndReopenShowAllItemsWithoutTabClick" fullname="CultivationGame.Tests.SessionLifecycleTests.Inventory_FirstOpenAndReopenShowAllItemsWithoutTabClick" methodname="Inventory_FirstOpenAndReopenShowAllItemsWithoutTabClick" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="544237316" result="Passed" start-time="2026-09-14 09:13:40Z" end-time="2026-09-14 09:13:40Z" duration="0.936353" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1046" name="Load_RestoresGatheredPickupAndClosesPreviouslyOpenedGate" fullname="CultivationGame.Tests.SessionLifecycleTests.Load_RestoresGatheredPickupAndClosesPreviouslyOpenedGate" methodname="Load_RestoresGatheredPickupAndClosesPreviouslyOpenedGate" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="552259126" result="Passed" start-time="2026-09-14 09:13:40Z" end-time="2026-09-14 09:13:43Z" duration="2.952782" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+]]></output>
+            </test-case>
+            <test-case id="1054" name="MachineInspector_ContainsRowsAndHidesDashboard" fullname="CultivationGame.Tests.SessionLifecycleTests.MachineInspector_ContainsRowsAndHidesDashboard" methodname="MachineInspector_ContainsRowsAndHidesDashboard" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="1054865556" result="Passed" start-time="2026-09-14 09:13:43Z" end-time="2026-09-14 09:13:45Z" duration="1.726843" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1050" name="MinorRealm_SaveAndPortalReturnPreserveInventoryAndSeed" fullname="CultivationGame.Tests.SessionLifecycleTests.MinorRealm_SaveAndPortalReturnPreserveInventoryAndSeed" methodname="MinorRealm_SaveAndPortalReturnPreserveInventoryAndSeed" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="537455361" result="Passed" start-time="2026-09-14 09:13:45Z" end-time="2026-09-14 09:13:50Z" duration="5.083328" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina02_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina02_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina02_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: P_KnotwoodDead02(Clone)
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina02_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: P_KnotwoodDead02(Clone)
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo4_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo1_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo3_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina02_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina02_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina02_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo4_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo4_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina02_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo4_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo3_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo1_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPinaB03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo4_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPinaB03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: P_KnotwoodDead02(Clone)
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina02_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPinaB03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo4_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo4_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo3_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina02_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo1_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina02_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo4_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo4_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo3_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo1_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina02_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina02_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo3_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPinaB03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo1_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo1_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo3_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: P_KnotwoodDead02(Clone)
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo3_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo4_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo1_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPinaB03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo4_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo1_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo4_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPinaB03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: P_KnotwoodDead02(Clone)
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPinaB03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina02_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo3_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo3_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo1_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo1_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo4_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: P_KnotwoodDead02(Clone)
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo3_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo1_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo3_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo4_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo4_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo1_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo4_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo1_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo1_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo4_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPinaB03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo4_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPinaB03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo1_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina02_LOD0
+[MinorRealm] placed 9 enemy spawn point(s)
+Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+There can be only one active Event System.
+Cannot find matching control scheme for Player (all control schemes are already paired to matching devices)
+]]></output>
+            </test-case>
+            <test-case id="1041" name="MountainArrival_AvoidsCliffEdge" fullname="CultivationGame.Tests.SessionLifecycleTests.MountainArrival_AvoidsCliffEdge" methodname="MountainArrival_AvoidsCliffEdge" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="295551657" result="Passed" start-time="2026-09-14 09:13:50Z" end-time="2026-09-14 09:13:56Z" duration="5.984826" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+[MinorRealm] placed 4 enemy spawn point(s)
+]]></output>
+            </test-case>
+            <test-case id="1049" name="NewGameButton_Twice_ResetsPlayerTutorialAndLiveUI" fullname="CultivationGame.Tests.SessionLifecycleTests.NewGameButton_Twice_ResetsPlayerTutorialAndLiveUI" methodname="NewGameButton_Twice_ResetsPlayerTutorialAndLiveUI" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="600200049" result="Passed" start-time="2026-09-14 09:13:56Z" end-time="2026-09-14 09:14:01Z" duration="5.268530" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There can be only one active Event System.
+Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+Cannot find matching control scheme for Player (all control schemes are already paired to matching devices)
+]]></output>
+            </test-case>
+            <test-case id="1048" name="PillEffectsAndToleranceSurviveGrottoPortalRoundTripAndLoad" fullname="CultivationGame.Tests.SessionLifecycleTests.PillEffectsAndToleranceSurviveGrottoPortalRoundTripAndLoad" methodname="PillEffectsAndToleranceSurviveGrottoPortalRoundTripAndLoad" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="1269450853" result="Passed" start-time="2026-09-14 09:14:01Z" end-time="2026-09-14 09:14:05Z" duration="3.811908" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+There can be only one active Event System.
+Cannot find matching control scheme for Player (all control schemes are already paired to matching devices)
+]]></output>
+            </test-case>
+            <test-case id="1052" name="PillHUD_GroupsTwoDosesAndClearsOnReset" fullname="CultivationGame.Tests.SessionLifecycleTests.PillHUD_GroupsTwoDosesAndClearsOnReset" methodname="PillHUD_GroupsTwoDosesAndClearsOnReset" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="890093593" result="Passed" start-time="2026-09-14 09:14:05Z" end-time="2026-09-14 09:14:06Z" duration="1.002970" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+]]></output>
+            </test-case>
+            <test-case id="1042" name="RealmPortalEntry_CompletesObjectiveAcrossReturn" fullname="CultivationGame.Tests.SessionLifecycleTests.RealmPortalEntry_CompletesObjectiveAcrossReturn" methodname="RealmPortalEntry_CompletesObjectiveAcrossReturn" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="1483643062" result="Passed" start-time="2026-09-14 09:14:06Z" end-time="2026-09-14 09:14:17Z" duration="10.350450" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPinaB03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo3_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina02_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina02_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo1_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPinaB03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina02_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: P_KnotwoodDead02(Clone)
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPinaB03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo1_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina03_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo3_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo3_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_Bamboo4_LOD0
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: P_KnotwoodDead02(Clone)
+[MinorRealm] placed 7 enemy spawn point(s)
+Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+There can be only one active Event System.
+Cannot find matching control scheme for Player (all control schemes are already paired to matching devices)
+]]></output>
+            </test-case>
+            <test-case id="1044" name="RecipeBook_SearchesChainsUpdatesCountsAndReturnsToInventory" fullname="CultivationGame.Tests.SessionLifecycleTests.RecipeBook_SearchesChainsUpdatesCountsAndReturnsToInventory" methodname="RecipeBook_SearchesChainsUpdatesCountsAndReturnsToInventory" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="1382942310" result="Passed" start-time="2026-09-14 09:14:17Z" end-time="2026-09-14 09:14:18Z" duration="1.146616" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1051" name="StatsPage_ShowsLiveRealmRates_AndTableGeometryMatchesStation" fullname="CultivationGame.Tests.SessionLifecycleTests.StatsPage_ShowsLiveRealmRates_AndTableGeometryMatchesStation" methodname="StatsPage_ShowsLiveRealmRates_AndTableGeometryMatchesStation" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="1334642991" result="Passed" start-time="2026-09-14 09:14:18Z" end-time="2026-09-14 09:14:20Z" duration="2.130377" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1038" name="StorageScreen_DepositAndTakeAllConserveItems" fullname="CultivationGame.Tests.SessionLifecycleTests.StorageScreen_DepositAndTakeAllConserveItems" methodname="StorageScreen_DepositAndTakeAllConserveItems" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="1269971811" result="Passed" start-time="2026-09-14 09:14:20Z" end-time="2026-09-14 09:14:21Z" duration="1.500243" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1047" name="Tutorial_OutOfOrderEvidenceAndPartialProgressSurviveLoad" fullname="CultivationGame.Tests.SessionLifecycleTests.Tutorial_OutOfOrderEvidenceAndPartialProgressSurviveLoad" methodname="Tutorial_OutOfOrderEvidenceAndPartialProgressSurviveLoad" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="181012212" result="Passed" start-time="2026-09-14 09:14:21Z" end-time="2026-09-14 09:14:22Z" duration="0.947371" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+]]></output>
+            </test-case>
+            <test-case id="1034" name="TutorialCompletion_HidesAndDoesNotReappearUntilNewTutorial" fullname="CultivationGame.Tests.SessionLifecycleTests.TutorialCompletion_HidesAndDoesNotReappearUntilNewTutorial" methodname="TutorialCompletion_HidesAndDoesNotReappearUntilNewTutorial" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="996923720" result="Passed" start-time="2026-09-14 09:14:22Z" end-time="2026-09-14 09:14:29Z" duration="6.202323" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1037" name="Workshop_CommissionSurvivesTravelAndRewardsOnlyOnce" fullname="CultivationGame.Tests.SessionLifecycleTests.Workshop_CommissionSurvivesTravelAndRewardsOnlyOnce" methodname="Workshop_CommissionSurvivesTravelAndRewardsOnlyOnce" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="408565744" result="Passed" start-time="2026-09-14 09:14:29Z" end-time="2026-09-14 09:14:55Z" duration="26.649430" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+[SaveManager] Machine 'Furnace' had no GUID — assigning one now.
+[SaveManager] Machine 'QiConduit' had no GUID — assigning one now.
+Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+There can be only one active Event System.
+Cannot find matching control scheme for Player (all control schemes are already paired to matching devices)
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1055" name="TraversalCourseTests" fullname="CultivationGame.Tests.TraversalCourseTests" classname="CultivationGame.Tests.TraversalCourseTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-09-14 09:14:55Z" end-time="2026-09-14 09:16:11Z" duration="76.193446" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1060" name="Beam_NarrowPathWithGap_IsCrossedWithOneJump" fullname="CultivationGame.Tests.TraversalCourseTests.Beam_NarrowPathWithGap_IsCrossedWithOneJump" methodname="Beam_NarrowPathWithGap_IsCrossedWithOneJump" classname="CultivationGame.Tests.TraversalCourseTests" runstate="Runnable" seed="1588180363" result="Passed" start-time="2026-09-14 09:14:55Z" end-time="2026-09-14 09:15:05Z" duration="9.564622" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1058" name="Downhill30_StaysGroundedWithoutFallFlicker" fullname="CultivationGame.Tests.TraversalCourseTests.Downhill30_StaysGroundedWithoutFallFlicker" methodname="Downhill30_StaysGroundedWithoutFallFlicker" classname="CultivationGame.Tests.TraversalCourseTests" runstate="Runnable" seed="1819615380" result="Passed" start-time="2026-09-14 09:15:05Z" end-time="2026-09-14 09:15:06Z" duration="1.437251" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1059" name="Ledges_DropsLandSafely_And_TowerDropIsHardLanding" fullname="CultivationGame.Tests.TraversalCourseTests.Ledges_DropsLandSafely_And_TowerDropIsHardLanding" methodname="Ledges_DropsLandSafely_And_TowerDropIsHardLanding" classname="CultivationGame.Tests.TraversalCourseTests" runstate="Runnable" seed="741863666" result="Passed" start-time="2026-09-14 09:15:06Z" end-time="2026-09-14 09:15:19Z" duration="12.581764" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1057" name="Slopes_UpTo40Degrees_AreClimbed_And50DegreesIsNot" fullname="CultivationGame.Tests.TraversalCourseTests.Slopes_UpTo40Degrees_AreClimbed_And50DegreesIsNot" methodname="Slopes_UpTo40Degrees_AreClimbed_And50DegreesIsNot" classname="CultivationGame.Tests.TraversalCourseTests" runstate="Runnable" seed="731480044" result="Passed" start-time="2026-09-14 09:15:19Z" end-time="2026-09-14 09:15:43Z" duration="24.137426" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1056" name="Stairs_EveryStepHeight_IsClimbedAndDescendedWithoutJumping" fullname="CultivationGame.Tests.TraversalCourseTests.Stairs_EveryStepHeight_IsClimbedAndDescendedWithoutJumping" methodname="Stairs_EveryStepHeight_IsClimbedAndDescendedWithoutJumping" classname="CultivationGame.Tests.TraversalCourseTests" runstate="Runnable" seed="1739548948" result="Passed" start-time="2026-09-14 09:15:43Z" end-time="2026-09-14 09:16:06Z" duration="22.643370" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1061" name="TurnInPlace_ReversesFacingQuicklyWithoutDrift" fullname="CultivationGame.Tests.TraversalCourseTests.TurnInPlace_ReversesFacingQuicklyWithoutDrift" methodname="TurnInPlace_ReversesFacingQuicklyWithoutDrift" classname="CultivationGame.Tests.TraversalCourseTests" runstate="Runnable" seed="687679342" result="Passed" start-time="2026-09-14 09:16:06Z" end-time="2026-09-14 09:16:07Z" duration="0.898579" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1062" name="Walls_HalfMetreWallBlocksWalking_AndIsJumpedOver" fullname="CultivationGame.Tests.TraversalCourseTests.Walls_HalfMetreWallBlocksWalking_AndIsJumpedOver" methodname="Walls_HalfMetreWallBlocksWalking_AndIsJumpedOver" classname="CultivationGame.Tests.TraversalCourseTests" runstate="Runnable" seed="348053404" result="Passed" start-time="2026-09-14 09:16:07Z" end-time="2026-09-14 09:16:11Z" duration="4.920181" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:\Users\trs13\OneDrive\Dokumente\Cultivation Games\Unity\No AI Cultivation\ArtSource\Playtests\Tests-PlayMode.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

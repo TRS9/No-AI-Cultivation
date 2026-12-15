@@ -7,7 +7,11 @@ namespace CultivationGame.Systems
     {
         // Raised before changing the scene identity or unloading its objects.
         public static event System.Action BeforeSceneTransition;
-        public static void CaptureBeforeTransition() => BeforeSceneTransition?.Invoke();
+        public static void CaptureBeforeTransition()
+        {
+            BeforeSceneTransition?.Invoke();
+            RestoringSave = false;
+        }
         // Return point — where to go when exiting back to the outer world
         public static string ReturnScene;
         public static Vector3 ReturnPosition;
@@ -18,6 +22,8 @@ namespace CultivationGame.Systems
         public static Vector3 DestinationPosition;
         public static float DestinationRotationY;
         public static bool HasPendingDestination;
+        // Saved positions are applied by SaveManager, never by a scene's portal spawn.
+        public static bool RestoringSave;
 
         // Minor Realm — biome and generation seed
         public static BiomeType RealmBiome;
@@ -36,6 +42,7 @@ namespace CultivationGame.Systems
         public static void ResetAll()
         {
             HasPendingReturn      = false;
+            RestoringSave         = false;
             HasPendingDestination = false;
             IsMinorRealm          = false;
             ReturnScene           = null;
@@ -64,6 +71,7 @@ namespace CultivationGame.Systems
 
         public static void SetDestination(Vector3 pos, float rotY = 0f)
         {
+            RestoringSave = false;
             DestinationPosition = pos;
             DestinationRotationY = rotY;
             HasPendingDestination = true;

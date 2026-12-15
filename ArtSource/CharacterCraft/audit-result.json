@@ -1,0 +1,85 @@
+{
+  "success": true,
+  "command": "command run_script",
+  "data": {
+    "command": "run_script",
+    "parameters": {
+      "file": "AgentScripts/CharacterCraftReview.cs",
+      "entry": "CharacterCraftReview.Audit",
+      "timeout_ms": "60000"
+    },
+    "result": {
+      "diagnostics": [
+        {
+          "severity": "warning",
+          "message": "Assuming assembly reference 'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' used by 'Unity.Plastic.Newtonsoft.Json' matches identity 'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' of 'mscorlib', you may need to supply runtime policy",
+          "line": 0,
+          "column": 0,
+          "id": "CS1701"
+        },
+        {
+          "severity": "warning",
+          "message": "Assuming assembly reference 'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' used by 'Unity.Plastic.Newtonsoft.Json' matches identity 'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' of 'mscorlib', you may need to supply runtime policy",
+          "line": 0,
+          "column": 0,
+          "id": "CS1701"
+        },
+        {
+          "severity": "warning",
+          "message": "Assuming assembly reference 'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' used by 'Unity.Plastic.Newtonsoft.Json' matches identity 'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' of 'mscorlib', you may need to supply runtime policy",
+          "line": 0,
+          "column": 0,
+          "id": "CS1701"
+        },
+        {
+          "severity": "warning",
+          "message": "Assuming assembly reference 'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' used by 'Unity.Plastic.Newtonsoft.Json' matches identity 'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' of 'mscorlib', you may need to supply runtime policy",
+          "line": 0,
+          "column": 0,
+          "id": "CS1701"
+        },
+        {
+          "severity": "warning",
+          "message": "Assuming assembly reference 'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' used by 'Unity.Plastic.Newtonsoft.Json' matches identity 'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' of 'mscorlib', you may need to supply runtime policy",
+          "line": 0,
+          "column": 0,
+          "id": "CS1701"
+        },
+        {
+          "severity": "warning",
+          "message": "Assuming assembly reference 'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' used by 'Unity.Plastic.Newtonsoft.Json' matches identity 'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' of 'mscorlib', you may need to supply runtime policy",
+          "line": 0,
+          "column": 0,
+          "id": "CS1701"
+        },
+        {
+          "severity": "warning",
+          "message": "Assuming assembly reference 'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' used by 'Unity.Plastic.Newtonsoft.Json' matches identity 'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' of 'mscorlib', you may need to supply runtime policy",
+          "line": 0,
+          "column": 0,
+          "id": "CS1701"
+        },
+        {
+          "severity": "warning",
+          "message": "Assuming assembly reference 'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' used by 'Unity.Plastic.Newtonsoft.Json' matches identity 'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' of 'mscorlib', you may need to supply runtime policy",
+          "line": 0,
+          "column": 0,
+          "id": "CS1701"
+        }
+      ],
+      "compileMs": 639,
+      "executeMs": 40,
+      "assemblyName": "PipelineRunScript_CharacterCraftReview_00bf58868b9142fbb43e6b6f4abf44fe",
+      "success": true,
+      "result": "All four models: three LODs, complete bone bindings, two UV channels, three texture maps and blink deformation."
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "C:\\Users\\trs13\\OneDrive\\Dokumente\\Cultivation Games\\Unity\\No AI Cultivation"
+    },
+    "success": true
+  },
+  "errors": [],
+  "warnings": []
+}

@@ -1,21 +1,37 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
 using CultivationGame.Core;
 
 namespace CultivationGame.UI
 {
+    /// <summary>
+    /// Owns pause and the set of open UI panels. One Escape press does exactly one
+    /// thing, in this order: a registered <see cref="EscapeRouter"/> consumer (placement
+    /// tool) → close the open panels → pause. E also closes an open panel (it is the key
+    /// that opened it), never on the frame the panel opened. While a panel is open the
+    /// Player action map is disabled and the cursor is free; closing restores whatever
+    /// the state was before (so Spirit Sense keeps its free cursor and disabled map).
+    /// </summary>
     public class GameStateManager : MonoBehaviour
     {
-        public static GameStateManager Instance { get; private set; }
+        private static GameStateManager _instance;
 
-        [SerializeField] [Tooltip("Input action that toggles the pause menu.")] private InputActionReference pauseAction;
+        /// <summary>Live instance, or null once destroyed. A plain auto-property here is unsafe:
+        /// callers use Instance?.Foo(), and ?. is reference equality, so a torn-down object
+        /// from the previous scene would still be called. See CraftingSystem.</summary>
+        public static GameStateManager Instance => _instance != null ? _instance : null;
+
+        [SerializeField] [Tooltip("Input action that toggles the pause menu (Escape).")] private InputActionReference pauseAction;
         [SerializeField] [Tooltip("Input action that opens or closes the inventory panel.")] private InputActionReference toggleInventoryAction;
         [SerializeField] [Tooltip("Name of the Player input action map, used to disable player controls when panels are open.")] private string playerMapName = "Player";
 
         public bool IsPaused { get; private set; }
+        public bool AnyPanelOpen => _openPanels.Count > 0;
 
         private readonly HashSet<string> _openPanels = new();
+        private int _openedFrame = -10;
 
         // The Player map may already be disabled by other systems (Spirit Sense).
         // Capture its state before blocking input and restore THAT state afterwards
@@ -25,12 +41,32 @@ namespace CultivationGame.UI
 
         private void Awake()
         {
-            if (Instance != null && Instance != this)
+            if (_instance != null && _instance != this)
             {
                 Destroy(this);
                 return;
             }
-            Instance = this;
+            _instance = this;
+            DontDestroyOnLoad(gameObject);
+            UnityEngine.SceneManagement.SceneManager.sceneLoaded += OnSceneLoaded;
+            // A fresh scene starts in third person: Spirit Sense's free cursor must not
+            // leak across New Game / scene loads.
+            CursorState.SetFreeCursorMode(false);
+        }
+
+        private void OnDestroy()
+        {
+            UnityEngine.SceneManagement.SceneManager.sceneLoaded -= OnSceneLoaded;
+            if (_instance == this) _instance = null;
+        }
+
+        private void OnSceneLoaded(UnityEngine.SceneManagement.Scene scene, UnityEngine.SceneManagement.LoadSceneMode mode)
+        {
+            if (_instance != this) return;
+            Resume();
+            // These actions must remain available even while the Player map is blocked.
+            pauseAction?.action.Enable();
+            toggleInventoryAction?.action.Enable();
         }
 
         private void OnEnable()
@@ -49,15 +85,37 @@ namespace CultivationGame.UI
                 toggleInventoryAction.action.performed -= OnInventoryInput;
         }
 
+        private void Update()
+        {
+            if (IsPaused || _openPanels.Count == 0) return;
+            // E closes the panel it opened — but never on the frame that opened it.
+            var kb = Keyboard.current;
+            if (kb != null && Time.frameCount > _openedFrame + 1 && kb.eKey.wasPressedThisFrame && !IsTextInputFocused())
+                CloseAllPanels();
+        }
+
+        /// <summary>
+        /// True while a text field has keyboard focus. Letter hotkeys (E, I, J) must not fire
+        /// while the player is typing a search — "iron" would otherwise close the panel.
+        /// </summary>
+        public static bool IsTextInputFocused()
+        {
+            var root = UIManager.Instance != null ? UIManager.Instance.Root : null;
+            var focused = root?.panel?.focusController?.focusedElement as VisualElement;
+            return focused != null && (focused is TextField || focused.GetFirstAncestorOfType<TextField>() != null);
+        }
+
         private void OnPauseInput(InputAction.CallbackContext ctx)
         {
-            if (IsPaused) Resume();
-            else Pause();
+            if (IsPaused) { Resume(); return; }
+            if (EscapeRouter.TryConsume()) return;          // e.g. cancel a placement
+            if (_openPanels.Count > 0) { CloseAllPanels(); return; }
+            Pause();
         }
 
         private void OnInventoryInput(InputAction.CallbackContext ctx)
         {
-            if (IsPaused) return;
+            if (IsPaused || IsTextInputFocused()) return;
 
             if (IsPanelOpen("Inventory"))
                 ClosePanel("Inventory");
@@ -68,10 +126,14 @@ namespace CultivationGame.UI
         public void Pause()
         {
             IsPaused = true;
+            // timeScale 0 already halts FixedUpdate, so physics stops with it.
             Time.timeScale = 0f;
+            // Ambience and combat loops kept playing straight through the pause menu,
+            // which is most of why it never felt like the game had stopped.
+            AudioListener.pause = true;
             CapturePlayerInputState();
             SetPlayerInputEnabled(false);
-            SetCursorFree();
+            CursorState.Free();
             GameEvents.RaisePauseStateChanged(true);
         }
 
@@ -79,9 +141,10 @@ namespace CultivationGame.UI
         {
             IsPaused = false;
             Time.timeScale = 1f;
+            AudioListener.pause = false;
             CloseAllPanels();
             RestorePlayerInputState();
-            SetCursorLocked();
+            CursorState.ApplyDefault();
             GameEvents.RaisePauseStateChanged(false);
         }
 
@@ -93,7 +156,8 @@ namespace CultivationGame.UI
                 ClosePanel(id);
 
             _openPanels.Add(panelId);
-            SetCursorFree();
+            _openedFrame = Time.frameCount;
+            CursorState.Free();
             CapturePlayerInputState();
             SetPlayerInputEnabled(false);
             GameEvents.RaisePanelStateChanged(panelId, true);
@@ -106,7 +170,7 @@ namespace CultivationGame.UI
 
             if (_openPanels.Count == 0 && !IsPaused)
             {
-                SetCursorLocked();
+                CursorState.ApplyDefault();
                 RestorePlayerInputState();
             }
         }
@@ -134,18 +198,6 @@ namespace CultivationGame.UI
             var toClose = new List<string>(_openPanels);
             foreach (var id in toClose)
                 ClosePanel(id);
-        }
-
-        private void SetCursorFree()
-        {
-            UnityEngine.Cursor.visible = true;
-            UnityEngine.Cursor.lockState = CursorLockMode.None;
-        }
-
-        private void SetCursorLocked()
-        {
-            UnityEngine.Cursor.visible = false;
-            UnityEngine.Cursor.lockState = CursorLockMode.Locked;
         }
 
         private InputActionMap ResolvePlayerMap()

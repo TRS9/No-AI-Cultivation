@@ -10,6 +10,19 @@ namespace CultivationGame.Data
 
         public event Action<int> OnSlotChanged;
 
+        public int SlotCount => slots?.Length ?? 0;
+
+        public void ClearAll()
+        {
+            if (slots == null) return;
+            for (int i = 0; i < slots.Length; i++)
+            {
+                if (slots[i] == null) continue;
+                slots[i] = null;
+                OnSlotChanged?.Invoke(i);
+            }
+        }
+
         public void SetSlot(int index, MachineData data)
         {
             if (index < 0 || index >= slots.Length) return;

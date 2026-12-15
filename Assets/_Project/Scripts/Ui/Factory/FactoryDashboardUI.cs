@@ -3,437 +3,261 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using CultivationGame.Core;
 using CultivationGame.Data;
+using CultivationGame.Player;
 using CultivationGame.Systems;
 
 namespace CultivationGame.UI
 {
-    /// <summary>
-    /// Factory Dashboard that shows an overview of all machines:
-    /// production rates per output type, machine status counts,
-    /// and bottleneck warnings. Only visible in Spirit-Sense mode.
-    /// </summary>
+    /// <summary>Current processing capacity, actionable bottlenecks and Qi balance in Spirit Sense.</summary>
     public class FactoryDashboardUI : MonoBehaviour
     {
-        [Header("Update Rate")]
-        [Tooltip("How often the dashboard recalculates (seconds).")]
-        [SerializeField] private float updateInterval = 0.5f;
-
-        private VisualElement _panel;
-        private VisualElement _productionContainer;
-        private Label _statusLabel;
-        private VisualElement _bottleneckContainer;
-
+        [SerializeField] private float updateInterval = .5f;
+        private VisualElement _panel, _productionContainer, _bottleneckContainer;
+        private Label _statusLabel, _qiLabel;
+        private VisualElement _root, _details, _tabs;
+        private readonly List<VisualElement> _pages = new();
+        private readonly List<Button> _tabButtons = new();
+        private Button _collapse;
+        private bool _collapsed;
+        private int _selectedTab;
+        private readonly List<BaseMachine> _orderedMachines = new();
+        private readonly List<(string text, bool unpowered, BaseMachine machine)> _issues = new();
+        private readonly List<string> _outputLines = new();
         private float _updateTimer;
         private bool _isSpiritSense;
-
-        // ------------------------------------------------------------------ //
-        //  Lifecycle
-        // ------------------------------------------------------------------ //
+        private readonly HashSet<string> _openPanels = new();
+        private readonly ProductionHistory history = new();
+        private readonly List<string> completed = new();
+        private VisualElement actual;
+        private readonly Dictionary<ItemData, float> _rates = new();
 
         public void InitializeUI(VisualElement root)
         {
-            BuildPanel(root);
+            _root = root;
+            // Keep the authored template parent: it owns the dashboard stylesheet.
+            _panel = root.Q<VisualElement>("FactoryDashboardPanel");
+            if (_panel == null) { _panel = new VisualElement { name = "FactoryDashboardPanel" }; root.Add(_panel); }
+            _panel.Clear(); _pages.Clear(); _tabButtons.Clear();
+            _panel.AddToClassList("dashboard-panel");
+            var header = new VisualElement(); header.AddToClassList("dashboard-header"); _panel.Add(header);
+            AddLabel(header, "FACTORY", "dashboard-title");
+            _collapse = new Button(() => { _collapsed = !_collapsed; ApplyExpandedState(); }) { text = "Hide", name = "FactoryCollapse" };
+            _collapse.AddToClassList("dashboard-toggle"); header.Add(_collapse);
+            _statusLabel = AddLabel(_panel, "", "dashboard-line", "FactoryMachineStatus");
+            _details = new VisualElement(); _details.AddToClassList("dashboard-details"); _panel.Add(_details);
+            _tabs = new VisualElement(); _tabs.AddToClassList("dashboard-tabs"); _details.Add(_tabs);
+            var scroll = new ScrollView(ScrollViewMode.Vertical) { name = "FactoryDashboardScroll" };
+            scroll.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
+            scroll.style.flexShrink = 1;
+            scroll.style.minHeight = 0;
+            _details.Add(scroll);
+            foreach (var title in new[] { "Qi balance", "Output", "Issues" })
+            {
+                int index = _pages.Count;
+                var page = new VisualElement(); page.AddToClassList("dashboard-page"); scroll.Add(page); _pages.Add(page);
+                var button = new Button(() => SelectTab(index)) { text = title, name = "FactoryTab" + index };
+                button.AddToClassList("dashboard-tab"); _tabs.Add(button); _tabButtons.Add(button);
+            }
+            _qiLabel = AddLabel(_pages[0], "", "dashboard-readout", "FactoryQiBalance");
+            AddLabel(_pages[0], "Exploring uses passive regeneration. Meditation adds its bonus. Only working machines draw Qi.", "dashboard-note");
+            AddLabel(_pages[1], "MADE IN THE LAST 60 SECONDS", "dashboard-section");
+            actual = new VisualElement { name = "ActualProduction" };
+            _pages[1].Add(actual);
+            AddLabel(_pages[1], "OUTPUT WHILE RUNNING", "dashboard-section");
+            AddLabel(_pages[1], "Estimated items/min for current batches. Mining and transport are not included.", "dashboard-note");
+            _productionContainer = new VisualElement { name = "ProductionRates" };
+            _pages[1].Add(_productionContainer);
+            AddLabel(_pages[2], "NEEDS ATTENTION", "dashboard-section");
+            AddLabel(_pages[2], "Select a machine to open its controls.", "dashboard-note");
+            _bottleneckContainer = new VisualElement { name = "Bottlenecks" };
+            _bottleneckContainer.RegisterCallback<ClickEvent>(evt => InspectIssue(evt.target as VisualElement));
+            _bottleneckContainer.RegisterCallback<NavigationSubmitEvent>(evt =>
+            { if (InspectIssue(evt.target as VisualElement)) evt.StopPropagation(); });
+            _pages[2].Add(_bottleneckContainer);
+            SelectTab(_selectedTab); ApplyExpandedState();
             _panel.style.display = DisplayStyle.None;
+        }
+
+        private void SelectTab(int index)
+        {
+            _selectedTab = index;
+            for (int i = 0; i < _pages.Count; i++)
+            {
+                _pages[i].style.display = i == index ? DisplayStyle.Flex : DisplayStyle.None;
+                _tabButtons[i].EnableInClassList("dashboard-tab--selected", i == index);
+            }
+            var scroll = _panel.Q<ScrollView>("FactoryDashboardScroll");
+            if (scroll != null) scroll.scrollOffset = Vector2.zero;
+        }
+
+        private bool InspectIssue(VisualElement target)
+        {
+            if (target?.userData is not BaseMachine machine || machine == null) return false;
+            GameDataEvents.RaiseMachineInteracted(machine);
+            return true;
+        }
+
+        private void ApplyExpandedState()
+        {
+            _details.style.display = _collapsed ? DisplayStyle.None : DisplayStyle.Flex;
+            _collapse.text = _collapsed ? "Show" : "Hide";
+            _collapse.tooltip = _collapsed ? "Expand factory overview" : "Collapse factory overview";
+        }
+
+        private bool ShouldShow => _isSpiritSense && _openPanels.Count == 0 &&
+            (GameStateManager.Instance == null || !GameStateManager.Instance.IsPaused) &&
+            (_root?.Q<VisualElement>("ControlsOverlay") is not VisualElement controls || controls.style.display.value == DisplayStyle.None);
+
+        private void PositionPanel()
+        {
+            if (_root == null || _root.worldBound.height <= 0) return;
+            var objective = _root.Q<VisualElement>("ObjectivePanel");
+            float top = 110;
+            if (objective != null && objective.resolvedStyle.display != DisplayStyle.None && objective.worldBound.height > 0)
+                top = objective.worldBound.yMax - _root.worldBound.y + 12;
+            _panel.style.top = top;
+            _panel.style.maxHeight = Mathf.Max(100, _root.worldBound.height - top - 96);
+        }
+
+        /// <summary>
+        /// Adds a styled line. Appearance is a USS class, never an inline colour —
+        /// this panel used to hardcode a dozen Color literals and was the reason it
+        /// looked nothing like the rest of the UI.
+        /// </summary>
+        private static Label AddLabel(VisualElement parent, string text, string ussClass, string name = null)
+        {
+            var label = new Label(text) { name = name };
+            label.AddToClassList(ussClass);
+            label.style.flexShrink = 0;
+            parent.Add(label);
+            return label;
         }
 
         private void OnEnable()
         {
+            GameDataEvents.OnMachineProcessingCompleted += RecordBatch;
+            UnityEngine.SceneManagement.SceneManager.activeSceneChanged += ChangeScene;
             GameEvents.OnMeditationToggled += HandleMeditationToggled;
+            GameEvents.OnPanelStateChanged += HandlePanelState;
+            GameEvents.OnPauseStateChanged += HandlePauseState;
         }
-
         private void OnDisable()
         {
+            GameDataEvents.OnMachineProcessingCompleted -= RecordBatch;
+            UnityEngine.SceneManagement.SceneManager.activeSceneChanged -= ChangeScene;
+            history.Clear();
             GameEvents.OnMeditationToggled -= HandleMeditationToggled;
+            GameEvents.OnPanelStateChanged -= HandlePanelState;
+            GameEvents.OnPauseStateChanged -= HandlePauseState;
+            _openPanels.Clear();
         }
-
+        private void ChangeScene(UnityEngine.SceneManagement.Scene from, UnityEngine.SceneManagement.Scene to) => history.Clear();
+        private void RecordBatch(MonoBehaviour source, RecipeData recipe) => history.Record(Time.time, recipe);
+        private void HandleMeditationToggled(bool active) { _isSpiritSense = active; ApplyVisibility(); }
+        private void HandlePanelState(string id, bool open) { if (open) _openPanels.Add(id); else _openPanels.Remove(id); ApplyVisibility(); }
+        private void HandlePauseState(bool paused) => ApplyVisibility();
+        private void ApplyVisibility()
+        {
+            if (_panel == null) return;
+            bool show = ShouldShow;
+            _panel.style.display = show ? DisplayStyle.Flex : DisplayStyle.None;
+            if (show) { PositionPanel(); RefreshDashboard(); _updateTimer = updateInterval; }
+        }
         private void Update()
         {
-            if (!_isSpiritSense || _panel == null) return;
-
-            _updateTimer += Time.deltaTime;
-            if (_updateTimer >= updateInterval)
-            {
-                _updateTimer = 0f;
-                RefreshDashboard();
-            }
-        }
-
-        // ------------------------------------------------------------------ //
-        //  Spirit-Sense gate
-        // ------------------------------------------------------------------ //
-
-        private void HandleMeditationToggled(bool isMeditating)
-        {
-            _isSpiritSense = isMeditating;
-
             if (_panel == null) return;
-
-            if (isMeditating)
-            {
-                _panel.style.display = DisplayStyle.Flex;
-                _updateTimer = 0f;
-                RefreshDashboard();
-            }
-            else
-            {
-                _panel.style.display = DisplayStyle.None;
-            }
+            if (ShouldShow != (_panel.style.display.value != DisplayStyle.None)) ApplyVisibility();
+            if (_panel.style.display.value == DisplayStyle.None) return;
+            _updateTimer -= Time.unscaledDeltaTime;
+            if (_updateTimer > 0) return;
+            _updateTimer = updateInterval;
+            PositionPanel(); RefreshDashboard();
         }
-
-        // ------------------------------------------------------------------ //
-        //  UI Construction
-        // ------------------------------------------------------------------ //
-
-        private void BuildPanel(VisualElement root)
-        {
-            _panel = new VisualElement();
-            _panel.name = "FactoryDashboardPanel";
-            _panel.AddToClassList("factory-dashboard");
-
-            // Inline styles for a semi-transparent overlay panel
-            _panel.style.position = Position.Absolute;
-            _panel.style.top = 10;
-            _panel.style.right = 10;
-            _panel.style.width = 380;
-            _panel.style.paddingTop = 12;
-            _panel.style.paddingBottom = 12;
-            _panel.style.paddingLeft = 14;
-            _panel.style.paddingRight = 14;
-            _panel.style.backgroundColor = new Color(0.05f, 0.05f, 0.12f, 0.88f);
-            _panel.style.borderTopLeftRadius = 8;
-            _panel.style.borderTopRightRadius = 8;
-            _panel.style.borderBottomLeftRadius = 8;
-            _panel.style.borderBottomRightRadius = 8;
-            _panel.style.borderTopWidth = 1;
-            _panel.style.borderBottomWidth = 1;
-            _panel.style.borderLeftWidth = 1;
-            _panel.style.borderRightWidth = 1;
-            _panel.style.borderTopColor = new Color(0.4f, 0.6f, 1f, 0.5f);
-            _panel.style.borderBottomColor = new Color(0.4f, 0.6f, 1f, 0.5f);
-            _panel.style.borderLeftColor = new Color(0.4f, 0.6f, 1f, 0.5f);
-            _panel.style.borderRightColor = new Color(0.4f, 0.6f, 1f, 0.5f);
-
-            // Title
-            var title = new Label("Factory Dashboard");
-            title.style.fontSize = 16;
-            title.style.unityFontStyleAndWeight = FontStyle.Bold;
-            title.style.color = new Color(0.7f, 0.85f, 1f);
-            title.style.marginBottom = 8;
-            _panel.Add(title);
-
-            // --- Production section ---
-            var prodHeader = new Label("Production / Minute:");
-            prodHeader.style.fontSize = 12;
-            prodHeader.style.color = new Color(0.6f, 0.8f, 0.6f);
-            prodHeader.style.marginBottom = 4;
-            prodHeader.style.marginTop = 4;
-            _panel.Add(prodHeader);
-
-            _productionContainer = new VisualElement();
-            _productionContainer.name = "ProductionRates";
-            _panel.Add(_productionContainer);
-
-            // --- Machine status section ---
-            var statusHeader = new Label("Machine Status:");
-            statusHeader.style.fontSize = 12;
-            statusHeader.style.color = new Color(0.6f, 0.8f, 0.6f);
-            statusHeader.style.marginBottom = 4;
-            statusHeader.style.marginTop = 10;
-            _panel.Add(statusHeader);
-
-            _statusLabel = new Label();
-            _statusLabel.style.fontSize = 12;
-            _statusLabel.style.color = Color.white;
-            _statusLabel.style.marginBottom = 4;
-            _panel.Add(_statusLabel);
-
-            // --- Bottleneck section ---
-            var bottleneckHeader = new Label("Bottlenecks:");
-            bottleneckHeader.style.fontSize = 12;
-            bottleneckHeader.style.color = new Color(1f, 0.7f, 0.3f);
-            bottleneckHeader.style.marginBottom = 4;
-            bottleneckHeader.style.marginTop = 10;
-            _panel.Add(bottleneckHeader);
-
-            _bottleneckContainer = new VisualElement();
-            _bottleneckContainer.name = "Bottlenecks";
-            _panel.Add(_bottleneckContainer);
-
-            root.Add(_panel);
-        }
-
-        // ------------------------------------------------------------------ //
-        //  Dashboard Refresh
-        // ------------------------------------------------------------------ //
 
         private void RefreshDashboard()
         {
-            var machines = GetAllMachines();
-            if (machines == null || machines.Count == 0)
+            var network = QiNetwork.Instance;
+            var machines = network != null ? network.RegisteredMachines : null;
+            var stats = PlayerPersistence.Current != null ? PlayerPersistence.Current.GetComponent<PlayerStats>() : FindFirstObjectByType<PlayerStats>();
+            double demand = network != null ? network.TotalDemand : 0;
+            if (stats != null)
             {
-                _productionContainer.Clear();
-                _statusLabel.text = "No machines placed.";
-                _bottleneckContainer.Clear();
-                return;
+                double exploring = stats.PassiveQiRate - demand;
+                double balance = stats.CurrentQiRegenRate - demand;
+                _qiLabel.text = $"Qi reserve: {stats.currentQi:0.#} / {stats.MaxQi:0.#}\n\nPassive gain: +{stats.PassiveQiRate:0.##} Qi/s\nMachine draw: {demand:0.##} Qi/s\n\nExploring balance: {exploring:+0.##;-0.##;0} Qi/s\nMeditating balance: {stats.PassiveQiRate + stats.MeditationBonusRate - demand:+0.##;-0.##;0} Qi/s";
+                if (balance < -.001)
+                    _qiLabel.text += $"\n\nReserve lasts about {stats.currentQi / -balance:0} s at this load.";
             }
-
-            RefreshProductionRates(machines);
-            RefreshMachineStatus(machines);
-            RefreshBottlenecks(machines);
-        }
-
-        // ------------------------------------------------------------------ //
-        //  Machine discovery
-        // ------------------------------------------------------------------ //
-
-        private IReadOnlyList<BaseMachine> GetAllMachines()
-        {
-            if (QiNetwork.Instance != null)
-                return QiNetwork.Instance.RegisteredMachines;
-
-            return null;
-        }
-
-        // ------------------------------------------------------------------ //
-        //  Production rates  (items / minute per output type)
-        // ------------------------------------------------------------------ //
-
-        private void RefreshProductionRates(IReadOnlyList<BaseMachine> machines)
-        {
-            _productionContainer.Clear();
-
-            // Accumulate theoretical output per item across all active machines
-            var ratesPerItem = new Dictionary<string, float>(); // itemName → items/min
-
-            foreach (var machine in machines)
+            else _qiLabel.text = "Qi source unavailable.";
+            history.Expire(Time.time);
+            completed.Clear();
+            foreach (var pair in history.Totals)
+                if (pair.Key) completed.Add($"{pair.Key.DisplayName}    × {pair.Value}");
+            completed.Sort(System.StringComparer.CurrentCulture);
+            if (completed.Count == 0) completed.Add("No completed batches yet.");
+            SyncRows(actual, completed.Count, i => completed[i], "dashboard-rate");
+            _rates.Clear(); _issues.Clear(); _outputLines.Clear(); _orderedMachines.Clear();
+            int running = 0, blocked = 0, waiting = 0, ready = 0, standby = 0, count = 0;
+            if (machines != null) foreach (var machine in machines) if (machine != null) _orderedMachines.Add(machine);
+            _orderedMachines.Sort((a, b) => a.GetInstanceID().CompareTo(b.GetInstanceID()));
+            foreach (var machine in _orderedMachines)
             {
                 if (machine == null) continue;
-                if (machine.CurrentRecipe == null) continue;
-                if (!machine.IsPowered) continue;
-                if (machine.MachineData == null) continue;
-
-                float speed = machine.MachineData.processingSpeed > 0f
-                    ? machine.MachineData.processingSpeed : 1f;
-                float duration = machine.CurrentRecipe.craftingDuration / speed;
-
-                if (duration <= 0f) continue;
-
-                float cyclesPerMinute = 60f / duration;
-
-                foreach (var output in machine.CurrentRecipe.outputs)
+                count++;
+                var status = MachineFeedback.EvaluateProduction(machine);
+                if (status == MachineFeedback.Status.Standby) { standby++; continue; }
+                if (status == MachineFeedback.Status.Running)
                 {
-                    if (output.item == null) continue;
-                    string itemName = output.item.name;
-
-                    if (!ratesPerItem.ContainsKey(itemName))
-                        ratesPerItem[itemName] = 0f;
-
-                    ratesPerItem[itemName] += output.amount * cyclesPerMinute;
-                }
-            }
-
-            if (ratesPerItem.Count == 0)
-            {
-                var noneLabel = new Label("  (no active production)");
-                noneLabel.style.fontSize = 11;
-                noneLabel.style.color = new Color(0.5f, 0.5f, 0.5f);
-                _productionContainer.Add(noneLabel);
-                return;
-            }
-
-            foreach (var kv in ratesPerItem)
-            {
-                var row = BuildProductionRow(kv.Key, kv.Value);
-                _productionContainer.Add(row);
-            }
-        }
-
-        private VisualElement BuildProductionRow(string itemName, float perMinute)
-        {
-            var row = new VisualElement();
-            row.style.flexDirection = FlexDirection.Row;
-            row.style.alignItems = Align.Center;
-            row.style.marginBottom = 2;
-
-            var nameLabel = new Label($"  {itemName}:");
-            nameLabel.style.fontSize = 12;
-            nameLabel.style.color = Color.white;
-            nameLabel.style.width = 140;
-            row.Add(nameLabel);
-
-            var rateLabel = new Label($"{perMinute:F1}/min");
-            rateLabel.style.fontSize = 12;
-            rateLabel.style.color = new Color(0.4f, 1f, 0.4f);
-            rateLabel.style.width = 70;
-            row.Add(rateLabel);
-
-            // Simple bar visualisation
-            var barBg = new VisualElement();
-            barBg.style.width = 100;
-            barBg.style.height = 10;
-            barBg.style.backgroundColor = new Color(0.2f, 0.2f, 0.2f);
-            barBg.style.borderTopLeftRadius = 3;
-            barBg.style.borderTopRightRadius = 3;
-            barBg.style.borderBottomLeftRadius = 3;
-            barBg.style.borderBottomRightRadius = 3;
-
-            float fillPercent = Mathf.Clamp01(perMinute / 60f); // 60/min = full bar
-            var barFill = new VisualElement();
-            barFill.style.width = Length.Percent(fillPercent * 100f);
-            barFill.style.height = Length.Percent(100f);
-            barFill.style.backgroundColor = new Color(0.3f, 0.7f, 1f);
-            barFill.style.borderTopLeftRadius = 3;
-            barFill.style.borderTopRightRadius = 3;
-            barFill.style.borderBottomLeftRadius = 3;
-            barFill.style.borderBottomRightRadius = 3;
-            barBg.Add(barFill);
-            row.Add(barBg);
-
-            return row;
-        }
-
-        // ------------------------------------------------------------------ //
-        //  Machine status counts
-        // ------------------------------------------------------------------ //
-
-        private void RefreshMachineStatus(IReadOnlyList<BaseMachine> machines)
-        {
-            int active = 0;
-            int stalled = 0;
-            int unpowered = 0;
-            int idle = 0;
-
-            foreach (var machine in machines)
-            {
-                if (machine == null) continue;
-                var state = ClassifyMachine(machine);
-                switch (state)
-                {
-                    case MachineState.Active:    active++;    break;
-                    case MachineState.Stalled:   stalled++;   break;
-                    case MachineState.Unpowered: unpowered++; break;
-                    default:                     idle++;      break;
-                }
-            }
-
-            _statusLabel.text =
-                $"\u2705 {active} Active    " +
-                $"\u26A0\uFE0F {stalled} Stalled    " +
-                $"\u274C {unpowered} Unpowered    " +
-                $"\u23F8 {idle} Idle";
-        }
-
-        // ------------------------------------------------------------------ //
-        //  Bottleneck warnings
-        // ------------------------------------------------------------------ //
-
-        private void RefreshBottlenecks(IReadOnlyList<BaseMachine> machines)
-        {
-            _bottleneckContainer.Clear();
-            bool any = false;
-
-            for (int i = 0; i < machines.Count; i++)
-            {
-                var machine = machines[i];
-                if (machine == null) continue;
-
-                var state = ClassifyMachine(machine);
-                if (state == MachineState.Active || state == MachineState.Idle)
+                    running++;
+                    // Key by the item asset, so similarly named resources stay distinct.
+                    foreach (var output in machine.ProcessingRecipe.outputs)
+                    {
+                        if (output.item == null) continue;
+                        float value = machine.ProcessingDuration > 0 ? output.amount * 60f / machine.ProcessingDuration : 0;
+                        _rates.TryGetValue(output.item, out float existing);
+                        _rates[output.item] = existing + value;
+                    }
                     continue;
-
-                string machineName = machine.MachineData != null
-                    ? machine.MachineData.machineName : "Machine";
-                string machineId = $"{machineName} #{i + 1}";
-
-                string icon;
-                string reason;
-
-                if (state == MachineState.Unpowered)
-                {
-                    icon = "\u274C";
-                    reason = "No Qi (network not connected)";
                 }
-                else // Stalled
-                {
-                    icon = "\u26A0\uFE0F";
-                    reason = IsOutputFull(machine)
-                        ? "Output full (pipe blocked)"
-                        : "Processing stalled (power lost)";
-                }
-
-                var warning = new Label($"{icon} {machineId}: {reason}");
-                warning.style.fontSize = 11;
-                warning.style.color = state == MachineState.Unpowered
-                    ? new Color(1f, 0.4f, 0.4f)
-                    : new Color(1f, 0.8f, 0.3f);
-                warning.style.marginBottom = 2;
-                _bottleneckContainer.Add(warning);
-                any = true;
+                if (status == MachineFeedback.Status.NoInput) waiting++;
+                else if (status == MachineFeedback.Status.Idle) ready++;
+                else blocked++;
+                string machineName = machine.MachineData != null ? machine.MachineData.machineName : "Machine";
+                string reason = MachineFeedback.Describe(status, machine);
+                if (status == MachineFeedback.Status.OutputFull) reason += " — collect output or connect storage";
+                if (status == MachineFeedback.Status.NoInput) reason += " — supply ingredients or check incoming pipes";
+                _issues.Add(($"{machineName} ({machine.transform.position.x:0}, {machine.transform.position.z:0})\n{reason}", status == MachineFeedback.Status.Unpowered, machine));
             }
-
-            if (!any)
+            foreach (var pair in _rates)
+                _outputLines.Add($"{(pair.Key != null ? pair.Key.DisplayName : "?")}: {pair.Value:0.#}/min");
+            _outputLines.Sort(System.StringComparer.CurrentCulture);
+            if (_rates.Count == 0) _outputLines.Add("No batches running.");
+            _statusLabel.text = count == 0 ? "No production machines placed." : $"{running} running  ·  {blocked} blocked  ·  {standby} standby\n{waiting} waiting for input  ·  {ready} ready";
+            _tabButtons[2].text = $"Issues ({count - running - standby})";
+            if (_issues.Count == 0) _issues.Add((count == 0 ? "Place and supply a production machine to begin." : running == 0
+                ? "Machines are on standby. Open a machine to resume it." : "All enabled production machines are running.", false, null));
+            // Update existing rows to preserve scroll position and pointer targets.
+            SyncRows(_productionContainer, _outputLines.Count, i => _outputLines[i], "dashboard-rate");
+            SyncRows(_bottleneckContainer, _issues.Count, i => _issues[i].text, "dashboard-bottleneck");
+            for (int i = 0; i < _issues.Count; i++)
             {
-                var noneLabel = new Label("  No bottlenecks detected.");
-                noneLabel.style.fontSize = 11;
-                noneLabel.style.color = new Color(0.4f, 0.8f, 0.4f);
-                _bottleneckContainer.Add(noneLabel);
+                var row = _bottleneckContainer[i];
+                row.userData = _issues[i].machine;
+                row.focusable = _issues[i].machine != null;
+                row.tooltip = row.focusable ? "Open machine controls" : "";
+                row.EnableInClassList("dashboard-bottleneck--interactive", row.focusable);
+                row.EnableInClassList("dashboard-bottleneck--unpowered", _issues[i].unpowered);
             }
         }
 
-        // ------------------------------------------------------------------ //
-        //  Machine classification helpers
-        // ------------------------------------------------------------------ //
-
-        private enum MachineState { Active, Stalled, Unpowered, Idle }
-
-        private MachineState ClassifyMachine(BaseMachine machine)
+        private static void SyncRows(VisualElement container, int count, System.Func<int, string> text, string style)
         {
-            if (machine.CurrentRecipe == null || machine.MachineData == null)
-                return MachineState.Idle;
-
-            bool needsPower = machine.MachineData.qiConsumptionRate > 0f;
-
-            // Currently processing and powered → active
-            if (machine.IsProcessing && machine.IsPowered)
-                return MachineState.Active;
-
-            // Currently processing but lost power mid-cycle → stalled
-            if (machine.IsProcessing && !machine.IsPowered)
-                return MachineState.Stalled;
-
-            // Not processing and unpowered → unpowered
-            if (needsPower && !machine.IsPowered)
-                return MachineState.Unpowered;
-
-            // Not processing, powered, has recipe — check why it can't start
-            if (HasRequiredInputs(machine) && IsOutputFull(machine))
-                return MachineState.Stalled; // output blocked
-
-            return MachineState.Idle;
-        }
-
-        private bool HasRequiredInputs(BaseMachine machine)
-        {
-            if (machine.CurrentRecipe == null || machine.InputInventory == null) return false;
-
-            foreach (var input in machine.CurrentRecipe.inputs)
+            while (container.childCount > count) container.RemoveAt(container.childCount - 1);
+            for (int i = 0; i < count; i++)
             {
-                if (input.item == null) continue;
-                if (!machine.InputInventory.HasItem(input.item, input.amount))
-                    return false;
+                if (i >= container.childCount) AddLabel(container, "", style);
+                ((Label)container[i]).text = text(i);
             }
-            return true;
-        }
-
-        private bool IsOutputFull(BaseMachine machine)
-        {
-            if (machine.CurrentRecipe == null || machine.OutputInventory == null) return false;
-
-            int totalOutput = 0;
-            foreach (var output in machine.CurrentRecipe.outputs)
-                totalOutput += output.amount;
-
-            return !machine.OutputInventory.HasSpace(totalOutput);
         }
     }
 }

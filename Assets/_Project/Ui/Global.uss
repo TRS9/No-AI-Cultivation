@@ -1,5 +1,114 @@
+/* =============================================================================
+   CULTIVATION — DESIGN SYSTEM
+   -----------------------------------------------------------------------------
+   One place for the game's visual language: jade-black lacquer, aged gold, and
+   sage-green text, with parchment as the one light surface (item scrolls).
+
+   Every panel stylesheet pulls from these tokens instead of hardcoding colours.
+   Before this existed there were 147 distinct colour literals across 12 files and
+   three screens had drifted onto an unrelated purple/navy palette, so the game
+   looked like several games stitched together.
+
+   RULES
+   - Never write a raw rgb()/rgba() in a panel stylesheet. Add a token here.
+   - Text is one of four roles: --text, --text-soft, --text-muted, --text-ink.
+   - Status is one of four: --ok, --warn, --bad, --info. Used by toasts, machine
+     status, placement feedback and the dashboard alike, so green always means
+     the same thing wherever the player sees it.
+   ========================================================================== */
+
 :root {
+    /* ---- Surfaces: deepest at the back, raised toward the player ---- */
+    --ink-900: rgb(6, 17, 22);      /* scrim / deepest ground */
+    --ink-800: rgb(10, 26, 31);     /* panel body */
+    --ink-700: rgb(15, 37, 41);    /* raised card inside a panel */
+    --ink-600: rgb(22, 46, 48);    /* chip, buff pill, tab */
+    --well: rgba(4, 12, 6, 0.55);  /* inset well: grids, slot containers */
+    --well-solid: rgba(4, 12, 6, 0.9); /* the same well where text must stay legible */
+    --scrim: rgba(6, 17, 22, 0.66); /* full-screen dim behind modals */
+
+    /* Every empty slot in the game — inventory, hotbar, catalogue, storage. */
+    --slot-bg: rgba(10, 30, 15, 0.6);
+    --slot-badge-bg: rgba(4, 12, 6, 0.8);
+    --shelf: rgb(26, 58, 34);      /* the little ledge an archived item stands on */
+    --bad-wash: rgba(232, 106, 84, 0.15); /* destructive hover fill */
+    --crosshair: rgba(232, 234, 219, 0.65);
+
+    /* Translucent panel backing for HUD furniture that sits over the world. */
+    --glass: rgba(10, 26, 31, 0.88);
+    --glass-soft: rgba(10, 26, 31, 0.72);
+
+    /* ---- Gold: the primary accent. Titles, values, selection, focus ---- */
+    --gold: rgb(229, 188, 117);
+    --gold-bright: rgb(255, 216, 128);
+    --gold-dim: rgba(229, 188, 117, 0.88);
+    --gold-line: rgba(140, 110, 40, 0.38);
+    --gold-line-strong: rgba(184, 146, 54, 0.62);
+    --gold-wash: rgba(180, 140, 50, 0.18);
+    --gold-wash-strong: rgba(180, 140, 50, 0.3);
+
+    /* ---- Jade: growth, qi, progress ---- */
+    --jade: rgb(39, 133, 116);
+    --jade-bright: rgb(112, 225, 195);
+    --jade-line: rgba(78, 128, 119, 0.4);
+
+    /* ---- Text roles ---- */
+    --text: rgb(232, 234, 219);           /* primary reading colour */
+    --text-soft: rgb(199, 222, 211);      /* secondary / supporting */
+    --text-muted: rgba(199, 222, 211, 0.81); /* captions, hints, disabled */
+    --text-ink: rgb(74, 58, 26);          /* on gold or parchment */
+
+    /* ---- Status. One meaning per colour, everywhere. ---- */
+    --ok: rgb(130, 216, 112);
+    --warn: rgb(255, 196, 90);
+    --bad: rgb(232, 106, 84);
+    --info: rgb(168, 206, 224);
+    --ok-line: rgba(130, 216, 112, 0.55);
+    --warn-line: rgba(255, 196, 90, 0.55);
+    --bad-line: rgba(232, 106, 84, 0.55);
+
+    /* ---- Health / stamina / qi ---- */
+    --health: rgb(178, 58, 56);
+    --health-well: rgba(46, 14, 14, 0.6);
+    --stamina: rgb(39, 133, 116);
+    --stamina-well: rgba(15, 30, 15, 0.6);
+    --qi: rgb(56, 140, 46);
+
+    /* ---- Parchment: the one light surface (item scroll, read-outs) ---- */
+    --parch: rgb(226, 209, 166);
+    --parch-raised: rgb(238, 224, 186);
+    --parch-line: rgb(192, 176, 128);
+    --parch-ink: rgb(74, 58, 26);
+    --parch-ink-soft: rgb(132, 114, 78);
+
+    /* ---- Type scale. Six steps; do not invent sizes between them. ---- */
+    --fs-xs: 11px;   /* counters, key caps, fine print */
+    --fs-sm: 12px;   /* labels, secondary rows */
+    --fs-md: 14px;   /* body — the default reading size */
+    --fs-lg: 16px;   /* emphasis, primary button */
+    --fs-xl: 19px;   /* panel title */
+    --fs-2xl: 26px;  /* breakthrough moments only */
+
+    /* ---- Letter spacing. Gold display text is tracked; body is not. ---- */
+    --track-title: 4px;
+    --track-label: 1px;
+
+    /* ---- Spacing scale ---- */
+    --sp-1: 4px;
+    --sp-2: 8px;
+    --sp-3: 12px;
+    --sp-4: 16px;
+    --sp-5: 24px;
+
+    /* ---- Radii ---- */
+    --r-sm: 3px;
+    --r-md: 5px;
+    --r-lg: 8px;
 }
+
+/* =============================================================================
+   PANEL CHROME
+   ========================================================================== */
 
 .panel {
     position: absolute;
@@ -8,48 +117,591 @@
     translate: -50% -50%;
     width: 600px;
     height: 400px;
-    background-color: rgba(9, 21, 11, 0.95);
-    border-radius: 6px;
-    padding: 24px;
-    border-width: 2px;
-    border-color: rgba(160, 120, 40, 0.4);
+    background-color: var(--ink-800);
+    border-radius: var(--r-lg);
+    padding: var(--sp-5);
+    border-width: 1px;
+    border-color: var(--gold-line-strong);
 }
 
 .panel-header {
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 8px;
-    padding-bottom: 16px;
+    margin-bottom: var(--sp-3);
+    padding-bottom: var(--sp-3);
     border-bottom-width: 1px;
-    border-bottom-color: rgba(140, 110, 40, 0.3);
+    border-bottom-color: var(--gold-line);
 }
 
 .panel-title {
-    font-size: 19px;
+    font-size: var(--fs-xl);
     -unity-font-style: bold;
-    color: rgb(212, 168, 74);
-    letter-spacing: 4px;
+    color: var(--gold);
+    letter-spacing: var(--track-title);
 }
 
-.close-btn {
-    width: 30px;
+/* Sits under a title to say what the panel is for. */
+.panel-subtitle {
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+/* Full-screen dim behind a modal. */
+.overlay-scrim {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--scrim);
+    align-items: center;
+    justify-content: center;
+}
+
+.divider {
+    height: 1px;
+    background-color: var(--gold-line);
+    margin-top: var(--sp-3);
+    margin-bottom: var(--sp-2);
+}
+
+/* The card that sits inside a full-screen overlay — the storage chest, the
+   machine inspector, any modal. Previously declared as an empty rule in
+   MachineInspect.uss, so the name existed without meaning anything. */
+.panel-card {
+    max-width: 94%;
+    padding: var(--sp-5);
+    background-color: var(--ink-800);
+    border-radius: var(--r-lg);
+    border-width: 1px;
+    border-color: var(--gold-line-strong);
+}
+
+/* A raised card inside a panel. */
+.card {
+    background-color: var(--ink-700);
+    border-width: 1px;
+    border-color: var(--gold-line);
+    border-radius: var(--r-md);
+    padding: var(--sp-3);
+}
+
+/* An inset well — grids and slot containers sink into the panel. */
+.well {
+    background-color: var(--well);
+    border-radius: var(--r-md);
+    padding: var(--sp-1);
+}
+
+/* =============================================================================
+   TYPOGRAPHY
+   ========================================================================== */
+
+.section-title {
+    font-size: var(--fs-sm);
+    -unity-font-style: bold;
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin-bottom: var(--sp-2);
+}
+
+.body-text {
+    font-size: var(--fs-md);
+    color: var(--text-soft);
+    white-space: normal;
+}
+
+.caption {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    white-space: normal;
+}
+
+/* Status text. Same four words everywhere: ok, warn, bad, info. */
+.is-ok { color: var(--ok); }
+.is-warn { color: var(--warn); }
+.is-bad { color: var(--bad); }
+.is-info { color: var(--info); }
+
+/* =============================================================================
+   BUTTONS
+   Three weights: primary (gold, the one obvious action), default (raised),
+   ghost (quiet/secondary). Every one shares the same motion and focus ring.
+   ========================================================================== */
+
+.btn {
+    padding: var(--sp-2) var(--sp-4);
+    font-size: var(--fs-md);
+    -unity-font-style: bold;
+    letter-spacing: var(--track-label);
+    background-color: var(--ink-600);
+    color: var(--text-soft);
+    border-width: 1px;
+    border-color: var(--gold-line);
+    border-radius: var(--r-sm);
+    transition-property: background-color, border-color, color, scale;
+    transition-duration: 0.15s;
+    transition-timing-function: ease-out;
+}
+
+.btn:hover {
+    background-color: var(--gold-wash);
+    border-color: var(--gold-line-strong);
+    color: var(--gold);
+}
+
+.btn:focus {
+    border-color: var(--gold);
+}
+
+.btn:disabled {
+    background-color: var(--ink-700);
+    color: var(--text-muted);
+    border-color: var(--jade-line);
+    opacity: 0.7;
+}
+
+.btn--primary {
+    background-color: var(--gold);
+    color: var(--text-ink);
+    border-color: var(--gold-bright);
+}
+
+.btn--primary:hover {
+    background-color: var(--gold-bright);
+    color: var(--text-ink);
+    scale: 1.02;
+}
+
+.btn--primary:disabled {
+    background-color: var(--ink-700);
+    color: var(--text-muted);
+    border-color: var(--jade-line);
+}
+
+.btn--ghost {
+    background-color: transparent;
+    border-color: var(--jade-line);
+    color: var(--text-soft);
+}
+
+.btn--ghost:hover {
+    background-color: var(--gold-wash);
+    border-color: var(--gold-line-strong);
+    color: var(--gold);
+}
+
+.btn--danger:hover {
+    background-color: var(--bad-wash);
+    border-color: var(--bad-line);
+    color: var(--bad);
+}
+
+/* Row action inside a panel footer (Take All, Deposit, Sort, Quick Stack…).
+   Lives here rather than in MachineInspect.uss, which is where it used to be
+   defined even though the storage screen was the heaviest user of it. */
+.action-btn {
+    flex: 1;
     height: 30px;
-    font-size: 16px;
+    margin: 0 var(--sp-1);
+    padding: 0 var(--sp-3);
+    font-size: var(--fs-sm);
+    -unity-font-style: bold;
+    letter-spacing: var(--track-label);
+    background-color: var(--ink-600);
+    color: var(--text-soft);
+    border-width: 1px;
+    border-color: var(--gold-line);
+    border-radius: var(--r-sm);
+    transition-property: background-color, border-color, color;
+    transition-duration: 0.15s;
+}
+
+.action-btn:hover {
+    background-color: var(--gold-wash);
+    border-color: var(--gold-line-strong);
+    color: var(--gold);
+}
+
+.action-btn:disabled {
+    color: var(--text-muted);
+    opacity: 0.6;
+}
+
+/* The ✕ in a panel corner. Defined once — MachineInspect used to redefine this
+   class with a solid red square, so which one you got depended on load order. */
+.close-btn {
+    width: 28px;
+    height: 28px;
+    font-size: var(--fs-lg);
     -unity-font-style: bold;
     background-color: transparent;
-    color: rgba(200, 90, 70, 0.9);
-    border-radius: 3px;
+    color: var(--text-muted);
+    border-radius: var(--r-sm);
     border-width: 1px;
-    border-color: rgba(160, 70, 40, 0.5);
+    border-color: var(--jade-line);
+    padding: 0;
     transition-property: background-color, border-color, color;
     transition-duration: 0.15s;
 }
 
 .close-btn:hover {
-    background-color: rgba(180, 60, 40, 0.15);
-    border-color: rgba(200, 80, 50, 0.7);
-    color: rgb(220, 100, 80);
+    background-color: var(--bad-wash);
+    border-color: var(--bad-line);
+    color: var(--bad);
 }
 
+/* =============================================================================
+   SLOTS — inventory, hotbar, catalogue and storage all share this shape, so a
+   slot reads as the same object wherever the player meets one.
+   ========================================================================== */
 
+.slot {
+    background-color: var(--slot-bg);
+    border-width: 1px;
+    border-color: var(--jade-line);
+    border-radius: var(--r-sm);
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition-property: background-color, border-color;
+    transition-duration: 0.12s;
+}
+
+.slot:hover {
+    background-color: var(--gold-wash);
+    border-color: var(--gold-line-strong);
+}
+
+.slot--selected {
+    border-color: var(--gold);
+    background-color: var(--gold-wash);
+}
+
+/* A small count/label badge pinned inside a slot corner. */
+.badge {
+    background-color: var(--slot-badge-bg);
+    border-width: 1px;
+    border-color: var(--gold-line);
+    border-radius: var(--r-sm);
+    padding: 1px 4px;
+    font-size: var(--fs-xs);
+    color: var(--gold);
+    -unity-font-style: bold;
+}
+
+/* =============================================================================
+   FIELDS — a key on the left, its value on the right. Used by stats, machine
+   inspect, and item details so read-outs line up the same way everywhere.
+   ========================================================================== */
+
+.field-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: var(--sp-1);
+    padding-bottom: var(--sp-1);
+}
+
+.field-key {
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+    flex-shrink: 1;
+    white-space: normal;
+}
+
+.field-value {
+    font-size: var(--fs-sm);
+    color: var(--text);
+    -unity-font-style: bold;
+    -unity-text-align: middle-right;
+    flex-shrink: 1;
+    white-space: normal;
+}
+
+/* =============================================================================
+   TEXT INPUT
+   ========================================================================== */
+
+.input > .unity-text-field__input,
+.unity-text-field > .unity-text-field__input {
+    background-color: var(--well);
+    border-color: var(--jade-line);
+    border-width: 1px;
+    border-radius: var(--r-sm);
+    color: var(--text);
+    padding: var(--sp-1) var(--sp-2);
+}
+
+.unity-text-field:focus > .unity-text-field__input {
+    border-color: var(--gold-line-strong);
+}
+
+/* =============================================================================
+   SCROLLBARS
+   Unity's default scrollbar is editor grey and instantly breaks the illusion.
+   ========================================================================== */
+
+/* A hairline track with a slim rounded thumb that brightens under the pointer. Every
+   part is positioned explicitly: the default theme's offsets left the thumb hanging
+   off-centre in a chunky well. Scoped to .unity-scroller so settings sliders keep
+   their own look below. */
+.unity-scroller {
+    background-color: transparent;
+    border-width: 0;
+}
+
+.unity-scroller--vertical {
+    width: 12px;
+    min-width: 12px;
+    margin-left: 2px;
+}
+
+.unity-scroller--horizontal {
+    height: 12px;
+    min-height: 12px;
+    margin-top: 2px;
+}
+
+/* Trap: a scroller's inner slider ALSO carries .unity-slider, so the settings-slider
+   rules further down (12px gold handle, dark well) painted every scrollbar in the game
+   as a fat gold bar. Every rule below is one class deeper than those to win. */
+.unity-scroller .unity-scroller__slider {
+    margin: 0;
+    min-width: 0;
+    min-height: 0;
+}
+
+.unity-scroller--vertical .unity-scroller__slider { width: 12px; }
+.unity-scroller--horizontal .unity-scroller__slider { height: 12px; }
+
+.unity-scroller .unity-slider .unity-base-slider__drag-container {
+    margin: 0;
+}
+
+.unity-scroller .unity-slider .unity-base-slider__tracker {
+    margin: 0;
+    border-width: 0;
+    border-radius: 1px;
+    background-color: rgba(229, 188, 117, 0.12);
+}
+
+.unity-scroller--vertical .unity-slider .unity-base-slider__tracker {
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: 5px;
+    width: 2px;
+    height: auto;
+}
+
+.unity-scroller--horizontal .unity-slider .unity-base-slider__tracker {
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    top: 5px;
+    height: 2px;
+    width: auto;
+}
+
+.unity-scroller .unity-slider .unity-base-slider__dragger {
+    margin: 0;
+    border-width: 0;
+    border-radius: 3px;
+    background-color: rgba(229, 188, 117, 0.42);
+    transition-property: background-color;
+    transition-duration: 0.15s;
+}
+
+/* A minimum length keeps the thumb grabbable on long lists instead of a 13px speck. */
+.unity-scroller--vertical .unity-slider .unity-base-slider__dragger {
+    left: 3px;
+    width: 6px;
+    min-height: 32px;
+}
+
+.unity-scroller--horizontal .unity-slider .unity-base-slider__dragger {
+    top: 3px;
+    height: 6px;
+    min-width: 32px;
+}
+
+.unity-scroller .unity-slider .unity-base-slider__dragger:hover,
+.unity-scroller .unity-slider .unity-base-slider__dragger:active {
+    background-color: var(--gold);
+}
+
+.unity-scroller .unity-slider .unity-base-slider__dragger-border {
+    display: none;
+}
+
+/* The little arrow buttons at each end add editor clutter to a game panel. */
+.unity-scroller__low-button,
+.unity-scroller__high-button {
+    display: none;
+}
+
+/* =============================================================================
+   SLIDERS (settings)
+   ========================================================================== */
+
+.unity-slider .unity-base-slider__tracker {
+    background-color: var(--well);
+    border-color: var(--jade-line);
+    border-width: 1px;
+}
+
+.unity-slider .unity-base-slider__dragger {
+    background-color: var(--gold);
+    border-radius: var(--r-sm);
+    width: 12px;
+    height: 16px;
+}
+
+/* Settings sliders pin the track and the handle to one centre line. The theme places
+   both for its own default sizes; once the handle grew to 16 px it hung off the top of
+   a 2 px track instead of sitting across it. Scoped to .volume-slider on purpose: a
+   ScrollView's scrollbar is also a .unity-slider and must keep its own geometry. */
+.volume-slider .unity-base-slider__drag-container {
+    height: 22px;
+    margin: 0 6px;
+}
+
+.volume-slider .unity-base-slider__tracker {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 6px;
+    margin-top: -3px;
+    border-radius: 3px;
+}
+
+.volume-slider .unity-base-slider__dragger {
+    position: absolute;
+    top: 50%;
+    width: 12px;
+    height: 18px;
+    margin-top: -9px;
+    margin-left: 0;
+    border-width: 1px;
+    border-color: var(--gold-line);
+}
+
+.volume-slider .unity-base-slider__dragger-border {
+    display: none;
+}
+
+/* Option checkboxes in the theme's colours instead of the default white box. */
+.option-toggle .unity-toggle__checkmark {
+    width: 18px;
+    height: 18px;
+    background-color: var(--well-solid);
+    border-width: 1px;
+    border-color: var(--gold-line-strong);
+    border-radius: var(--r-sm);
+    -unity-background-image-tint-color: var(--gold-bright);
+}
+
+.option-toggle:hover .unity-toggle__checkmark {
+    border-color: var(--gold);
+}
+
+/* =============================================================================
+   PROGRESS BARS — shared shell; each bar tints its own fill.
+   ========================================================================== */
+
+.unity-progress-bar__background {
+    background-color: var(--well);
+    border-width: 0;
+    border-radius: var(--r-sm);
+}
+
+.unity-progress-bar__progress {
+    border-radius: var(--r-sm);
+    transition-property: width;
+    transition-duration: 0.35s;
+    transition-timing-function: ease-out;
+}
+
+/* =============================================================================
+   PARCHMENT — the one light surface. An unrolled scroll for item lore and
+   read-outs, so "information about a thing" always looks like a document.
+   ========================================================================== */
+
+.parchment {
+    background-color: var(--parch);
+    border-width: 1px;
+    border-color: var(--parch-line);
+    border-radius: var(--r-sm);
+    padding: var(--sp-4);
+}
+
+.parchment__title {
+    font-size: var(--fs-lg);
+    -unity-font-style: bold;
+    -unity-text-align: upper-center;
+    color: var(--parch-ink);
+    margin-bottom: var(--sp-2);
+    padding-bottom: var(--sp-2);
+    border-bottom-width: 1px;
+    border-bottom-color: var(--parch-line);
+}
+
+.parchment__label {
+    font-size: var(--fs-sm);
+    -unity-font-style: bold;
+    color: var(--parch-ink-soft);
+    letter-spacing: 0.5px;
+}
+
+.parchment__value {
+    font-size: var(--fs-sm);
+    color: var(--parch-ink);
+}
+
+/* Valley journal and navigational ribbon */
+.valley-compass {
+    position: absolute; top: 20px; align-self: center;
+    background-color: var(--glass); color: var(--gold-bright);
+    border-bottom-width: 1px; border-bottom-color: var(--gold);
+    border-radius: 6px; padding: 6px 16px; font-size: 13px;
+    -unity-font-style: bold; letter-spacing: 1px;
+}
+.atlas-shade {
+    position: absolute; left: 0; top: 0; bottom: 0; right: 0;
+    align-items: center; justify-content: center; background-color: var(--scrim);
+}
+.atlas-card {
+    flex-direction: row; align-items: center; padding: 18px;
+    max-height: 92%; max-width: 94%; background-color: var(--ink-800);
+    border-radius: 12px; border-width: 1px; border-color: var(--gold-line-strong);
+}
+.atlas-map { width: 460px; height: 460px; max-height: 100%; background-color: var(--ink-700); }
+.atlas-log { width: 420px; min-height: 0; flex-shrink: 1; padding: 0 14px 0 24px; }
+.atlas-kicker { color: var(--gold); font-size: 12px; letter-spacing: 2px; -unity-font-style: bold; }
+.atlas-title { font-size: 30px; color: var(--text); -unity-font-style: bold; margin-top: 3px; }
+.atlas-copy, .atlas-excerpt { white-space: normal; font-size: 15px; color: var(--text-soft); margin: 8px 0 12px; }
+.atlas-excerpt { min-height: 60px; color: var(--gold-bright); }
+.atlas-row, .atlas-close {
+    background-color: var(--ink-700); color: var(--text); font-size: 15px;
+    height: 33px; margin: 2px 0; border-width: 0; border-radius: 4px;
+    -unity-text-align: middle-left; padding-left: 12px;
+}
+.atlas-row:hover, .atlas-selected { background-color: var(--ink-600); color: var(--jade-bright); }
+.atlas-close { background-color: var(--gold); color: var(--ink-900); -unity-font-style: bold; -unity-text-align: middle-center; }
+.atlas-close:hover, .atlas-pin:hover { background-color: var(--gold-bright); }
+.atlas-pin, .atlas-you {
+    position: absolute; width: 28px; height: 28px; margin: -14px;
+    -unity-text-align: middle-center; border-radius: 14px; padding: 0;
+    background-color: var(--ink-900); border-width: 2px; border-color: var(--gold);
+    color: var(--gold-bright); -unity-font-style: bold;
+}
+.atlas-pin:hover { color: var(--ink-800); }
+.atlas-you {
+    width: 38px; margin-left: -19px; height: 18px; margin-top: -9px; font-size: 11px;
+    border-width: 0; background-color: var(--jade-bright); color: var(--ink-900);
+}

@@ -12,16 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 12b62cd31f2c4ed3a97ec43a420e2e59, type: 3}
   m_Name: Crusher
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.MachineData
+  machineId: 49faeffc41264b2bbed58a3fec3a6100
   machineName: Crusher
-  description: 
-  icon: {fileID: 0}
+  description: Grinds ore into powder. Draws 0.6 Qi/s while working.
+  icon: {fileID: 21300000, guid: 3b6cd2010de00fd4dadeb4bea6c513f3, type: 3}
   machineType: 2
-  prefab: {fileID: 3159125773912946880, guid: ae43595b79f6d384b97aef70ffb191b2, type: 3}
+  prefab: {fileID: 7697042618894333324, guid: 0964ac1eebb83044aa52805a59752f41, type: 3}
   ghostPrefab: {fileID: 5113866121212887693, guid: 1272555552051f047b718b4af6a35f34, type: 3}
   gridSize: {x: 2, y: 2}
-  buildCost: []
+  buildCost:
+  - item: {fileID: 11400000, guid: 98407529277e04a42886f1dc6beb7720, type: 2}
+    amount: 8
   requiredCultivationRealm: {fileID: 0}
   processingSpeed: 1
   inputSlots: 1
   outputSlots: 2
-  qiConsumptionRate: 3
+  defaultRecipe: {fileID: 11400000, guid: f2e226a7c85149cc9c908edfe4c80321, type: 2}
+  qiConsumptionRate: 0.6

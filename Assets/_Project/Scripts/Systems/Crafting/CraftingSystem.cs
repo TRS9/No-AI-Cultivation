@@ -9,16 +9,73 @@ namespace CultivationGame.Systems
 {
     public class CraftingSystem : MonoBehaviour
     {
-        public static CraftingSystem Instance { get; private set; }
+        private static CraftingSystem _instance;
+
+        /// <summary>
+        /// The live crafting system, or null once it has been destroyed.
+        /// <para>
+        /// The `!=` here is Unity's overload, which reports a destroyed object as null.
+        /// Callers reach this through `CraftingSystem.Instance?.TryCraft(...)`, and `?.`
+        /// is plain reference equality — it would happily call straight into a torn-down
+        /// object left over from the previous scene, whose player references are stale.
+        /// Collapsing that to a real null here makes every call site behave.
+        /// </para>
+        /// </summary>
+        public static CraftingSystem Instance => _instance != null ? _instance : null;
 
         public PlayerInventory playerInventory;
         public PlayerStats playerStats;
 
         private bool _isCrafting;
+        private RecipeData _activeRecipe;
+        public bool IsCrafting => _isCrafting;
+
+        public void CancelCrafting()
+        {
+            if (!_isCrafting) return;
+            StopAllCoroutines();
+            _isCrafting = false;
+            var recipe = _activeRecipe;
+            _activeRecipe = null;
+            GameDataEvents.RaiseCraftingFailed(recipe);
+        }
+
+        private void OnDisable()
+        {
+            CancelCrafting();
+            GameEvents.OnPlayerSpawned -= HandlePlayerSpawned;
+        }
+
+        private void OnEnable() => GameEvents.OnPlayerSpawned += HandlePlayerSpawned;
 
         private void Awake()
         {
-            if (Instance == null) Instance = this;
+            // Every other singleton here discards the duplicate rather than letting two
+            // run side by side, one of them unreachable through Instance.
+            if (_instance != null && _instance != this) { Destroy(this); return; }
+            _instance = this;
+        }
+
+        private void Start() => BindPlayer();
+
+        /// <summary>
+        /// New Game and scene reloads replace the player object, so a reference resolved
+        /// once at Start goes stale exactly like the persistent UI's does.
+        /// </summary>
+        private void HandlePlayerSpawned(GameObject player) => BindPlayer();
+
+        private void BindPlayer()
+        {
+            // A scene's serialized player may be a discarded duplicate after portal travel.
+            var player = PlayerPersistence.Current;
+            if (player == null) return;
+            playerInventory = player.GetComponent<PlayerInventory>();
+            playerStats = player.GetComponent<PlayerStats>();
+        }
+
+        private void OnDestroy()
+        {
+            if (_instance == this) _instance = null;
         }
 
         public bool CanCraft(RecipeData recipe)
@@ -36,20 +93,36 @@ namespace CultivationGame.Systems
         {
             if (!recipe.IsValid) return false;
             if (playerStats != null && playerStats.currentQi < recipe.qiCost) return false;
-            if (recipe.requiredRealm != null && playerStats != null &&
-                playerStats.currentRealm != null &&
-                playerStats.currentRealm.realmIndex < recipe.requiredRealm.realmIndex) return false;
+            if (!recipe.IsUnlockedAt(playerStats != null ? playerStats.currentRealm : null)) return false;
 
             foreach (var ingredient in recipe.inputs)
             {
                 if (ingredient.item == null) continue;
-                long required = 0;
-                foreach (var other in recipe.inputs)
-                    if (other.item == ingredient.item) required += other.amount;
+                long required = recipe.TotalRequired(ingredient.item);
                 if (required > int.MaxValue || !playerInventory.HasItem(ingredient.item, (int)required))
                     return false;
             }
             return true;
+        }
+
+        /// <summary>Human-readable reason a recipe cannot be crafted right now, or null when it can.</summary>
+        public string DescribeBlock(RecipeData recipe)
+        {
+            if (recipe == null || !recipe.IsValid) return "Invalid recipe";
+            if (_isCrafting) return "Already crafting";
+            if (playerInventory == null) return "No inventory";
+            if (playerStats != null && playerStats.currentQi < recipe.qiCost) return $"Need {recipe.qiCost:0} Qi (have {playerStats.currentQi:0}) — meditate with G";
+            if (!recipe.IsUnlockedAt(playerStats != null ? playerStats.currentRealm : null)) return $"Requires {recipe.requiredRealm.realmName}";
+            var missing = new System.Collections.Generic.List<string>();
+            var seen = new System.Collections.Generic.HashSet<ItemData>();
+            foreach (var ingredient in recipe.inputs)
+            {
+                if (ingredient.item == null || !seen.Add(ingredient.item)) continue;
+                long required = recipe.TotalRequired(ingredient.item);
+                playerInventory.GetItems().TryGetValue(ingredient.item, out int have);
+                if (have < required) missing.Add($"{required - have} more {ingredient.item.DisplayName}");
+            }
+            return missing.Count > 0 ? "Missing " + string.Join(", ", missing) : null;
         }
 
         public void TryCraft(RecipeData recipe, Action<bool> onComplete = null)
@@ -61,6 +134,7 @@ namespace CultivationGame.Systems
         private IEnumerator CraftCoroutine(RecipeData recipe, Action<bool> onComplete)
         {
             _isCrafting = true;
+            _activeRecipe = recipe;
             GameDataEvents.RaiseCraftingStarted(recipe);
 
             if (recipe.craftingDuration > 0f)
@@ -80,6 +154,7 @@ namespace CultivationGame.Systems
             if (!HasRequirements(recipe))
             {
                 _isCrafting = false;
+                _activeRecipe = null;
                 GameDataEvents.RaiseCraftingFailed(recipe);
                 onComplete?.Invoke(false);
                 yield break;
@@ -96,6 +171,9 @@ namespace CultivationGame.Systems
 
             bool success = recipe.successRate >= 1f || UnityEngine.Random.value <= recipe.successRate;
 
+            // Listeners must see the completed state when they refresh availability.
+            _isCrafting = false;
+            _activeRecipe = null;
             if (success)
             {
                 foreach (var output in recipe.outputs)
@@ -108,7 +186,6 @@ namespace CultivationGame.Systems
                 GameDataEvents.RaiseCraftingFailed(recipe);
             }
 
-            _isCrafting = false;
             onComplete?.Invoke(success);
         }
     }

@@ -6,6 +6,12 @@ namespace CultivationGame.Data
     [CreateAssetMenu(fileName = "NewMachine", menuName = "Cultivation/Machine Data")]
     public class MachineData : ScriptableObject
     {
+        [SerializeField, HideInInspector] private string machineId;
+        public string MachineId => string.IsNullOrEmpty(machineId) ? name : machineId;
+        public bool MatchesSaveId(string value) => value == MachineId;
+#if UNITY_EDITOR
+        private void OnValidate() => SaveIdentity.Assign(this, ref machineId);
+#endif
         [Header("Identity")]
         public string machineName;
         [TextArea] public string description;
@@ -29,6 +35,8 @@ namespace CultivationGame.Data
         public float processingSpeed = 1f;
         public int inputSlots = 1;
         public int outputSlots = 1;
+        [Tooltip("Recipe assigned when a machine is placed. Existing recipe choices are preserved on load.")]
+        public RecipeData defaultRecipe;
 
         [Header("Qi")]
         [Tooltip("Qi consumed per second while processing. 0 = no Qi consumption.")]

@@ -16,22 +16,28 @@ MonoBehaviour:
   description: A mortal guard stationed to watch over prisoners. Encountered in all
     realms.
   icon: {fileID: 0}
-  maxHealth: 60
-  damage: 8
-  attackCooldown: 1.5
-  moveSpeed: 3
-  detectionRange: 10
-  attackRange: 2
-  patrolRadius: 5
-  leashRange: 20
+  maxHealth: 40
+  damage: 12
+  attackCooldown: 1.4
+  moveSpeed: 3.2
+  windupTime: 0.6
+  strikeTime: 0.12
+  recoverTime: 0.7
+  attackArc: 100
+  hitStagger: 0.25
+  detectionRange: 9
+  attackRange: 1.9
+  patrolRadius: 4
+  leashRange: 18
   minimumRealm: {fileID: 0}
   lootTable:
-  - item: {fileID: 11400000, guid: 6432a538d364a26b5135f270f7f2baea, type: 2}
-    minAmount: 1
-    maxAmount: 2
-    dropChance: 0.8
-  - item: {fileID: 11400000, guid: d8df639c3447c24e517c6e03bb69f3f5, type: 2}
+  - item: {fileID: 11400000, guid: 98407529277e04a42886f1dc6beb7720, type: 2}
+    minAmount: 2
+    maxAmount: 4
+    dropChance: 1
+  - item: {fileID: 11400000, guid: 24387b31d928e3b4999891665b716bb4, type: 2}
     minAmount: 1
     maxAmount: 1
-    dropChance: 0.3
-  prefab: {fileID: 0}
+    dropChance: 0.5
+  qiReward: 8
+  prefab: {fileID: 4507884116570376267, guid: 40fb8343c11d5b3449a986cb4169fb6a, type: 3}

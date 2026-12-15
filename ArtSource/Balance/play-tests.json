@@ -1,0 +1,41 @@
+{
+  "status": "completed",
+  "duration": 9.88,
+  "summary": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.CultivationEconomy_AllNewNectarAndPillBatchesProcessOnRealMachines",
+      "Status": "Passed",
+      "Duration": 5.9623641,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.CultivationEconomy_FullQiDoesNotUnlockBreakthroughAndSuccessPreservesOverflow",
+      "Status": "Passed",
+      "Duration": 0.9500087,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.CultivationEconomy_LegacyProgressMigratesOnceAndNewGameResetsIt",
+      "Status": "Passed",
+      "Duration": 1.7784017,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.CultivationEconomy_PillsRemainPotentAndProgressSurvivesSaveLoad",
+      "Status": "Passed",
+      "Duration": 1.115325,
+      "Message": null,
+      "StackTrace": null
+    }
+  ]
+}

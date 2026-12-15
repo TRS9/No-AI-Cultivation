@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using CultivationGame.Core;
 
 namespace CultivationGame.Player
 {
@@ -37,11 +38,10 @@ namespace CultivationGame.Player
 
         private void LateUpdate()
         {
-            if (!_isActive || _target == null) return;
+            if (!_isActive || _target == null || Time.timeScale == 0) return;
 
             HandlePan();
-            HandleOrbit();
-            HandleZoom();
+            if (!UiPointerGuard.IsBlocked) { HandleOrbit(); HandleZoom(); }
             ApplyTransform();
         }
 

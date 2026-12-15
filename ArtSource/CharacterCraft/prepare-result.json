@@ -1,0 +1,28 @@
+{
+  "success": true,
+  "command": "command run_script",
+  "data": {
+    "command": "run_script",
+    "parameters": {
+      "file": "AgentScripts/StyleCastIntegration.cs",
+      "entry": "StyleCastIntegration.Prepare",
+      "timeout_ms": "60000"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 3237,
+      "executeMs": 8942,
+      "assemblyName": "PipelineRunScript_StyleCastIntegration_4b1871ecfe4749878acd9c06c25c6bb1",
+      "success": true,
+      "result": "Current rest hierarchies imported before Humanoid avatar construction."
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "C:\\Users\\trs13\\OneDrive\\Dokumente\\Cultivation Games\\Unity\\No AI Cultivation"
+    },
+    "success": true
+  },
+  "errors": [],
+  "warnings": []
+}

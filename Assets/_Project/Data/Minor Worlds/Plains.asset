@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Plains
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.MinorRealmConfig
   biome: 4
+  displayName: Verdant Plains
+  requiredRealm: {fileID: 0}
   shapeProfile:
     octaves:
     - frequency: 2
@@ -28,7 +30,7 @@ MonoBehaviour:
     heightFloor: 0.12
     heightCeiling: 0.85
   terrainLayers:
-  - {fileID: 8574412962073106934, guid: 4b176bb83ac0b4a4f841d1a35883562f, type: 2}
+  - {fileID: 8574412962073106934, guid: 21d3759ca904e5e4fbb234fad2c64889, type: 2}
   maxHeight: 28
   water:
     enabled: 1
@@ -37,8 +39,8 @@ MonoBehaviour:
     beachBandWidth: 0.09
     beachFlattenStrength: 0.75
     lakeCount: 4
-    lakeRadius: 0.1
-    lakeDepth: 0.18
+    lakeRadius: 0.105
+    lakeDepth: 0.065
   caves:
     cavePrefabs: []
     caveCount: 0
@@ -53,21 +55,12 @@ MonoBehaviour:
     voronoiCellCount: 6
     blendRadius: 28
   decorationPrefabs:
-  - {fileID: 166763191273648694, guid: 530a1e799785d904486bf2836ae8b902, type: 3}
-  - {fileID: 5211877591550336571, guid: e54e8474aeedf494196167103ada9ccc, type: 3}
-  - {fileID: 5024585549812332336, guid: 0ca4ac89fa95abb41ae09050f00691f1, type: 3}
-  - {fileID: 3362384608925185122, guid: f37d71ecd3a9d0b47bbc5017463f76c4, type: 3}
-  - {fileID: 4747887218041559799, guid: e07c5c1eaafd3544a8a56d60241bfb12, type: 3}
-  - {fileID: 8215513338881409179, guid: aaaba3f542328dd4eb8de3ff3d189881, type: 3}
-  - {fileID: 4196125017769061638, guid: df4dc5120451c58449e6ebe174b4380a, type: 3}
-  - {fileID: 2325341301324274074, guid: 766884d00040cd5459d18f2a340b5bf3, type: 3}
-  - {fileID: 6684180186207446407, guid: 679091760d3133346ac925012a0523fa, type: 3}
-  - {fileID: 6684180186207446407, guid: 679091760d3133346ac925012a0523fa, type: 3}
-  - {fileID: 6166020567474292260, guid: c8d94b181beda94468932bfc0195b321, type: 3}
-  - {fileID: 2285691116335981551, guid: 23200e29b51422f469e3d9840e5ecdcf, type: 3}
+  - {fileID: 6075794999059186035, guid: ab91f882c66209b4fb4096d840f14a7f, type: 3}
+  - {fileID: 1711771980493933981, guid: 0379cdea0729f4c43b31458a57489391, type: 3}
+  - {fileID: 7990151962755034676, guid: c16b9d991af65624b98c6acda6ed69a7, type: 3}
   decorationGroups: []
-  decorationCount: 500
-  minDecorSpacing: 2
+  decorationCount: 130
+  minDecorSpacing: 6.5
   waterDecorationPrefabs: []
   waterDecorationCount: 10
   poiCount: 3
@@ -77,13 +70,39 @@ MonoBehaviour:
   clusterSpread: 4
   essencePrefabs: []
   essenceCount: 5
+  availableResources:
+  - oreVeinData: {fileID: 11400000, guid: bd64461442d1cf641be33c6b470c57b2, type: 2}
+    minCount: 4
+    maxCount: 7
+    spawnWeight: 1
+  - oreVeinData: {fileID: 11400000, guid: 0196dc4bbb7c8af4f8de544d15a20a93, type: 2}
+    minCount: 3
+    maxCount: 5
+    spawnWeight: 0.8
+  availableEnemies:
+  - enemyData: {fileID: 11400000, guid: 93783d2cbdd80e847a23c1bd6e4e72d8, type: 2}
+    prefabOverride: {fileID: 4507884116570376267, guid: 40fb8343c11d5b3449a986cb4169fb6a, type: 3}
+    minCount: 3
+    maxCount: 5
+    respawnSeconds: 45
+  - enemyData: {fileID: 11400000, guid: a2896058ea5506458460a5e612743299, type: 2}
+    prefabOverride: {fileID: 4507884116570376267, guid: 40fb8343c11d5b3449a986cb4169fb6a, type: 3}
+    minCount: 2
+    maxCount: 4
+    respawnSeconds: 50
+  enemySpawnClearance: 35
+  minEnemySpacing: 18
+  minVeinSpacing: 5
+  maxVeinSlopeDegrees: 30
   smoothingIterations: 3
   postTerraceSmoothIterations: 1
-  slopeTextureThreshold: 30
-  slopeBlendRange: 10
-  cliffTerrainLayer: {fileID: 8574412962073106934, guid: 735c383f20b1bd04e9c427d0aa612006, type: 2}
+  slopeTextureThreshold: 25
+  slopeBlendRange: 18
+  cliffTerrainLayer: {fileID: 8574412962073106934, guid: 8397cc83d1c34f045a945297604eb031, type: 2}
+  trailTerrainLayer: {fileID: 8574412962073106934, guid: a82cb10cb5e447e4daf25964b71b2398, type: 2}
+  waterMaterial: {fileID: 2100000, guid: 721897d6d4396de4b884ce10f2f5a98c, type: 2}
+  skyboxMaterial: {fileID: 2100000, guid: 733572329bc2016488bebcb8f390ce52, type: 2}
   edgeFalloffWidth: 0.25
-  fogColor: {r: 0.7, g: 0.75, b: 0.8, a: 1}
-  fogDensity: 0
+  fogColor: {r: 0.68, g: 0.81, b: 0.88, a: 1}
+  fogDensity: 0.0015
   ambientLight: {r: 1, g: 1, b: 1, a: 1}
-  availableResources: []

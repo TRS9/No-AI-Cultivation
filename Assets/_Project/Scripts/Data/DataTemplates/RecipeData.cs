@@ -16,8 +16,16 @@ namespace CultivationGame.Data
     [CreateAssetMenu(fileName = "NewRecipe", menuName = "Cultivation/Recipe Data")]
     public class RecipeData : ScriptableObject
     {
+        [SerializeField, HideInInspector] private string recipeId;
+        public string RecipeId => string.IsNullOrEmpty(recipeId) ? name : recipeId;
+        public bool MatchesSaveId(string value) => value == RecipeId;
+#if UNITY_EDITOR
+        private void OnValidate() => SaveIdentity.Assign(this, ref recipeId);
+#endif
         public string recipeName;
         public string description;
+        [Tooltip("Keep development recipes available to tests and saves but hide them from player menus.")]
+        public bool hideFromPlayerMenu;
         public List<RecipeIngredient> inputs;
         public List<RecipeIngredient> outputs;
         public float craftingDuration;
@@ -26,14 +34,38 @@ namespace CultivationGame.Data
         [Range(0f, 1f)] public float successRate = 1f;
         public double qiCost;
 
+        public bool IsUnlockedAt(RealmDefinition realm) => requiredRealm == null ||
+            (realm != null && realm.realmIndex >= requiredRealm.realmIndex);
+
         /// <summary>
         /// Returns true if the recipe has valid inputs and outputs.
         /// </summary>
-        public bool IsValid =>
-            inputs != null && inputs.Count > 0 &&
-            inputs.All(i => i.item != null && i.amount > 0) &&
-            outputs != null && outputs.Count > 0 &&
-            outputs.All(o => o.item != null && o.amount > 0);
+        /// <remarks>Read on the machine processing path, so it avoids LINQ's enumerator boxing.</remarks>
+        public bool IsValid
+        {
+            get
+            {
+                if (inputs == null || inputs.Count == 0 || outputs == null || outputs.Count == 0) return false;
+                foreach (var i in inputs) if (i.item == null || i.amount <= 0) return false;
+                foreach (var o in outputs) if (o.item == null || o.amount <= 0) return false;
+                return true;
+            }
+        }
+
+        /// <summary>
+        /// Total amount of <paramref name="item"/> one batch consumes. An ingredient may
+        /// be listed on several rows; every caller must treat those as one requirement,
+        /// or a recipe splitting "4 ore" into two rows of 2 would pass an availability
+        /// check against only 2.
+        /// </summary>
+        public long TotalRequired(ItemData item)
+        {
+            if (item == null || inputs == null) return 0;
+            long total = 0;
+            foreach (var row in inputs)
+                if (row.item == item) total += row.amount;
+            return total;
+        }
 
         /// <summary>
         /// Validates the recipe and returns a list of warning/error messages.

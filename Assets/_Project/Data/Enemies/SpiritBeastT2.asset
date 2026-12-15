@@ -20,6 +20,11 @@ MonoBehaviour:
   damage: 12
   attackCooldown: 1.8
   moveSpeed: 3.5
+  windupTime: 0.55
+  strikeTime: 0.12
+  recoverTime: 0.6
+  attackArc: 100
+  hitStagger: 0.25
   detectionRange: 14
   attackRange: 2.2
   patrolRadius: 6
@@ -34,4 +39,5 @@ MonoBehaviour:
     minAmount: 1
     maxAmount: 3
     dropChance: 0.5
+  qiReward: 35
   prefab: {fileID: 0}

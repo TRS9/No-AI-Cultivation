@@ -70,3 +70,44 @@ Additional controls: G meditation, LMB attack outside build mode, C dodge, Space
 Use **Tools > Cultivation > Character > Apply Gameplay Polish** after a rebuild to apply import, visual, controller, LOD, input and terrain settings together. Running Install Visual alone does not apply all follow-up gameplay settings.
 
 Remaining work: a designed traversal course (especially stair stepping and steep slopes), machine icons and finished machine art, terrain obstruction/slope rules for placement, turn-in-place animation, and combat contact timing. No cloth simulation or facial rig is included. See `../Playtests/PLAYTEST_REPORT.md` for verified test results and limits.
+
+## Turn and pivot clips (11 September 2026, second pass)
+
+`add_turn_clips.py` adds three actions and re-exports the FBX headlessly:
+
+```
+blender -b ArtSource/PrisonAlchemist/PrisonAlchemist.blend --python ArtSource/PrisonAlchemist/add_turn_clips.py
+```
+
+| Clip | Duration | Use |
+|---|---:|---|
+| TurnLeft / TurnRight | 0.333 s | Turn-in-place step: outer foot planted, inner foot lifts and re-plants, chest and head lead the turn. Played by the `Turn` trigger with `TurnDirection` < 0 / > 0 while the Rigidbody rotates the root; the feet stay planted until the body faces the input. |
+| Pivot | 0.300 s | Plant-and-turn when reversing direction at sprint speed (`Pivot` trigger); ground braking is doubled while it plays. |
+
+The clips never rotate the hips: the root yaw is still owned by `PlayerMovement`. Run **Tools → Cultivation → Character → Apply Gameplay Polish** after exporting; it reimports the FBX, authors the `OnAttackImpact` (45 % of Attack) and `OnFootstep` (Walk/Run) animation events, and adds the Turn/Pivot/QiLeap states and the `LandRate` speed parameter to the controller.
+
+## Action clips (14 September 2026)
+
+`add_action_clips.py` gives each gameplay verb its own body language. Preview before exporting — `render` writes side and three-quarter contact sheets to `Temp/anim_preview/` without touching the .blend or FBX:
+
+```
+blender -b ArtSource/PrisonAlchemist/PrisonAlchemist.blend --python ArtSource/PrisonAlchemist/add_action_clips.py -- render [Clip ...]
+blender -b ArtSource/PrisonAlchemist/PrisonAlchemist.blend --python ArtSource/PrisonAlchemist/add_action_clips.py -- export
+```
+
+| Clip | Duration | Layer | Driven by |
+|---|---:|---|---|
+| Attack2 | 0.400 s | Upper | Second tap within 0.9 s of a swing alternates to a left palm strike (`OnAttackImpact` at 45 %) |
+| HeavyCharge | 1.000 s loop | Upper | `Charging` bool while the attack button is held past the tap threshold: fist chambered, guide palm out, trembling |
+| HeavyAttack | 0.533 s | Upper | Release of a charged swing (`OnAttackImpact` at 32 %) |
+| Interact | 0.467 s | Upper | `PlayerInteractor.Interacted` for any target without its own gesture |
+| Mine | 0.667 s | Upper | Interacting with an `OreVein` (`IInteractGesture.Mine`) — two-handed overhead strike |
+| DrinkPill | 0.767 s | Upper | `GameDataEvents.OnPillConsumed` |
+| Cast | 0.567 s | Upper | `GameDataEvents.OnMachinePlaced` |
+| Dodge | 0.333 s | Base | Replaced: a real forward roll instead of the old crouch |
+| QiLeap | 0.567 s | Base | Tucked front flip for the mid-air Qi Leap |
+| Breakthrough | 1.467 s | Base | Successful breakthrough; `Ascending` holds off the meditation pose until it finishes (a failure plays Hurt) |
+| GetUp | 1.000 s | Base | Death → GetUp on respawn, pushing up from the face-down death pose |
+| IdleFidget | 2.000 s | Base | `Fidget` after 9–18 s standing still: look around, rub the neck |
+
+Arms are placed by a two-bone solver that rolls the upper arm so the elbow stays a pure hinge — a humanoid avatar has no sideways elbow muscle, so anything else would be lost on import. Upper-body clips blend from and back to the relaxed arm pose so the action layer never pops. One-shot action triggers expire after 0.3 s in `PlayerAnimationDriver`, so an interaction during meditation cannot fire minutes later.

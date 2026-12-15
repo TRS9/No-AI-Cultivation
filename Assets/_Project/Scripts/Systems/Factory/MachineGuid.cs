@@ -10,6 +10,13 @@ namespace CultivationGame.Systems
     {
         [SerializeField] private string guid;
 
+        private static readonly System.Collections.Generic.HashSet<MachineGuid> active = new();
+        public static System.Collections.Generic.IReadOnlyCollection<MachineGuid> Active => active;
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetRegistry() => active.Clear();
+        private void OnEnable() => active.Add(this);
+        private void OnDisable() => active.Remove(this);
+
         public string Guid => guid;
 
         public void AssignNewGuid()

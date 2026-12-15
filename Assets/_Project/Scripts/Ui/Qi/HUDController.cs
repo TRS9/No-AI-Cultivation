@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
 using Unity.Properties;
@@ -10,19 +11,27 @@ namespace CultivationGame.UI
     public class HUDController : MonoBehaviour
     {
         [SerializeField] private HUDDataSource hudData;
+        private bool _ownsDataSubscription;
 
         private LiquidCircle _qiCircle;
         private Label _realmNameLabel;
-        private Label _subStageLabel;
         private Button _breakthroughBtn;
         private Label _meditationBonusLabel;
         private Label _interactPrompt;
+        private VisualElement _crosshair;
         private ProgressBar _healthBar;
         private Label _healthLabel;
         private VisualElement _buffContainer;
+        private Label _momentumChip;
+        private ProgressBar _chargeBar;
+        private IVisualElementScheduledItem _chargeSchedule;
         private IVisualElementScheduledItem _meditationFadeSchedule;
         private IVisualElementScheduledItem _breakthroughBlinkSchedule;
         private bool _blinkState;
+        private bool _buildMode;
+        private string _interactionLabel;
+        private CultivationGame.Systems.PlacementController _placementController;
+        private VisualElement _root;
 
         // Track buff UI elements by key
         private readonly Dictionary<string, VisualElement> _buffElements = new();
@@ -30,16 +39,22 @@ namespace CultivationGame.UI
 
         public void InitializeUI(VisualElement root)
         {
+            _root = root;
             var hud = root.Q<VisualElement>("HUD");
             _qiCircle = root.Q<LiquidCircle>("QiCircle");
             _realmNameLabel = root.Q<Label>("RealmNameLabel");
-            _subStageLabel = root.Q<Label>("SubStageLabel");
+            GameEvents.OnCultivationChanged -= HandleCultivation;
+            GameEvents.OnCultivationChanged += HandleCultivation;
             _breakthroughBtn = root.Q<Button>("BreakthroughBtn");
             _meditationBonusLabel = root.Q<Label>("MeditationBonusLabel");
             _interactPrompt = root.Q<Label>("InteractPrompt");
+            _crosshair = root.Q<VisualElement>("Crosshair");
             _healthBar = root.Q<ProgressBar>("HealthBar");
             _healthLabel = root.Q<Label>("HealthLabel");
             _buffContainer = root.Q<VisualElement>("BuffContainer");
+            _momentumChip = root.Q<Label>("MomentumChip");
+            _chargeBar = root.Q<ProgressBar>("HeavyAttackCharge");
+            _chargeSchedule = root.schedule.Execute(() => { RefreshCharge(); RefreshInteractPrompt(); }).Every(50);
 
             _breakthroughBtn?.RegisterCallback<ClickEvent>(OnBreakthroughClicked);
 
@@ -47,6 +62,7 @@ namespace CultivationGame.UI
             {
                 hudData.ResetState();
                 hudData.Subscribe();
+                _ownsDataSubscription = true;
 
                 // Declarative bindings via UI Toolkit data binding
                 hud.dataSource = hudData;
@@ -84,22 +100,150 @@ namespace CultivationGame.UI
             }
 
             StartBuffTimerUpdates(root);
+
+            GameEvents.OnInteractTargetChanged -= HandleInteractTarget;
+            GameEvents.OnInteractTargetChanged += HandleInteractTarget;
+            GameEvents.OnBuildModeToggled -= HandleBuildMode;
+            GameEvents.OnBuildModeToggled += HandleBuildMode;
+            GameEvents.OnRealmChanged -= HandleRealmUnlock;
+            GameEvents.OnRealmChanged += HandleRealmUnlock;
+            GameEvents.OnMeditationToggled -= HandleMeditation;
+            GameEvents.OnMeditationToggled += HandleMeditation;
+            GameEvents.OnPlayerSpawned -= HandlePlayerSpawned;
+            GameEvents.OnPlayerSpawned += HandlePlayerSpawned;
+            GameEvents.OnPanelStateChanged -= HandlePanelState;
+            GameEvents.OnPanelStateChanged += HandlePanelState;
+            GameEvents.OnPauseStateChanged -= HandlePauseState;
+            GameEvents.OnPauseStateChanged += HandlePauseState;
+            GameEvents.OnMomentumChanged -= HandleMomentumChanged;
+            GameEvents.OnMomentumChanged += HandleMomentumChanged;
+        }
+
+        /// <summary>
+        /// Shows the kill-streak chip. Hidden entirely at zero stacks rather than shown
+        /// as "×1", so the HUD stays quiet when nothing is happening.
+        /// </summary>
+        private void HandleMomentumChanged(int stacks, float multiplier)
+        {
+            if (_momentumChip == null) return;
+            bool active = stacks > 0;
+            if (active)
+                _momentumChip.text = $"MOMENTUM ×{stacks}  ·  +{(multiplier - 1f) * 100f:0}% DMG";
+            _momentumChip.EnableInClassList("momentum-chip--visible", active);
+        }
+
+        private void RefreshCharge()
+        {
+            if (_chargeBar == null) return;
+            var player = CultivationGame.Player.PlayerPersistence.Current;
+            var combat = player != null ? player.GetComponent<CultivationGame.Player.PlayerCombatController>() : null;
+            var state = GameStateManager.Instance;
+            bool visible = combat != null && (combat.ChargeProgress > .01f || combat.CounterReady) && !combat.IsDead &&
+                state != null && !state.IsPaused && !state.AnyPanelOpen;
+            _chargeBar.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
+            if (!visible) return;
+            if (combat.CounterReady && combat.ChargeProgress <= .01f)
+            {
+                _chargeBar.value = combat.CounterRemaining * 100f;
+                _chargeBar.title = "Counterstrike   +50%";
+                _chargeBar.EnableInClassList("heavy-attack-charge--tired", false);
+                return;
+            }
+            _chargeBar.value = combat.ChargeProgress * 100f;
+            var movement = player.GetComponent<CultivationGame.Player.PlayerMovement>();
+            bool affordable = movement == null || movement.currentStamina >= combat.ChargeStaminaCost;
+            _chargeBar.title = !affordable ? "Low stamina"
+                : combat.ChargeProgress >= .999f ? "Heavy strike ready"
+                : $"Heavy strike {combat.ChargeProgress:P0}";
+            _chargeBar.EnableInClassList("heavy-attack-charge--tired", !affordable);
+        }
+
+        private void HandlePlayerSpawned(GameObject player)
+        {
+            _interactionLabel = null;
+            _placementController = null;
+            if (hudData == null || player == null) return;
+            _lastRealm = null;
+            hudData.ResetState();
+            var stats = player.GetComponent<CultivationGame.Player.PlayerStats>();
+            if (stats != null)
+            {
+                GameEvents.RaiseQiChanged(stats.currentQi, stats.MaxQi);
+                GameEvents.RaiseRealmChanged(stats.RealmName, stats.SubStage);
+                stats.BroadcastCultivation();
+                HandleMeditation(stats.isMeditating);
+            }
+            // The HUD is persistent and survives scene reloads, so a stale streak chip
+            // would otherwise hang over a freshly spawned player.
+            HandleMomentumChanged(0, 1f);
+            var health = player.GetComponent<HealthSystem>();
+            if (health != null) GameEvents.RaisePlayerHealthChanged(health.CurrentHealth, health.MaxHealth);
+            var movement = player.GetComponent<CultivationGame.Player.PlayerMovement>();
+            if (movement != null) GameEvents.RaiseStaminaChanged(movement.currentStamina, movement.EffectiveMaxStamina);
+            CultivationGame.Systems.PillBuffSystem.Instance?.PublishActiveBuffs();
+        }
+
+        /// <summary>Spirit Sense frees the mouse cursor — the centre crosshair would only mislead.</summary>
+        private void HandleMeditation(bool meditating)
+        {
+            if (_crosshair != null) _crosshair.style.display = meditating ? DisplayStyle.None : DisplayStyle.Flex;
+        }
+
+        private void HandleInteractTarget(string label)
+        {
+            _interactionLabel = label;
+            RefreshInteractPrompt();
+        }
+
+        private void HandleBuildMode(bool active) { _buildMode = active; RefreshInteractPrompt(); }
+
+        private string _lastRealm;
+        private void HandleRealmUnlock(string realm, string sub)
+        {
+            // Announce ability unlocks once per realm change (skip the initial broadcast).
+            if (_lastRealm != null && _lastRealm != realm)
+            {
+                var stats = FindFirstObjectByType<CultivationGame.Player.PlayerStats>();
+                if (stats != null && stats.currentRealm != null && !string.IsNullOrEmpty(stats.currentRealm.unlockText))
+                    GameEvents.RaiseNotification(stats.currentRealm.unlockText, NotificationKind.Success);
+            }
+            _lastRealm = realm;
         }
 
         private void OnDisable()
         {
-            if (hudData != null)
+            GameEvents.OnCultivationChanged -= HandleCultivation;
+            GameEvents.OnPanelStateChanged -= HandlePanelState;
+            GameEvents.OnPauseStateChanged -= HandlePauseState;
+            GameEvents.OnInteractTargetChanged -= HandleInteractTarget;
+            GameEvents.OnBuildModeToggled -= HandleBuildMode;
+            GameEvents.OnRealmChanged -= HandleRealmUnlock;
+            GameEvents.OnMeditationToggled -= HandleMeditation;
+            GameEvents.OnPlayerSpawned -= HandlePlayerSpawned;
+            GameEvents.OnMomentumChanged -= HandleMomentumChanged;
+            if (_ownsDataSubscription && hudData != null)
             {
                 hudData.Unsubscribe();
                 hudData.PropertyChanged -= OnPropertyChanged;
                 hudData.OnBuffAdded -= HandleBuffAdded;
                 hudData.OnBuffRemoved -= HandleBuffRemoved;
+                _ownsDataSubscription = false;
             }
             _breakthroughBlinkSchedule?.Pause();
             _buffTimerSchedule?.Pause();
+            _chargeSchedule?.Pause();
         }
 
         private void OnBreakthroughClicked(ClickEvent evt) => GameEvents.RaiseBreakthroughConfirmRequested();
+
+        private void HandleCultivation(double current, double required)
+        {
+            var label = _root?.Q<Label>("CultivationLabel");
+            if (label == null) return;
+            var stats = CultivationGame.Player.PlayerPersistence.Current?.GetComponent<CultivationGame.Player.PlayerStats>();
+            label.text = stats != null && stats.currentRealm?.nextRealm == null ? "Cultivation complete"
+                : $"Cultivation {current:N0} / {required:N0}";
+        }
 
         private void OnPropertyChanged(object sender, PropertyChangedEventArgs e)
         {
@@ -119,14 +263,8 @@ namespace CultivationGame.UI
                     if (_realmNameLabel != null)
                         _realmNameLabel.text = hudData.RealmName;
                     break;
-                case nameof(HUDDataSource.SubStage):
-                    if (_subStageLabel != null)
-                        _subStageLabel.text = hudData.SubStage;
-                    break;
                 case nameof(HUDDataSource.InteractPromptVisible):
-                    if (_interactPrompt != null)
-                        _interactPrompt.style.display = hudData.InteractPromptVisible
-                            ? DisplayStyle.Flex : DisplayStyle.None;
+                    RefreshInteractPrompt();
                     break;
                 case nameof(HUDDataSource.MeditationBonusVisible):
                     HandleMeditationBonus();
@@ -170,50 +308,71 @@ namespace CultivationGame.UI
             }).Every(600);
         }
 
-        // --- Buff Icons ---
-        private void HandleBuffAdded(ActiveBuff buff)
+        private void HandlePanelState(string panel, bool open) => RefreshInteractPrompt();
+        private void HandlePauseState(bool paused) => RefreshInteractPrompt();
+        private void RefreshInteractPrompt()
         {
-            if (_buffContainer == null) return;
-
-            var icon = new VisualElement();
-            icon.AddToClassList("buff-icon");
-
-            var nameLabel = new Label(buff.PillName);
-            nameLabel.AddToClassList("buff-icon__name");
-            icon.Add(nameLabel);
-
-            var timerLabel = new Label(buff.FormattedTime);
-            timerLabel.AddToClassList("buff-icon__timer");
-            icon.Add(timerLabel);
-
-            _buffContainer.Add(icon);
-            _buffElements[buff.Key] = icon;
+            if (_interactPrompt == null) return;
+            bool blocked = GameStateManager.Instance != null &&
+                (GameStateManager.Instance.AnyPanelOpen || GameStateManager.Instance.IsPaused);
+            bool visible;
+            if (_buildMode)
+            {
+                if (!_placementController) _placementController = FindFirstObjectByType<CultivationGame.Systems.PlacementController>();
+                var machine = _placementController ? _placementController.HoveredMachine : null;
+                visible = machine && !_placementController.IsPlacing;
+                _interactPrompt.text = machine is IInteractPrompt prompt ? prompt.InteractPrompt : machine ? machine.name : "";
+            }
+            else
+            {
+                visible = hudData != null && hudData.InteractPromptVisible;
+                _interactPrompt.text = string.IsNullOrEmpty(_interactionLabel) ? "E  ·  Interact" : $"E  ·  {_interactionLabel}";
+            }
+            _interactPrompt.style.bottom = _buildMode ? 120 : 132;
+            _interactPrompt.style.maxWidth = Mathf.Min(460, Mathf.Max(120, _root.worldBound.width * .9f));
+            _interactPrompt.style.display = visible && !blocked ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
-        private void HandleBuffRemoved(ActiveBuff buff)
+        // One card per pill. A dose may grant several effects, each with its own
+        // gameplay record; those records must not look like extra consumed pills.
+        private void HandleBuffAdded(ActiveBuff buff) => RefreshBuffGroups();
+        private void HandleBuffRemoved(ActiveBuff buff) => RefreshBuffGroups();
+        private void RefreshBuffGroups()
         {
-            if (_buffElements.TryGetValue(buff.Key, out var icon))
+            if (_buffContainer == null || hudData == null) return;
+            if (hudData.ActiveBuffs.Count == 0 && _buffElements.Count == 0) return;
+            var groups = hudData.ActiveBuffs.GroupBy(b => b.PillName ?? "Pill").ToList();
+            foreach (var key in _buffElements.Keys.ToArray())
             {
-                icon.RemoveFromHierarchy();
-                _buffElements.Remove(buff.Key);
+                if (groups.Any(g => g.Key == key)) continue;
+                _buffElements[key].RemoveFromHierarchy();
+                _buffElements.Remove(key);
+            }
+            foreach (var group in groups)
+            {
+                if (!_buffElements.TryGetValue(group.Key, out var icon))
+                {
+                    icon = new VisualElement();
+                    icon.AddToClassList("buff-icon");
+                    foreach (var kind in new[] { "name", "effects", "timer" })
+                    {
+                        var label = new Label(); label.AddToClassList("buff-icon__" + kind); icon.Add(label);
+                    }
+                    _buffContainer.Add(icon);
+                    _buffElements[group.Key] = icon;
+                }
+                int doses = group.GroupBy(b => b.BuffName).Max(g => g.Count());
+                var next = group.OrderBy(b => b.RemainingTime).First();
+                icon.Q<Label>(className: "buff-icon__name").text = group.Key + (doses > 1 ? $" ×{doses}" : "");
+                icon.Q<Label>(className: "buff-icon__effects").text = string.Join(" · ", group.Select(b => b.BuffName).Distinct());
+                icon.Q<Label>(className: "buff-icon__timer").text = (doses > 1 ? "Next expires: " : "Remaining: ") + next.FormattedTime;
+                icon.tooltip = "Active pill effects. Stacks expire separately; the timer shows the next expiry.";
             }
         }
 
         private void StartBuffTimerUpdates(VisualElement root)
         {
-            _buffTimerSchedule = root.schedule.Execute(() =>
-            {
-                if (hudData == null) return;
-                foreach (var buff in hudData.ActiveBuffs)
-                {
-                    if (_buffElements.TryGetValue(buff.Key, out var icon))
-                    {
-                        var timerLabel = icon.Q<Label>(className: "buff-icon__timer");
-                        if (timerLabel != null)
-                            timerLabel.text = buff.FormattedTime;
-                    }
-                }
-            }).Every(500);
+            _buffTimerSchedule = root.schedule.Execute(RefreshBuffGroups).Every(500);
         }
     }
 }

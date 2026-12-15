@@ -203,8 +203,8 @@ Alle UI-Scripts die `InitializeUI(VisualElement root)` implementieren, werden vi
 
 ### Missing Features (require new implementation)
 
-- [ ] **Splitter destination setup UI** — There is no in-game way to call `Splitter.SetDestinations(destA, destB)`. Splitter works for pipe-IN (via its InputInventory) but its two output destinations must be wired manually or via a new "Click to set destination" mode similar to PipeConnectionUI. **Blocker for Splitter use in-game.**
-- [ ] **Merger source setup UI** — Same issue: `Merger.SetSources(sourceA, sourceB)` has no UI. Merger's OutputInventory can be pipe-connected normally, but its two inputs cannot be configured in-game. **Blocker for Merger use in-game.**
+- [x] **Splitter routing** — Uses normal incoming and outgoing Spirit Pipes with a shared buffer, fair branch distribution, and blocked/filtered branch fallback. Verified by Play Mode tests (2026-09-20).
+- [x] **Merger routing** — Normal pipes can feed both inputs and draw from the shared output buffer. Legacy output-only saves migrate without losing items. Verified by Play Mode tests (2026-09-20).
 - [ ] **QiConduit placement auto-registration** — `QiConduit.Start()` registers with `QiNetwork`. But the Qi network connectivity (BFS) only considers conduit-to-conduit adjacency. The player has no visual feedback for which machines are in range of a conduit. Consider adding a range circle visualizer (like `PipeConnectionVisualizer`).
 
 ### Inspector Wiring Required (before play-testing)

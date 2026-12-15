@@ -46,11 +46,28 @@ namespace CultivationGame.UI
         [Tooltip("Scene loaded when starting a new game.")]
         [SerializeField] private string mainSceneName = "Universe";
 
+        [Header("Autosave")]
+        [Tooltip("Seconds between automatic saves. 0 disables autosaving and leaves saving " +
+                 "to quit and scene transitions, as before.")]
+        [SerializeField] private float autosaveIntervalSeconds = 120f;
+
+        private float _nextAutosave;
+        private float _playtimeMark;
+
+        [Tooltip("Scene the pause menu's Main Menu button returns to.")]
+        [SerializeField] private string titleSceneName = "TitleScreen";
+
         private int _interactableLayerIndex;
         private SaveData _data;               // in-memory save state (carries all scenes)
         private bool _pendingPlayerRestore;   // apply player block on next scene restore
+        private string _startupRedirect;
 
-        public static SaveManager Instance { get; private set; }
+        private static SaveManager _instance;
+
+        /// <summary>Live instance, or null once destroyed. A plain auto-property here is unsafe:
+        /// callers use Instance?.Foo(), and ?. is reference equality, so a torn-down object
+        /// from the previous scene would still be called. See CraftingSystem.</summary>
+        public static SaveManager Instance => _instance != null ? _instance : null;
 
         // ------------------------------------------------------------------ //
         //  Lifecycle
@@ -58,13 +75,17 @@ namespace CultivationGame.UI
 
         private void Awake()
         {
-            if (Instance != null && Instance != this)
+            if (_instance != null && _instance != this)
             {
                 Destroy(gameObject);
                 return;
             }
-            Instance = this;
+            _instance = this;
             DontDestroyOnLoad(gameObject);
+            ValleyJourney.Reset();
+            gameObject.AddComponent<JourneyTracker>();
+            gameObject.AddComponent<ValleyScore>();
+            DeferAutosave(); // never autosave on the very first frame, before the world exists
 
             _interactableLayerIndex = LayerMask.NameToLayer("Interactable");
             if (_interactableLayerIndex < 0)
@@ -75,6 +96,13 @@ namespace CultivationGame.UI
 
             SceneManager.sceneLoaded += OnSceneLoaded;
             SceneTransitionData.BeforeSceneTransition += Save;
+            _playtimeMark = Time.unscaledTime;
+
+            // The title screen chose a slot and whether to resume it or start it afresh.
+            // Opened directly (editor, tests) the world keeps loading the active slot.
+            var (launch, slot) = GameLaunch.Consume();
+            if (launch != GameLaunch.Mode.Direct) SaveSystem.ActiveSlot = slot;
+            if (launch == GameLaunch.Mode.NewGame) SaveSystem.DeleteSave();
 
             _data = SaveSystem.LoadGame();
             if (_data == null) return;
@@ -90,15 +118,30 @@ namespace CultivationGame.UI
             PrepareSceneTransition(_data);
             if (savedScene != SceneManager.GetActiveScene().name)
             {
-                SceneManager.LoadScene(savedScene);
+                _startupRedirect = savedScene;
             }
+        }
+
+        private System.Collections.IEnumerator Start()
+        {
+            // Awake runs before the player, camera and persistent UI have initialized.
+            // Let the bootstrap scene finish Start before unloading it for a saved realm.
+            if (string.IsNullOrEmpty(_startupRedirect)) yield break;
+            yield return null;
+            // Side scenes do not contain the tutorial system. Restore its HUD while
+            // the bootstrap system still exists, before the persistent UI travels.
+            if (ObjectiveSystem.Instance != null)
+                ObjectiveSystem.Instance.RestoreProgress(_data.objectiveProgress);
+            string destination = _startupRedirect;
+            _startupRedirect = null;
+            SceneManager.LoadScene(destination);
         }
 
         private void OnDestroy()
         {
-            if (Instance == this)
+            if (_instance == this)
             {
-                Instance = null;
+                _instance = null;
                 SceneManager.sceneLoaded -= OnSceneLoaded;
                 SceneTransitionData.BeforeSceneTransition -= Save;
             }
@@ -106,9 +149,33 @@ namespace CultivationGame.UI
 
         private void OnApplicationQuit() => Save();
 
+        /// <summary>
+        /// Periodic autosave. Until now progress was only written on quit or a portal
+        /// transition, so a crash — or any session that ends without a clean quit — lost
+        /// everything since the last scene change.
+        /// </summary>
+        private void Update()
+        {
+            if (autosaveIntervalSeconds <= 0f) return;
+            // A startup redirect is still in flight: the scene on screen is not the one
+            // the save describes, and writing now would capture a half-restored world.
+            if (!string.IsNullOrEmpty(_startupRedirect)) return;
+            // Autosave runs on unscaled time, so it would otherwise fire while the game
+            // is paused — and the player may be sitting in the menu about to load.
+            if (GameStateManager.Instance != null && GameStateManager.Instance.IsPaused) return;
+            if (Time.unscaledTime < _nextAutosave) return;
+            Save(); // defers the next autosave itself
+        }
+
+        /// <summary>Pushes the next autosave out — used after any save, so a manual
+        /// save or a portal transition does not get followed by a redundant write.</summary>
+        private void DeferAutosave() => _nextAutosave = Time.unscaledTime + autosaveIntervalSeconds;
+
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
             RefreshSceneRefs();
+            PillBuffSystem.EnsureInstance(transform);
+            if (!string.IsNullOrEmpty(_startupRedirect)) return;
             if (_data == null) return;
             RestoreCurrentScene();
         }
@@ -121,6 +188,9 @@ namespace CultivationGame.UI
         {
             if (buildGrid == null) buildGrid = FindFirstObjectByType<BuildGrid>();
 
+            // Prefer the live persistent player: right after New Game the old one may
+            // still exist for a frame and must not be picked up again.
+            if (playerStats == null && PlayerPersistence.Current != null) playerStats = PlayerPersistence.Current.GetComponent<PlayerStats>();
             if (playerStats == null) playerStats = FindFirstObjectByType<PlayerStats>();
             if (playerStats != null)
             {
@@ -142,22 +212,23 @@ namespace CultivationGame.UI
                 : name;
         }
 
-        // Legacy saves predate scene keys; all of their machines were saved in the main scene.
-        private string NormalizeKey(string key)
-            => string.IsNullOrEmpty(key) ? mainSceneName : key;
-
         // ------------------------------------------------------------------ //
         //  Save
         // ------------------------------------------------------------------ //
 
         public void Save()
         {
+            DeferAutosave();
             if (_data == null) _data = new SaveData();
+            _data.workshop = WorkshopProgress.Capture();
+            _data.journey = ValleyJourney.Capture();
 
             if (playerStats != null && playerInventory != null && playerTransform != null)
             {
                 _data.currentQi = playerStats.currentQi;
+                _data.cultivationProgress = playerStats.cultivationProgress;
                 _data.currentRealmIndex = playerStats.currentRealm?.realmIndex ?? 0;
+                _data.realmName = playerStats.currentRealm != null ? playerStats.currentRealm.realmName : null;
                 _data.positionX = playerTransform.position.x;
                 _data.positionY = playerTransform.position.y;
                 _data.positionZ = playerTransform.position.z;
@@ -166,11 +237,31 @@ namespace CultivationGame.UI
                 _data.inventoryEntries.Clear();
                 foreach (var kvp in playerInventory.GetItems())
                     _data.inventoryEntries.Add(new InventorySaveEntry { essenceId = kvp.Key.ItemId, count = kvp.Value });
+
+                var health = playerStats.GetComponent<HealthSystem>();
+                if (health != null && !health.IsDead)
+                {
+                    _data.currentHealth = health.CurrentHealth;
+                    _data.maxHealth = health.MaxHealth;
+                }
             }
             else
             {
                 Debug.LogWarning("[SaveManager] Player references missing — saving machines only.");
             }
+            if (ObjectiveSystem.Instance != null)
+                _data.objectiveProgress = ObjectiveSystem.Instance.CaptureProgress();
+            if (PillBuffSystem.Instance != null)
+            {
+                _data.pillBuffs = PillBuffSystem.Instance.CaptureBuffs();
+                _data.pillTolerance = PillBuffSystem.Instance.CaptureTolerance();
+            }
+            if (BreakthroughSystem.Instance != null)
+                _data.breakthroughFailures = BreakthroughSystem.Instance.FailedAttempts;
+            _data.schemaVersion = SaveData.CurrentVersion;
+            _data.savedAtUtcTicks = System.DateTime.UtcNow.Ticks;
+            _data.playTimeSeconds += Mathf.Max(0f, Time.unscaledTime - _playtimeMark);
+            _playtimeMark = Time.unscaledTime;
 
             // World state
             _data.collectedEssenceIds = new List<string>(WorldState.CollectedIds);
@@ -208,6 +299,8 @@ namespace CultivationGame.UI
             // Placed machines — replace this scene's entries, keep all other scenes'
             MergeMachineEntries();
 
+            SaveHotbar(_data);
+
             SaveSystem.SaveGame(_data);
         }
 
@@ -222,7 +315,7 @@ namespace CultivationGame.UI
             var removedGuids = new HashSet<string>();
             _data.buildingEntries.RemoveAll(e =>
             {
-                if (NormalizeKey(e.sceneKey) != key) return false;
+                if (e.sceneKey != key) return false;
                 removedGuids.Add(e.guid);
                 return true;
             });
@@ -232,6 +325,7 @@ namespace CultivationGame.UI
             SaveMachinesOfType<BaseMachine>(_data, key);
             SaveMachinesOfType<ResourceExtractor>(_data, key);
             SaveMachinesOfType<StorageContainer>(_data, key);
+            SaveMachinesOfType<ItemBarrel>(_data, key);
             SaveMachinesOfType<QiConduit>(_data, key);
             SaveMachinesOfType<Splitter>(_data, key);
             SaveMachinesOfType<Merger>(_data, key);
@@ -257,7 +351,7 @@ namespace CultivationGame.UI
                 data.buildingEntries.Add(new BuildingSaveEntry
                 {
                     guid = guid,
-                    machineId = md.name,
+                    machineId = md.MachineId,
                     posX = machine.transform.position.x,
                     posY = machine.transform.position.y,
                     posZ = machine.transform.position.z,
@@ -283,7 +377,7 @@ namespace CultivationGame.UI
                 data.buildingEntries.Add(new BuildingSaveEntry
                 {
                     guid = guid,
-                    machineId = md.name,
+                    machineId = md.MachineId,
                     posX = pipe.transform.position.x,
                     posY = pipe.transform.position.y,
                     posZ = pipe.transform.position.z,
@@ -291,22 +385,33 @@ namespace CultivationGame.UI
                     sceneKey = sceneKey
                 });
 
-                // Save connection state
-                if (!pipe.IsConnected) continue;
+                // Cargo in flight inside a chained run is real inventory: without this a
+                // reload would quietly swallow whatever the pipes were carrying.
+                SaveMachineInventory(data, pipe, guid);
+
+                // Save connection state. An open-ended run is saved too: it is a real,
+                // paid-for pipe the player is mid-way through chaining.
+                if (!pipe.IsConnected && !pipe.IsOpenEnded) continue;
                 var srcMb = pipe.Source as MonoBehaviour;
                 var dstMb = pipe.Destination as MonoBehaviour;
-                if (srcMb == null || dstMb == null) continue;
+                if (srcMb == null || (dstMb == null && !pipe.IsOpenEnded)) continue;
 
                 string sourceGuid = srcMb.GetComponent<MachineGuid>()?.Guid;
-                string destGuid = dstMb.GetComponent<MachineGuid>()?.Guid;
-                if (string.IsNullOrEmpty(sourceGuid) || string.IsNullOrEmpty(destGuid)) continue;
+                string destGuid = dstMb != null ? dstMb.GetComponent<MachineGuid>()?.Guid : null;
+                if (string.IsNullOrEmpty(sourceGuid) || (string.IsNullOrEmpty(destGuid) && !pipe.IsOpenEnded)) continue;
 
                 data.pipeConnections.Add(new PipeConnectionSaveEntry
                 {
                     pipeGuid = guid,
                     sourceGuid = sourceGuid,
                     destGuid = destGuid,
-                    filterItemId = pipe.FilterItem != null ? pipe.FilterItem.ItemId : null
+                    filterItemId = pipe.FilterItem != null ? pipe.FilterItem.ItemId : null,
+                    costUnits = pipe.CostUnits,
+                    routingMode = (int)pipe.RoutingMode,
+                    openEnd = pipe.IsOpenEnded,
+                    endX = pipe.OpenEndPoint.x,
+                    endY = pipe.OpenEndPoint.y,
+                    endZ = pipe.OpenEndPoint.z
                 });
             }
         }
@@ -349,37 +454,36 @@ namespace CultivationGame.UI
         private void SaveMachineInventory(SaveData data, IMachineConnectable connectable, string machineGuid)
         {
             var input = connectable.InputInventory;
-            var output = connectable.OutputInventory;
+            // A chest exposes one store as both input and output on purpose, so pipes
+            // push and pull from the slots the player sees. Persist that store once.
+            var output = ReferenceEquals(connectable.OutputInventory, input)
+                ? null : connectable.OutputInventory;
             string recipeId = (connectable is BaseMachine bm && bm.CurrentRecipe != null)
-                ? bm.CurrentRecipe.name : null;
+                ? bm.CurrentRecipe.RecipeId : null;
 
             bool hasContent = recipeId != null
-                || (connectable is BaseMachine active && active.IsProcessing)
+                || (connectable is BaseMachine active && (active.IsProcessing || active.IsStandby))
                 || (input != null && input.TotalCount() > 0)
-                || (output != null && output != input && output.TotalCount() > 0);
+                || (output != null && output.TotalCount() > 0);
 
             if (!hasContent) return;
 
             var entry = new MachineInventorySaveEntry
             {
                 machineGuid = machineGuid,
-                recipeId = recipeId
+                recipeId = recipeId,
+                standby = connectable is BaseMachine controlled && controlled.IsStandby
             };
 
             if (connectable is BaseMachine processing && processing.IsProcessing && processing.ProcessingRecipe != null)
             {
-                entry.processingRecipeId = processing.ProcessingRecipe.name;
+                entry.processingRecipeId = processing.ProcessingRecipe.RecipeId;
                 entry.processingTimer = processing.ProcessingTimer;
                 entry.processingDuration = processing.ProcessingDuration;
             }
 
-            if (input != null)
-                foreach (var kvp in input.GetSnapshot())
-                    entry.inputItems.Add(new InventorySaveEntry { essenceId = kvp.Key.ItemId, count = kvp.Value });
-
-            if (output != null && output != input)
-                foreach (var kvp in output.GetSnapshot())
-                    entry.outputItems.Add(new InventorySaveEntry { essenceId = kvp.Key.ItemId, count = kvp.Value });
+            WriteBuffer(input, entry.inputItems);
+            WriteBuffer(output, entry.outputItems);
 
             data.machineInventories.Add(entry);
         }
@@ -396,8 +500,10 @@ namespace CultivationGame.UI
         {
             var fresh = SaveSystem.LoadGame();
             if (fresh == null) return;
+            CraftingSystem.Instance?.CancelCrafting();
 
             _data = fresh;
+            _playtimeMark = Time.unscaledTime;
             ApplyWorldState(_data);
             _pendingPlayerRestore = true;
 
@@ -428,29 +534,72 @@ namespace CultivationGame.UI
         /// </summary>
         public void NewGame()
         {
+            _startupRedirect = null;
+            GameStateManager.Instance?.Resume();
+            GameStateManager.Instance?.CloseAllPanels();
+            PlayerPersistence.RetireCurrentPlayer();
+            GameEvents.RaiseMeditationToggled(false);
             SaveSystem.DeleteSave();
             _data = null;
+            _playtimeMark = Time.unscaledTime;
             _pendingPlayerRestore = false;
+            ClearHotbar();
 
             WorldState.Clear();
+            PillBuffSystem.Instance?.ResetSession();
+            WorkshopProgress.Reset();
+            ValleyJourney.Reset();
             CultivationBuffs.ResetAll();
             SceneTransitionData.ResetAll();
             Time.timeScale = 1f;
 
             // The persistent player carries qi/realm/inventory — it must go so the
             // freshly loaded scene's player (with default values) takes over.
-            var player = GameObject.FindGameObjectWithTag("Player");
-            if (player != null) Destroy(player);
             playerStats = null;
             playerInventory = null;
             playerTransform = null;
             playerRigidbody = null;
+            buildGrid = null;
+
+            // The pause menu lives on the persistent UI; the new scene's state manager
+            // starts unpaused, so hide the menu now.
+            GameEvents.RaisePauseStateChanged(false);
 
             SceneManager.LoadScene(mainSceneName);
         }
 
+        /// <summary>
+        /// Saves, then tears down everything that survives scene loads — player, camera rig,
+        /// HUD, this manager — and opens the title screen, so it starts as clean as a fresh
+        /// launch. Only the SoundManager stays, so music can cross-fade into the title theme.
+        /// </summary>
+        public void ReturnToTitle()
+        {
+            Save();
+            _startupRedirect = null;
+            GameStateManager.Instance?.Resume();
+            GameStateManager.Instance?.CloseAllPanels();
+            GameEvents.RaiseMeditationToggled(false);
+            GameEvents.RaisePauseStateChanged(false);
+            ClearHotbar();
+
+            WorldState.Clear();
+            WorkshopProgress.Reset();
+            ValleyJourney.Reset();
+            CultivationBuffs.ResetAll();
+            SceneTransitionData.ResetAll();
+            Time.timeScale = 1f;
+            PlayerPersistence.RetireCurrentPlayer();
+
+            foreach (var root in gameObject.scene.GetRootGameObjects())
+                if (root.GetComponent<SoundManager>() == null) Destroy(root);
+            SceneManager.LoadScene(titleSceneName);
+        }
+
         private void ApplyWorldState(SaveData data)
         {
+            WorkshopProgress.Restore(data.workshop);
+            ValleyJourney.Restore(data.journey);
             WorldState.Clear();
             foreach (var id in data.collectedEssenceIds)
                 WorldState.CollectedIds.Add(id);
@@ -462,6 +611,7 @@ namespace CultivationGame.UI
         private static void PrepareSceneTransition(SaveData data)
         {
             SceneTransitionData.ResetAll();
+            SceneTransitionData.RestoringSave = true;
             if (!string.IsNullOrEmpty(data.returnScene))
                 SceneTransitionData.SetReturn(data.returnScene,
                     new Vector3(data.returnPositionX, data.returnPositionY, data.returnPositionZ),
@@ -476,12 +626,56 @@ namespace CultivationGame.UI
         {
             RestoreMachinesForScene(_data);
             RestoreOreVeins(_data);
+            RestoreHotbar(_data);
 
             if (_pendingPlayerRestore)
             {
                 ApplyPlayerState(_data);
                 _pendingPlayerRestore = false;
             }
+            // Objectives belong to the session, including ordinary portal/scene travel.
+            if (ObjectiveSystem.Instance != null)
+                ObjectiveSystem.Instance.RestoreProgress(_data.objectiveProgress);
+            if (BreakthroughSystem.Instance != null)
+                BreakthroughSystem.Instance.RestoreFailedAttempts(_data.breakthroughFailures);
+            PillBuffSystem.EnsureInstance(transform).RestoreState(_data.pillBuffs, _data.pillTolerance);
+            foreach (var pickup in FindObjectsByType<ItemPickup>(FindObjectsSortMode.None)) pickup.RestoreWorldState();
+            foreach (var spawner in FindObjectsByType<EssenceSpawner>(FindObjectsSortMode.None)) spawner.RestoreWorldState();
+            foreach (var essence in FindObjectsByType<SpiritEssence>(FindObjectsInactive.Include, FindObjectsSortMode.None)) essence.RestoreWorldState();
+            foreach (var gate in FindObjectsByType<RealmGate>(FindObjectsSortMode.None)) gate.RestoreWorldState();
+        }
+
+        private void SaveHotbar(SaveData data)
+        {
+            var source = FindFirstObjectByType<HotbarController>()?.DataSource;
+            if (source == null) return;
+
+            data.hotbarMachineIds = new List<string>(source.SlotCount);
+            for (int i = 0; i < source.SlotCount; i++)
+                data.hotbarMachineIds.Add(source.GetSlot(i)?.MachineId);
+        }
+
+        private void RestoreHotbar(SaveData data)
+        {
+            // Old saves have no hotbar field. Leave the catalogue defaults intact in that case.
+            if (data?.hotbarMachineIds == null) return;
+            var source = FindFirstObjectByType<HotbarController>()?.DataSource;
+            if (source == null) return;
+
+            for (int i = 0; i < source.SlotCount; i++)
+            {
+                string id = i < data.hotbarMachineIds.Count ? data.hotbarMachineIds[i] : null;
+                var machine = string.IsNullOrEmpty(id)
+                    ? null
+                    : allMachines?.Find(m => m != null && m.MatchesSaveId(id));
+                if (machine == null) source.ClearSlot(i);
+                else source.SetSlot(i, machine);
+            }
+        }
+
+        private void ClearHotbar()
+        {
+            FindFirstObjectByType<HotbarController>()?.DataSource?.ClearAll();
         }
 
         private void ApplyPlayerState(SaveData data)
@@ -496,6 +690,10 @@ namespace CultivationGame.UI
             var realm = allRealms?.Find(r => r.realmIndex == data.currentRealmIndex);
             if (realm != null) playerStats.currentRealm = realm;
             playerStats.currentQi = data.currentQi;
+            playerStats.cultivationProgress = data.cultivationProgress;
+            if (double.IsNaN(playerStats.cultivationProgress) || double.IsInfinity(playerStats.cultivationProgress)) playerStats.cultivationProgress = 0;
+            playerStats.cultivationProgress = System.Math.Clamp(playerStats.cultivationProgress, 0, playerStats.CultivationRequired * 2);
+            playerStats.BroadcastCultivation();
             GameEvents.RaiseQiChanged(playerStats.currentQi, playerStats.MaxQi);
             GameEvents.RaiseRealmChanged(playerStats.RealmName, playerStats.SubStage);
 
@@ -511,19 +709,28 @@ namespace CultivationGame.UI
                 playerRigidbody.angularVelocity = Vector3.zero;
             }
 
-            // Route the saved position through the destination mechanism so
-            // SceneEntryPoint re-teleports to the SAME spot (instead of consuming
-            // the pending return point, which the exit portal still needs).
-            SceneTransitionData.SetDestination(pos, data.rotationY);
+            // Save restoration owns this position. A stale destination ticket could
+            // otherwise teleport to Grotto coordinates on the next return to Universe.
+            SceneTransitionData.ClearDestination();
+            SceneTransitionData.RestoringSave = true;
 
             // Restore inventory
             var loaded = new Dictionary<ItemData, int>();
             foreach (var entry in data.inventoryEntries)
             {
-                var item = allItems?.Find(i => i.ItemId == entry.essenceId);
+                var item = allItems?.Find(i => i != null && i.MatchesSaveId(entry.essenceId));
                 if (item != null) loaded[item] = entry.count;
             }
             playerInventory.LoadInventory(loaded);
+
+            // Restore health (a save taken while dead has none recorded: keep full health)
+            var health = playerStats.GetComponent<HealthSystem>();
+            if (health != null && data.currentHealth > 0f)
+            {
+                health.Revive();
+                health.TakeDamage(Mathf.Max(0f, health.MaxHealth - data.currentHealth));
+            }
+
         }
 
         // ------------------------------------------------------------------ //
@@ -553,23 +760,22 @@ namespace CultivationGame.UI
 
             foreach (var entry in data.buildingEntries)
             {
-                if (NormalizeKey(entry.sceneKey) != key) continue;
+                if (entry.sceneKey != key) continue;
 
-                var md = allMachines.Find(m => m.name == entry.machineId);
+                var md = allMachines.Find(m => m != null && m.MatchesSaveId(entry.machineId));
                 if (md == null || md.prefab == null)
                 {
                     Debug.LogWarning($"[SaveManager] Machine data '{entry.machineId}' not found — skipping.");
                     continue;
                 }
 
-                // Backward compat: generate GUID for old saves that don't have one
                 string guid = entry.guid;
-                if (string.IsNullOrEmpty(guid))
-                    guid = System.Guid.NewGuid().ToString();
-
-                if (existingGuids.Contains(guid)) continue;
+                if (string.IsNullOrEmpty(guid) || existingGuids.Contains(guid)) continue;
 
                 Vector3 position = new Vector3(entry.posX, entry.posY, entry.posZ);
+                // Older extractors could sit beside a deposit; restore them on its anchor.
+                if (md.machineType == MachineType.ResourceExtractor &&
+                    OreVeinMount.TrySnap(position, buildGrid, out var veinAnchor)) position = veinAnchor;
                 Quaternion rotation = Quaternion.Euler(0f, entry.rotation * 90f, 0f);
 
                 GameObject placed = Instantiate(md.prefab, position, rotation);
@@ -583,12 +789,14 @@ namespace CultivationGame.UI
 
                 // Wire machine data (shared with PlacementController)
                 MachineWiring.Wire(placed, md);
+                if (md.machineType != MachineType.SpiritPipe)
+                    MachineWiring.SettleOnGround(placed, buildGrid); // never float above the terrain
 
                 // Set layer for interaction and removal detection
                 LayerHelper.SetLayerRecursive(placed, _interactableLayerIndex);
 
                 // Occupy grid cells
-                if (buildGrid != null)
+                if (buildGrid != null && md.machineType != MachineType.SpiritPipe)
                     buildGrid.OccupyCells(position, md.gridSize, entry.rotation);
 
                 // Register for inventory restoration
@@ -612,29 +820,48 @@ namespace CultivationGame.UI
         {
             if (data.pipeConnections == null || data.pipeConnections.Count == 0) return;
 
-            foreach (var conn in data.pipeConnections)
+            // A chained run couples to the end of the run that feeds it, so a pipe can only
+            // be laid out after its upstream pipe is. Restore in feed order: machine-fed runs
+            // first, then whatever those unlock, rather than in save order.
+            var pending = new List<PipeConnectionSaveEntry>(data.pipeConnections);
+            for (int pass = 0; pending.Count > 0 && pass <= pending.Count; pass++)
             {
-                if (string.IsNullOrEmpty(conn.pipeGuid)) continue;
-                if (!pipesByGuid.TryGetValue(conn.pipeGuid, out var pipe)) continue;
-
-                machinesByGuid.TryGetValue(conn.sourceGuid ?? "", out var source);
-                machinesByGuid.TryGetValue(conn.destGuid ?? "", out var dest);
-
-                if (source != null && dest != null)
+                bool progressed = false;
+                for (int i = pending.Count - 1; i >= 0; i--)
                 {
-                    pipe.Connect(source, dest);
+                    var conn = pending[i];
+                    if (string.IsNullOrEmpty(conn.pipeGuid) || !pipesByGuid.TryGetValue(conn.pipeGuid, out var pipe))
+                    { pending.RemoveAt(i); continue; }
+
+                    machinesByGuid.TryGetValue(conn.sourceGuid ?? "", out var source);
+                    machinesByGuid.TryGetValue(conn.destGuid ?? "", out var dest);
+
+                    if (source == null || (dest == null && !conn.openEnd))
+                    {
+                        Debug.LogWarning($"[SaveManager] Pipe connection missing source or dest — pipe:{conn.pipeGuid} src:{conn.sourceGuid} dst:{conn.destGuid}");
+                        pending.RemoveAt(i);
+                        continue;
+                    }
+
+                    // Wait for the upstream run to be laid out before coupling onto its end.
+                    if (source is SpiritPipe feed && !feed.IsConnected && !feed.IsOpenEnded) continue;
+
+                    pipe.SetCostUnits(Mathf.Max(1, conn.costUnits));
+                    pipe.SetRoutingMode((PipeRoutingMode)Mathf.Clamp(conn.routingMode, 0, 3));
+                    if (conn.openEnd) pipe.OpenEnd(source, new Vector3(conn.endX, conn.endY, conn.endZ));
+                    else pipe.Connect(source, dest);
+                    if (source is SpiritPipe upstream) upstream.Connect(upstream.Source, pipe);
 
                     // Restore filter
                     if (!string.IsNullOrEmpty(conn.filterItemId))
                     {
-                        var filterItem = allItems?.Find(i => i.ItemId == conn.filterItemId);
+                        var filterItem = allItems?.Find(i => i != null && i.MatchesSaveId(conn.filterItemId));
                         if (filterItem != null) pipe.SetFilter(filterItem);
                     }
+                    pending.RemoveAt(i);
+                    progressed = true;
                 }
-                else
-                {
-                    Debug.LogWarning($"[SaveManager] Pipe connection missing source or dest — pipe:{conn.pipeGuid} src:{conn.sourceGuid} dst:{conn.destGuid}");
-                }
+                if (!progressed) break;
             }
         }
 
@@ -664,6 +891,8 @@ namespace CultivationGame.UI
                 if (string.IsNullOrEmpty(invEntry.machineGuid)) continue;
                 if (!machinesByGuid.TryGetValue(invEntry.machineGuid, out var connectable)) continue;
 
+                if (connectable is BaseMachine controlled) controlled.SetStandby(invEntry.standby);
+
                 // Restore recipe
                 if (!string.IsNullOrEmpty(invEntry.recipeId) && connectable is BaseMachine bm)
                 {
@@ -675,20 +904,16 @@ namespace CultivationGame.UI
                     processing.RestoreProcessing(FindRecipeByName(invEntry.processingRecipeId),
                         invEntry.processingTimer, invEntry.processingDuration);
 
-                // Restore input inventory
-                if (connectable.InputInventory != null && invEntry.inputItems != null && invEntry.inputItems.Count > 0)
-                {
-                    var items = ResolveItems(invEntry.inputItems);
-                    connectable.InputInventory.LoadFrom(items);
-                }
+                // Older mergers stored their only buffer as output. New routing
+                // nodes expose one shared buffer and serialize it as input.
+                var inputItems = connectable is Merger && (invEntry.inputItems == null || invEntry.inputItems.Count == 0)
+                    ? invEntry.outputItems : invEntry.inputItems;
+                RestoreBuffer(connectable.InputInventory, inputItems);
 
-                // Restore output inventory (skip if same as input, e.g. StorageContainer)
-                if (connectable.OutputInventory != null && connectable.OutputInventory != connectable.InputInventory
-                    && invEntry.outputItems != null && invEntry.outputItems.Count > 0)
-                {
-                    var items = ResolveItems(invEntry.outputItems);
-                    connectable.OutputInventory.LoadFrom(items);
-                }
+                // Skipped for a chest, whose single store was already restored above —
+                // reloading it from the empty output list would wipe it.
+                if (!ReferenceEquals(connectable.OutputInventory, connectable.InputInventory))
+                    RestoreBuffer(connectable.OutputInventory, invEntry.outputItems);
             }
         }
 
@@ -699,15 +924,61 @@ namespace CultivationGame.UI
         private RecipeData FindRecipeByName(string recipeName)
         {
             if (recipeDatabase == null || recipeDatabase.allRecipes == null) return null;
-            return recipeDatabase.allRecipes.Find(r => r.name == recipeName);
+            return recipeDatabase.allRecipes.Find(r => r != null && r.MatchesSaveId(recipeName));
         }
+
+        /// <summary>
+        /// Writes a buffer out. A slotted container records which slot each stack sat
+        /// in, so a chest the player arranged comes back arranged; a flat buffer just
+        /// records totals, as it has no placement to preserve.
+        /// </summary>
+        private static void WriteBuffer(IItemBuffer buffer, List<InventorySaveEntry> into)
+        {
+            if (buffer == null) return;
+
+            if (buffer is SlotInventory slots)
+            {
+                for (int i = 0; i < slots.SlotCount; i++)
+                {
+                    var slot = slots.GetSlot(i);
+                    if (slot.IsEmpty) continue;
+                    into.Add(new InventorySaveEntry { essenceId = slot.Item.ItemId, count = slot.Count, slotIndex = i });
+                }
+                return;
+            }
+
+            foreach (var kvp in buffer.GetSnapshot())
+                into.Add(new InventorySaveEntry { essenceId = kvp.Key.ItemId, count = kvp.Value, slotIndex = -1 });
+        }
+
+        private void RestoreBuffer(IItemBuffer buffer, List<InventorySaveEntry> entries)
+        {
+            if (buffer == null || entries == null || entries.Count == 0) return;
+
+            if (buffer is SlotInventory slots)
+            {
+                var placed = new List<(int, ItemData, int)>(entries.Count);
+                foreach (var entry in entries)
+                {
+                    var item = ResolveItem(entry.essenceId);
+                    if (item != null) placed.Add((entry.slotIndex, item, entry.count));
+                }
+                slots.LoadSlots(placed);
+                return;
+            }
+
+            buffer.LoadFrom(ResolveItems(entries));
+        }
+
+        private ItemData ResolveItem(string saveId)
+            => allItems?.Find(i => i != null && i.MatchesSaveId(saveId));
 
         private Dictionary<ItemData, int> ResolveItems(List<InventorySaveEntry> entries)
         {
             var result = new Dictionary<ItemData, int>();
             foreach (var entry in entries)
             {
-                var item = allItems?.Find(i => i.ItemId == entry.essenceId);
+                var item = allItems?.Find(i => i != null && i.MatchesSaveId(entry.essenceId));
                 if (item != null) result[item] = entry.count;
             }
             return result;

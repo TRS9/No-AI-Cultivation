@@ -12,16 +12,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 12b62cd31f2c4ed3a97ec43a420e2e59, type: 3}
   m_Name: Distiller
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.MachineData
+  machineId: b615ef5d928340ca9ad2cc584d40bd65
   machineName: Distiller
-  description: 
-  icon: {fileID: 0}
+  description: Distils essences into purer forms.
+  icon: {fileID: 21300000, guid: fae89e0af35c76a44abdc192fb918e88, type: 3}
   machineType: 4
-  prefab: {fileID: 2585670904853692556, guid: 1cb3054d3978e7449a03f8594fa9e0e3, type: 3}
+  prefab: {fileID: 632037644513891020, guid: fa0c58879d184af41bcd6ec919c70227, type: 3}
   ghostPrefab: {fileID: 5113866121212887693, guid: 1272555552051f047b718b4af6a35f34, type: 3}
   gridSize: {x: 2, y: 3}
-  buildCost: []
+  buildCost:
+  - item: {fileID: 11400000, guid: 82d1bc56afc746ecac9946bd85a39065, type: 2}
+    amount: 8
+  - item: {fileID: 11400000, guid: e8367e084be94a42be5554d833557c68, type: 2}
+    amount: 2
   requiredCultivationRealm: {fileID: 0}
   processingSpeed: 1
   inputSlots: 2
   outputSlots: 2
-  qiConsumptionRate: 6
+  defaultRecipe: {fileID: 11400000, guid: c81987110e66ff749bd0a447a7193869, type: 2}
+  qiConsumptionRate: 1.5

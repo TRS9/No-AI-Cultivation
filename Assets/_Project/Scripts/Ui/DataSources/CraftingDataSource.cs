@@ -117,6 +117,19 @@ namespace CultivationGame.UI
             }
         }
 
+        private string _craftBlockReason = "";
+        [CreateProperty]
+        public string CraftBlockReason
+        {
+            get => _craftBlockReason;
+            private set
+            {
+                if (_craftBlockReason == value) return;
+                _craftBlockReason = value;
+                Notify(nameof(CraftBlockReason));
+            }
+        }
+
         [CreateProperty] // Hinzugefügt für Binding der ListView
         public List<RecipeSlotData> Recipes { get; private set; } = new();
 
@@ -132,6 +145,8 @@ namespace CultivationGame.UI
         public void Subscribe()
         {
             GameEvents.OnInventoryChanged += RefreshCraftableState;
+            GameEvents.OnQiChanged += HandleQiChanged;
+            GameEvents.OnRealmChanged += HandleRealmChanged;
             GameDataEvents.OnCraftingStarted += HandleCraftingStarted;
             GameDataEvents.OnCraftingCompleted += HandleCraftingDone;
             GameDataEvents.OnCraftingFailed += HandleCraftingDone;
@@ -141,6 +156,8 @@ namespace CultivationGame.UI
         public void Unsubscribe()
         {
             GameEvents.OnInventoryChanged -= RefreshCraftableState;
+            GameEvents.OnQiChanged -= HandleQiChanged;
+            GameEvents.OnRealmChanged -= HandleRealmChanged;
             GameDataEvents.OnCraftingStarted -= HandleCraftingStarted;
             GameDataEvents.OnCraftingCompleted -= HandleCraftingDone;
             GameDataEvents.OnCraftingFailed -= HandleCraftingDone;
@@ -154,6 +171,7 @@ namespace CultivationGame.UI
             SelectedRecipeDescription = "";
             InputsText = "";
             OutputsText = "";
+            CraftBlockReason = "";
             CanCraft = false;
             IsCrafting = false;
             CraftProgress = 0f;
@@ -170,6 +188,7 @@ namespace CultivationGame.UI
 
             foreach (var recipe in recipes)
             {
+                if (recipe == null || !recipe.IsValid || recipe.hideFromPlayerMenu) continue;
                 bool canCraft = CraftingSystem.Instance != null && CraftingSystem.Instance.CanCraft(recipe);
                 Recipes.Add(new RecipeSlotData
                 {
@@ -179,29 +198,34 @@ namespace CultivationGame.UI
                 });
             }
 
+            if (Recipes.Count > 0)
+                SelectRecipe(Recipes.Exists(r => r.Recipe == SelectedRecipe) ? SelectedRecipe : Recipes[0].Recipe);
             Notify(nameof(Recipes));
-
-            if (SelectedRecipe == null && Recipes.Count > 0)
-                SelectRecipe(Recipes[0].Recipe);
         }
 
         public void SelectRecipe(RecipeData recipe)
         {
+            if (recipe == null || !recipe.IsValid) return;
             SelectedRecipe = recipe;
             SelectedRecipeName = recipe.recipeName;
             SelectedRecipeDescription = recipe.description;
 
             var sb = new StringBuilder();
             foreach (var i in recipe.inputs)
-                sb.AppendLine($"  {i.item?.name ?? "?"} x{i.amount}");
+            {
+                int have = 0;
+                CraftingSystem.Instance?.playerInventory?.GetItems().TryGetValue(i.item, out have);
+                sb.AppendLine($"{DisplayName(i.item)}  {have}/{i.amount}");
+            }
             InputsText = sb.ToString();
 
             sb.Clear();
             foreach (var o in recipe.outputs)
-                sb.AppendLine($"  {o.item?.name ?? "?"} x{o.amount}");
+                sb.AppendLine($"{DisplayName(o.item)} ×{o.amount}");
             OutputsText = sb.ToString();
 
             CanCraft = !IsCrafting && CraftingSystem.Instance != null && CraftingSystem.Instance.CanCraft(recipe);
+            CraftBlockReason = CraftingSystem.Instance != null ? (CraftingSystem.Instance.DescribeBlock(recipe) ?? "") : "";
         }
 
         private void RefreshCraftableState()
@@ -211,13 +235,16 @@ namespace CultivationGame.UI
             if (GameStateManager.Instance == null || !GameStateManager.Instance.IsPanelOpen("Crafting"))
                 return;
 
+            bool changed = false;
             for (int i = 0; i < Recipes.Count; i++)
             {
                 var slot = Recipes[i];
-                slot.CanCraft = CraftingSystem.Instance != null && CraftingSystem.Instance.CanCraft(slot.Recipe);
+                bool canCraft = CraftingSystem.Instance != null && CraftingSystem.Instance.CanCraft(slot.Recipe);
+                changed |= slot.CanCraft != canCraft;
+                slot.CanCraft = canCraft;
                 Recipes[i] = slot;
             }
-            Notify(nameof(Recipes));
+            if (changed) Notify(nameof(Recipes));
 
             if (SelectedRecipe != null)
                 SelectRecipe(SelectedRecipe);
@@ -228,6 +255,7 @@ namespace CultivationGame.UI
             IsCrafting = true;
             CanCraft = false;
             CraftProgress = 0f;
+            CraftBlockReason = "Refining in progress…";
         }
 
         private void HandleCraftingDone(RecipeData recipe)
@@ -247,5 +275,11 @@ namespace CultivationGame.UI
             if (SelectedRecipe == null || IsCrafting) return;
             CraftingSystem.Instance?.TryCraft(SelectedRecipe);
         }
+
+        private void HandleQiChanged(double current, double max) => RefreshCraftableState();
+        private void HandleRealmChanged(string realm, string subStage) => RefreshCraftableState();
+
+        private static string DisplayName(ItemData item) => item is PillData pill ? pill.pillName :
+            item is RawMaterialData raw ? raw.materialName : item != null ? item.name : "?";
     }
 }

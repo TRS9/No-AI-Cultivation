@@ -3,8 +3,14 @@ using UnityEngine;
 
 namespace CultivationGame.Systems
 {
-    public class CraftingStation : MonoBehaviour, IInteractable
+    public class CraftingStation : MonoBehaviour, IInteractable, IInteractPrompt
     {
+        [SerializeField] [Tooltip("Name shown in the interact prompt.")] private string displayName = "Alchemy Table";
+        public string InteractPrompt => $"{displayName} — Refine pills";
+
+        private void Start() => PainterlyMeadow.RegisterWorkshop(transform);
+        private void OnDestroy() => PainterlyMeadow.RemoveWorkshop(transform);
+
         public void Interact(GameObject user)
         {
             GameEvents.RaiseCraftingStationInteracted();

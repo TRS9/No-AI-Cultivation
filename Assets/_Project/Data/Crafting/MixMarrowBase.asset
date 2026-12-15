@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 249dc837571f2914c87bd740b5bb575c, type: 3}
+  m_Name: MixMarrowBase
+  m_EditorClassIdentifier: Game.Data::CultivationGame.Data.RecipeData
+  recipeId: 5f577de7221cead44adb8b83450d668b
+  legacySaveName: MixMarrowBase
+  recipeName: Mix Marrow Base
+  description: Iron and earth kneaded into a paste that tempers the body.
+  hideFromPlayerMenu: 0
+  inputs:
+  - item: {fileID: 11400000, guid: 549b25deba484c239fc5a299b58eed1c, type: 2}
+    amount: 4
+  - item: {fileID: 11400000, guid: da9e791fb6be681469e1ea815aff1af3, type: 2}
+    amount: 1
+  outputs:
+  - item: {fileID: 11400000, guid: 4716758e4c8f41244a0b19b5a73f14e3, type: 2}
+    amount: 1
+  craftingDuration: 20
+  requiredMachine: 3
+  requiredRealm: {fileID: 11400000, guid: c9e88e3fb7c59cd4689f2746e4b27ac7, type: 2}
+  successRate: 1
+  qiCost: 0

@@ -1,0 +1,1403 @@
+fileFormatVersion: 2
+guid: 6d5e8b3fdb5101b479037232b9a46573
+ModelImporter:
+  serializedVersion: 24200
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Atelier Player
+    second: {fileID: 2100000, guid: f41e35a9c67c93b40a59723c18d42b67, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Atelier eye moisture
+    second: {fileID: 2100000, guid: 94f3b67775bd7104dadf1b1f79a50487, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Craft Player.001
+    second: {fileID: 2100000, guid: f41e35a9c67c93b40a59723c18d42b67, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Craft Player.002
+    second: {fileID: 2100000, guid: f41e35a9c67c93b40a59723c18d42b67, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Craft Player.003
+    second: {fileID: 2100000, guid: f41e35a9c67c93b40a59723c18d42b67, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Craft Player.004
+    second: {fileID: 2100000, guid: f41e35a9c67c93b40a59723c18d42b67, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PlayerPalette
+    second: {fileID: 2100000, guid: f41e35a9c67c93b40a59723c18d42b67, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PlayerPalette.001
+    second: {fileID: 2100000, guid: f41e35a9c67c93b40a59723c18d42b67, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PlayerPalette.002
+    second: {fileID: 2100000, guid: f41e35a9c67c93b40a59723c18d42b67, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PlayerPalette.003
+    second: {fileID: 2100000, guid: f41e35a9c67c93b40a59723c18d42b67, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PlayerPalette.004
+    second: {fileID: 2100000, guid: f41e35a9c67c93b40a59723c18d42b67, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 1
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human:
+    - boneName: Hips
+      humanName: Hips
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: LeftUpperLeg
+      humanName: LeftUpperLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RightUpperLeg
+      humanName: RightUpperLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: LeftLowerLeg
+      humanName: LeftLowerLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RightLowerLeg
+      humanName: RightLowerLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: LeftFoot
+      humanName: LeftFoot
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RightFoot
+      humanName: RightFoot
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Spine
+      humanName: Spine
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Chest
+      humanName: Chest
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Neck
+      humanName: Neck
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Head
+      humanName: Head
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: LeftShoulder
+      humanName: LeftShoulder
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RightShoulder
+      humanName: RightShoulder
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: LeftUpperArm
+      humanName: LeftUpperArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RightUpperArm
+      humanName: RightUpperArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: LeftLowerArm
+      humanName: LeftLowerArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RightLowerArm
+      humanName: RightLowerArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: LeftHand
+      humanName: LeftHand
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RightHand
+      humanName: RightHand
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: LeftToes
+      humanName: LeftToes
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RightToes
+      humanName: RightToes
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: LeftThumbProximal
+      humanName: Left Thumb Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: LeftThumbIntermediate
+      humanName: Left Thumb Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: LeftThumbDistal
+      humanName: Left Thumb Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: LeftIndexProximal
+      humanName: Left Index Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: LeftIndexIntermediate
+      humanName: Left Index Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: LeftIndexDistal
+      humanName: Left Index Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: LeftMiddleProximal
+      humanName: Left Middle Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: LeftMiddleIntermediate
+      humanName: Left Middle Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: LeftMiddleDistal
+      humanName: Left Middle Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: LeftRingProximal
+      humanName: Left Ring Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: LeftRingIntermediate
+      humanName: Left Ring Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: LeftRingDistal
+      humanName: Left Ring Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: LeftLittleProximal
+      humanName: Left Little Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: LeftLittleIntermediate
+      humanName: Left Little Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: LeftLittleDistal
+      humanName: Left Little Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RightThumbProximal
+      humanName: Right Thumb Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RightThumbIntermediate
+      humanName: Right Thumb Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RightThumbDistal
+      humanName: Right Thumb Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RightIndexProximal
+      humanName: Right Index Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RightIndexIntermediate
+      humanName: Right Index Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RightIndexDistal
+      humanName: Right Index Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RightMiddleProximal
+      humanName: Right Middle Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RightMiddleIntermediate
+      humanName: Right Middle Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RightMiddleDistal
+      humanName: Right Middle Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RightRingProximal
+      humanName: Right Ring Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RightRingIntermediate
+      humanName: Right Ring Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RightRingDistal
+      humanName: Right Ring Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RightLittleProximal
+      humanName: Right Little Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RightLittleIntermediate
+      humanName: Right Little Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RightLittleDistal
+      humanName: Right Little Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    skeleton:
+    - name: Player
+      parentName: 
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Atelier_Player_Body
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Atelier_Player_Far
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Atelier_Player_Medium
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
+      scale: {x: 1, y: 1, z: 1}
+    - name: PrisonAlchemist_Rig
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Root
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0.00000005338508, y: 0.7071068, z: 0.7071067, w: 0.000000053385072}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Hips
+      parentName: 
+      position: {x: -0, y: 1.01, z: 0}
+      rotation: {x: 0, y: 0.000000031786513, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftUpperLeg
+      parentName: 
+      position: {x: 0.115, y: 0, z: -0.000000010053619}
+      rotation: {x: 0.000000074909266, y: -0.012762839, z: 0.9999186, w: 0.000000044671083}
+      scale: {x: 1, y: 0.99999994, z: 1.0000001}
+    - name: LeftLowerLeg
+      parentName: 
+      position: {x: 0.0000000046071587, y: 0.47015318, z: -1.3640822e-10}
+      rotation: {x: 0.02757017, y: 0.000000018724345, z: -0.0000000023514746, w: 0.9996199}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftFoot
+      parentName: 
+      position: {x: 1.0426239e-10, y: 0.40517783, z: 2.0489099e-10}
+      rotation: {x: -0.5511869, y: -0.00000002428746, z: 0.00000003041746, w: 0.8343818}
+      scale: {x: 1, y: 0.99999994, z: 1}
+    - name: LeftToes
+      parentName: 
+      position: {x: -0.0000000028795943, y: 0.159731, z: 0.000000013419066}
+      rotation: {x: -0.0000000025492732, y: 0.97667193, z: -0.214737, w: -0.00000007674069}
+      scale: {x: 1, y: 0.9999998, z: 0.99999994}
+    - name: RightUpperLeg
+      parentName: 
+      position: {x: -0.115, y: 0, z: 0.000000010053619}
+      rotation: {x: 0.000000074909266, y: -0.012762839, z: 0.9999186, w: 0.000000044671083}
+      scale: {x: 1, y: 0.99999994, z: 1.0000001}
+    - name: RightLowerLeg
+      parentName: 
+      position: {x: -0.0000000028434222, y: 0.47015318, z: 1.3640822e-10}
+      rotation: {x: 0.02757017, y: 0.000000018724345, z: -0.0000000023514746, w: 0.9996199}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RightFoot
+      parentName: 
+      position: {x: 1.0426239e-10, y: 0.40517783, z: -2.0489099e-10}
+      rotation: {x: -0.5511869, y: -0.00000002428746, z: 0.00000003041746, w: 0.8343818}
+      scale: {x: 1, y: 0.99999994, z: 1}
+    - name: RightToes
+      parentName: 
+      position: {x: 0.0000000045709863, y: 0.159731, z: 0.000000008932676}
+      rotation: {x: -0.0000000025492732, y: 0.97667193, z: -0.214737, w: -0.00000007674069}
+      scale: {x: 1, y: 0.9999998, z: 0.99999994}
+    - name: Spine
+      parentName: 
+      position: {x: -0, y: 0.14999998, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Chest
+      parentName: 
+      position: {x: -0, y: 0.18000007, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftShoulder
+      parentName: 
+      position: {x: 0.055, y: 0.16999996, z: -0.000000004808253}
+      rotation: {x: -0.5, y: -0.49999997, z: -0.5, w: 0.5}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftUpperArm
+      parentName: 
+      position: {x: -3.9079856e-16, y: 0.18, z: 0}
+      rotation: {x: 2.1182821e-23, y: 0.000000005962434, z: 3.5527137e-15, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftLowerArm
+      parentName: 
+      position: {x: 5.916457e-31, y: 0.27999997, z: 0}
+      rotation: {x: 0, y: 0, z: -2.5260236e-31, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftHand
+      parentName: 
+      position: {x: -0, y: 0.26, z: 0}
+      rotation: {x: 1.26674085e-23, y: 0.70710677, z: -1.2667408e-23, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftIndexProximal
+      parentName: 
+      position: {x: -0.000000002189439, y: 0.08000004, z: -0.029}
+      rotation: {x: 1.9676733e-23, y: 0, z: 1.7623153e-24, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftIndexIntermediate
+      parentName: 
+      position: {x: -0.000000002189439, y: 0.037799954, z: 3.8047432e-10}
+      rotation: {x: 1.9676734e-23, y: -3.5527137e-15, z: 1.7623279e-24, w: 1}
+      scale: {x: 1, y: 0.99999994, z: 1}
+    - name: LeftIndexDistal
+      parentName: 
+      position: {x: -0.0000000021894393, y: 0.02700007, z: 3.8048853e-10}
+      rotation: {x: 1.9676734e-23, y: 3.5527137e-15, z: 1.7623279e-24, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftLittleProximal
+      parentName: 
+      position: {x: 0.000000002566929, y: 0.08000004, z: 0.034}
+      rotation: {x: 1.9676733e-23, y: 0, z: 1.7623153e-24, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftLittleIntermediate
+      parentName: 
+      position: {x: 0.000000002566929, y: 0.031499982, z: -0.0000000014821708}
+      rotation: {x: 1.9676733e-23, y: 0, z: 1.7623153e-24, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftLittleDistal
+      parentName: 
+      position: {x: 0.000000002566929, y: 0.022499979, z: -0.0000000014821708}
+      rotation: {x: 1.9676733e-23, y: 0, z: 1.7623153e-24, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftMiddleProximal
+      parentName: 
+      position: {x: -6.039833e-10, y: 0.08000004, z: -0.008}
+      rotation: {x: 1.9676733e-23, y: 0, z: 1.7623153e-24, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftMiddleIntermediate
+      parentName: 
+      position: {x: -6.039833e-10, y: 0.042840004, z: 3.8047432e-10}
+      rotation: {x: 1.9676733e-23, y: 0, z: 1.7623153e-24, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftMiddleDistal
+      parentName: 
+      position: {x: -6.039833e-10, y: 0.030599952, z: 3.8047432e-10}
+      rotation: {x: 1.9676733e-23, y: 0, z: 1.7623153e-24, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftRingProximal
+      parentName: 
+      position: {x: 0.0000000010569705, y: 0.08000004, z: 0.014}
+      rotation: {x: 1.9676733e-23, y: 0, z: 1.7623153e-24, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftRingIntermediate
+      parentName: 
+      position: {x: 0.0000000010569705, y: 0.03947997, z: 3.8047432e-10}
+      rotation: {x: 1.9676733e-23, y: 0, z: 1.7623153e-24, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftRingDistal
+      parentName: 
+      position: {x: 0.0000000010569705, y: 0.02820003, z: 3.8047432e-10}
+      rotation: {x: 1.9676733e-23, y: 0, z: 1.7623153e-24, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftThumbProximal
+      parentName: 
+      position: {x: 0.006000039, y: 0.023000002, z: -0.035}
+      rotation: {x: -0.3826834, y: 2.8579825e-10, z: 0.00000002958176, w: 0.92387956}
+      scale: {x: 1, y: 1.0000001, z: 1}
+    - name: LeftThumbIntermediate
+      parentName: 
+      position: {x: -0.00000007755869, y: 0.02545589, z: -0.000000016836331}
+      rotation: {x: -0.000000044703476, y: -0.00000005960466, z: -7.468118e-10, w: 1}
+      scale: {x: 1, y: 1.0000001, z: 1.0000001}
+    - name: LeftThumbDistal
+      parentName: 
+      position: {x: -0.000000014160396, y: 0.02545584, z: -0.000000027535322}
+      rotation: {x: 0.000000044703476, y: 0.000000059604623, z: -2.5501602e-15, w: 1}
+      scale: {x: 1, y: 1.0000001, z: 1.0000001}
+    - name: Neck
+      parentName: 
+      position: {x: -0, y: 0.19999993, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Head
+      parentName: 
+      position: {x: -0, y: 0.110000014, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Spring_Fringe00_0
+      parentName: 
+      position: {x: -0.03173519, y: 0.3358773, z: -0.09167363}
+      rotation: {x: -0.07462157, y: 0.309855, z: 0.94490904, w: 0.07462164}
+      scale: {x: 0.99999994, y: 1, z: 0.99999994}
+    - name: Spring_Fringe00_1
+      parentName: 
+      position: {x: 0.000000009313226, y: 0.070834525, z: -0.00000004284084}
+      rotation: {x: -0.4832721, y: -0.2529115, z: 0.38613904, w: 0.7438955}
+      scale: {x: 1, y: 0.99999994, z: 1}
+    - name: Spring_Fringe01_0
+      parentName: 
+      position: {x: -0.038493745, y: 0.3377508, z: -0.08334993}
+      rotation: {x: -0.11386714, y: 0.45190185, z: 0.87741286, w: 0.11386703}
+      scale: {x: 1, y: 1.0000005, z: 1.0000004}
+    - name: Spring_Fringe01_1
+      parentName: 
+      position: {x: 0.000000038184226, y: 0.082883514, z: 0.00000005727634}
+      rotation: {x: -0.74987394, y: -0.1355099, z: 0.02200475, w: 0.64718}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Spring_Fringe02_0
+      parentName: 
+      position: {x: -0.05533664, y: 0.33834207, z: -0.08159523}
+      rotation: {x: -0.13911411, y: 0.31294814, z: 0.9291706, w: 0.13911404}
+      scale: {x: 1.0000001, y: 1.0000002, z: 1.0000002}
+    - name: Spring_Fringe02_1
+      parentName: 
+      position: {x: 0.000000009313226, y: 0.10279226, z: 0.0000001937151}
+      rotation: {x: -0.27824098, y: -0.06876091, z: 0.012973725, w: 0.95795906}
+      scale: {x: 1, y: 1, z: 0.99999994}
+    - name: Spring_Fringe03_0
+      parentName: 
+      position: {x: 0.03159235, y: 0.3358773, z: -0.09158148}
+      rotation: {x: 0.04054802, y: 0.33770686, z: 0.93950295, w: -0.040548053}
+      scale: {x: 0.99999994, y: 0.99999964, z: 0.9999996}
+    - name: Spring_Fringe03_1
+      parentName: 
+      position: {x: 0.0000000013969839, y: 0.06562907, z: 0.000000022235326}
+      rotation: {x: -0.5822297, y: 0.04649851, z: -0.020225884, w: 0.8114416}
+      scale: {x: 1, y: 0.99999994, z: 1}
+    - name: Spring_Fringe04_0
+      parentName: 
+      position: {x: 0.03849373, y: 0.3377508, z: -0.08334993}
+      rotation: {x: 0.1400449, y: 0.2770817, z: 0.940213, w: -0.14004505}
+      scale: {x: 0.9999998, y: 0.9999998, z: 0.99999976}
+    - name: Spring_Fringe04_1
+      parentName: 
+      position: {x: -0, y: 0.08595127, z: 0.00000020954758}
+      rotation: {x: -0.2097888, y: -0.020875303, z: 0.12692979, w: 0.96924806}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Spring_Lock00_0
+      parentName: 
+      position: {x: -0.07317038, y: 0.29000008, z: 0.11248148}
+      rotation: {x: -0.069699995, y: 0.19661371, z: 0.9755137, w: 0.06970012}
+      scale: {x: 0.99999994, y: 1, z: 0.99999976}
+    - name: Spring_Lock00_1
+      parentName: 
+      position: {x: 0.000000011175871, y: 0.12442008, z: -0.000000034458935}
+      rotation: {x: -0.05373033, y: 0.021363726, z: -0.04176534, w: 0.9974529}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Spring_Lock00_2
+      parentName: 
+      position: {x: -0.000000044703484, y: 0.12102559, z: 0.000000067055225}
+      rotation: {x: -0.018533586, y: -0.026205381, z: 0.030583454, w: 0.99901676}
+      scale: {x: 0.99999994, y: 1.0000001, z: 0.9999999}
+    - name: Spring_Lock00_3
+      parentName: 
+      position: {x: -0.000000007450581, y: 0.11856595, z: 0.0000000018626451}
+      rotation: {x: -0.02883136, y: -0.11851549, z: 0.1477674, w: 0.9814722}
+      scale: {x: 1, y: 0.99999994, z: 1}
+    - name: Spring_Lock00_4
+      parentName: 
+      position: {x: 0.0000000013969839, y: 0.1165864, z: -0.000000013969839}
+      rotation: {x: -0.00039027387, y: -0.058830876, z: 0.07147249, w: 0.995706}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Spring_Lock01_0
+      parentName: 
+      position: {x: -0.052308515, y: 0.29000008, z: 0.1119026}
+      rotation: {x: -0.00236718, y: 0.18478437, z: 0.9827734, w: 0.00236723}
+      scale: {x: 1, y: 0.99999964, z: 0.9999981}
+    - name: Spring_Lock01_1
+      parentName: 
+      position: {x: 0.0000000015133992, y: 0.122082405, z: 0.00000003281457}
+      rotation: {x: -0.066224135, y: 0.05167078, z: -0.075993575, w: 0.993564}
+      scale: {x: 1, y: 1, z: 0.99999994}
+    - name: Spring_Lock01_2
+      parentName: 
+      position: {x: -0.000000014901161, y: 0.118129924, z: -0.000000013038516}
+      rotation: {x: -0.0042024828, y: -0.012589759, z: 0.015367646, w: 0.9997938}
+      scale: {x: 0.9999998, y: 0.9999999, z: 1}
+    - name: Spring_Lock01_3
+      parentName: 
+      position: {x: 0.000000007450581, y: 0.11749076, z: -0.00000002142042}
+      rotation: {x: 0.020467695, y: -0.082704104, z: 0.10680695, w: 0.99062276}
+      scale: {x: 1.0000001, y: 1, z: 1.0000001}
+    - name: Spring_Lock01_4
+      parentName: 
+      position: {x: 0.000000006519258, y: 0.11848552, z: -0.000000038649887}
+      rotation: {x: -0.008664555, y: -0.05224961, z: 0.06962147, w: 0.9961665}
+      scale: {x: 1.0000001, y: 1, z: 1}
+    - name: Spring_Lock02_0
+      parentName: 
+      position: {x: -0.047074642, y: 0.29000008, z: 0.11069819}
+      rotation: {x: -0.052326657, y: 0.16951713, z: 0.98274505, w: 0.05232714}
+      scale: {x: 0.99999976, y: 0.9999997, z: 0.9999982}
+    - name: Spring_Lock02_1
+      parentName: 
+      position: {x: -0, y: 0.12146459, z: -0.00000007310882}
+      rotation: {x: -0.0919836, y: -0.07077039, z: 0.0884371, w: 0.98929745}
+      scale: {x: 1, y: 0.9999998, z: 0.99999994}
+    - name: Spring_Lock02_2
+      parentName: 
+      position: {x: -9.313226e-10, y: 0.11541183, z: 0.000000020256266}
+      rotation: {x: 0.014835459, y: 0.0057027987, z: -0.007578515, w: 0.99984497}
+      scale: {x: 1, y: 0.9999999, z: 0.99999994}
+    - name: Spring_Lock02_3
+      parentName: 
+      position: {x: 0.0000000037252903, y: 0.115930915, z: -0.000000029918738}
+      rotation: {x: 0.096505955, y: 0.068120845, z: -0.086723045, w: 0.9892044}
+      scale: {x: 1, y: 0.9999999, z: 0.9999999}
+    - name: Spring_Lock02_4
+      parentName: 
+      position: {x: -0.000000029802322, y: 0.12338348, z: 9.313226e-10}
+      rotation: {x: -0.018019859, y: -0.002096093, z: 0.0005019585, w: 0.9998353}
+      scale: {x: 1, y: 1, z: 0.99999994}
+    - name: Spring_Lock03_0
+      parentName: 
+      position: {x: -0.036247764, y: 0.29000008, z: 0.10921743}
+      rotation: {x: -0.06772714, y: 0.16692543, z: 0.98130625, w: 0.06772707}
+      scale: {x: 0.99999994, y: 0.99999994, z: 1}
+    - name: Spring_Lock03_1
+      parentName: 
+      position: {x: -0.0000000037252903, y: 0.1362536, z: 0.000000034458935}
+      rotation: {x: -0.1232407, y: -0.09795172, z: 0.11760814, w: 0.9805027}
+      scale: {x: 1, y: 1, z: 1.0000001}
+    - name: Spring_Lock03_2
+      parentName: 
+      position: {x: -0.000000020489097, y: 0.12834048, z: -0.0000000037252903}
+      rotation: {x: 0.067162976, y: 0.017999455, z: -0.025440691, w: 0.9972552}
+      scale: {x: 1, y: 0.99999994, z: 0.9999999}
+    - name: Spring_Lock03_3
+      parentName: 
+      position: {x: -0.0000000011641532, y: 0.13074087, z: 0.000000056577846}
+      rotation: {x: 0.15511625, y: 0.030403655, z: -0.0447734, w: 0.9864127}
+      scale: {x: 1, y: 1, z: 1.0000001}
+    - name: Spring_Lock03_4
+      parentName: 
+      position: {x: -0.000000006519258, y: 0.14819296, z: 0.000000013504177}
+      rotation: {x: -0.2923343, y: -0.032221965, z: 0.04038179, w: 0.95491976}
+      scale: {x: 1, y: 0.9999999, z: 0.99999994}
+    - name: Spring_Lock04_0
+      parentName: 
+      position: {x: -0.0104205385, y: 0.29000008, z: 0.11039912}
+      rotation: {x: -0.006529943, y: 0.16575174, z: 0.98612434, w: 0.0065300683}
+      scale: {x: 0.99999994, y: 0.9999998, z: 0.9999991}
+    - name: Spring_Lock04_1
+      parentName: 
+      position: {x: -0.0000000011641532, y: 0.1375858, z: -0.000000020940206}
+      rotation: {x: -0.10456081, y: 0.06614449, z: -0.09453716, w: 0.987803}
+      scale: {x: 1, y: 1.0000001, z: 1}
+    - name: Spring_Lock04_2
+      parentName: 
+      position: {x: -0.000000029802322, y: 0.13304813, z: -0.000000011175871}
+      rotation: {x: 0.0811084, y: -0.07634626, z: 0.10162484, w: 0.9885672}
+      scale: {x: 0.99999994, y: 1.0000001, z: 1}
+    - name: Spring_Lock04_3
+      parentName: 
+      position: {x: 0.000000003259629, y: 0.13550226, z: 0.0000000028085196}
+      rotation: {x: 0.09123524, y: -0.088959925, z: 0.11842966, w: 0.9847521}
+      scale: {x: 0.9999998, y: 0.99999994, z: 1}
+    - name: Spring_Lock04_4
+      parentName: 
+      position: {x: 0.000000028405339, y: 0.14924708, z: 0.000000047453796}
+      rotation: {x: -0.25210324, y: 0.026144901, z: 0.030889107, w: 0.9668538}
+      scale: {x: 0.9999999, y: 1, z: 1}
+    - name: Spring_Lock05_0
+      parentName: 
+      position: {x: 0.0071589546, y: 0.29000008, z: 0.11157944}
+      rotation: {x: 0.014611584, y: 0.18450227, z: 0.9826148, w: -0.014611398}
+      scale: {x: 1, y: 1.0000004, z: 1.0000021}
+    - name: Spring_Lock05_1
+      parentName: 
+      position: {x: -0.0000000055879354, y: 0.14236213, z: 0.0000000029685907}
+      rotation: {x: -0.08775238, y: 0.09936779, z: -0.1420972, w: 0.9809353}
+      scale: {x: 0.9999999, y: 1, z: 1}
+    - name: Spring_Lock05_2
+      parentName: 
+      position: {x: 0.000000011175871, y: 0.13836896, z: 0.000000059604645}
+      rotation: {x: 0.06416921, y: -0.05368774, z: 0.080858685, w: 0.9932079}
+      scale: {x: 0.99999994, y: 0.9999999, z: 0.99999994}
+    - name: Spring_Lock05_3
+      parentName: 
+      position: {x: -0.000000016763806, y: 0.14031465, z: -0.000000058906153}
+      rotation: {x: -0.011650499, y: -0.07125522, z: 0.0979134, w: 0.99257237}
+      scale: {x: 0.99999994, y: 0.99999994, z: 0.9999998}
+    - name: Spring_Lock05_4
+      parentName: 
+      position: {x: -0.0000000018626451, y: 0.13939732, z: 0.000000074505806}
+      rotation: {x: -0.18668811, y: 0.06814444, z: -0.072027795, w: 0.9774026}
+      scale: {x: 1, y: 1, z: 0.99999994}
+    - name: Spring_Lock06_0
+      parentName: 
+      position: {x: 0.010532023, y: 0.29000008, z: 0.112431325}
+      rotation: {x: -0.023770936, y: 0.19635412, z: 0.9799566, w: 0.023770703}
+      scale: {x: 1.0000001, y: 1.0000005, z: 1.0000026}
+    - name: Spring_Lock06_1
+      parentName: 
+      position: {x: 0.0000000016298145, y: 0.14690208, z: -0.000000058935257}
+      rotation: {x: -0.08739937, y: -0.016508525, z: 0.019479388, w: 0.9958461}
+      scale: {x: 0.9999998, y: 1, z: 1}
+    - name: Spring_Lock06_2
+      parentName: 
+      position: {x: 7.566996e-10, y: 0.13877356, z: -0.000000030881893}
+      rotation: {x: 0.02984357, y: -0.008189721, z: 0.010615362, w: 0.9994647}
+      scale: {x: 1.0000001, y: 1, z: 1}
+    - name: Spring_Lock06_3
+      parentName: 
+      position: {x: 8.1490725e-10, y: 0.14090253, z: -0.00000004656522}
+      rotation: {x: -0.018729003, y: -0.003309615, z: 0.004560199, w: 0.9998087}
+      scale: {x: 1, y: 0.99999994, z: 0.9999999}
+    - name: Spring_Lock06_4
+      parentName: 
+      position: {x: -0, y: 0.13951024, z: -5.2386895e-10}
+      rotation: {x: -0.1601195, y: 0.05277777, z: -0.06459649, w: 0.98356676}
+      scale: {x: 0.99999994, y: 0.99999994, z: 1}
+    - name: Spring_Lock07_0
+      parentName: 
+      position: {x: 0.024712732, y: 0.29000008, z: 0.11217158}
+      rotation: {x: 0.011648737, y: 0.18409006, z: 0.98277134, w: -0.011648711}
+      scale: {x: 1, y: 1.0000001, z: 1.0000005}
+    - name: Spring_Lock07_1
+      parentName: 
+      position: {x: -0.000000005122274, y: 0.13091749, z: -0.00000010133954}
+      rotation: {x: -0.039019674, y: -0.03903166, z: 0.0581629, w: 0.99678034}
+      scale: {x: 0.99999994, y: 1, z: 0.99999994}
+    - name: Spring_Lock07_2
+      parentName: 
+      position: {x: 0.000000016763806, y: 0.12836012, z: 0.000000060070306}
+      rotation: {x: -0.033934083, y: 0.01027493, z: -0.008882483, w: 0.99933183}
+      scale: {x: 1.0000001, y: 0.99999994, z: 0.99999994}
+    - name: Spring_Lock07_3
+      parentName: 
+      position: {x: -0.000000013038516, y: 0.12579918, z: -0.000000007450581}
+      rotation: {x: 0.0013817116, y: 0.024391443, z: -0.030725252, w: 0.99922925}
+      scale: {x: 1.0000001, y: 1, z: 1}
+    - name: Spring_Lock07_4
+      parentName: 
+      position: {x: -0, y: 0.12534982, z: 0.000000011874363}
+      rotation: {x: -0.06839154, y: -0.0071401936, z: 0.0127093, w: 0.99755204}
+      scale: {x: 0.9999999, y: 0.9999999, z: 0.99999994}
+    - name: Spring_Lock08_0
+      parentName: 
+      position: {x: 0.04914453, y: 0.29000008, z: 0.111039}
+      rotation: {x: 0.090076424, y: 0.17748262, z: 0.9758445, w: -0.09007606}
+      scale: {x: 1.0000002, y: 1, z: 1.0000006}
+    - name: Spring_Lock08_1
+      parentName: 
+      position: {x: -0.000000029802322, y: 0.12444758, z: -0.000000081025064}
+      rotation: {x: -0.07680019, y: 0.0026202195, z: 0.013545039, w: 0.99695104}
+      scale: {x: 0.9999999, y: 0.99999994, z: 0.99999994}
+    - name: Spring_Lock08_2
+      parentName: 
+      position: {x: -0.000000029802322, y: 0.11922173, z: 0.000000020489097}
+      rotation: {x: -0.0060229036, y: 0.041470937, z: -0.04957942, w: 0.99789065}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Spring_Lock08_3
+      parentName: 
+      position: {x: 0.000000011175871, y: 0.11732587, z: -0.000000008381903}
+      rotation: {x: 0.04519182, y: 0.13158813, z: -0.16463588, w: 0.97649235}
+      scale: {x: 0.9999999, y: 0.99999994, z: 1}
+    - name: Spring_Lock08_4
+      parentName: 
+      position: {x: -0.000000040978193, y: 0.121696845, z: 0.0000000037252903}
+      rotation: {x: 0.015179763, y: 0.043513328, z: -0.05438603, w: 0.99745595}
+      scale: {x: 1, y: 0.9999999, z: 1}
+    - name: Spring_Lock09_0
+      parentName: 
+      position: {x: 0.060152553, y: 0.29000008, z: 0.11007487}
+      rotation: {x: 0.08582197, y: 0.16446303, z: 0.9788877, w: -0.085822135}
+      scale: {x: 0.9999997, y: 0.99999994, z: 0.99999934}
+    - name: Spring_Lock09_1
+      parentName: 
+      position: {x: 0.0000000037252903, y: 0.12391207, z: -0.00000004377216}
+      rotation: {x: -0.0639614, y: -0.060069934, z: 0.09781083, w: 0.99132925}
+      scale: {x: 1, y: 1, z: 0.9999999}
+    - name: Spring_Lock09_2
+      parentName: 
+      position: {x: -0.000000007450581, y: 0.124556035, z: 0.000000063329935}
+      rotation: {x: -0.028472183, y: 0.08571572, z: -0.094034806, w: 0.99146336}
+      scale: {x: 0.99999994, y: 1, z: 1}
+    - name: Spring_Lock09_3
+      parentName: 
+      position: {x: 0.0000000018626451, y: 0.11793288, z: 0.000000027939677}
+      rotation: {x: 0.08226823, y: 0.18875596, z: -0.23120865, w: 0.9508658}
+      scale: {x: 1, y: 0.99999994, z: 1}
+    - name: Spring_Lock09_4
+      parentName: 
+      position: {x: -0.000000014901161, y: 0.12587814, z: 0.000000037252903}
+      rotation: {x: 0.05301297, y: 0.06930572, z: -0.077263646, w: 0.99318516}
+      scale: {x: 0.9999999, y: 0.99999994, z: 0.99999994}
+    - name: Spring_Lock10_0
+      parentName: 
+      position: {x: 0.065570645, y: 0.29000008, z: 0.1101656}
+      rotation: {x: 0.024710143, y: 0.16088657, z: 0.98635405, w: -0.024710055}
+      scale: {x: 1, y: 1, z: 1.0000001}
+    - name: Spring_Lock10_1
+      parentName: 
+      position: {x: 0.0000000037252903, y: 0.11955927, z: 0.000000016298145}
+      rotation: {x: -0.0455154, y: -0.1304374, z: 0.18400784, w: 0.9731678}
+      scale: {x: 1, y: 1, z: 0.99999994}
+    - name: Spring_Lock10_2
+      parentName: 
+      position: {x: -0.000000059604645, y: 0.12464784, z: -0.000000033527613}
+      rotation: {x: -0.027156485, y: 0.048769884, z: -0.04971314, w: 0.9972024}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Spring_Lock10_3
+      parentName: 
+      position: {x: -0.000000014901161, y: 0.11930253, z: -0.000000007450581}
+      rotation: {x: 0.03153164, y: 0.14524555, z: -0.18217346, w: 0.9719683}
+      scale: {x: 1, y: 0.9999999, z: 1}
+    - name: Spring_Lock10_4
+      parentName: 
+      position: {x: -9.313226e-10, y: 0.1166601, z: 0.000000003259629}
+      rotation: {x: 0.013784182, y: 0.033458196, z: -0.041520134, w: 0.99848217}
+      scale: {x: 1, y: 1, z: 0.99999994}
+    - name: Spring_Tail_0
+      parentName: 
+      position: {x: 0.0000000113649605, y: 0.32300007, z: 0.13}
+      rotation: {x: 0.000000016999044, y: 0.10235828, z: 0.9947476, w: 0.00000004219301}
+      scale: {x: 1, y: 0.99999994, z: 0.9999981}
+    - name: Spring_Tail_1
+      parentName: 
+      position: {x: -0, y: 0.25535074, z: 0.000000014901161}
+      rotation: {x: -0.000000018626451, y: -0.000000031786435, z: -4.6388405e-16, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Spring_Tail_2
+      parentName: 
+      position: {x: 1.035961e-20, y: 0.2553507, z: 0.000000044703484}
+      rotation: {x: 0.000000022351742, y: 6.039624e-14, z: -5.789182e-17, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Spring_TempleL_0
+      parentName: 
+      position: {x: 0.117, y: 0.21600008, z: -0.0130000105}
+      rotation: {x: 0.056560367, y: -0.08118164, z: 0.99348444, w: -0.05656103}
+      scale: {x: 1.0000013, y: 1.0000001, z: 1.0000033}
+    - name: Spring_TempleL_1
+      parentName: 
+      position: {x: 2.3283064e-10, y: 0.077517696, z: 0.000000054948032}
+      rotation: {x: 0.06827016, y: 0.07160051, z: -0.06796911, w: 0.99277025}
+      scale: {x: 0.9999999, y: 1, z: 1.0000001}
+    - name: Spring_TempleL_2
+      parentName: 
+      position: {x: 0.000000002386514, y: 0.07605249, z: -0.0000000027939677}
+      rotation: {x: 0.06323754, y: 0.056587376, z: -0.053473014, w: 0.99495703}
+      scale: {x: 1, y: 1, z: 0.99999994}
+    - name: Spring_TempleR_0
+      parentName: 
+      position: {x: -0.117, y: 0.21600008, z: -0.01299999}
+      rotation: {x: -0.056560364, y: -0.08118162, z: 0.99348444, w: 0.056561038}
+      scale: {x: 1.0000011, y: 1.0000001, z: 1.000003}
+    - name: Spring_TempleR_1
+      parentName: 
+      position: {x: -6.9849193e-10, y: 0.077517934, z: 0.00000004004687}
+      rotation: {x: 0.068270184, y: -0.07160049, z: 0.06796911, w: 0.99277025}
+      scale: {x: 0.99999994, y: 0.99999994, z: 1.0000001}
+    - name: Spring_TempleR_2
+      parentName: 
+      position: {x: 0.0000000115833245, y: 0.076052725, z: -6.9849193e-10}
+      rotation: {x: 0.06323753, y: -0.05658736, z: 0.053473014, w: 0.99495703}
+      scale: {x: 1, y: 1, z: 0.9999999}
+    - name: Spring_Wisp00_0
+      parentName: 
+      position: {x: -0.10871731, y: 0.29000008, z: 0.12684101}
+      rotation: {x: -0.0038619132, y: 0.0069120615, z: 0.9999612, w: 0.0038618476}
+      scale: {x: 0.99999994, y: 0.9999999, z: 1}
+    - name: Spring_Wisp00_1
+      parentName: 
+      position: {x: -0.000000011525117, y: 0.12622675, z: 0.0000000072759576}
+      rotation: {x: 0.16288614, y: 0.11064916, z: -0.110922635, w: 0.9741258}
+      scale: {x: 0.99999994, y: 1, z: 0.99999994}
+    - name: Spring_Wisp00_2
+      parentName: 
+      position: {x: -0.000000014901161, y: 0.13775124, z: -0.000000078231096}
+      rotation: {x: -0.022393914, y: -0.051948737, z: 0.06751527, w: 0.99611324}
+      scale: {x: 1, y: 1.0000001, z: 1.0000001}
+    - name: Spring_Wisp00_3
+      parentName: 
+      position: {x: -0, y: 0.13290502, z: 0.00000003259629}
+      rotation: {x: -0.04372614, y: -0.070404276, z: 0.089751914, w: 0.9925099}
+      scale: {x: 0.99999994, y: 0.99999994, z: 0.9999999}
+    - name: Spring_Wisp00_4
+      parentName: 
+      position: {x: 0.0000000055879354, y: 0.12928118, z: -0.000000039115548}
+      rotation: {x: -0.10390258, y: -0.09389006, z: 0.1223699, w: 0.9825551}
+      scale: {x: 1, y: 0.9999999, z: 0.99999994}
+    - name: Spring_Wisp01_0
+      parentName: 
+      position: {x: -0.10958031, y: 0.29000008, z: 0.12684117}
+      rotation: {x: -0.006029651, y: 0.007398171, z: 0.9999363, w: 0.0060296245}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Spring_Wisp01_1
+      parentName: 
+      position: {x: 0.0000000012805685, y: 0.1182443, z: 0.000000012456439}
+      rotation: {x: 0.1685957, y: 0.14044327, z: -0.14048858, w: 0.9654606}
+      scale: {x: 0.99999994, y: 0.99999994, z: 0.9999999}
+    - name: Spring_Wisp01_2
+      parentName: 
+      position: {x: -0.000000007450581, y: 0.1320269, z: -0.000000044703484}
+      rotation: {x: -0.051491402, y: -0.064719275, z: 0.074483454, w: 0.9937868}
+      scale: {x: 1.0000001, y: 1, z: 1.0000001}
+    - name: Spring_Wisp01_3
+      parentName: 
+      position: {x: -0.000000029802322, y: 0.123667374, z: -0.00000006891787}
+      rotation: {x: 0.0064704064, y: -0.055734474, z: 0.073310636, w: 0.99572957}
+      scale: {x: 1, y: 0.9999998, z: 1}
+    - name: Spring_Wisp01_4
+      parentName: 
+      position: {x: -0.0000000069849193, y: 0.12264612, z: 0.00000008638017}
+      rotation: {x: -0.07055964, y: -0.19951333, z: 0.25970432, w: 0.9422152}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Spring_Wisp02_0
+      parentName: 
+      position: {x: 0.10871732, y: 0.29000008, z: 0.12684098}
+      rotation: {x: 0.0038619875, y: 0.006912063, z: 0.9999612, w: -0.0038619672}
+      scale: {x: 0.99999994, y: 0.9999999, z: 1}
+    - name: Spring_Wisp02_1
+      parentName: 
+      position: {x: 0.000000005355105, y: 0.12622665, z: -0.000000015250407}
+      rotation: {x: 0.16288616, y: -0.11064921, z: 0.1109226, w: 0.9741258}
+      scale: {x: 0.99999994, y: 1, z: 1}
+    - name: Spring_Wisp02_2
+      parentName: 
+      position: {x: 0.000000029802322, y: 0.13775137, z: 0.00000008381903}
+      rotation: {x: -0.02239394, y: 0.05194868, z: -0.06751524, w: 0.99611324}
+      scale: {x: 0.9999999, y: 0.99999994, z: 1}
+    - name: Spring_Wisp02_3
+      parentName: 
+      position: {x: -0.0000000018626451, y: 0.13290516, z: -0.00000007357448}
+      rotation: {x: -0.043726124, y: 0.07040429, z: -0.08975191, w: 0.9925099}
+      scale: {x: 1, y: 0.99999994, z: 1}
+    - name: Spring_Wisp02_4
+      parentName: 
+      position: {x: -0.0000000027939677, y: 0.12928118, z: -0.000000003259629}
+      rotation: {x: -0.10390261, y: 0.09389006, z: -0.122369915, w: 0.9825551}
+      scale: {x: 0.99999994, y: 0.9999998, z: 0.99999994}
+    - name: Spring_Wisp03_0
+      parentName: 
+      position: {x: 0.10958032, y: 0.29000008, z: 0.12684114}
+      rotation: {x: 0.0060296706, y: 0.0073981704, z: 0.9999363, w: -0.0060296245}
+      scale: {x: 1, y: 0.99999994, z: 0.99999994}
+    - name: Spring_Wisp03_1
+      parentName: 
+      position: {x: 0.000000008731149, y: 0.11824443, z: -2.3283064e-10}
+      rotation: {x: 0.16859566, y: -0.14044328, z: 0.14048849, w: 0.9654606}
+      scale: {x: 0.9999999, y: 0.9999998, z: 0.9999999}
+    - name: Spring_Wisp03_2
+      parentName: 
+      position: {x: -0.000000029802322, y: 0.13202699, z: -0.000000018626451}
+      rotation: {x: -0.05149141, y: 0.064719275, z: -0.07448342, w: 0.9937868}
+      scale: {x: 1, y: 1, z: 0.99999994}
+    - name: Spring_Wisp03_3
+      parentName: 
+      position: {x: -0.000000014901161, y: 0.12366723, z: 0.000000109896064}
+      rotation: {x: 0.006470476, y: 0.055734474, z: -0.07331063, w: 0.99572957}
+      scale: {x: 1, y: 0.99999994, z: 1}
+    - name: Spring_Wisp03_4
+      parentName: 
+      position: {x: 0.0000000023283064, y: 0.122646235, z: 0.000000005122274}
+      rotation: {x: -0.07055954, y: 0.19951333, z: -0.2597042, w: 0.9422152}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RightShoulder
+      parentName: 
+      position: {x: -0.055, y: 0.16999996, z: 0.000000004808253}
+      rotation: {x: -0.5, y: 0.49999997, z: 0.5, w: 0.5}
+      scale: {x: 1, y: 0.99999994, z: 1}
+    - name: RightUpperArm
+      parentName: 
+      position: {x: -3.9079856e-16, y: 0.18, z: 0}
+      rotation: {x: 7.764701e-23, y: 0.00000002185569, z: 3.5527137e-15, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RightLowerArm
+      parentName: 
+      position: {x: 6.902533e-30, y: 0.28000003, z: 0}
+      rotation: {x: 0, y: 0, z: -3.394058e-30, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RightHand
+      parentName: 
+      position: {x: -0, y: 0.26000005, z: 0}
+      rotation: {x: 3.103795e-23, y: -0.70710677, z: 3.1037947e-23, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RightIndexProximal
+      parentName: 
+      position: {x: 0.000000002189439, y: 0.0800001, z: -0.029}
+      rotation: {x: 7.212637e-23, y: 0, z: -2.8232095e-23, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RightIndexIntermediate
+      parentName: 
+      position: {x: 0.000000002189439, y: 0.037800014, z: 3.8047432e-10}
+      rotation: {x: 7.212638e-23, y: 3.5527137e-15, z: -2.8232107e-23, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RightIndexDistal
+      parentName: 
+      position: {x: 0.0000000021894393, y: 0.02700007, z: 3.8048853e-10}
+      rotation: {x: 7.212637e-23, y: -3.5527137e-15, z: -2.8232095e-23, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RightLittleProximal
+      parentName: 
+      position: {x: -0.000000002566929, y: 0.0800001, z: 0.034}
+      rotation: {x: 7.212637e-23, y: 0, z: -2.8232095e-23, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RightLittleIntermediate
+      parentName: 
+      position: {x: -0.000000002566929, y: 0.03150004, z: -0.0000000014821708}
+      rotation: {x: 7.212637e-23, y: 0, z: -2.8232095e-23, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RightLittleDistal
+      parentName: 
+      position: {x: -0.000000002566929, y: 0.022500038, z: -0.0000000014821708}
+      rotation: {x: 7.212637e-23, y: 0, z: -2.8232095e-23, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RightMiddleProximal
+      parentName: 
+      position: {x: 6.039833e-10, y: 0.0800001, z: -0.008}
+      rotation: {x: 7.212637e-23, y: 0, z: -2.8232095e-23, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RightMiddleIntermediate
+      parentName: 
+      position: {x: 6.039833e-10, y: 0.042840064, z: 3.8047432e-10}
+      rotation: {x: 7.212637e-23, y: 0, z: -2.8232095e-23, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RightMiddleDistal
+      parentName: 
+      position: {x: 6.039833e-10, y: 0.030600011, z: 3.8047432e-10}
+      rotation: {x: 7.212637e-23, y: 0, z: -2.8232095e-23, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RightRingProximal
+      parentName: 
+      position: {x: -0.0000000010569705, y: 0.0800001, z: 0.014}
+      rotation: {x: 7.212637e-23, y: 0, z: -2.8232095e-23, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RightRingIntermediate
+      parentName: 
+      position: {x: -0.0000000010569705, y: 0.03947997, z: 3.8047432e-10}
+      rotation: {x: -1.3963186e-22, y: -0, z: -2.8232107e-23, w: 1}
+      scale: {x: 1, y: 0.99999994, z: 1}
+    - name: RightRingDistal
+      parentName: 
+      position: {x: -0.0000000010569705, y: 0.02820009, z: 3.8047432e-10}
+      rotation: {x: 7.212638e-23, y: 0, z: -2.8232107e-23, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RightThumbProximal
+      parentName: 
+      position: {x: -0.006000039, y: 0.023000062, z: -0.035}
+      rotation: {x: -0.3826833, y: -2.8579897e-10, z: -0.000000029581754, w: 0.92387956}
+      scale: {x: 1, y: 0.99999994, z: 1}
+    - name: RightThumbIntermediate
+      parentName: 
+      position: {x: -0.000000041650605, y: 0.02545582, z: -0.000000016836346}
+      rotation: {x: -0.00000008195639, y: 0.00000005960464, z: 7.468032e-10, w: 1}
+      scale: {x: 1, y: 0.99999994, z: 1}
+    - name: RightThumbDistal
+      parentName: 
+      position: {x: 0.000000014160401, y: 0.025455832, z: -0.000000016359536}
+      rotation: {x: 0.00000004470349, y: -0.000000059604613, z: 4.7796528e-15, w: 1}
+      scale: {x: 1, y: 0.9999999, z: 0.99999994}
+    - name: Spring_CoatBackL_0
+      parentName: 
+      position: {x: 0.12500001, y: 0.07500005, z: 0.14899999}
+      rotation: {x: 0.00000004371139, y: -1.9106855e-15, z: 1, w: 0.00000004371139}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Spring_CoatBackL_1
+      parentName: 
+      position: {x: -0, y: 0.25000006, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Spring_CoatBackL_2
+      parentName: 
+      position: {x: -0, y: 0.25, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Spring_CoatBackR_0
+      parentName: 
+      position: {x: -0.124999985, y: 0.07500005, z: 0.14900002}
+      rotation: {x: 0.00000004371139, y: -1.9106855e-15, z: 1, w: 0.00000004371139}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Spring_CoatBackR_1
+      parentName: 
+      position: {x: -0, y: 0.25000006, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Spring_CoatBackR_2
+      parentName: 
+      position: {x: -0, y: 0.25, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Spring_CoatFrontL_0
+      parentName: 
+      position: {x: 0.124999985, y: 0.07500005, z: -0.14900002}
+      rotation: {x: 0.00000004371139, y: -1.9106855e-15, z: 1, w: 0.00000004371139}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Spring_CoatFrontL_1
+      parentName: 
+      position: {x: -0, y: 0.25000006, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Spring_CoatFrontL_2
+      parentName: 
+      position: {x: -0, y: 0.25, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Spring_CoatFrontR_0
+      parentName: 
+      position: {x: -0.12500001, y: 0.07500005, z: -0.14899999}
+      rotation: {x: 0.00000004371139, y: -1.9106855e-15, z: 1, w: 0.00000004371139}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Spring_CoatFrontR_1
+      parentName: 
+      position: {x: -0, y: 0.25000006, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Spring_CoatFrontR_2
+      parentName: 
+      position: {x: -0, y: 0.25, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Spring_Sash_0
+      parentName: 
+      position: {x: -0.00000001704744, y: 0.08200002, z: -0.195}
+      rotation: {x: 0.00000004371139, y: -1.9106855e-15, z: 1, w: 0.00000004371139}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Spring_Sash_1
+      parentName: 
+      position: {x: -0, y: 0.110000014, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Spring_Sash_2
+      parentName: 
+      position: {x: -0, y: 0.110000014, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 3
+  humanoidOversampling: 1
+  avatarSetup: 1
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

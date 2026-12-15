@@ -1,0 +1,41 @@
+{
+  "status": "completed",
+  "duration": 0.34,
+  "summary": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "CultivationGame.Tests.SaveMigrationTests.LegacySaveKeepsProgressAndWorldCoordinates",
+      "Status": "Passed",
+      "Duration": 0.0177793,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.SaveMigrationTests.MachineIdentitySurvivesRenameAndAcceptsLegacyName",
+      "Status": "Passed",
+      "Duration": 0.0008992,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.SaveMigrationTests.UnsupportedFutureVersionIsRejected",
+      "Status": "Passed",
+      "Duration": 0.0032392,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.SaveMigrationTests.V1RequiresOneTimeCultivationConversionAndV2KeepsPermanentProgress",
+      "Status": "Passed",
+      "Duration": 0.0008279,
+      "Message": null,
+      "StackTrace": null
+    }
+  ]
+}

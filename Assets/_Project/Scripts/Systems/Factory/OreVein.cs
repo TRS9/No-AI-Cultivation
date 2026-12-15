@@ -11,8 +11,27 @@ namespace CultivationGame.Systems
     /// Follows the EssenceSpawner pattern for respawn and persistence.
     /// </summary>
     [RequireComponent(typeof(MeshRenderer), typeof(Collider))]
-    public class OreVein : MonoBehaviour, IInteractable
+    public class OreVein : MonoBehaviour, IInteractable, IInteractPrompt, IInteractGesture
     {
+        public InteractGesture Gesture => _isDepleted ? InteractGesture.None : InteractGesture.Mine;
+
+        public string InteractPrompt
+        {
+            get
+            {
+                string name = veinData != null ? veinData.veinName : "Ore Vein";
+                if (_isDepleted) return $"{name} — Depleted (regrowing)";
+                int per = veinData != null ? veinData.yieldPerExtraction : 1;
+                // An unlimited vein must say so: "1000 left" and "never runs out" lead to
+                // completely different decisions about where to build.
+                if (IsUnlimited) return $"{name} — Mine {per}  ·  Inexhaustible";
+                return $"{name} — Mine {per} ({_remainingYield} left)";
+            }
+        }
+
+        /// <summary>True when this vein never depletes.</summary>
+        public bool IsUnlimited => veinData != null && veinData.IsUnlimited;
+
         [Header("Configuration")]
         public OreVeinData veinData;
 
@@ -24,10 +43,14 @@ namespace CultivationGame.Systems
         private int _remainingYield;
         private bool _isDepleted;
         private bool _loadedFromSave;
+        private bool _started;
         private static MaterialPropertyBlock _propertyBlock;
+        private ParticleSystem _chips, _motes;
 
         // --- Public API ---
         public OreVeinData VeinData => veinData;
+        private bool _warnedLowYield;
+
         public int RemainingYield => _remainingYield;
         public bool IsDepleted => _isDepleted;
         public string UniqueId => uniqueId;
@@ -38,9 +61,21 @@ namespace CultivationGame.Systems
         /// </summary>
         public void LoadRemainingYield(int yield)
         {
-            _remainingYield = yield;
+            StopAllCoroutines();
+            // A vein retuned from Limited to Unlimited must not stay stuck on a depleted
+            // count saved under the old configuration.
+            if (IsUnlimited)
+            {
+                _remainingYield = int.MaxValue;
+                _isDepleted = false;
+                _loadedFromSave = true;
+                ApplyVisuals();
+                return;
+            }
+            _remainingYield = Mathf.Max(0, yield);
             _isDepleted = yield <= 0;
             _loadedFromSave = true;
+            if (_started) ResumeSavedRespawn();
             ApplyVisuals();
         }
 
@@ -66,19 +101,22 @@ namespace CultivationGame.Systems
 
         private void Start()
         {
+            _started = true;
             if (veinData == null) return;
 
             if (_loadedFromSave)
             {
                 // Saved state already applied — only resume a pending respawn timer.
-                if (_isDepleted && veinData.canRespawn)
-                {
-                    float remainingTime = WorldState.GetRemainingRespawn(uniqueId, veinData.respawnTimeSeconds);
-                    if (remainingTime > 0f)
-                        StartCoroutine(RespawnCoroutine(remainingTime));
-                    else
-                        Respawn(); // timer elapsed while the game was closed
-                }
+                ResumeSavedRespawn();
+                ApplyVisuals();
+                return;
+            }
+
+            // An unlimited vein has no depletion state to restore or wait out.
+            if (IsUnlimited)
+            {
+                _remainingYield = int.MaxValue;
+                _isDepleted = false;
                 ApplyVisuals();
                 return;
             }
@@ -100,18 +138,37 @@ namespace CultivationGame.Systems
             ApplyVisuals();
         }
 
+        private void ResumeSavedRespawn()
+        {
+            if (!_isDepleted || veinData == null || !veinData.canRespawn) return;
+            float remaining = WorldState.GetRemainingRespawn(uniqueId, veinData.respawnTimeSeconds);
+            if (remaining > 0f) StartCoroutine(RespawnCoroutine(remaining));
+            else Respawn();
+        }
+
         private void OnValidate()
         {
 #if UNITY_EDITOR
-            // Never bake a GUID into the prefab asset itself — every instance
-            // would silently share it and corrupt collection/respawn persistence.
-            if (string.IsNullOrEmpty(uniqueId) &&
-                !UnityEditor.PrefabUtility.IsPartOfPrefabAsset(gameObject))
-                uniqueId = System.Guid.NewGuid().ToString();
+            // Validation can run while Unity is deserializing scene objects. Defer
+            // renderer access and effect creation until the editor's next safe update.
+            UnityEditor.EditorApplication.update -= RefreshValidatedVisuals;
+            UnityEditor.EditorApplication.update += RefreshValidatedVisuals;
 #endif
+        }
+
+#if UNITY_EDITOR
+        private void RefreshValidatedVisuals()
+        {
+            UnityEditor.EditorApplication.update -= RefreshValidatedVisuals;
+            if (this == null || UnityEditor.EditorUtility.IsPersistent(this)) return;
+            // Prefab assets must not share a baked-in collection/respawn identity.
+            if (string.IsNullOrEmpty(uniqueId)) uniqueId = System.Guid.NewGuid().ToString();
             if (_meshRenderer == null) _meshRenderer = GetComponent<MeshRenderer>();
             ApplyVisuals();
         }
+
+        private void OnDestroy() => UnityEditor.EditorApplication.update -= RefreshValidatedVisuals;
+#endif
 
         /// <summary>
         /// Manual interaction: player collects a small amount by hand.
@@ -123,16 +180,37 @@ namespace CultivationGame.Systems
             var inventory = user.GetComponent<IInventory>();
             if (inventory == null) return;
 
-            int amount = Mathf.Min(veinData.yieldPerExtraction, _remainingYield);
+            int amount = IsUnlimited
+                ? veinData.yieldPerExtraction
+                : Mathf.Min(veinData.yieldPerExtraction, _remainingYield);
             if (amount <= 0) return;
 
             inventory.AddItem(veinData.resource, amount);
-            _remainingYield -= amount;
+            SpawnChips(10);
 
             GameDataEvents.RaiseResourceExtracted(veinData.resource, amount);
+            if (IsUnlimited) return;
+
+            _remainingYield -= amount;
+            WarnIfRunningOut();
 
             if (_remainingYield <= 0)
                 Deplete();
+        }
+
+        /// <summary>
+        /// Says so once when a vein is nearly spent. A vein that simply stopped yielding
+        /// mid-swing read as a bug; this gives the player time to line up the next one.
+        /// </summary>
+        private void WarnIfRunningOut()
+        {
+            if (_warnedLowYield || veinData == null || IsUnlimited || _remainingYield <= 0) return;
+            int full = Mathf.Max(1, veinData.totalYield);
+            if (_remainingYield > full * 0.2f) return;
+
+            _warnedLowYield = true;
+            GameEvents.RaiseNotification(
+                $"{veinData.veinName} is nearly exhausted ({_remainingYield} left)", NotificationKind.Warning);
         }
 
         /// <summary>
@@ -143,8 +221,17 @@ namespace CultivationGame.Systems
         {
             if (_isDepleted || veinData == null || veinData.resource == null) return 0;
 
+            // An unlimited vein always satisfies the request in full, so an extractor
+            // parked on one produces a steady rate forever.
+            if (IsUnlimited)
+            {
+                if (requestedAmount > 0) SpawnChips(3);
+                return Mathf.Max(0, requestedAmount);
+            }
+
             int amount = Mathf.Min(requestedAmount, _remainingYield);
             _remainingYield -= amount;
+            if (amount > 0) SpawnChips(3);
 
             if (_remainingYield <= 0)
                 Deplete();
@@ -156,6 +243,7 @@ namespace CultivationGame.Systems
         {
             _isDepleted = true;
             _remainingYield = 0;
+            SpawnChips(26); // the last swing crumbles the seam
             ApplyVisuals();
 
             if (veinData.canRespawn)
@@ -189,10 +277,62 @@ namespace CultivationGame.Systems
             if (_propertyBlock == null) _propertyBlock = new MaterialPropertyBlock();
             Color color = veinData != null ? veinData.veinColor : Color.gray;
             if (_isDepleted) color *= 0.3f;
+            // Inexhaustible veins read brighter than ordinary ones, so a player scanning a
+            // valley can pick out the deposits worth building a factory next to without
+            // walking up and reading each prompt.
+            else if (IsUnlimited) color = Color.Lerp(color, Color.white, 0.35f) * 1.25f;
+
+            // An inexhaustible vein also breathes light through the glint shader. URP/Lit
+            // ignores _EmissionColor without its keyword, so this is safe on any material.
+            Color glow = !_isDepleted && IsUnlimited && veinData != null ? veinData.veinColor * 0.45f : Color.black;
 
             _meshRenderer.GetPropertyBlock(_propertyBlock);
             _propertyBlock.SetColor("_BaseColor", color);
+            _propertyBlock.SetColor("_EmissionColor", glow);
             _meshRenderer.SetPropertyBlock(_propertyBlock);
+            if(TryGetComponent<OreDepositVisual>(out var deposit))deposit.SetTint(color,glow);
+
+            UpdateAmbientMotes();
+        }
+
+        /// <summary>Sparks of ore thrown off by a pick or an extractor.</summary>
+        private void SpawnChips(int count)
+        {
+            if (!Application.isPlaying || veinData == null) return;
+            if (_chips == null)
+            {
+                Color c = veinData.veinColor;
+                _chips = EffectFactory.Create(transform, Vector3.up * 0.3f, new EffectFactory.Spec
+                {
+                    name = "VeinChips", colorA = Color.Lerp(c, Color.white, 0.35f), colorB = new Color(1f, 0.85f, 0.5f, 0.9f),
+                    lifetime = 0.55f, speedMin = 1.5f, speedMax = 3.2f, sizeMin = 0.05f, sizeMax = 0.12f, gravity = 1.2f,
+                    radius = 0.25f, maxParticles = 48, worldSpace = true
+                });
+            }
+            EffectFactory.Burst(_chips, transform.position + Vector3.up * 0.35f, count);
+        }
+
+        /// <summary>
+        /// Inexhaustible veins breathe a slow column of motes, so they can be spotted from
+        /// across a valley. Runtime only; validation refreshes are deferred until a safe editor update.
+        /// </summary>
+        private void UpdateAmbientMotes()
+        {
+            if (!Application.isPlaying || veinData == null) return;
+            bool want = IsUnlimited && !_isDepleted;
+            if (want && _motes == null)
+            {
+                _motes = EffectFactory.Create(transform, Vector3.up * 0.2f, new EffectFactory.Spec
+                {
+                    name = "InexhaustibleMotes", colorA = Color.Lerp(veinData.veinColor, new Color(0.5f, 1f, 0.8f), 0.5f),
+                    colorB = new Color(1f, 0.95f, 0.75f, 0.8f), lifetime = 2.6f, speedMin = 0.2f, speedMax = 0.45f,
+                    sizeMin = 0.05f, sizeMax = 0.11f, gravity = -0.03f, radius = 0.6f, coneAngle = 12f, rate = 3f,
+                    maxParticles = 14, loop = true, worldSpace = true, upward = true
+                });
+            }
+            if (_motes == null) return;
+            if (want && !_motes.isPlaying) _motes.Play();
+            else if (!want && _motes.isPlaying) _motes.Stop();
         }
     }
 }

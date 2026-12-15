@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c43b63715e8d6844dac35b05deadc19d, type: 3}
+  m_Name: GoldenCorePill
+  m_EditorClassIdentifier: Game.Data::CultivationGame.Data.PillData
+  itemId: e81da7c98dda74445b92c882c202130b
+  stackSize: 100
+  description: A golden core elixir formed from purified nectar. Refine the preceding
+    nectar, add refined jade, then press with spirit powder and essence. Designed
+    for repeated cultivation doses.
+  qiValue: 0
+  icon: {fileID: 21300000, guid: 9d40f6d2a1a7d5c40896608d17c31d96, type: 3}
+  collectionEffect: {fileID: 0}
+  itemType: 1
+  pillName: Golden Core Pill
+  pillColor: {r: 0.42749998, g: 0.95, b: 0.595745, a: 1}
+  grade: 1
+  pillTier: 3
+  qiBoost: 0
+  cultivationBoost: 3650
+  requiredRealm: {fileID: 11400000, guid: 1d4ffe48eb6eebc46ab4d4fcca0a0b10, type: 2}
+  cultivationSpeedMultiplier: 1
+  breakthroughBonus: 0
+  buffDuration: 0
+  damageBoost: 0
+  defenseBoost: 0
+  speedBoost: 0
+  maxDailyUses: 0
+  sideEffects: 

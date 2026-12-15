@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 12b62cd31f2c4ed3a97ec43a420e2e59, type: 3}
   m_Name: SpiritCrusher
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.MachineData
+  machineId: ffad30f8f7357f94e99039a3f3bc1944
   machineName: Spirit Crusher
   description: Grinds materials into powders.
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: bc504887663b9e64382d1b99873e3426, type: 3}
   machineType: 2
   prefab: {fileID: 8052916836787444639, guid: f439e0d7b6ab51643b069e6053b4015e, type: 3}
   ghostPrefab: {fileID: 5113866121212887693, guid: 1272555552051f047b718b4af6a35f34, type: 3}
@@ -28,4 +29,5 @@ MonoBehaviour:
   processingSpeed: 1.5
   inputSlots: 1
   outputSlots: 1
+  defaultRecipe: {fileID: 11400000, guid: f2e226a7c85149cc9c908edfe4c80321, type: 2}
   qiConsumptionRate: 0.8

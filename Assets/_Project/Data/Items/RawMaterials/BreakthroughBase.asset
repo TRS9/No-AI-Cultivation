@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 478acae477139eb409927ed146851227, type: 3}
+  m_Name: BreakthroughBase
+  m_EditorClassIdentifier: Game.Data::CultivationGame.Data.RawMaterialData
+  itemId: 0933ff0915957ac4282d669053b07c32
+  stackSize: 100
+  description: A volatile lattice of crystal, jade and lightning. Unstable until
+    pressed.
+  qiValue: 90
+  icon: {fileID: 21300000, guid: 2ff50e972adaba44d8aa843793dbca91, type: 3}
+  collectionEffect: {fileID: 0}
+  itemType: 2
+  materialName: Breakthrough Base
+  materialColor: {r: 0.78, g: 0.62, b: 0.95, a: 1}

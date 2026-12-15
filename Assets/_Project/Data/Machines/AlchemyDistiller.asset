@@ -12,15 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 12b62cd31f2c4ed3a97ec43a420e2e59, type: 3}
   m_Name: AlchemyDistiller
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.MachineData
+  machineId: 4f4fe18b26eaa7f468113e07e1fc69a3
   machineName: Alchemy Distiller
   description: Distills essences for pill-making.
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 77135838ebec2924f833479866cda2a8, type: 3}
   machineType: 4
   prefab: {fileID: 4441773748955307310, guid: 40372734a4a511548a9a2c5db1f921bf, type: 3}
   ghostPrefab: {fileID: 5113866121212887693, guid: 1272555552051f047b718b4af6a35f34, type: 3}
   gridSize: {x: 3, y: 3}
   buildCost:
-  - item: {fileID: 11400000, guid: 193ebf2b768b7f449bd8bc2e55dc5d2c, type: 2}
+  - item: {fileID: 11400000, guid: d8df639c3447c24e517c6e03bb69f3f5, type: 2}
     amount: 5
   - item: {fileID: 11400000, guid: 70023b6a22e6cb541ad8460b0efd75da, type: 2}
     amount: 2
@@ -28,4 +29,5 @@ MonoBehaviour:
   processingSpeed: 0.8
   inputSlots: 2
   outputSlots: 2
+  defaultRecipe: {fileID: 11400000, guid: c81987110e66ff749bd0a447a7193869, type: 2}
   qiConsumptionRate: 1.2

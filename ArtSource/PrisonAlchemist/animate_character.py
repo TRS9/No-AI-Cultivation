@@ -1,7 +1,19 @@
 import bpy, math, json
 from mathutils import Vector, Quaternion
 from pathlib import Path
-ROOT=Path(r'C:/Users/trs13/OneDrive/Dokumente/Cultivation Games/Unity/No AI Cultivation')
+def _project_root():
+    # Also works when a script is executed via Blender's text editor or MCP.
+    import bpy
+    import sys
+    script = Path(sys._getframe().f_code.co_filename)
+    for start in (script, Path(bpy.data.filepath), Path.cwd()):
+        for folder in (start, *start.parents):
+            if (folder / "ProjectSettings/ProjectVersion.txt").is_file():
+                return folder.resolve()
+    raise RuntimeError("Run from the Unity project or open a blend file under ArtSource.")
+
+
+ROOT=(_project_root())
 SOURCE=ROOT/'ArtSource/PrisonAlchemist'
 rig=bpy.data.objects['PrisonAlchemist_Rig'];body=bpy.data.objects['PrisonAlchemist_Body'];scene=bpy.context.scene
 def reset_pose():

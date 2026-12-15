@@ -103,6 +103,8 @@ namespace CultivationGame.Data
             => OnQiNetworkChanged?.Invoke(demand, available);
 
         // --- Resource Extraction ---
+        // Raised only when the PLAYER receives items (it drives the "+N item" pickup toast and
+        // sound). Machine production, extraction and pipe transport must not raise it.
         public delegate void ResourceExtracted(ItemData resource, int amount);
         public static event ResourceExtracted OnResourceExtracted;
         public static void RaiseResourceExtracted(ItemData resource, int amount)

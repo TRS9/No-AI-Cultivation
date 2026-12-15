@@ -12,16 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 12b62cd31f2c4ed3a97ec43a420e2e59, type: 3}
   m_Name: Mixer
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.MachineData
+  machineId: a84f5db8013f4672bc1c10cee5928a0d
   machineName: Mixer
-  description: 
-  icon: {fileID: 0}
+  description: Blends powders and essences.
+  icon: {fileID: 21300000, guid: 7e43187050880e942bb76a435ab2e338, type: 3}
   machineType: 3
-  prefab: {fileID: 2231582639309667092, guid: ffcbacae0acd533409d34b4bdd19983a, type: 3}
+  prefab: {fileID: 7569170532144997160, guid: 007c3acd4e704ae4eac90bbdf4a98090, type: 3}
   ghostPrefab: {fileID: 5113866121212887693, guid: 1272555552051f047b718b4af6a35f34, type: 3}
   gridSize: {x: 2, y: 3}
-  buildCost: []
+  buildCost:
+  - item: {fileID: 11400000, guid: 82d1bc56afc746ecac9946bd85a39065, type: 2}
+    amount: 6
   requiredCultivationRealm: {fileID: 0}
   processingSpeed: 1
   inputSlots: 3
   outputSlots: 1
-  qiConsumptionRate: 4
+  defaultRecipe: {fileID: 11400000, guid: 31df965734aeb184eaa51af1f050e8e6, type: 2}
+  qiConsumptionRate: 1.2

@@ -1,0 +1,27 @@
+{
+  "success": true,
+  "command": "command run_script",
+  "data": {
+    "command": "run_script",
+    "parameters": {
+      "file": "AgentScripts/ExplorationQA.cs",
+      "entry": "ExplorationQA.SaveIntact"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 544,
+      "executeMs": 26,
+      "assemblyName": "PipelineRunScript_ExplorationQA_22a9640f01cb4a3cbe117c9f1e5230f6",
+      "success": true,
+      "result": "Existing save preserved byte for byte."
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "C:\\Users\\trs13\\OneDrive\\Dokumente\\Cultivation Games\\Unity\\No AI Cultivation"
+    },
+    "success": true
+  },
+  "errors": [],
+  "warnings": []
+}

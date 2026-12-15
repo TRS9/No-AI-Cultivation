@@ -1,0 +1,28 @@
+{
+  "success": true,
+  "command": "command run_script",
+  "data": {
+    "command": "run_script",
+    "parameters": {
+      "file": "AgentScripts/ExplorationQA.cs",
+      "entry": "ExplorationQA.Begin",
+      "timeout_ms": "60000"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 3746,
+      "executeMs": 12,
+      "assemblyName": "PipelineRunScript_ExplorationQA_b43988aecdf243d7b347b8e16dbe9f4e",
+      "success": true,
+      "result": "Protected world preview started."
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "C:\\Users\\trs13\\OneDrive\\Dokumente\\Cultivation Games\\Unity\\No AI Cultivation"
+    },
+    "success": true
+  },
+  "errors": [],
+  "warnings": []
+}

@@ -14,8 +14,16 @@ namespace CultivationGame.Editor
             api = ScriptableObject.CreateInstance<TestRunnerApi>();
             api.RegisterCallbacks(new Results());
         }
+        [MenuItem("Tools/Cultivation/Playtest/Run EditMode Tests")]
+        public static void RunEditMode() => Run(false);
+
+        [MenuItem("Tools/Cultivation/Playtest/Run PlayMode Tests")]
+        public static void RunPlayMode() => Run(true);
+
         public static void Run(bool playMode)
         {
+            string path = Path.GetFullPath("ArtSource/Playtests/Tests-" + (playMode ? "PlayMode" : "EditMode") + ".xml");
+            if (File.Exists(path)) File.Delete(path);
             api.Execute(new ExecutionSettings(new Filter {
                 testMode = playMode ? TestMode.PlayMode : TestMode.EditMode,
                 assemblyNames = new[] { playMode ? "Game.Movement.Tests" : "Game.Tests" }

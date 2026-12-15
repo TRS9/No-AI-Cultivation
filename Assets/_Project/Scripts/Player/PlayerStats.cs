@@ -10,23 +10,67 @@ namespace CultivationGame.Player
         [Header("Current Status")]
         public RealmDefinition currentRealm;
         public double currentQi;
+        public double cultivationProgress;
 
         [Header("Cultivation")]
         public bool isMeditating;
+        [Tooltip("Bonus usable Qi recovery as a multiple of passive regeneration. Permanent cultivation uses the realm's separate meditation rate.")]
         public float meditationQiRate = 1f;
+        [Tooltip("Floor on meditation's Qi/s. Mortals have no passive regen at all, so without " +
+                 "this the very first breakthrough would be unreachable.")]
+        public float meditationFloorRate = 1f;
         public float meditationEssenceMultiplier = 1.2f;
+
+        [Header("Meditation Healing")]
+        [Tooltip("Health restored per second while meditating. Nothing else in the game heals, " +
+                 "so without this the only way back to full is to die.")]
+        public float meditationHealRate = 8f;
+        [Tooltip("Qi burned per point of health mended. Must stay well under the death penalty " +
+                 "(deathQiLossFraction), or dying is the cheaper way to heal and the whole " +
+                 "mechanic backfires.")]
+        public float qiPerHealth = 0.15f;
 
         [Header("Input References")]
         public InputActionReference meditate;
 
         public double MaxQi => currentRealm != null ? currentRealm.qiCapacity : 10;
+        public double CultivationRequired => currentRealm != null ? System.Math.Max(1, currentRealm.cultivationRequired) : 300;
+        public double MeditationCultivationRate => currentRealm != null && currentRealm.nextRealm != null
+            ? System.Math.Max(0, currentRealm.meditationCultivationRate) * (ValleyJourney.State.oath ? 1.25 : 1) : 0;
+        public bool CultivationReady => currentRealm != null && currentRealm.nextRealm != null && cultivationProgress >= CultivationRequired;
+        public double BreakthroughQiCost => MaxQi * 0.2;
+        public bool CanBreakthrough => CultivationReady && currentQi >= BreakthroughQiCost;
         public string RealmName => currentRealm != null ? currentRealm.realmName : "Unknown";
-        public string SubStage => currentRealm != null ? currentRealm.subStage.ToString() : "";
+        public string SubStage => currentRealm != null && currentRealm.realmIndex > 0 ? currentRealm.subStage.ToString() : "";
+        public bool HasQiLeap => currentRealm != null && (currentRealm.realmIndex >= 1 || currentRealm.grantsQiLeap);
+        public double PassiveQiRate => currentRealm != null && currentRealm.realmIndex >= 1 ? System.Math.Max(0, currentRealm.baseQiRate) : 0;
+        /// <summary>
+        /// Qi/s meditation adds on top of passive regen. Proportional to the realm's own
+        /// rate so it scales with the ladder, with a flat floor for the Mortal realm where
+        /// passive regen is zero by design.
+        /// </summary>
+        public double MeditationBonusRate
+        {
+            get
+            {
+                double proportional = PassiveQiRate * System.Math.Max(0, meditationQiRate);
+                double bonus = System.Math.Max(proportional, System.Math.Max(0, meditationFloorRate));
+                return bonus * CultivationBuffs.MeditationRateMultiplier;
+            }
+        }
+        public double CurrentQiRegenRate => PassiveQiRate + (isMeditating ? MeditationBonusRate : 0);
+
+        private const float RegenBroadcastInterval = 0.1f;
+        private float _nextRegenBroadcast;
+        private HealthSystem _health;
+        private float _pendingHeal;
+        private float _nextHealFlush;
 
         private void Start()
         {
             GameEvents.RaiseQiChanged(currentQi, MaxQi);
             GameEvents.RaiseRealmChanged(RealmName, SubStage);
+            BroadcastCultivation();
         }
 
         private void Update()
@@ -35,21 +79,73 @@ namespace CultivationGame.Player
             {
                 ToggleMeditation();
             }
-            if (isMeditating && currentRealm != null)
+            if (CurrentQiRegenRate > 0 && currentQi < MaxQi)
+                ApplyQi(CurrentQiRegenRate * Time.deltaTime, immediate: false);
+
+            if (isMeditating)
             {
-                float speedMult = CultivationBuffs.MeditationRateMultiplier;
-                AddQi(meditationQiRate * speedMult * Time.deltaTime);
+                AddCultivation(MeditationCultivationRate * Time.deltaTime, false);
+                MendBody(Time.deltaTime);
             }
+        }
+
+        /// <summary>
+        /// Circulating Qi mends the body from the usable reserve. Permanent cultivation
+        /// is preserved, so healing and running machines do not erase crafted progress.
+        /// </summary>
+        private void MendBody(float deltaTime)
+        {
+            if (meditationHealRate <= 0f) return;
+            _health ??= GetComponent<HealthSystem>();
+            if (_health == null || _health.IsDead) return;
+            if (_health.CurrentHealth >= _health.MaxHealth) { _pendingHeal = 0f; return; }
+
+            // Accrue silently and apply in steps. Heal() raises OnHealthChanged, which the
+            // HUD rebuilds from, so healing per frame would wake the whole health chain
+            // sixty times a second for a change no one can see.
+            _pendingHeal += meditationHealRate * deltaTime;
+            if (Time.unscaledTime < _nextHealFlush) return;
+            _nextHealFlush = Time.unscaledTime + RegenBroadcastInterval;
+
+            float amount = Mathf.Min(_pendingHeal, _health.MaxHealth - _health.CurrentHealth);
+            _pendingHeal = 0f;
+            if (amount <= 0f) return;
+
+            // Only mend what the reserve can actually pay for.
+            float cost = amount * Mathf.Max(0f, qiPerHealth);
+            if (cost > currentQi)
+            {
+                if (currentQi <= 0.0) return;
+                amount = (float)(currentQi / Mathf.Max(0.0001f, qiPerHealth));
+                cost = amount * qiPerHealth;
+            }
+
+            _health.Heal(amount);
+            if (cost > 0f) ApplyQi(-cost, immediate: false);
         }
 
         private void OnEnable()
         {
             GameEvents.OnAddQi += AddQi;
+            GameEvents.OnPlayerDamaged += HandleDamaged;
         }
 
         private void OnDisable()
         {
             GameEvents.OnAddQi -= AddQi;
+            GameEvents.OnPlayerDamaged -= HandleDamaged;
+        }
+
+        /// <summary>
+        /// A blow breaks your concentration. Meditation restores Qi and health,
+        /// so it should not be something you can sit in while being
+        /// hit — you have to break off and deal with the threat first.
+        /// </summary>
+        private void HandleDamaged(float damage, Vector3 source)
+        {
+            if (!isMeditating) return;
+            ToggleMeditation();
+            GameEvents.RaiseNotification("Your meditation is broken!", NotificationKind.Warning);
         }
 
         public void ToggleMeditation()
@@ -58,22 +154,53 @@ namespace CultivationGame.Player
             GameEvents.RaiseMeditationToggled(isMeditating);
         }
 
-        public void AddQi(double amount)
+        public void AddQi(double amount) => ApplyQi(amount, immediate: true);
+
+        private float _nextCultivationBroadcast;
+        public void BroadcastCultivation() => GameEvents.RaiseCultivationChanged(cultivationProgress, CultivationRequired);
+
+        public void AddCultivation(double amount, bool immediate = true)
+        {
+            if (currentRealm == null || currentRealm.nextRealm == null || double.IsNaN(amount) || double.IsInfinity(amount) || amount <= 0) return;
+            double previous = cultivationProgress;
+            // Keep one threshold of overflow, so the last dose is useful without stockpiling
+            // cheap pills for the whole ladder. A breakthrough still requires an explicit attempt.
+            cultivationProgress = System.Math.Min(CultivationRequired * 2, System.Math.Max(0, previous) + amount);
+            if (cultivationProgress == previous) return;
+            if (immediate || (previous < CultivationRequired && CultivationReady) || Time.unscaledTime >= _nextCultivationBroadcast)
+            {
+                _nextCultivationBroadcast = Time.unscaledTime + RegenBroadcastInterval;
+                BroadcastCultivation();
+            }
+        }
+
+        /// <param name="immediate">
+        /// Discrete changes (pills, crafting, machine drain) publish at once. Passive
+        /// regen passes false: it moves the bar a sliver per frame, so its broadcasts
+        /// are coalesced to <see cref="RegenBroadcastInterval"/> instead of waking every
+        /// listener 60 times a second for a change no one can see.
+        /// </param>
+        private void ApplyQi(double amount, bool immediate)
         {
             if (currentRealm == null) return;
 
             double capacity = currentRealm.qiCapacity;
             bool wasFull = currentQi >= capacity;
+            double previous = currentQi;
 
             // Clamp both ends — network drain and crafting costs must never push qi negative.
             currentQi = System.Math.Min(System.Math.Max(currentQi + amount, 0.0), capacity);
-            GameEvents.RaiseQiChanged(currentQi, MaxQi);
+            if (currentQi == previous) return;
 
             // Rising edge only — meditation at full qi would otherwise fire this every frame.
-            if (!wasFull && currentQi >= capacity)
+            bool becameFull = !wasFull && currentQi >= capacity;
+
+            if (immediate || becameFull || Time.unscaledTime >= _nextRegenBroadcast)
             {
-                GameEvents.RaiseQiMax();
+                _nextRegenBroadcast = Time.unscaledTime + RegenBroadcastInterval;
+                GameEvents.RaiseQiChanged(currentQi, MaxQi);
             }
+
         }
     }
 }

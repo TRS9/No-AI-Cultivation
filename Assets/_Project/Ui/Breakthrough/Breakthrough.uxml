@@ -6,7 +6,7 @@
             <ui:VisualElement class="panel-header" style="justify-content: center;">
                 <ui:Label text="BREAKTHROUGH" name="BreakthroughTitle" class="panel-title breakthrough-title"/>
             </ui:VisualElement>
-            <ui:Label text="Your Qi has reached its peak.\nAttempt to break through to the next realm?" name="BreakthroughDescription" class="breakthrough-description"/>
+            <ui:Label text="Refine cultivation pills to prepare for your next breakthrough." name="BreakthroughDescription" class="breakthrough-description"/>
             <ui:VisualElement class="breakthrough-actions">
                 <ui:Button text="BREAK THROUGH" name="ConfirmBtn" class="breakthrough-confirm-btn"/>
                 <ui:Button text="CANCEL" name="CancelBtn" class="breakthrough-cancel-btn"/>

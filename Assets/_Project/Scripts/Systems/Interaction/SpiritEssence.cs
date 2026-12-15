@@ -5,7 +5,7 @@ using CultivationGame.Data;
 namespace CultivationGame.Systems
 {
     [RequireComponent(typeof(MeshRenderer))]
-    public class SpiritEssence : MonoBehaviour, IInteractable
+    public class SpiritEssence : MonoBehaviour, IAutoCollectable
     {
         public EssenceData essenceData;
         [SerializeField] [Tooltip("Unique identifier for this essence node, used to persist collection state across sessions.")] private string uniqueId;
@@ -20,13 +20,11 @@ namespace CultivationGame.Systems
 
         private void Start()
         {
-            if (!string.IsNullOrEmpty(uniqueId) && WorldState.IsCollected(uniqueId))
-            {
-                Destroy(gameObject);
-                return;
-            }
+            RestoreWorldState();
             ApplyVisuals();
         }
+
+        public void RestoreWorldState() => gameObject.SetActive(!WorldState.IsCollected(uniqueId));
 
         private void OnValidate()
         {
@@ -55,15 +53,20 @@ namespace CultivationGame.Systems
 
         public void Interact(GameObject user)
         {
-            if (essenceData == null) return;
+            if (essenceData == null || !gameObject.activeSelf) return;
+            var inventory = user.GetComponent<IInventory>();
+            if (inventory == null) return;
 
             if (!string.IsNullOrEmpty(uniqueId))
                 WorldState.MarkCollected(uniqueId);
 
-            var inventory = user.GetComponent<IInventory>();
-            inventory?.AddItem(essenceData);
+            inventory.AddItem(essenceData);
 
-            Destroy(gameObject);
+            // Essences were the one pickup with no feedback at all: no toast, no effect.
+            GameDataEvents.RaiseResourceExtracted(essenceData, 1);
+            EffectFactory.PlayCollection(essenceData, transform.position);
+
+            gameObject.SetActive(false);
         }
     }
 }

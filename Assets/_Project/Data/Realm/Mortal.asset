@@ -16,10 +16,15 @@ MonoBehaviour:
   realmIndex: 0
   description: 
   qiCapacity: 100
+  cultivationRequired: 300
+  meditationCultivationRate: 0.1
   baseQiRate: 1
   breakthroughSuccessRate: 1
   spiritSenseRange: 30
   subStage: 0
   baseDamage: 5
   baseDefense: 0
+  staminaBonus: 0
+  grantsQiLeap: 0
+  unlockText: 
   nextRealm: {fileID: 11400000, guid: efb29ca98e5dd554e9c07598585fd7a4, type: 2}

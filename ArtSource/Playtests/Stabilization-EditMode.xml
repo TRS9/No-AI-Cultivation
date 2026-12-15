@@ -1,0 +1,522 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="77" result="Passed" total="77" passed="77" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-09-11 16:40:24Z" end-time="2026-09-11 16:40:25Z" duration="0,4656755">
+  <test-suite type="TestSuite" id="1037" name="No AI Cultivation" fullname="No AI Cultivation" runstate="Runnable" testcasecount="77" result="Passed" start-time="2026-09-11 16:40:24Z" end-time="2026-09-11 16:40:25Z" duration="0.465676" total="77" passed="77" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1128" name="Game.Tests.dll" fullname="C:/Users/trs13/OneDrive/Dokumente/Cultivation Games/Unity/No AI Cultivation/Library/ScriptAssemblies/Game.Tests.dll" runstate="Runnable" testcasecount="77" result="Passed" start-time="2026-09-11 16:40:24Z" end-time="2026-09-11 16:40:25Z" duration="0.455307" total="77" passed="77" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="18592" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1129" name="CultivationGame" fullname="CultivationGame" runstate="Runnable" testcasecount="77" result="Passed" start-time="2026-09-11 16:40:24Z" end-time="2026-09-11 16:40:25Z" duration="0.453361" total="77" passed="77" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1130" name="Tests" fullname="CultivationGame.Tests" runstate="Runnable" testcasecount="77" result="Passed" start-time="2026-09-11 16:40:24Z" end-time="2026-09-11 16:40:25Z" duration="0.450830" total="77" passed="77" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1039" name="BaseMachineTests" fullname="CultivationGame.Tests.BaseMachineTests" classname="CultivationGame.Tests.BaseMachineTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-09-11 16:40:24Z" end-time="2026-09-11 16:40:24Z" duration="0.069058" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1042" name="DuplicateInputsRequireCombinedQuantity" fullname="CultivationGame.Tests.BaseMachineTests.DuplicateInputsRequireCombinedQuantity" methodname="DuplicateInputsRequireCombinedQuantity" classname="CultivationGame.Tests.BaseMachineTests" runstate="Runnable" seed="143413630" result="Passed" start-time="2026-09-11 16:40:24Z" end-time="2026-09-11 16:40:24Z" duration="0.016543" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1041" name="FullOutputRetainsBatchUntilSpaceIsAvailable" fullname="CultivationGame.Tests.BaseMachineTests.FullOutputRetainsBatchUntilSpaceIsAvailable" methodname="FullOutputRetainsBatchUntilSpaceIsAvailable" classname="CultivationGame.Tests.BaseMachineTests" runstate="Runnable" seed="1446875061" result="Passed" start-time="2026-09-11 16:40:24Z" end-time="2026-09-11 16:40:24Z" duration="0.011455" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1040" name="RecipeChangeDoesNotChangePaidBatchOutput" fullname="CultivationGame.Tests.BaseMachineTests.RecipeChangeDoesNotChangePaidBatchOutput" methodname="RecipeChangeDoesNotChangePaidBatchOutput" classname="CultivationGame.Tests.BaseMachineTests" runstate="Runnable" seed="390024175" result="Passed" start-time="2026-09-11 16:40:24Z" end-time="2026-09-11 16:40:24Z" duration="0.007333" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1045" name="SaveManagerRoundTripKeepsActiveAndSelectedRecipesSeparate" fullname="CultivationGame.Tests.BaseMachineTests.SaveManagerRoundTripKeepsActiveAndSelectedRecipesSeparate" methodname="SaveManagerRoundTripKeepsActiveAndSelectedRecipesSeparate" classname="CultivationGame.Tests.BaseMachineTests" runstate="Runnable" seed="217479706" result="Passed" start-time="2026-09-11 16:40:24Z" end-time="2026-09-11 16:40:24Z" duration="0.009740" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1044" name="SerializedBatchResumesWithoutPayingTwice" fullname="CultivationGame.Tests.BaseMachineTests.SerializedBatchResumesWithoutPayingTwice" methodname="SerializedBatchResumesWithoutPayingTwice" classname="CultivationGame.Tests.BaseMachineTests" runstate="Runnable" seed="1008234612" result="Passed" start-time="2026-09-11 16:40:24Z" end-time="2026-09-11 16:40:24Z" duration="0.006913" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1043" name="WrongMachineOrMissingPowerDoesNotConsumeInputs" fullname="CultivationGame.Tests.BaseMachineTests.WrongMachineOrMissingPowerDoesNotConsumeInputs" methodname="WrongMachineOrMissingPowerDoesNotConsumeInputs" classname="CultivationGame.Tests.BaseMachineTests" runstate="Runnable" seed="966674952" result="Passed" start-time="2026-09-11 16:40:24Z" end-time="2026-09-11 16:40:24Z" duration="0.008457" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1046" name="CraftingRequirementsTests" fullname="CultivationGame.Tests.CraftingRequirementsTests" classname="CultivationGame.Tests.CraftingRequirementsTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-09-11 16:40:24Z" end-time="2026-09-11 16:40:24Z" duration="0.021985" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1047" name="IncompleteRecipesAndInsufficientDuplicateIngredientsCannotCraft" fullname="CultivationGame.Tests.CraftingRequirementsTests.IncompleteRecipesAndInsufficientDuplicateIngredientsCannotCraft" methodname="IncompleteRecipesAndInsufficientDuplicateIngredientsCannotCraft" classname="CultivationGame.Tests.CraftingRequirementsTests" runstate="Runnable" seed="1664929880" result="Passed" start-time="2026-09-11 16:40:24Z" end-time="2026-09-11 16:40:24Z" duration="0.008127" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1048" name="LootSystemTests" fullname="CultivationGame.Tests.LootSystemTests" classname="CultivationGame.Tests.LootSystemTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-09-11 16:40:24Z" end-time="2026-09-11 16:40:24Z" duration="0.049893" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1053" name="GenerateLoot_AmountWithinMinMax" fullname="CultivationGame.Tests.LootSystemTests.GenerateLoot_AmountWithinMinMax" methodname="GenerateLoot_AmountWithinMinMax" classname="CultivationGame.Tests.LootSystemTests" runstate="Runnable" seed="1970008091" result="Passed" start-time="2026-09-11 16:40:24Z" end-time="2026-09-11 16:40:24Z" duration="0.007431" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1050" name="GenerateLoot_EmptyTable_ReturnsEmptyList" fullname="CultivationGame.Tests.LootSystemTests.GenerateLoot_EmptyTable_ReturnsEmptyList" methodname="GenerateLoot_EmptyTable_ReturnsEmptyList" classname="CultivationGame.Tests.LootSystemTests" runstate="Runnable" seed="488014521" result="Passed" start-time="2026-09-11 16:40:24Z" end-time="2026-09-11 16:40:24Z" duration="0.000589" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1056" name="GenerateLoot_EnemyDataNullLootTable_ReturnsEmpty" fullname="CultivationGame.Tests.LootSystemTests.GenerateLoot_EnemyDataNullLootTable_ReturnsEmpty" methodname="GenerateLoot_EnemyDataNullLootTable_ReturnsEmpty" classname="CultivationGame.Tests.LootSystemTests" runstate="Runnable" seed="1172206030" result="Passed" start-time="2026-09-11 16:40:24Z" end-time="2026-09-11 16:40:24Z" duration="0.000460" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1055" name="GenerateLoot_FromEnemyData_UsesLootTable" fullname="CultivationGame.Tests.LootSystemTests.GenerateLoot_FromEnemyData_UsesLootTable" methodname="GenerateLoot_FromEnemyData_UsesLootTable" classname="CultivationGame.Tests.LootSystemTests" runstate="Runnable" seed="2128603771" result="Passed" start-time="2026-09-11 16:40:24Z" end-time="2026-09-11 16:40:24Z" duration="0.002283" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1051" name="GenerateLoot_GuaranteedDrop_AlwaysReturnsItem" fullname="CultivationGame.Tests.LootSystemTests.GenerateLoot_GuaranteedDrop_AlwaysReturnsItem" methodname="GenerateLoot_GuaranteedDrop_AlwaysReturnsItem" classname="CultivationGame.Tests.LootSystemTests" runstate="Runnable" seed="594661499" result="Passed" start-time="2026-09-11 16:40:24Z" end-time="2026-09-11 16:40:24Z" duration="0.004249" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1054" name="GenerateLoot_MultipleGuaranteedDrops_ReturnsAll" fullname="CultivationGame.Tests.LootSystemTests.GenerateLoot_MultipleGuaranteedDrops_ReturnsAll" methodname="GenerateLoot_MultipleGuaranteedDrops_ReturnsAll" classname="CultivationGame.Tests.LootSystemTests" runstate="Runnable" seed="2028092898" result="Passed" start-time="2026-09-11 16:40:24Z" end-time="2026-09-11 16:40:24Z" duration="0.004608" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1052" name="GenerateLoot_NullItem_IsSkipped" fullname="CultivationGame.Tests.LootSystemTests.GenerateLoot_NullItem_IsSkipped" methodname="GenerateLoot_NullItem_IsSkipped" classname="CultivationGame.Tests.LootSystemTests" runstate="Runnable" seed="1238391933" result="Passed" start-time="2026-09-11 16:40:24Z" end-time="2026-09-11 16:40:24Z" duration="0.000548" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1049" name="GenerateLoot_NullTable_ReturnsEmptyList" fullname="CultivationGame.Tests.LootSystemTests.GenerateLoot_NullTable_ReturnsEmptyList" methodname="GenerateLoot_NullTable_ReturnsEmptyList" classname="CultivationGame.Tests.LootSystemTests" runstate="Runnable" seed="698279359" result="Passed" start-time="2026-09-11 16:40:24Z" end-time="2026-09-11 16:40:24Z" duration="0.000306" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1057" name="MachineInventoryTests" fullname="CultivationGame.Tests.MachineInventoryTests" classname="CultivationGame.Tests.MachineInventoryTests" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-09-11 16:40:24Z" end-time="2026-09-11 16:40:25Z" duration="0.080857" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1076" name="CachedTotalStaysCorrectAcrossMutationsAndLoad" fullname="CultivationGame.Tests.MachineInventoryTests.CachedTotalStaysCorrectAcrossMutationsAndLoad" methodname="CachedTotalStaysCorrectAcrossMutationsAndLoad" classname="CultivationGame.Tests.MachineInventoryTests" runstate="Runnable" seed="340179114" result="Passed" start-time="2026-09-11 16:40:24Z" end-time="2026-09-11 16:40:24Z" duration="0.006819" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1077" name="CapacityCheckCannotOverflow" fullname="CultivationGame.Tests.MachineInventoryTests.CapacityCheckCannotOverflow" methodname="CapacityCheckCannotOverflow" classname="CultivationGame.Tests.MachineInventoryTests" runstate="Runnable" seed="1754132776" result="Passed" start-time="2026-09-11 16:40:24Z" end-time="2026-09-11 16:40:24Z" duration="0.002720" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1071" name="Clear_EmptiesInventoryCompletely" fullname="CultivationGame.Tests.MachineInventoryTests.Clear_EmptiesInventoryCompletely" methodname="Clear_EmptiesInventoryCompletely" classname="CultivationGame.Tests.MachineInventoryTests" runstate="Runnable" seed="1057152199" result="Passed" start-time="2026-09-11 16:40:24Z" end-time="2026-09-11 16:40:24Z" duration="0.001520" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1072" name="GetSnapshot_ReturnsIndependentCopy" fullname="CultivationGame.Tests.MachineInventoryTests.GetSnapshot_ReturnsIndependentCopy" methodname="GetSnapshot_ReturnsIndependentCopy" classname="CultivationGame.Tests.MachineInventoryTests" runstate="Runnable" seed="1642211800" result="Passed" start-time="2026-09-11 16:40:24Z" end-time="2026-09-11 16:40:24Z" duration="0.001616" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1074" name="GetSnapshot_ThenLoadFrom_RoundTrip_PreservesData" fullname="CultivationGame.Tests.MachineInventoryTests.GetSnapshot_ThenLoadFrom_RoundTrip_PreservesData" methodname="GetSnapshot_ThenLoadFrom_RoundTrip_PreservesData" classname="CultivationGame.Tests.MachineInventoryTests" runstate="Runnable" seed="1337655757" result="Passed" start-time="2026-09-11 16:40:24Z" end-time="2026-09-11 16:40:25Z" duration="0.001818" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1059" name="HasSpace_ReturnsCorrectResult" fullname="CultivationGame.Tests.MachineInventoryTests.HasSpace_ReturnsCorrectResult" methodname="HasSpace_ReturnsCorrectResult" classname="CultivationGame.Tests.MachineInventoryTests" runstate="Runnable" seed="1055669870" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.001980" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1075" name="LoadFrom_OnEmptyData_ClearsPreviousContent" fullname="CultivationGame.Tests.MachineInventoryTests.LoadFrom_OnEmptyData_ClearsPreviousContent" methodname="LoadFrom_OnEmptyData_ClearsPreviousContent" classname="CultivationGame.Tests.MachineInventoryTests" runstate="Runnable" seed="954080860" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.005215" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1073" name="LoadFrom_RestoresInventoryState" fullname="CultivationGame.Tests.MachineInventoryTests.LoadFrom_RestoresInventoryState" methodname="LoadFrom_RestoresInventoryState" classname="CultivationGame.Tests.MachineInventoryTests" runstate="Runnable" seed="766381637" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.002707" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1070" name="OnChanged_FiresOnAddAndRemove" fullname="CultivationGame.Tests.MachineInventoryTests.OnChanged_FiresOnAddAndRemove" methodname="OnChanged_FiresOnAddAndRemove" classname="CultivationGame.Tests.MachineInventoryTests" runstate="Runnable" seed="528851447" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.004043" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1069" name="SequentialAddRemoveAdd_MaintainsCorrectState" fullname="CultivationGame.Tests.MachineInventoryTests.SequentialAddRemoveAdd_MaintainsCorrectState" methodname="SequentialAddRemoveAdd_MaintainsCorrectState" classname="CultivationGame.Tests.MachineInventoryTests" runstate="Runnable" seed="269987232" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.002767" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1063" name="TotalCount_MultipleDifferentItems_SumsCorrectly" fullname="CultivationGame.Tests.MachineInventoryTests.TotalCount_MultipleDifferentItems_SumsCorrectly" methodname="TotalCount_MultipleDifferentItems_SumsCorrectly" classname="CultivationGame.Tests.MachineInventoryTests" runstate="Runnable" seed="1141837961" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.003687" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1060" name="TryAdd_CapacityZero_TreatsAsUnlimited" fullname="CultivationGame.Tests.MachineInventoryTests.TryAdd_CapacityZero_TreatsAsUnlimited" methodname="TryAdd_CapacityZero_TreatsAsUnlimited" classname="CultivationGame.Tests.MachineInventoryTests" runstate="Runnable" seed="20582818" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.003210" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1062" name="TryAdd_ExceedingCapacity_OnlyAddsWhatFits" fullname="CultivationGame.Tests.MachineInventoryTests.TryAdd_ExceedingCapacity_OnlyAddsWhatFits" methodname="TryAdd_ExceedingCapacity_OnlyAddsWhatFits" classname="CultivationGame.Tests.MachineInventoryTests" runstate="Runnable" seed="1835719250" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.002372" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1067" name="TryAdd_NullItem_ReturnsZeroAndNoException" fullname="CultivationGame.Tests.MachineInventoryTests.TryAdd_NullItem_ReturnsZeroAndNoException" methodname="TryAdd_NullItem_ReturnsZeroAndNoException" classname="CultivationGame.Tests.MachineInventoryTests" runstate="Runnable" seed="685038220" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.003505" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1061" name="TryAdd_SameItem_AccumulatesCount" fullname="CultivationGame.Tests.MachineInventoryTests.TryAdd_SameItem_AccumulatesCount" methodname="TryAdd_SameItem_AccumulatesCount" classname="CultivationGame.Tests.MachineInventoryTests" runstate="Runnable" seed="1740209180" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.001926" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1058" name="TryAdd_UntilCapacityFull_DoesNotExceedMaxCapacity" fullname="CultivationGame.Tests.MachineInventoryTests.TryAdd_UntilCapacityFull_DoesNotExceedMaxCapacity" methodname="TryAdd_UntilCapacityFull_DoesNotExceedMaxCapacity" classname="CultivationGame.Tests.MachineInventoryTests" runstate="Runnable" seed="1653789474" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.002524" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1065" name="TryRemove_ExceedingAvailable_RemovesOnlyAvailable" fullname="CultivationGame.Tests.MachineInventoryTests.TryRemove_ExceedingAvailable_RemovesOnlyAvailable" methodname="TryRemove_ExceedingAvailable_RemovesOnlyAvailable" classname="CultivationGame.Tests.MachineInventoryTests" runstate="Runnable" seed="1481078838" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.002523" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1066" name="TryRemove_FromEmptyInventory_ReturnsZero" fullname="CultivationGame.Tests.MachineInventoryTests.TryRemove_FromEmptyInventory_ReturnsZero" methodname="TryRemove_FromEmptyInventory_ReturnsZero" classname="CultivationGame.Tests.MachineInventoryTests" runstate="Runnable" seed="529206169" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.002527" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1068" name="TryRemove_NullItem_ReturnsZeroAndNoException" fullname="CultivationGame.Tests.MachineInventoryTests.TryRemove_NullItem_ReturnsZeroAndNoException" methodname="TryRemove_NullItem_ReturnsZeroAndNoException" classname="CultivationGame.Tests.MachineInventoryTests" runstate="Runnable" seed="1414270850" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.002805" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1064" name="TryRemove_WithSufficientItems_RemovesCorrectAmount" fullname="CultivationGame.Tests.MachineInventoryTests.TryRemove_WithSufficientItems_RemovesCorrectAmount" methodname="TryRemove_WithSufficientItems_RemovesCorrectAmount" classname="CultivationGame.Tests.MachineInventoryTests" runstate="Runnable" seed="310502550" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.002445" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1078" name="MachineWiringTests" fullname="CultivationGame.Tests.MachineWiringTests" classname="CultivationGame.Tests.MachineWiringTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.024989" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="ParameterizedMethod" id="1091" name="VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce" fullname="CultivationGame.Tests.MachineWiringTests.VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce" classname="CultivationGame.Tests.MachineWiringTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.013603" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1079" name="VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce(Furnace,CultivationGame.Systems.BaseMachine)" fullname="CultivationGame.Tests.MachineWiringTests.VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce(Furnace,CultivationGame.Systems.BaseMachine)" methodname="VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce" classname="CultivationGame.Tests.MachineWiringTests" runstate="Runnable" seed="1295659840" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.001487" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1080" name="VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce(Crusher,CultivationGame.Systems.BaseMachine)" fullname="CultivationGame.Tests.MachineWiringTests.VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce(Crusher,CultivationGame.Systems.BaseMachine)" methodname="VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce" classname="CultivationGame.Tests.MachineWiringTests" runstate="Runnable" seed="2006529377" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.000322" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1081" name="VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce(Mixer,CultivationGame.Systems.BaseMachine)" fullname="CultivationGame.Tests.MachineWiringTests.VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce(Mixer,CultivationGame.Systems.BaseMachine)" methodname="VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce" classname="CultivationGame.Tests.MachineWiringTests" runstate="Runnable" seed="725957412" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.000313" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1082" name="VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce(Distiller,CultivationGame.Systems.BaseMachine)" fullname="CultivationGame.Tests.MachineWiringTests.VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce(Distiller,CultivationGame.Systems.BaseMachine)" methodname="VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce" classname="CultivationGame.Tests.MachineWiringTests" runstate="Runnable" seed="60956426" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.000304" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1083" name="VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce(Condenser,CultivationGame.Systems.BaseMachine)" fullname="CultivationGame.Tests.MachineWiringTests.VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce(Condenser,CultivationGame.Systems.BaseMachine)" methodname="VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce" classname="CultivationGame.Tests.MachineWiringTests" runstate="Runnable" seed="1550574928" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.000306" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1084" name="VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce(PillPress,CultivationGame.Systems.BaseMachine)" fullname="CultivationGame.Tests.MachineWiringTests.VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce(PillPress,CultivationGame.Systems.BaseMachine)" methodname="VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce" classname="CultivationGame.Tests.MachineWiringTests" runstate="Runnable" seed="1342993539" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.000290" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1085" name="VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce(Storage,CultivationGame.Systems.StorageContainer)" fullname="CultivationGame.Tests.MachineWiringTests.VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce(Storage,CultivationGame.Systems.StorageContainer)" methodname="VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce" classname="CultivationGame.Tests.MachineWiringTests" runstate="Runnable" seed="1971108558" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.001074" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1086" name="VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce(SpiritPipe,CultivationGame.Systems.SpiritPipe)" fullname="CultivationGame.Tests.MachineWiringTests.VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce(SpiritPipe,CultivationGame.Systems.SpiritPipe)" methodname="VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce" classname="CultivationGame.Tests.MachineWiringTests" runstate="Runnable" seed="1919406010" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.000896" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1087" name="VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce(ResourceExtractor,CultivationGame.Systems.ResourceExtractor)" fullname="CultivationGame.Tests.MachineWiringTests.VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce(ResourceExtractor,CultivationGame.Systems.ResourceExtractor)" methodname="VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce" classname="CultivationGame.Tests.MachineWiringTests" runstate="Runnable" seed="2009374032" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.000693" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1088" name="VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce(Splitter,CultivationGame.Systems.Splitter)" fullname="CultivationGame.Tests.MachineWiringTests.VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce(Splitter,CultivationGame.Systems.Splitter)" methodname="VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce" classname="CultivationGame.Tests.MachineWiringTests" runstate="Runnable" seed="1104567740" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.000970" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1089" name="VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce(Merger,CultivationGame.Systems.Merger)" fullname="CultivationGame.Tests.MachineWiringTests.VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce(Merger,CultivationGame.Systems.Merger)" methodname="VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce" classname="CultivationGame.Tests.MachineWiringTests" runstate="Runnable" seed="772738276" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.000884" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1090" name="VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce(QiConduit,CultivationGame.Systems.QiConduit)" fullname="CultivationGame.Tests.MachineWiringTests.VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce(QiConduit,CultivationGame.Systems.QiConduit)" methodname="VisualOnlyPrefabReceivesBehaviorAndDataExactlyOnce" classname="CultivationGame.Tests.MachineWiringTests" runstate="Runnable" seed="232152466" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.000641" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="1092" name="PortalPersistenceTests" fullname="CultivationGame.Tests.PortalPersistenceTests" classname="CultivationGame.Tests.PortalPersistenceTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.022984" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="ParameterizedMethod" id="1096" name="PortalsCaptureBeforeChangingSceneIdentity" fullname="CultivationGame.Tests.PortalPersistenceTests.PortalsCaptureBeforeChangingSceneIdentity" classname="CultivationGame.Tests.PortalPersistenceTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.015197" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1093" name="PortalsCaptureBeforeChangingSceneIdentity(False,False)" fullname="CultivationGame.Tests.PortalPersistenceTests.PortalsCaptureBeforeChangingSceneIdentity(False,False)" methodname="PortalsCaptureBeforeChangingSceneIdentity" classname="CultivationGame.Tests.PortalPersistenceTests" runstate="Runnable" seed="954834681" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.002554" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1094" name="PortalsCaptureBeforeChangingSceneIdentity(True,False)" fullname="CultivationGame.Tests.PortalPersistenceTests.PortalsCaptureBeforeChangingSceneIdentity(True,False)" methodname="PortalsCaptureBeforeChangingSceneIdentity" classname="CultivationGame.Tests.PortalPersistenceTests" runstate="Runnable" seed="2142641654" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.000849" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1095" name="PortalsCaptureBeforeChangingSceneIdentity(False,True)" fullname="CultivationGame.Tests.PortalPersistenceTests.PortalsCaptureBeforeChangingSceneIdentity(False,True)" methodname="PortalsCaptureBeforeChangingSceneIdentity" classname="CultivationGame.Tests.PortalPersistenceTests" runstate="Runnable" seed="917835809" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.000272" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="1097" name="RecipeDatabaseLookupTests" fullname="CultivationGame.Tests.RecipeDatabaseLookupTests" classname="CultivationGame.Tests.RecipeDatabaseLookupTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.084908" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1109" name="FindRecipe_Duplicates_ReturnsFirstMatch" fullname="CultivationGame.Tests.RecipeDatabaseLookupTests.FindRecipe_Duplicates_ReturnsFirstMatch" methodname="FindRecipe_Duplicates_ReturnsFirstMatch" classname="CultivationGame.Tests.RecipeDatabaseLookupTests" runstate="Runnable" seed="1538787287" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.005230" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1103" name="FindRecipe_ExactMatch_ReturnsCorrectRecipe" fullname="CultivationGame.Tests.RecipeDatabaseLookupTests.FindRecipe_ExactMatch_ReturnsCorrectRecipe" methodname="FindRecipe_ExactMatch_ReturnsCorrectRecipe" classname="CultivationGame.Tests.RecipeDatabaseLookupTests" runstate="Runnable" seed="702137274" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.007086" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1108" name="FindRecipe_FewerInputsThanRequired_ReturnsNull" fullname="CultivationGame.Tests.RecipeDatabaseLookupTests.FindRecipe_FewerInputsThanRequired_ReturnsNull" methodname="FindRecipe_FewerInputsThanRequired_ReturnsNull" classname="CultivationGame.Tests.RecipeDatabaseLookupTests" runstate="Runnable" seed="1222917639" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.005437" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1104" name="FindRecipe_NoMatch_ReturnsNull" fullname="CultivationGame.Tests.RecipeDatabaseLookupTests.FindRecipe_NoMatch_ReturnsNull" methodname="FindRecipe_NoMatch_ReturnsNull" classname="CultivationGame.Tests.RecipeDatabaseLookupTests" runstate="Runnable" seed="1149397257" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.002905" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1105" name="FindRecipe_NullInputs_ReturnsNull" fullname="CultivationGame.Tests.RecipeDatabaseLookupTests.FindRecipe_NullInputs_ReturnsNull" methodname="FindRecipe_NullInputs_ReturnsNull" classname="CultivationGame.Tests.RecipeDatabaseLookupTests" runstate="Runnable" seed="600971162" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.004825" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1106" name="FindRecipe_SubsetInputs_ReturnsNull" fullname="CultivationGame.Tests.RecipeDatabaseLookupTests.FindRecipe_SubsetInputs_ReturnsNull" methodname="FindRecipe_SubsetInputs_ReturnsNull" classname="CultivationGame.Tests.RecipeDatabaseLookupTests" runstate="Runnable" seed="448552796" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.005636" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1107" name="FindRecipe_WrongAmounts_ReturnsNull" fullname="CultivationGame.Tests.RecipeDatabaseLookupTests.FindRecipe_WrongAmounts_ReturnsNull" methodname="FindRecipe_WrongAmounts_ReturnsNull" classname="CultivationGame.Tests.RecipeDatabaseLookupTests" runstate="Runnable" seed="2133398590" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.003052" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1101" name="GetAllRecipes_EmptyDatabase_ReturnsEmptyList" fullname="CultivationGame.Tests.RecipeDatabaseLookupTests.GetAllRecipes_EmptyDatabase_ReturnsEmptyList" methodname="GetAllRecipes_EmptyDatabase_ReturnsEmptyList" classname="CultivationGame.Tests.RecipeDatabaseLookupTests" runstate="Runnable" seed="1404688581" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.007844" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1102" name="GetAllRecipes_NullList_ReturnsEmptyList" fullname="CultivationGame.Tests.RecipeDatabaseLookupTests.GetAllRecipes_NullList_ReturnsEmptyList" methodname="GetAllRecipes_NullList_ReturnsEmptyList" classname="CultivationGame.Tests.RecipeDatabaseLookupTests" runstate="Runnable" seed="1195146691" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.006167" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1100" name="GetAllRecipes_ReturnsCompleteList" fullname="CultivationGame.Tests.RecipeDatabaseLookupTests.GetAllRecipes_ReturnsCompleteList" methodname="GetAllRecipes_ReturnsCompleteList" classname="CultivationGame.Tests.RecipeDatabaseLookupTests" runstate="Runnable" seed="1483643240" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.003619" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1099" name="GetRecipesForMachine_NoMatch_ReturnsEmptyList" fullname="CultivationGame.Tests.RecipeDatabaseLookupTests.GetRecipesForMachine_NoMatch_ReturnsEmptyList" methodname="GetRecipesForMachine_NoMatch_ReturnsEmptyList" classname="CultivationGame.Tests.RecipeDatabaseLookupTests" runstate="Runnable" seed="842567094" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.006328" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1110" name="GetRecipesForMachine_NullAllRecipes_ReturnsEmptyList" fullname="CultivationGame.Tests.RecipeDatabaseLookupTests.GetRecipesForMachine_NullAllRecipes_ReturnsEmptyList" methodname="GetRecipesForMachine_NullAllRecipes_ReturnsEmptyList" classname="CultivationGame.Tests.RecipeDatabaseLookupTests" runstate="Runnable" seed="1123064722" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.004867" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1098" name="GetRecipesForMachine_ReturnsOnlyMatchingRecipes" fullname="CultivationGame.Tests.RecipeDatabaseLookupTests.GetRecipesForMachine_ReturnsOnlyMatchingRecipes" methodname="GetRecipesForMachine_ReturnsOnlyMatchingRecipes" classname="CultivationGame.Tests.RecipeDatabaseLookupTests" runstate="Runnable" seed="1144128018" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.003905" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1111" name="RecipeDataValidationTests" fullname="CultivationGame.Tests.RecipeDataValidationTests" classname="CultivationGame.Tests.RecipeDataValidationTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.049096" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1112" name="IsValid_WithEmptyInputs_ReturnsFalse" fullname="CultivationGame.Tests.RecipeDataValidationTests.IsValid_WithEmptyInputs_ReturnsFalse" methodname="IsValid_WithEmptyInputs_ReturnsFalse" classname="CultivationGame.Tests.RecipeDataValidationTests" runstate="Runnable" seed="385665506" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.002577" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1114" name="IsValid_WithNoOutputs_ReturnsFalse" fullname="CultivationGame.Tests.RecipeDataValidationTests.IsValid_WithNoOutputs_ReturnsFalse" methodname="IsValid_WithNoOutputs_ReturnsFalse" classname="CultivationGame.Tests.RecipeDataValidationTests" runstate="Runnable" seed="783074922" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.003589" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1113" name="IsValid_WithNullInputs_ReturnsFalse" fullname="CultivationGame.Tests.RecipeDataValidationTests.IsValid_WithNullInputs_ReturnsFalse" methodname="IsValid_WithNullInputs_ReturnsFalse" classname="CultivationGame.Tests.RecipeDataValidationTests" runstate="Runnable" seed="246957980" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.002053" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1115" name="IsValid_WithNullOutputs_ReturnsFalse" fullname="CultivationGame.Tests.RecipeDataValidationTests.IsValid_WithNullOutputs_ReturnsFalse" methodname="IsValid_WithNullOutputs_ReturnsFalse" classname="CultivationGame.Tests.RecipeDataValidationTests" runstate="Runnable" seed="921789449" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.004720" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1119" name="IsValid_WithValidRecipe_ReturnsTrue" fullname="CultivationGame.Tests.RecipeDataValidationTests.IsValid_WithValidRecipe_ReturnsTrue" methodname="IsValid_WithValidRecipe_ReturnsTrue" classname="CultivationGame.Tests.RecipeDataValidationTests" runstate="Runnable" seed="1259156288" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.002535" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1118" name="RequiredMachine_IsCorrectlySet" fullname="CultivationGame.Tests.RecipeDataValidationTests.RequiredMachine_IsCorrectlySet" methodname="RequiredMachine_IsCorrectlySet" classname="CultivationGame.Tests.RecipeDataValidationTests" runstate="Runnable" seed="612365057" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.002664" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1117" name="Validate_CraftingDurationNegative_ReturnsWarning" fullname="CultivationGame.Tests.RecipeDataValidationTests.Validate_CraftingDurationNegative_ReturnsWarning" methodname="Validate_CraftingDurationNegative_ReturnsWarning" classname="CultivationGame.Tests.RecipeDataValidationTests" runstate="Runnable" seed="354440180" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.007068" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1116" name="Validate_CraftingDurationZero_ReturnsWarning" fullname="CultivationGame.Tests.RecipeDataValidationTests.Validate_CraftingDurationZero_ReturnsWarning" methodname="Validate_CraftingDurationZero_ReturnsWarning" classname="CultivationGame.Tests.RecipeDataValidationTests" runstate="Runnable" seed="1681222461" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.004888" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1120" name="Validate_ValidRecipe_ReturnsNoMessages" fullname="CultivationGame.Tests.RecipeDataValidationTests.Validate_ValidRecipe_ReturnsNoMessages" methodname="Validate_ValidRecipe_ReturnsNoMessages" classname="CultivationGame.Tests.RecipeDataValidationTests" runstate="Runnable" seed="1571622154" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.002485" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1121" name="SaveMigrationTests" fullname="CultivationGame.Tests.SaveMigrationTests" classname="CultivationGame.Tests.SaveMigrationTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.012766" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1122" name="LegacySaveKeepsProgressAndWorldCoordinates" fullname="CultivationGame.Tests.SaveMigrationTests.LegacySaveKeepsProgressAndWorldCoordinates" methodname="LegacySaveKeepsProgressAndWorldCoordinates" classname="CultivationGame.Tests.SaveMigrationTests" runstate="Runnable" seed="237634507" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.000790" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1124" name="MachineIdentitySurvivesRenameAndAcceptsLegacyName" fullname="CultivationGame.Tests.SaveMigrationTests.MachineIdentitySurvivesRenameAndAcceptsLegacyName" methodname="MachineIdentitySurvivesRenameAndAcceptsLegacyName" classname="CultivationGame.Tests.SaveMigrationTests" runstate="Runnable" seed="880242584" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.000462" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1123" name="UnsupportedFutureVersionIsRejected" fullname="CultivationGame.Tests.SaveMigrationTests.UnsupportedFutureVersionIsRejected" methodname="UnsupportedFutureVersionIsRejected" classname="CultivationGame.Tests.SaveMigrationTests" runstate="Runnable" seed="1142615754" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.000605" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1125" name="SaveSystemTests" fullname="CultivationGame.Tests.SaveSystemTests" classname="CultivationGame.Tests.SaveSystemTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.028129" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1127" name="FailedTemporaryWritePreservesExistingSave" fullname="CultivationGame.Tests.SaveSystemTests.FailedTemporaryWritePreservesExistingSave" methodname="FailedTemporaryWritePreservesExistingSave" classname="CultivationGame.Tests.SaveSystemTests" runstate="Runnable" seed="1070982291" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.013334" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1126" name="FirstSaveAndReplacementLeaveCompleteFile" fullname="CultivationGame.Tests.SaveSystemTests.FirstSaveAndReplacementLeaveCompleteFile" methodname="FirstSaveAndReplacementLeaveCompleteFile" classname="CultivationGame.Tests.SaveSystemTests" runstate="Runnable" seed="882413577" result="Passed" start-time="2026-09-11 16:40:25Z" end-time="2026-09-11 16:40:25Z" duration="0.012422" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:\Users\trs13\OneDrive\Dokumente\Cultivation Games\Unity\No AI Cultivation\ArtSource\Playtests\Tests-EditMode.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

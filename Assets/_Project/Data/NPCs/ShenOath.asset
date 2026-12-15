@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5aa2034f99f144428a7e8852f3324579, type: 3}
+  m_Name: ShenOath
+  m_EditorClassIdentifier: Game.Data::CultivationGame.Data.DialogueNode
+  dialogueText: "Five seals, twelve batches, three victories. You kept your word. I will teach you the breath we used in the mines. When the gate falls, we leave together."
+  choices:
+  - choiceText: I have another question.
+    nextNode: {fileID: 11400000, guid: 2d1cfcab235aa2942bda057d4fafcb53, type: 2}
+  - choiceText: Farewell.
+    nextNode: {fileID: 0}
+  offersValleyOath: 1
+  waitingText: Find the five marks. Finish twelve machine batches and defeat three foes. Your map records each trial. Then come back and give me your word.
+  completedText: I hear the rhythm of the forge in your breathing now. Remember the others when you reach the wall.

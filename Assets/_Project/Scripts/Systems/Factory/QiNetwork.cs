@@ -20,7 +20,12 @@ namespace CultivationGame.Systems
     /// </summary>
     public class QiNetwork : MonoBehaviour
     {
-        public static QiNetwork Instance { get; private set; }
+        private static QiNetwork _instance;
+
+        /// <summary>Live instance, or null once destroyed. A plain auto-property here is unsafe:
+        /// callers use Instance?.Foo(), and ?. is reference equality, so a torn-down object
+        /// from the previous scene would still be called. See CraftingSystem.</summary>
+        public static QiNetwork Instance => _instance != null ? _instance : null;
 
         [Header("Qi Source")]
         [Tooltip("Position of the Qi source (player base / meditation spot). " +
@@ -34,17 +39,67 @@ namespace CultivationGame.Systems
         private readonly List<QiConduit> _conduits = new();
         private readonly List<BaseMachine> _machines = new();
         private readonly HashSet<QiConduit> _connectedConduits = new();
+        private readonly Dictionary<QiConduit, QiConduit> _linkParent = new(); // conduit → conduit it draws from (null = the source)
         private readonly Queue<QiConduit> _connectivityQueue = new();
         private ReadOnlyCollection<BaseMachine> _registeredMachines;
 
         private bool _networkDirty = true;
         private float _totalDemand;
         private float _powerUpdateTimer;
+        private float _sinceLastDrain;
         private bool _sourceIsMobile;
         private bool _playerHasQi = true;
 
         // --- Public API ---
         public float TotalDemand => _totalDemand;
+        public Vector3 SourcePosition => qiSourcePoint != null ? qiSourcePoint.position : transform.position;
+        public float SourceRadius => qiSourceRadius;
+        /// <summary>World point conduit beams attach to at the Qi source.</summary>
+        public Vector3 SourceLinkPoint
+        {
+            get
+            {
+                var p = SourcePosition;
+                var col = qiSourcePoint != null ? qiSourcePoint.GetComponentInChildren<Collider>() : null;
+                return new Vector3(p.x, col != null ? col.bounds.max.y + 0.3f : p.y + 2.2f, p.z);
+            }
+        }
+
+        /// <summary>Would a conduit at this position link to the source or a connected conduit?</summary>
+        public bool WouldConduitConnect(Vector3 position, float connectionRadius)
+        {
+            if ((position - SourcePosition).sqrMagnitude <= qiSourceRadius * qiSourceRadius) return true;
+            float r2 = connectionRadius * connectionRadius;
+            foreach (var c in _connectedConduits)
+                if (c != null && (c.transform.position - position).sqrMagnitude <= r2) return true;
+            return false;
+        }
+
+        /// <summary>Is this world position inside the machine radius of a connected conduit?</summary>
+        public bool IsPositionPowered(Vector3 position)
+        {
+            foreach (var c in _connectedConduits)
+            {
+                if (c == null) continue;
+                float r2 = c.MachineRadius * c.MachineRadius;
+                if ((c.transform.position - position).sqrMagnitude <= r2) return true;
+            }
+            return false;
+        }
+
+        /// <summary>The point a connected conduit draws its Qi from (source or parent conduit).</summary>
+        public bool TryGetLink(QiConduit conduit, out Vector3 point)
+        {
+            point = default;
+            if (conduit == null || !_connectedConduits.Contains(conduit)) return false;
+            if (_linkParent.TryGetValue(conduit, out var parent) && parent != null)
+            {
+                point = parent.LinkPoint;
+                return true;
+            }
+            point = SourceLinkPoint;
+            return true;
+        }
         public int ConnectedConduitCount => _connectedConduits.Count;
         public ReadOnlyCollection<BaseMachine> RegisteredMachines =>
             _registeredMachines ??= _machines.AsReadOnly();
@@ -55,12 +110,12 @@ namespace CultivationGame.Systems
         /// </summary>
         public static QiNetwork GetOrCreate()
         {
-            if (Instance != null) return Instance;
+            if (_instance != null) return _instance;
 
             var existing = FindFirstObjectByType<QiNetwork>();
             if (existing != null)
             {
-                Instance = existing;
+                _instance = existing;
                 return existing;
             }
 
@@ -70,12 +125,12 @@ namespace CultivationGame.Systems
 
         private void Awake()
         {
-            if (Instance != null && Instance != this)
+            if (_instance != null && _instance != this)
             {
                 Destroy(gameObject);
                 return;
             }
-            Instance = this;
+            _instance = this;
 
             ResolveQiSource();
         }
@@ -92,8 +147,8 @@ namespace CultivationGame.Systems
 
         private void OnDestroy()
         {
-            if (Instance == this)
-                Instance = null;
+            if (_instance == this)
+                _instance = null;
         }
 
         private void HandleQiChanged(double current, double max)
@@ -127,6 +182,7 @@ namespace CultivationGame.Systems
 
         private void LateUpdate()
         {
+            _sinceLastDrain += Time.deltaTime;
             _powerUpdateTimer -= Time.deltaTime;
             bool powerTick = _powerUpdateTimer <= 0f;
 
@@ -142,9 +198,12 @@ namespace CultivationGame.Systems
             {
                 _powerUpdateTimer = PowerUpdateInterval;
                 UpdatePowerState();
+                // Drain on the same cadence as the power state it depends on. Billing
+                // the accumulated interval keeps the total identical to per-frame
+                // deduction without broadcasting qi changes 60 times a second.
+                ConsumeQi(_sinceLastDrain);
+                _sinceLastDrain = 0f;
             }
-
-            ConsumeQi();
         }
 
         // ------------------------------------------------------------------ //
@@ -201,6 +260,7 @@ namespace CultivationGame.Systems
         private void RebuildConnectivity()
         {
             _connectedConduits.Clear();
+            _linkParent.Clear();
 
             Vector3 sourcePos = qiSourcePoint != null
                 ? qiSourcePoint.position
@@ -212,9 +272,11 @@ namespace CultivationGame.Systems
             float sourceRadiusSq = qiSourceRadius * qiSourceRadius;
             foreach (var conduit in _conduits)
             {
+                if (conduit == null) continue;
                 if ((conduit.transform.position - sourcePos).sqrMagnitude <= sourceRadiusSq)
                 {
                     _connectedConduits.Add(conduit);
+                    _linkParent[conduit] = null;
                     queue.Enqueue(conduit);
                 }
             }
@@ -226,18 +288,20 @@ namespace CultivationGame.Systems
                 float connectRadiusSq = current.ConnectionRadius * current.ConnectionRadius;
                 foreach (var other in _conduits)
                 {
-                    if (_connectedConduits.Contains(other)) continue;
+                    if (other == null || _connectedConduits.Contains(other)) continue;
 
                     float distSq = (current.transform.position - other.transform.position).sqrMagnitude;
                     if (distSq <= connectRadiusSq)
                     {
                         _connectedConduits.Add(other);
+                        _linkParent[other] = current;
                         queue.Enqueue(other);
                     }
                 }
             }
 
             // Update conduit connected state
+            _conduits.RemoveAll(c => c == null);
             foreach (var conduit in _conduits)
                 conduit.IsConnected = _connectedConduits.Contains(conduit);
         }
@@ -292,30 +356,34 @@ namespace CultivationGame.Systems
         /// When the player runs dry, HandleQiChanged flips _playerHasQi and the next
         /// power update stalls all consuming machines.
         /// </summary>
-        private void ConsumeQi()
+        /// <param name="elapsed">Seconds of production to bill for.</param>
+        private void ConsumeQi(float elapsed)
         {
-            _totalDemand = 0f;
+            float demand = 0f;
 
             foreach (var machine in _machines)
             {
-                if (machine == null || !machine.IsPowered) continue;
+                if (machine == null || !machine.IsPowered || machine.IsStandby) continue;
                 if (!machine.IsProcessing) continue;
                 if (machine.IsWaitingForOutput) continue;
                 if (machine.MachineData == null) continue;
 
-                _totalDemand += machine.MachineData.qiConsumptionRate;
+                demand += machine.MachineData.qiConsumptionRate;
             }
-
-            if (_totalDemand <= 0f) return;
-
-            float qiToDeduct = _totalDemand * Time.deltaTime;
 
             // Deduct Qi from the player via the existing AddQi event (negative value).
             // PlayerStats clamps at 0 — it can never go negative.
-            GameEvents.RaiseAddQi(-qiToDeduct);
+            if (demand > 0f && elapsed > 0f)
+                GameEvents.RaiseAddQi(-demand * elapsed);
 
-            // Raise network status event for UI
-            GameDataEvents.RaiseQiNetworkChanged(_totalDemand, 0f);
+            // Publish every change, including the drop back to zero: skipping that
+            // left the dashboard showing the last non-zero demand after the factory
+            // went idle.
+            if (!Mathf.Approximately(demand, _totalDemand))
+            {
+                _totalDemand = demand;
+                GameDataEvents.RaiseQiNetworkChanged(_totalDemand, 0f);
+            }
         }
     }
 }

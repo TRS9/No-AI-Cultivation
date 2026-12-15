@@ -1,0 +1,17 @@
+{
+  "success": true,
+  "command": "command test_status",
+  "data": {
+    "command": "test_status",
+    "parameters": {},
+    "result": "{\r\n  \"status\": \"completed\",\r\n  \"duration\": 0.37,\r\n  \"summary\": {\r\n    \"total\": 3,\r\n    \"passed\": 2,\r\n    \"failed\": 1,\r\n    \"skipped\": 0,\r\n    \"inconclusive\": 0\r\n  },\r\n  \"results\": [\r\n    {\r\n      \"FullName\": \"CultivationGame.Tests.OreDepositVisualTests.ImportedScaleDoesNotMoveAnchorOrInflateTheNewDeposit\",\r\n      \"Status\": \"Passed\",\r\n      \"Duration\": 0.1081365,\r\n      \"Message\": null,\r\n      \"StackTrace\": null\r\n    },\r\n    {\r\n      \"FullName\": \"CultivationGame.Tests.OreDepositVisualTests.RebuildingPreservesOneDepositAndItsTint\",\r\n      \"Status\": \"Passed\",\r\n      \"Duration\": 0.0030948,\r\n      \"Message\": null,\r\n      \"StackTrace\": null\r\n    },\r\n    {\r\n      \"FullName\": \"CultivationGame.Tests.OreDepositVisualTests.SavedDepletionDimsMineralsAndLeavesHostRockUnchanged\",\r\n      \"Status\": \"Failed\",\r\n      \"Duration\": 0.01055,\r\n      \"Message\": \"  Expected: RGBA(0.240, 0.120, 0.036, 0.300)\\r\\n  But was:  RGBA(1.000, 1.000, 1.000, 1.000)\\r\\n\",\r\n      \"StackTrace\": \"at CultivationGame.Tests.OreDepositVisualTests.SavedDepletionDimsMineralsAndLeavesHostRockUnchanged () [0x000a2] in C:\\\\Users\\\\trs13\\\\OneDrive\\\\Dokumente\\\\Cultivation Games\\\\Unity\\\\No AI Cultivation\\\\Assets\\\\_Project\\\\Tests\\\\EditMode\\\\OreDepositVisualTests.cs:67\\r\\n\"\r\n    }\r\n  ]\r\n}",
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "C:\\Users\\trs13\\OneDrive\\Dokumente\\Cultivation Games\\Unity\\No AI Cultivation"
+    },
+    "success": true
+  },
+  "errors": [],
+  "warnings": []
+}

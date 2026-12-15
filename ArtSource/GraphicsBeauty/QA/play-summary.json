@@ -1,0 +1,718 @@
+{
+  "fullRun": {
+    "total": 87,
+    "passed": 86,
+    "failed": 1,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "focusedRun": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "finalUniqueCases": 87,
+  "passed": 87,
+  "failed": 0,
+  "reasonForFocusedRun": "The asset integration test expected the superseded character shader name. Updated its expected material to the new anime graph; skeleton and dialogue checks then passed.",
+  "cases": [
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Chain_ExtractorCrusherFurnaceStorage_ProducesIngotsWhenPowered",
+      "Status": "Passed",
+      "Duration": 6.818777,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Chest_SaveLoadPreservesSlotPositionsAndDoesNotDuplicateSharedBuffer",
+      "Status": "Passed",
+      "Duration": 0.4048312,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Conduit_ReportsLinkAndPowerCoverage",
+      "Status": "Passed",
+      "Duration": 0.0550447,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Dashboard_ReportsActualBatchBlockedOutputAndQiSupply",
+      "Status": "Passed",
+      "Duration": 0.9577834,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Extractor_MayCoverItsVeinAndNeedsOne",
+      "Status": "Passed",
+      "Duration": 0.0474527,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Extractor_SnapsToNonGridVeinCenterAndCannotMineBesideIt",
+      "Status": "Passed",
+      "Duration": 0.945421,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Grid_EvenFootprintsAreCentredOnTheirCells",
+      "Status": "Passed",
+      "Duration": 0.044542,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.LimitedVein_StillDepletesAndReportsRemaining",
+      "Status": "Passed",
+      "Duration": 0.0536644,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.MachineFeedback_UsesCombinedIngredientsAndDetectsFullOutputBeforeStarting",
+      "Status": "Passed",
+      "Duration": 0.0437321,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.MeditationHealing_OnlyChargesForMissingHealth",
+      "Status": "Passed",
+      "Duration": 0.295322,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.PassiveQi_SustainsAffordableMachines_AndExcessDemandDrainsReserve",
+      "Status": "Passed",
+      "Duration": 2.5558411,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Pipe_MixedChestSkipsBlockedItemAndFillsExistingStack",
+      "Status": "Passed",
+      "Duration": 0.4425207,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.PipeChain_CarriesItemsPastOneRun_OneWayOnly_AndSurvivesSaveLoad",
+      "Status": "Passed",
+      "Duration": 0.0863596,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.PipeChain_DismantlingARunLeavesTheFeedOpenAndRefundsWhatItCarried",
+      "Status": "Passed",
+      "Duration": 0.0748651,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Pipes_ChargePerLengthRejectDuplicatesAndRefund",
+      "Status": "Passed",
+      "Duration": 1.052552,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Pipes_FitRotatedSocketsFollowMovedMachinesAndKeepCurvedUVs",
+      "Status": "Passed",
+      "Duration": 0.3499702,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Pipes_SharedSocketFittingSurvivesDismantlingFirstRun",
+      "Status": "Passed",
+      "Duration": 0.4510394,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Placement_RejectsObstructionSlopeRangeAndMissingResources",
+      "Status": "Passed",
+      "Duration": 0.0900924,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.PlacementTool_GhostFollowsAimAndConfirmPlaces_ThenPipeToolPicksSource",
+      "Status": "Passed",
+      "Duration": 0.5625499,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.RecipeRealmRequirement_PreservesInputsAndUnlocksWithoutInteraction",
+      "Status": "Passed",
+      "Duration": 1.7124022,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.RepeatPlacementKeepsPreviewAndRechecksOccupiedCellsAndCosts",
+      "Status": "Passed",
+      "Duration": 0.0976258,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.RoutingJunctions_LegacyMergerOutputIsRestoredWithoutLoss",
+      "Status": "Passed",
+      "Duration": 0.1017854,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.RoutingJunctions_MergesTwoInputsAndReturnsARejectedDelivery",
+      "Status": "Passed",
+      "Duration": 0.0705988,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.RoutingJunctions_SplitterAlternatesAndSkipsBlockedOrFilteredBranches",
+      "Status": "Passed",
+      "Duration": 0.0552322,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.RoutingJunctions_WorkWithNormalPlacementAndRoundTripSharedBuffers",
+      "Status": "Passed",
+      "Duration": 0.0834121,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.SaveLoad_RestoresEveryMachinePipeAndBuffer",
+      "Status": "Passed",
+      "Duration": 0.1246355,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Standby_PreservesPaidBatchAcrossSaveAndStopsQiDrain",
+      "Status": "Passed",
+      "Duration": 2.4756144,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.UnlimitedVein_NeverDepletesAndAlwaysFillsTheRequest",
+      "Status": "Passed",
+      "Duration": 0.0408894,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.VeinLoad_ReplacesPendingRespawnTimer",
+      "Status": "Passed",
+      "Duration": 0.8431162,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.VeinValidation_DefersParticleCreationAndRefreshesOnlyOnce",
+      "Status": "Passed",
+      "Duration": 0.0621522,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.Backstab_RequiresPositionBehindTargetAndImpactCannotRepeat",
+      "Status": "Passed",
+      "Duration": 0.6380729,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.DeepWater_FloatsMovesAndRespectsMeditationBlocking",
+      "Status": "Passed",
+      "Duration": 3.898975,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.FloatingBody_SettlesAndFallsWhenWaterIsRemoved",
+      "Status": "Passed",
+      "Duration": 3.6908053,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.HardLanding_PlantsFeetDespiteHeldForwardInput",
+      "Status": "Passed",
+      "Duration": 1.4457715,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.HeavyAttack_BlockedInputCancelsChargeAndAReleasedChargePaysOnce",
+      "Status": "Passed",
+      "Duration": 2.1531472,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.Jump_HasBoundedHeight_AndSettlesWithoutHorizontalDrift",
+      "Status": "Passed",
+      "Duration": 1.6913807,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.MeditationAndDeath_BlockMovementAndJump_UntilBothAreCleared",
+      "Status": "Passed",
+      "Duration": 0.4970873,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.PerfectDodge_OnlyRefundsOnceAndOnlyInsideItsInvulnerabilityWindow",
+      "Status": "Passed",
+      "Duration": 0.4919824,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.QiLeap_PersistsAboveFirstStage_AndAllowsOnlyOneAirJump",
+      "Status": "Passed",
+      "Duration": 0.8757816,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.QiLeap_WithoutQi_DoesNotFireAndLeavesTheFallIntact",
+      "Status": "Passed",
+      "Duration": 0.7291134,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.RangedBolt_ReachesAnElevatedTargetAndStopsAtCover",
+      "Status": "Passed",
+      "Duration": 0.9915956,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.ShallowWater_WadesOnTheFloorWithoutTreatingWaterAsGround",
+      "Status": "Passed",
+      "Duration": 1.5925053,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.SprintRelease_BrakesWithinPointThreeFiveMetres",
+      "Status": "Passed",
+      "Duration": 0.907394,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.UphillSprint_StaysGrounded",
+      "Status": "Passed",
+      "Duration": 1.3700471,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.Alchemy_ButtonReenablesAfterCraftAndRefreshesQiAndReopening",
+      "Status": "Passed",
+      "Duration": 77.5420472,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.BuildUi_BreakthroughIsCenteredExclusiveAndCancelsOldResultTimers",
+      "Status": "Passed",
+      "Duration": 6.492656,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.BuildUi_KeepsHotbarCenteredAndPlacementStatusCompact",
+      "Status": "Passed",
+      "Duration": 3.6947627,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.BuildUi_MachineHoverUsesGraphRespectsOcclusionAndClears",
+      "Status": "Passed",
+      "Duration": 3.5450709,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.ColdLoad_GrottoBootstrapsRigAndRetainsReturnTicket",
+      "Status": "Passed",
+      "Duration": 15.4711588,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.CultivationEconomy_AllNewNectarAndPillBatchesProcessOnRealMachines",
+      "Status": "Passed",
+      "Duration": 7.3289559,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.CultivationEconomy_FullQiDoesNotUnlockBreakthroughAndSuccessPreservesOverflow",
+      "Status": "Passed",
+      "Duration": 2.1745997,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.CultivationEconomy_PillsRemainPotentAndProgressSurvivesSaveLoad",
+      "Status": "Passed",
+      "Duration": 1.9567907,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.CultivationEconomy_ProgressSurvivesReloadAndNewGameResetsIt",
+      "Status": "Passed",
+      "Duration": 3.3876713,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.EffectsPolish_FullBodyActionsSuppressUpperBodyOverride",
+      "Status": "Passed",
+      "Duration": 2.5968872,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.EffectsPolish_RuneFollowsSlopeFadesAndReleasesMesh",
+      "Status": "Passed",
+      "Duration": 4.1433029,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.FactoryOverview_KeepsStylesFitsBelowObjectiveAndTabsStayInteractive",
+      "Status": "Passed",
+      "Duration": 4.9633971,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.GeneratedRealms_HaveDryConnectedTrailsWaterAndWorkingEnemies",
+      "Status": "Passed",
+      "Duration": 14.6476568,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.Grotto_PreservesCameraGroundPauseExitAndNewGame",
+      "Status": "Passed",
+      "Duration": 10.8938083,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.GrottoExit_RecoversMissingReturnTicket",
+      "Status": "Passed",
+      "Duration": 5.7873245,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.Inventory_FirstOpenAndReopenShowAllItemsWithoutTabClick",
+      "Status": "Passed",
+      "Duration": 1.8782632,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.Load_RestoresGatheredPickupAndClosesPreviouslyOpenedGate",
+      "Status": "Passed",
+      "Duration": 8.234431,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.MachineInspector_ContainsRowsAndHidesDashboard",
+      "Status": "Passed",
+      "Duration": 3.2258648,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.MeditationMovement_RealmHoverPreservesPhysicsAndCancels",
+      "Status": "Passed",
+      "Duration": 9.8569093,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.MinorRealm_SaveAndPortalReturnPreserveInventoryAndSeed",
+      "Status": "Passed",
+      "Duration": 7.0326094,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.MountainArrival_AvoidsCliffEdge",
+      "Status": "Passed",
+      "Duration": 7.2856886,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.NewGameButton_Twice_ResetsPlayerTutorialAndLiveUI",
+      "Status": "Passed",
+      "Duration": 8.2588057,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.PillEffectsAndToleranceSurviveGrottoPortalRoundTripAndLoad",
+      "Status": "Passed",
+      "Duration": 5.915946,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.PillHUD_GroupsTwoDosesAndClearsOnReset",
+      "Status": "Passed",
+      "Duration": 2.4092334,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.RealmPortalEntry_CompletesObjectiveAcrossReturn",
+      "Status": "Passed",
+      "Duration": 15.128288,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.RecipeBook_OnePagePerProductTracesChainsAndOpensFromInventory",
+      "Status": "Passed",
+      "Duration": 2.6104937,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.StatsPage_ShowsLiveRealmRates_AndTableGeometryMatchesStation",
+      "Status": "Passed",
+      "Duration": 3.419213,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.StorageScreen_DepositAndTakeAllConserveItems",
+      "Status": "Passed",
+      "Duration": 2.8687663,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.StyleCast_EnemyVariantsKeepMaterialColoursAndCombatLifecycle",
+      "Status": "Passed",
+      "Duration": 15.9750422,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.StyleCast_PlayerUsesOwnSkeletonAndDialogueClosesCleanly",
+      "Status": "Passed",
+      "Duration": 6.1987707,
+      "Message": null,
+      "StackTrace": null,
+      "report": "character-test.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.Tutorial_OutOfOrderEvidenceAndPartialProgressSurviveLoad",
+      "Status": "Passed",
+      "Duration": 1.9363854,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.TutorialCompletion_HidesAndDoesNotReappearUntilNewTutorial",
+      "Status": "Passed",
+      "Duration": 7.2389053,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.Workshop_CommissionSurvivesTravelAndRewardsOnlyOnce",
+      "Status": "Passed",
+      "Duration": 58.9949928,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.TraversalCourseTests.Beam_NarrowPathWithGap_IsCrossedWithOneJump",
+      "Status": "Passed",
+      "Duration": 9.5900395,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.TraversalCourseTests.Downhill30_StaysGroundedWithoutFallFlicker",
+      "Status": "Passed",
+      "Duration": 1.4354174,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.TraversalCourseTests.Jump_WorksWhileStandingOnAPlacedMachine",
+      "Status": "Passed",
+      "Duration": 1.1062526,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.TraversalCourseTests.Ledges_DropsLandSafely_And_TowerDropIsHardLanding",
+      "Status": "Passed",
+      "Duration": 12.5959379,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.TraversalCourseTests.Slopes_UpTo40Degrees_AreClimbed_And50DegreesIsNot",
+      "Status": "Passed",
+      "Duration": 20.7837094,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.TraversalCourseTests.Stairs_EveryClimbableStepHeight_IsClimbedWhileSprinting",
+      "Status": "Passed",
+      "Duration": 15.0796388,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.TraversalCourseTests.Stairs_EveryStepHeight_IsClimbedAndDescendedWithoutJumping",
+      "Status": "Passed",
+      "Duration": 22.6568101,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.TraversalCourseTests.StandingStill_OnStairsAndSlope_DoesNotSlide",
+      "Status": "Passed",
+      "Duration": 13.7591063,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.TraversalCourseTests.TurnInPlace_ReversesFacingQuicklyWithoutDrift",
+      "Status": "Passed",
+      "Duration": 0.9002624,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.TraversalCourseTests.Walls_HalfMetreWallBlocksWalking_AndIsJumpedOver",
+      "Status": "Passed",
+      "Duration": 4.9357111,
+      "Message": null,
+      "StackTrace": null,
+      "report": "play-tests.json"
+    }
+  ]
+}

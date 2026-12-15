@@ -1,0 +1,28 @@
+{
+  "success": true,
+  "command": "command run_script",
+  "data": {
+    "command": "run_script",
+    "parameters": {
+      "file": "AgentScripts/StyleCastIntegration.cs",
+      "entry": "StyleCastIntegration.Install",
+      "timeout_ms": "60000"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 340,
+      "executeMs": 1039,
+      "assemblyName": "PipelineRunScript_StyleCastIntegration_9bd07c48a51141d3b0d43a3880c8e110",
+      "success": true,
+      "result": "Updated player LOD meshes while retaining its controller/avatar; guard and caster rigged variants installed; Elder Shen added through the existing NPC dialogue system."
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "C:\\Users\\trs13\\OneDrive\\Dokumente\\Cultivation Games\\Unity\\No AI Cultivation"
+    },
+    "success": true
+  },
+  "errors": [],
+  "warnings": []
+}
