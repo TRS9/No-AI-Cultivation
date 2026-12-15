@@ -8,8 +8,9 @@ namespace CultivationGame.Systems
 {
     /// <summary>One local copy of the sky and one directional light per outdoor scene.</summary>
     [DefaultExecutionOrder(500)]
-    public sealed class ValleyLight : MonoBehaviour
+    public sealed class DayNightCycle : MonoBehaviour
     {
+        [SerializeField] private DayNightPreset preset;
         Light sun;
         Material sky, original;
         Color noon, haze, ambient, equator, ground;
@@ -29,21 +30,6 @@ namespace CultivationGame.Systems
             lamp.range = range;
             lamp.enabled = false;
             return lamp;
-        }
-
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void Register()
-        {
-            SceneManager.sceneLoaded -= Enter;
-            SceneManager.sceneLoaded += Enter;
-        }
-
-        static void Enter(Scene scene, LoadSceneMode mode)
-        {
-            if (scene.name != "Universe" && scene.name != "MinorRealm" && scene.name != "Grotto") return;
-            var host = new GameObject("Realm atmosphere");
-            SceneManager.MoveGameObjectToScene(host, scene);
-            host.AddComponent<ValleyLight>();
         }
 
         void Start()
@@ -110,13 +96,14 @@ namespace CultivationGame.Systems
 
         void Update()
         {
+            if (SceneManager.GetActiveScene() != gameObject.scene) return;
             var state = ValleyJourney.State;
             state.daylight = Mathf.Repeat(state.daylight + Time.deltaTime, ValleyJourney.CycleSeconds);
             if (Time.time < nextTick) return;
             nextTick = Time.time + .1f;
             var camera = Camera.main;
             if (camera) transform.position = camera.transform.position - Vector3.up * 2;
-            if (!sun || SceneManager.GetActiveScene() != gameObject.scene) return;
+            if (!sun) return;
             float phase = state.daylight / ValleyJourney.CycleSeconds * Mathf.PI * 2 - .65f;
             float altitude = Mathf.Cos(phase);
             float night = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.12f,-.58f,altitude));
@@ -141,13 +128,17 @@ namespace CultivationGame.Systems
             }
             sun.transform.rotation = Quaternion.Euler(Mathf.Lerp(14, elevation, noonWeight + night * .38f),
                 rotation + Mathf.Sin(phase) * 64, 0);
-            sun.intensity = intensity * Mathf.Lerp(.72f + .28f * noonWeight, .52f, night);
-            sun.color = Tint(noon, new Color(1,.65f,.4f), new Color(.53f,.69f,1), amber, night);
-            RenderSettings.ambientSkyColor = Tint(ambient * 1.12f, new Color(.76f,.63f,.69f), new Color(.47f,.58f,.78f), amber, night);
+            float t = preset ? preset.ElevationIndex(phase) : 1f;
+            sun.useColorTemperature = preset != null;
+            if (preset) sun.colorTemperature = preset.kelvin.Evaluate(t);
+            sun.intensity = intensity * (preset ? preset.brightness.Evaluate(t) : 1);
+            sun.color = preset ? preset.sunlight.Evaluate(t) : noon;
+            RenderSettings.ambientSkyColor = preset ? preset.ambient.Evaluate(t) : ambient;
             RenderSettings.ambientEquatorColor = Tint(equator * 1.12f, new Color(.62f,.47f,.42f), new Color(.32f,.44f,.57f), amber, night);
             RenderSettings.ambientGroundColor = Color.Lerp(ground,new Color(.15f,.23f,.28f),night);
-            RenderSettings.fogColor = Tint(haze, new Color(.97f,.65f,.45f), new Color(.13f,.23f,.39f), amber, night);
-            RenderSettings.fogDensity = density * (1 + amber * .24f + night * .12f);
+            Color skyHaze = preset ? preset.haze.Evaluate(t) : haze;
+            RenderSettings.fogColor = valley ? skyHaze : Color.Lerp(skyHaze, haze, .4f * noonWeight);
+            RenderSettings.fogDensity = (valley && preset ? preset.fogDensity : density) * (1 + amber * .24f + night * .12f);
             if (sky)
             {
                 sky.SetFloat(ShaderIds.Twilight, amber);

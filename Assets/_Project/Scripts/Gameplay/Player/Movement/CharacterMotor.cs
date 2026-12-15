@@ -38,6 +38,16 @@ namespace CultivationGame.Player
         public void ResetMotion()
         {
             Velocity = Vector3.zero;
+            // A portal or an older checkpoint may give the floor point instead
+            // of the capsule origin. Only lift embedded feet, never snap a jump down.
+            if (_capsule && _body && _capsule.enabled)
+            {
+                float feet = (_capsule.height * .5f - _capsule.center.y) * Mathf.Abs(transform.lossyScale.y);
+                if (Physics.Raycast(_body.position + Vector3.up * .25f, Vector3.down, out var surface,
+                        feet + .25f, 1 << PhysicsLayers.Terrain, QueryTriggerInteraction.Ignore)
+                    && surface.normal.y >= .643f && surface.point.y > _body.position.y - feet + .001f)
+                    _body.position = surface.point + Vector3.up * (feet + .002f);
+            }
             _support = null;
             GroundNormal = Vector3.up;
         }
