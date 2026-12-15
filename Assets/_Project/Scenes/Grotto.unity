@@ -4737,11 +4737,12 @@ MonoBehaviour:
   spiritSenseBuildDistance: 40
   obstructionHeight: 2.2
   dismantleRefund: 1
-  extractorVeinRange: 4
   maxPipeLength: 24
   pipeCostSegment: 4
+  defaultPipeRoutingMode: 0
   ghostValidMaterial: {fileID: 2100000, guid: b62c023084779bf439eaf0eb239ed152, type: 2}
   ghostInvalidMaterial: {fileID: 2100000, guid: d03106b82bbfeaa46aecb9ea4da4b139, type: 2}
+  showGridOnPlacement: 1
   placeAction: {fileID: 11400000, guid: d59227f4d264d1c4e8f62238868a8c9f, type: 2}
   cancelAction: {fileID: 11400000, guid: 538cd7d01a231ef4b9976864a5318646, type: 2}
   rotateAction: {fileID: 11400000, guid: d638db8ff1e0cbc418468b2a9b79b56d, type: 2}

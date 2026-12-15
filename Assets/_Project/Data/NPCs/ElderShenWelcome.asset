@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5aa2034f99f144428a7e8852f3324579, type: 3}
   m_Name: ElderShenWelcome
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.DialogueNode
-  dialogueText: "Keep your voice down. The wardens count our ingots every night. What they never count is how many of us still remember the way out."
+  dialogueText: Keep your voice down. The wardens count our ingots every night. What
+    they never count is how many of us still remember the way out.
   choices:
   - choiceText: I want to take the oath.
     nextNode: {fileID: 11400000, guid: 6ac495aad31841e3bc88a013b5545a1d, type: 2}
@@ -22,3 +23,6 @@ MonoBehaviour:
     nextNode: {fileID: 11400000, guid: af7b3a17379644b98b5a0a266d7f04ff, type: 2}
   - choiceText: Until next time.
     nextNode: {fileID: 0}
+  offersValleyOath: 0
+  completedText: 
+  waitingText: 

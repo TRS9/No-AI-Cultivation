@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: CrushIronOre
   m_EditorClassIdentifier: 
   recipeId: f2e226a7c85149cc9c908edfe4c80321
-  legacySaveName: CrushIronOre
   recipeName: Crush Iron Ore
   description: Grind raw iron ore into iron powder.
+  hideFromPlayerMenu: 0
   inputs:
   - item: {fileID: 11400000, guid: 98407529277e04a42886f1dc6beb7720, type: 2}
     amount: 2

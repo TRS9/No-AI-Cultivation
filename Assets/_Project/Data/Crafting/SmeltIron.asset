@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: SmeltIron
   m_EditorClassIdentifier: 
   recipeId: b68ba715d4e808b47a7d995f00693514
-  legacySaveName: SmeltIron
   recipeName: Smelt Iron
   description: Smelt iron powder into an iron ingot.
+  hideFromPlayerMenu: 0
   inputs:
   - item: {fileID: 11400000, guid: 549b25deba484c239fc5a299b58eed1c, type: 2}
     amount: 3

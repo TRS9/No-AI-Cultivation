@@ -25,6 +25,11 @@ MonoBehaviour:
   recoverTime: 0.6
   attackArc: 100
   hitStagger: 0.25
+  archetype: 0
+  preferredRange: 9
+  projectileSpeed: 16
+  projectileLifetime: 3
+  projectileColor: {r: 0.7, g: 0.45, b: 1, a: 1}
   detectionRange: 20
   attackRange: 3
   patrolRadius: 4

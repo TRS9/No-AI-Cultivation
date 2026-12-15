@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: SmeltCopper
   m_EditorClassIdentifier: 
   recipeId: 9aeb619bd08ed6d4c9eafa763f75399a
-  legacySaveName: SmeltCopper
   recipeName: Smelt Copper
   description: Smelt raw copper ore into a copper ingot.
+  hideFromPlayerMenu: 0
   inputs:
   - item: {fileID: 11400000, guid: 70023b6a22e6cb541ad8460b0efd75da, type: 2}
     amount: 2

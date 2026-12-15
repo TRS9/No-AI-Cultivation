@@ -24,7 +24,9 @@ Material:
     serializedVersion: 3
     m_TexEnvs: []
     m_Ints: []
-    m_Floats: []
+    m_Floats:
+    - _Night: 0
+    - _Twilight: 0
     m_Colors:
     - _Horizon: {r: 0.76, g: 0.85, b: 0.87, a: 1}
     - _SunTint: {r: 1, g: 0.85, b: 0.58, a: 1}

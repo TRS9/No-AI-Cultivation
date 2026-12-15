@@ -500,7 +500,29 @@ namespace CultivationGame.Editor
             surface.layerMask = (1 << LayerMask.NameToLayer("Terrain")) | (1 << 0) | (1 << LayerMask.NameToLayer("Interactable"));
             surface.useGeometry = NavMeshCollectGeometry.PhysicsColliders;
             surface.overrideVoxelSize = true; surface.voxelSize = 0.2f;
+            var scenePath = surfaceGo.scene.path;
+            if (string.IsNullOrEmpty(scenePath))
+                throw new System.InvalidOperationException("Save the scene before baking navigation.");
+            string folder = System.IO.Path.GetDirectoryName(scenePath).Replace('\\', '/');
+            string path = $"{folder}/NavMesh_{surfaceGo.scene.name}.asset";
+            var saved = AssetDatabase.LoadAssetAtPath<NavMeshData>(path);
             surface.BuildNavMesh();
+            var baked = surface.navMeshData;
+            if (!baked) throw new System.InvalidOperationException("Navigation bake produced no data.");
+            if (saved)
+            {
+                surface.RemoveData();
+                EditorUtility.CopySerialized(baked, saved);
+                surface.navMeshData = saved;
+                surface.AddData();
+                Object.DestroyImmediate(baked);
+            }
+            else AssetDatabase.CreateAsset(baked, path);
+            surface.navMeshData.name = $"NavMesh_{surfaceGo.scene.name}";
+            EditorUtility.SetDirty(surface.navMeshData);
+            EditorUtility.SetDirty(surface);
+            AssetDatabase.SaveAssetIfDirty(surface.navMeshData);
+            EditorSceneManager.MarkSceneDirty(surfaceGo.scene);
             Debug.Log($"NavMesh baked: {NavMesh.CalculateTriangulation().vertices.Length} vertices.");
         }
 
