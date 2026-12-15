@@ -3,7 +3,7 @@
 - Build controls are docked above the hotbar in both camera modes, with wrapping and bounded widths. They hide under menus. The hotbar can shrink on narrow panels.
 - The realm HUD has one realm/stage label; the redundant numeric substage label and its binding were removed.
 - Breakthrough uses the common exclusive-panel lifecycle. The factory overview hides while confirmation/results are visible and returns on close. The dialog is centered without inheriting the shared panel's extra positional offset, fits narrow panels, and cancels superseded result timers.
-- Machine hover uses the native-node `MachineHover.shadergraph` and shared `BuildHover.mat`. Third-person crosshair and Spirit Sense pointer aim both work; walls and UI block hover. Temporary overlays follow moving parts without changing their materials, collisions, or production feedback.
+- Machine hover uses the native-node `MachineHover.shadergraph` and shared `M_BuildHover.mat`. Third-person crosshair and Spirit Sense pointer aim both work; walls and UI block hover. Temporary overlays follow moving parts without changing their materials, collisions, or production feedback.
 
 ## Verification
 

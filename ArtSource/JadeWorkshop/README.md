@@ -6,7 +6,7 @@ The visual language uses glazed jade ceramic, bronze bindings, dark iron mechani
 
 ## Editable materials
 
-`Assets/_Project/Shaders/Workshop/WorkshopSurface.shadergraph` and `WorkshopQi.shadergraph` are native URP Lit Shader Graphs, authored through the installed Shader Graph editor API. They expose glaze colour, pigment variation/scale, metallic, polish, emission, and production activity. The Qi graph pulses only the active contribution; dormant glow stays steady. Eight shared materials live under `Assets/_Project/Art/Materials/JadeWorkshop`. Spirit pipes use the same Qi and bronze materials while retaining their dynamic connection geometry.
+`Assets/_Project/Art/Shaders/Workshop/WorkshopSurface.shadergraph` and `WorkshopQi.shadergraph` are native URP Lit Shader Graphs, authored through the installed Shader Graph editor API. They expose glaze colour, pigment variation/scale, metallic, polish, emission, and production activity. The Qi graph pulses only the active contribution; dormant glow stays steady. Eight shared materials live under `Assets/_Project/Art/Materials/JadeWorkshop`. Spirit pipes use the same Qi and bronze materials while retaining their dynamic connection geometry.
 
 `AgentScripts/WorkshopShaderGraphs.cs` recreates the graphs using Unity's graph serializer. Run its `Create` entry before `Materials`; wait for asset import to finish between commands. Existing material references and graph asset GUIDs are retained.
 
@@ -22,7 +22,7 @@ Placement registers a small grass exclusion area; demolition removes it and rebu
 
 ### Build-mode hover addition
 
-`Assets/_Project/Shaders/Style/MachineHover.shadergraph` provides the build-mode jade edge glow and a faint surface wash. It uses only native Unlit Shader Graph nodes: Fresnel, time-based pulse, colour, alpha, and a small world-space normal offset. Edit the shared `Assets/_Project/Art/Materials/JadeWorkshop/BuildHover.mat` controls for colour, edge strength, surface wash, and offset. `AgentScripts/StyleGraphs.cs`, entry `CreateHover`, recreates this graph and material separately from the other style graphs.
+`Assets/_Project/Art/Shaders/Style/MachineHover.shadergraph` provides the build-mode jade edge glow and a faint surface wash. It uses only native Unlit Shader Graph nodes: Fresnel, time-based pulse, colour, alpha, and a small world-space normal offset. Edit the shared `Assets/_Project/Art/Materials/JadeWorkshop/M_BuildHover.mat` controls for colour, edge strength, surface wash, and offset. `AgentScripts/StyleGraphs.cs`, entry `CreateHover`, recreates this graph and material separately from the other style graphs.
 
 `PlacementController` selects the visible machine under the crosshair in third person or under the pointer in Spirit Sense. World geometry blocks selection. Menus, pause, placement ghosts, and leaving build mode clear it. `MachineHoverVisual` adds temporary non-colliding render surfaces under each machine part, so gears follow their existing animation. It preserves the machine's shared materials and production property blocks, excludes particles/lines, and casts no extra shadows. The shared material is included through Resources; no prefab or save-data migration is required.
 
