@@ -20,7 +20,9 @@ namespace CultivationGame.Systems
         [SerializeField] bool reverseSpin;
 
         readonly List<Part> parts = new List<Part>();
-        readonly List<(Renderer renderer, Material[] original, Material[] active)> surfaces = new();
+        readonly List<MeshRenderer> surfaces = new();
+        private MaterialPropertyBlock activity;
+        private static readonly int ActivityId = Shader.PropertyToID("_Activity");
         MachineView feedback;
         float phase, previousActivity = -1, motionSpeed;
         public int AnimatedPartCount => parts.Count;
@@ -65,8 +67,7 @@ namespace CultivationGame.Systems
             foreach (var renderer in GetComponentsInChildren<MeshRenderer>())
             {
                 if (!renderer.enabled || renderer.name.StartsWith("StatusLens")) continue;
-                var original = renderer.sharedMaterials;
-                surfaces.Add((renderer, original, new Material[original.Length]));
+                surfaces.Add(renderer);
             }
         }
 
@@ -77,12 +78,15 @@ namespace CultivationGame.Systems
             int level = working ? 2 : connected ? 1 : 0;
             if (level == previousActivity) return;
             if (surfaces.Count == 0) BindSurfaces();
+            // On this forward renderer a per-renderer block keeps the body in
+            // the GPU instancing path. Shared SRP variants split repeated draws.
+            activity ??= new MaterialPropertyBlock();
             foreach (var surface in surfaces)
             {
-                if (!surface.renderer) continue;
-                for (int i = 0; i < surface.original.Length; i++)
-                    surface.active[i] = WorkshopMaterials.Surface(surface.original[i], level);
-                surface.renderer.sharedMaterials = surface.active;
+                if (!surface) continue;
+                surface.GetPropertyBlock(activity);
+                activity.SetFloat(ActivityId, level == 2 ? 1f : level == 1 ? .35f : 0f);
+                surface.SetPropertyBlock(activity);
             }
             previousActivity = level;
         }

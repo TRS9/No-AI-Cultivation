@@ -3,8 +3,8 @@ using UnityEngine;
 
 namespace CultivationGame.Systems
 {
-    // One material per authored surface and power level. The Qi graph animates
-    // emission using shader time, so no renderer needs a per-frame property block.
+    // One shared lens material per status. The Qi graph animates
+    // emission using shader time, instead of setting colors per frame.
     internal static class WorkshopMaterials
     {
         private static readonly Dictionary<(Material, int), Material> Variants = new();
@@ -15,16 +15,6 @@ namespace CultivationGame.Systems
             foreach (var value in Variants.Values)
                 if (value) Object.Destroy(value);
             Variants.Clear();
-        }
-
-        public static Material Surface(Material source, int level)
-        {
-            if (!source || !source.HasProperty("_Activity")) return source;
-            if (level == 0 && source.GetFloat("_Activity") == 0f) return source;
-            if (Variants.TryGetValue((source, level), out var cached) && cached) return cached;
-            var variant = Copy(source);
-            variant.SetFloat("_Activity", level == 2 ? 1f : level == 1 ? .35f : 0f);
-            return Variants[(source, level)] = variant;
         }
 
         public static Material Lamp(Material source, MachineView.Status status, Color color, float emission)
