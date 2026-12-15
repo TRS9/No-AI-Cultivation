@@ -30,6 +30,9 @@ namespace CultivationGame.Systems
         private void Start()
         {
             agent = GetComponent<NavMeshAgent>();
+            // NavMeshSurface registers its baked data in OnEnable. Wait until Start
+            // before activating agents in the additively loaded hub.
+            agent.enabled = true;
             if (!agent.isOnNavMesh || !schedule || !visual)
             {
                 enabled = false;
@@ -66,7 +69,7 @@ namespace CultivationGame.Systems
 
         private void OnDisable()
         {
-            if (seal) seal.SetHeld(false);
+            if (seal && gameObject.activeInHierarchy) seal.SetHeld(false);
             ParticleEffects.Release(ref motes);
         }
 

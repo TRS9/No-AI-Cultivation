@@ -1,5 +1,6 @@
 using UnityEngine;
 using CultivationGame.Core;
+using CultivationGame.UI;
 using CultivationGame.Data;
 
 namespace CultivationGame.Systems
@@ -35,8 +36,11 @@ namespace CultivationGame.Systems
         private LineRenderer _ring;
         private LineRenderer _link;
         private bool _lastConnected;
+        private bool _showing;
+        private static bool ShowNetwork => GameStateMachine.Phase is GamePhase.Building or GamePhase.SpiritSense;
         private bool _visualsBuilt;
         private float _refreshTimer;
+        private Collider _linkCollider;
 
         /// <summary>Set by QiNetwork. True if this conduit is reachable from the Qi source.</summary>
         public bool IsConnected { get; set; }
@@ -49,7 +53,8 @@ namespace CultivationGame.Systems
         {
             get
             {
-                var col = GetComponentInChildren<Collider>();
+                if (!_linkCollider) _linkCollider = GetComponentInChildren<Collider>();
+                var col = _linkCollider;
                 float top = col != null ? col.bounds.max.y : transform.position.y + 3f;
                 return new Vector3(transform.position.x, top - 0.2f, transform.position.z);
             }
@@ -64,6 +69,7 @@ namespace CultivationGame.Systems
         {
             QiNetwork.GetOrCreate().RegisterConduit(this);
             BuildVisuals();
+            _refreshTimer = Mathf.Repeat(transform.position.x * .113f + transform.position.z * .173f, .3f);
         }
 
         private void OnDestroy()
@@ -78,7 +84,7 @@ namespace CultivationGame.Systems
         public void FactoryTick(float delta)
         {
             _refreshTimer -= delta;
-            if (_refreshTimer > 0f && _lastConnected == IsConnected) return;
+            if (_showing == ShowNetwork && (!ShowNetwork || (_refreshTimer > 0f && _lastConnected == IsConnected))) return;
             _refreshTimer = 0.3f;
             RefreshVisuals();
         }
@@ -106,8 +112,15 @@ namespace CultivationGame.Systems
         private void RefreshVisuals()
         {
             if (!_visualsBuilt) return;
+            _showing = ShowNetwork;
+            _ring.enabled = _showing;
+            if (!_showing)
+            {
+                _link.enabled = false;
+                return;
+            }
+            if (_lastConnected != IsConnected) RangeRing.SetColor(_ring, IsConnected ? ConnectedRing : DisconnectedRing);
             _lastConnected = IsConnected;
-            RangeRing.SetColor(_ring, IsConnected ? ConnectedRing : DisconnectedRing);
 
             var network = QiNetwork.Instance;
             if (IsConnected && network != null && network.TryGetLink(this, out Vector3 target))

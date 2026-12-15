@@ -38,6 +38,7 @@ namespace CultivationGame.Systems
         private readonly HashSet<QiConduit> _connectedConduits = new();
         private readonly Dictionary<QiConduit, QiConduit> _linkParent = new(); // conduit → conduit it draws from (null = the source)
         private readonly QiGridModel _grid = new();
+        private readonly List<(Vector3 center, float radiusSq)> _coverage = new();
         private ReadOnlyCollection<BaseMachine> _registeredMachines;
 
         private bool _networkDirty = true;
@@ -266,6 +267,7 @@ namespace CultivationGame.Systems
         private void RebuildConnectivity()
         {
             _connectedConduits.Clear();
+            _coverage.Clear();
             _linkParent.Clear();
 
             Vector3 sourcePos = qiSourcePoint != null
@@ -283,6 +285,7 @@ namespace CultivationGame.Systems
                 conduit.IsConnected = _grid.Connected(i);
                 if (!conduit.IsConnected) continue;
                 _connectedConduits.Add(conduit);
+                _coverage.Add((conduit.transform.position, conduit.MachineRadius * conduit.MachineRadius));
                 int parent = _grid.Link(i);
                 _linkParent[conduit] = parent < 0 ? null : _conduits[parent];
             }
@@ -320,11 +323,11 @@ namespace CultivationGame.Systems
                 return false;
 
             Vector3 machinePos = machine.transform.position;
-            foreach (var conduit in _connectedConduits)
+            // Never cross the engine boundary once for each machine/conduit pair.
+            for (int i = 0; i < _coverage.Count; i++)
             {
-                float radiusSq = conduit.MachineRadius * conduit.MachineRadius;
-                if ((machinePos - conduit.transform.position).sqrMagnitude <= radiusSq)
-                    return true;
+                var cell = _coverage[i];
+                if ((machinePos - cell.center).sqrMagnitude <= cell.radiusSq) return true;
             }
             return false;
         }

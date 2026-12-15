@@ -4,8 +4,8 @@ using CultivationGame.Data;
 
 namespace CultivationGame.Systems
 {
-    /// <summary>Samples non-production nodes on the factory clock. Active work uses pooled effects.</summary>
-    public sealed class MachineView : MonoBehaviour, IFactoryNode, IMachineStatus
+    /// <summary>Updates lamps and ambient effects on the shared visual clock. Active work uses pooled effects.</summary>
+    public sealed class MachineView : MonoBehaviour, IMachineStatus
     {
         public enum Status { Idle, Running, Unpowered, OutputFull, NoInput, NoVein, Passive, Standby, RealmLocked }
 
@@ -61,7 +61,7 @@ namespace CultivationGame.Systems
         private void OnDisable()
         {
             if (_machine != null) _machine.StateChanged -= MarkDirty;
-            FactoryTicker.Unregister(this);
+            WorkshopAnimation.Unregister(this);
             if (sounding && AudioService.Instance) AudioService.Instance.SetMotor(transform, MachineType.None, false);
             sounding = false;
             ReleaseEffect();
@@ -70,13 +70,13 @@ namespace CultivationGame.Systems
         private void OnEnable()
         {
             if (_machine != null) _machine.StateChanged += MarkDirty;
-            FactoryTicker.Register(this);
+            WorkshopAnimation.Register(this);
             _statusDirty = true;
         }
 
         private void MarkDirty() => _statusDirty = true;
 
-        public void FactoryTick(float delta)
+        internal void RefreshVisual(float delta, bool hasPlayer, Vector3 position)
         {
             if (!initialized) return;
             if (!_machine || _statusDirty)
@@ -84,8 +84,7 @@ namespace CultivationGame.Systems
                 _statusDirty = false;
                 Apply(Evaluate(), false);
             }
-            var player = CultivationGame.Player.PlayerPersistence.Current;
-            float distance = player ? (player.transform.position - transform.position).sqrMagnitude : 0;
+            float distance = hasPlayer ? (position - transform.position).sqrMagnitude : 0;
             bool nearby = distance < 35 * 35;
             bool running = distance < 625 && _status == Status.Running;
             if ((running || sounding) && AudioService.Instance)

@@ -7,6 +7,8 @@ using System.Linq;
 using UnityEngine;
 using Unity.Profiling;
 using CultivationGame.Data;
+using CultivationGame.Core;
+using UnityEngine.SceneManagement;
 using CultivationGame.Player;
 using CultivationGame.Systems;
 
@@ -16,6 +18,15 @@ namespace CultivationGame.UI
     public sealed class ValidationProfile : MonoBehaviour
     {
         private string _output;
+        private RenderTexture _target;
+        private Camera _camera;
+
+        // A minimized Windows player may skip swap-chain rendering entirely. Use an
+        // explicit render target for both measurements and verify it by reading pixels.
+        private void LateUpdate()
+        {
+            if (_camera && _target) _camera.Render();
+        }
         private readonly List<BaseMachine> _machines = new();
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Boot()
@@ -23,8 +34,7 @@ namespace CultivationGame.UI
             var args = Environment.GetCommandLineArgs();
             int index = Array.IndexOf(args, "--validation-profile");
             if (index < 0 || index + 1 >= args.Length) return;
-            SaveSystem.ValidationSavePath = Path.Combine(Application.temporaryCachePath, "cultivation-validation-save.json");
-            SaveSystem.DeleteSave();
+            SaveSystem.ValidationSavePath = Path.Combine(Application.temporaryCachePath, "validation-" + Guid.NewGuid() + ".json");
             var go = new GameObject("Standalone validation");
             DontDestroyOnLoad(go);
             go.AddComponent<ValidationProfile>()._output = args[index + 1];
@@ -35,20 +45,44 @@ namespace CultivationGame.UI
             Application.runInBackground = true;
             QualitySettings.vSyncCount = 0;
             Application.targetFrameRate = -1;
-            Screen.SetResolution(1280, 720, FullScreenMode.Windowed);
-            yield return new WaitForSecondsRealtime(4);
+            Screen.SetResolution(1920, 1080, FullScreenMode.Windowed);
+            float timeout = Time.realtimeSinceStartup + 90;
+            while (SceneManager.GetActiveScene().name != "TitleScreen" && Time.realtimeSinceStartup < timeout)
+                yield return null;
+            yield return null;
+            SceneLoader.Load("Universe");
+            while ((!PlayerPersistence.Current || SceneManager.GetActiveScene().name != "Universe" ||
+                    !Camera.main || !SaveService.Instance) && Time.realtimeSinceStartup < timeout)
+                yield return null;
+            if (Time.realtimeSinceStartup >= timeout)
+            {
+                File.WriteAllText(Path.Combine(_output, "error.txt"), "Timed out waiting for the hub");
+                Application.Quit(1);
+                yield break;
+            }
+            yield return new WaitForSecondsRealtime(3);
             var origin = FindFirstObjectByType<CraftingStation>().transform.position;
             var camera = Camera.main;
             foreach (var behaviour in camera.GetComponents<MonoBehaviour>())
                 if (behaviour.GetType().Name == "CinemachineBrain") behaviour.enabled = false;
             camera.transform.position = origin + new Vector3(24, 25, -32);
             camera.transform.LookAt(origin + new Vector3(10, 0, 12));
-            UIManager.Instance.GetComponent<ControlsOverlayUI>().SetVisible(false);
+            _target = new RenderTexture(1920, 1080, 24, RenderTextureFormat.ARGB32);
+            _target.Create();
+            _camera = new GameObject("Validation camera").AddComponent<Camera>();
+            _camera.enabled = false;
+            _camera.CopyFrom(camera);
+            _camera.enabled = false;
+            _camera.transform.SetPositionAndRotation(camera.transform.position, camera.transform.rotation);
+            _camera.targetTexture = _target;
+            var overlay = UIManager.Instance.GetComponent<ControlsOverlayUI>();
+            if (overlay) overlay.SetVisible(false);
+            Time.timeScale = 1;
             yield return new WaitForSecondsRealtime(3);
-            yield return Sample("baseline");
+            yield return Sample("empty-hub");
             BuildFactory(origin);
             yield return new WaitForSecondsRealtime(5);
-            yield return Sample("factory-48-machines");
+            yield return Sample("factory-300-machines");
             File.WriteAllText(Path.Combine(_output, "complete.txt"), DateTime.UtcNow.ToString("O"));
             yield return new WaitForSecondsRealtime(2);
             Application.Quit();
@@ -56,12 +90,21 @@ namespace CultivationGame.UI
         private IEnumerator Sample(string label)
         {
             var frames = new List<double>(); var cpu = new List<double>(); var gc = new List<double>();
+            var calls = new List<double>();
+            var simulation = new List<double>();
+            var tickFrames = new List<double>();
+            var clock = Services.Get<FactoryTicker>();
+            long previous = clock ? clock.Ticks : 0;
+            using var batches = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Batches Count", 1);
             using var main = ProfilerRecorder.StartNew(ProfilerCategory.Internal, "Main Thread", 1);
             using var allocation = ProfilerRecorder.StartNew(ProfilerCategory.Memory, "GC Allocated In Frame", 1);
             using var memory = ProfilerRecorder.StartNew(ProfilerCategory.Memory, "Total Used Memory", 1);
             float end = Time.realtimeSinceStartup + 15;
             while (Time.realtimeSinceStartup < end)
             {
+                var stats = PlayerPersistence.Current.GetComponent<PlayerStats>();
+                if (_machines.Count > 0 && stats.currentQi < stats.MaxQi)
+                    stats.AddQi(stats.MaxQi - stats.currentQi);
                 // Keep the synthetic factory supplied; its production and rendering remain real.
                 foreach (var machine in _machines)
                 {
@@ -71,18 +114,34 @@ namespace CultivationGame.UI
                 }
                 yield return null;
                 frames.Add(Time.unscaledDeltaTime * 1000);
+                if (batches.Valid && batches.LastValue > 0) calls.Add(batches.LastValue);
+                if (clock && _machines.Count > 0)
+                {
+                    simulation.Add(clock.LastFrameMs);
+                    if (clock.Ticks != previous) tickFrames.Add(clock.LastFrameMs);
+                    previous = clock.Ticks;
+                }
                 if (main.Valid) cpu.Add(main.LastValue / 1000000.0);
                 if (allocation.Valid) gc.Add(allocation.LastValue);
             }
+            calls.Sort(); simulation.Sort(); tickFrames.Sort();
             frames.Sort(); cpu.Sort(); gc.Sort();
             string Stats(List<double> v) => v.Count == 0 ? "unavailable" : $"median={v[v.Count/2]:F2}, p95={v[(int)((v.Count-1)*.95)]:F2}";
-            string text = $"# {label}\n\nResolution: {Screen.width}x{Screen.height}; vSync off; uncapped; Development build.\n" +
+            string text = $"# {label}\n\nOffscreen game camera: {_target.width}x{_target.height}; vSync off; uncapped; Development build.\n" +
                 $"CPU: {SystemInfo.processorType}\nGPU: {SystemInfo.graphicsDeviceName}\nSamples: {frames.Count}\n" +
                 $"Frame time ms: {Stats(frames)}\nMain thread ms: {Stats(cpu)}\nGC allocated bytes/frame: {Stats(gc)}\n" +
+                $"Batches/frame: {Stats(calls)}\nFactory ms/frame: {Stats(simulation)}\nFactory ms/tick frame: {Stats(tickFrames)}\n" +
                 $"Used memory MiB: {(memory.Valid ? memory.LastValue/1048576.0 : -1):F1}\n" +
                 $"Machines: {_machines.Count}; currently processing: {_machines.Count(m=>m.IsProcessing)}; powered: {_machines.Count(m=>m.IsPowered)}\n";
             File.WriteAllText(Path.Combine(_output, label + ".md"), text);
-            ScreenCapture.CaptureScreenshot(Path.Combine(_output, label + ".png"));
+            var last = RenderTexture.active;
+            RenderTexture.active = _target;
+            var image = new Texture2D(_target.width, _target.height, TextureFormat.RGB24, false);
+            image.ReadPixels(new Rect(0, 0, image.width, image.height), 0, 0);
+            image.Apply();
+            File.WriteAllBytes(Path.Combine(_output, label + ".png"), image.EncodeToPNG());
+            RenderTexture.active = last;
+            Destroy(image);
         }
         private void BuildFactory(Vector3 origin)
         {
@@ -91,19 +150,24 @@ namespace CultivationGame.UI
             var furnace = save.allMachines.First(m=>m.name=="Furnace");
             var conduit = save.allMachines.First(m=>m.machineType==CultivationGame.Core.MachineType.QiConduit);
             var pipeData = save.allMachines.First(m=>m.machineType==CultivationGame.Core.MachineType.SpiritPipe);
-            var grid = FindFirstObjectByType<BuildGrid>();
             var stats = PlayerPersistence.Current.GetComponent<PlayerStats>();
-            stats.isMeditating = true; stats.meditationQiRate = 1000;
-            for (int row=0; row<6; row++)
+            // Separate benchmark realm to keep supply above one full step of aggregate demand.
+            var benchmarkRealm = Instantiate(stats.currentRealm);
+            benchmarkRealm.qiCapacity = Math.Max(benchmarkRealm.qiCapacity, 1000);
+            stats.currentRealm = benchmarkRealm;
+            stats.AddQi(stats.MaxQi);
+            var crush = save.recipeDatabase.allRecipes.First(r=>r.name=="CrushIronOre");
+            var smelt = save.recipeDatabase.allRecipes.First(r=>r.name=="SmeltIron");
+            for (int row=0; row<15; row++)
             {
-                for(int col=0; col<4; col++)
+                for(int col=0; col<10; col++)
                 {
                     Vector3 pos = origin + new Vector3(col*8, 0, row*7);
-                    Place(conduit, pos, grid);
-                    var a = Place(crusher, pos + new Vector3(0,0,2), grid).GetComponent<BaseMachine>();
-                    var b = Place(furnace, pos + new Vector3(4,0,2), grid).GetComponent<BaseMachine>();
-                    a.SetRecipe(save.recipeDatabase.allRecipes.First(r=>r.name=="CrushIronOre"));
-                    b.SetRecipe(save.recipeDatabase.allRecipes.First(r=>r.name=="SmeltIron"));
+                    Place(conduit, pos);
+                    var a = Place(crusher, pos + new Vector3(0,0,2)).GetComponent<BaseMachine>();
+                    var b = Place(furnace, pos + new Vector3(4,0,2)).GetComponent<BaseMachine>();
+                    a.SetRecipe(crush);
+                    b.SetRecipe(smelt);
                     _machines.Add(a); _machines.Add(b);
                     var pipeObject = MachineBehaviour.Spawn(pipeData, Vector3.zero, Quaternion.identity);
                     var pipe = pipeObject.GetComponent<SpiritPipe>();
@@ -111,11 +175,10 @@ namespace CultivationGame.UI
                 }
             }
         }
-        private GameObject Place(MachineData data, Vector3 pos, BuildGrid grid)
+        private GameObject Place(MachineData data, Vector3 pos)
         {
-            var go = MachineBehaviour.Spawn(data, pos, Quaternion.identity);
-            MachinePlacement.SettleOnGround(go, grid);
-            return go;
+            // A flat load fixture avoids accidental gaps in coverage on distant hills.
+            return MachineBehaviour.Spawn(data, pos, Quaternion.identity);
         }
     }
 }

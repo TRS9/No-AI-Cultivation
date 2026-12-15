@@ -39,7 +39,15 @@ namespace CultivationGame.Systems
             if (!ps) return;
             ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             var pool = Services.Get<PoolService>();
-            if (pool) pool.Despawn(ps.gameObject);
+            if (pool)
+            {
+                // During scene unload Unity locks the entire parent hierarchy. The
+                // scene owns such children until destruction, and PoolService.Prune
+                // removes their leases. Temporary disables can return next frame.
+                if (ps.gameObject.activeInHierarchy) pool.Despawn(ps.gameObject);
+                else if (pool.isActiveAndEnabled && ps.gameObject.scene.isLoaded)
+                    pool.StartCoroutine(ReturnAfter(pool, ps.gameObject, 0));
+            }
             ps = null;
         }
 

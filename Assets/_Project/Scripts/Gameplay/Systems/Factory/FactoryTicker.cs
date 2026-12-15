@@ -18,6 +18,11 @@ namespace CultivationGame.Systems
         private readonly List<IFactoryNode> _nodes = new();
         private readonly List<IFactoryNode> _snapshot = new();
         private Action _step;
+        private static readonly Unity.Profiling.ProfilerMarker Work = new("Cultivation.Factory");
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
+        public double LastFrameMs { get; private set; }
+        public long Ticks => _simulation.Ticks;
+#endif
 
         private void Awake()
         {
@@ -44,7 +49,13 @@ namespace CultivationGame.Systems
         private void Update()
         {
             if (_nodes.Count == 0 && !QiNetwork.Instance) return;
-            _simulation.Advance(Time.deltaTime, _step);
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
+            long start = System.Diagnostics.Stopwatch.GetTimestamp();
+#endif
+            using (Work.Auto()) _simulation.Advance(Time.deltaTime, _step);
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
+            LastFrameMs = (System.Diagnostics.Stopwatch.GetTimestamp() - start) * 1000d / System.Diagnostics.Stopwatch.Frequency;
+#endif
         }
 
         private void Step()

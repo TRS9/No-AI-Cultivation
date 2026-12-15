@@ -13,6 +13,8 @@ namespace CultivationGame.Tests
             var lib = VisualLibrary.Current.effects;
             var seen = new HashSet<string>();
             Assert.IsNotNull(lib.additive);
+            Assert.AreEqual((float)UnityEngine.Rendering.BlendMode.SrcAlpha, lib.additive.GetFloat("_SrcBlend"));
+            Assert.AreEqual((float)UnityEngine.Rendering.BlendMode.One, lib.additive.GetFloat("_DstBlend"));
             foreach (var entry in lib.particles)
             {
                 Assert.IsTrue(seen.Add(entry.key), entry.key);

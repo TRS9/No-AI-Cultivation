@@ -392,6 +392,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3419475560269960990}
+  - component: {fileID: 5688618068553384849}
   m_Layer: 8
   m_Name: Visual
   m_TagString: Untagged
@@ -419,6 +420,38 @@ Transform:
   - {fileID: 5606871587659140940}
   m_Father: {fileID: 6106375703036593533}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &5688618068553384849
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5555076931240898093}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0, y: 1.5359999, z: 0.000000059604645}
+  m_Size: 3.0719998
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.077
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 6085084688683157960}
+    - renderer: {fileID: 3777489448268537612}
+    - renderer: {fileID: 8559911808381049391}
+    - renderer: {fileID: 2325253558494689481}
+  - screenRelativeHeight: 0.042
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 6085084688683157960}
+    - renderer: {fileID: 3777489448268537612}
+    - renderer: {fileID: 2325253558494689481}
+  - screenRelativeHeight: 0.011
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 2325253558494689481}
+  m_Enabled: 1
 --- !u!1 &6175447593197777985
 GameObject:
   m_ObjectHideFlags: 0
@@ -848,6 +881,26 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0bd8a35047563af4587de2cff665e7f6, type: 3}
   m_PrefabInstance: {fileID: 808553805339768291}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &2325253558494689481 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -6089857715820507862, guid: 0bd8a35047563af4587de2cff665e7f6, type: 3}
+  m_PrefabInstance: {fileID: 808553805339768291}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &3777489448268537612 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -4659860272951579921, guid: 0bd8a35047563af4587de2cff665e7f6, type: 3}
+  m_PrefabInstance: {fileID: 808553805339768291}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &6085084688683157960 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 6866334865050172459, guid: 0bd8a35047563af4587de2cff665e7f6, type: 3}
+  m_PrefabInstance: {fileID: 808553805339768291}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &8559911808381049391 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -147944747981836340, guid: 0bd8a35047563af4587de2cff665e7f6, type: 3}
+  m_PrefabInstance: {fileID: 808553805339768291}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1527745788136146982
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -966,6 +1019,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3bc794cd380991e4e93788afb8472a09, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game.Gameplay::CultivationGame.Systems.MachineFeedback
+  library: {fileID: 0}
 --- !u!208 &5603058407851427545
 NavMeshObstacle:
   m_ObjectHideFlags: 0
