@@ -15,7 +15,7 @@ namespace CultivationGame.Systems
         private static readonly int GrassContact = Shader.PropertyToID("_GrassContact");
         public static Vector3 Breeze { get; private set; }
         private ParticleSystem pollen;
-        Light sun;
+        [SerializeField] private Light sun;
         Material sky, original;
         Color noon, haze, ambient, equator, ground;
         float intensity, rotation, elevation, density, nextTick;
@@ -42,7 +42,7 @@ namespace CultivationGame.Systems
             valley = scene.name == "Universe";
             if (scene.name == "Grotto")
             {
-                foreach (var station in FindObjectsByType<CraftingStation>(FindObjectsSortMode.None))
+                foreach (var station in SceneRegistry<CraftingStation>.All)
                     if (station.gameObject.scene == scene) Motes(station.transform, true);
                 enabled = false;
                 return;
@@ -55,11 +55,9 @@ namespace CultivationGame.Systems
                             lanterns.Add(LocalLight(prop, 2.45f, 9.5f, new Color(1,.52f,.16f)));
             }
             fill = LocalLight(transform, 0, 7, new Color(.56f,.81f,1));
-            foreach (var mark in FindObjectsByType<WorldTrigger>(FindObjectsSortMode.None))
+            foreach (var mark in SceneRegistry<WorldTrigger>.All)
                     if (ValleyJourney.IndexOf(mark.TriggerId) >= 0) mark.gameObject.AddComponent<SealBeacon>();
-            foreach (var candidate in FindObjectsByType<Light>(FindObjectsSortMode.None))
-                if (candidate.gameObject.scene == scene && candidate.type == LightType.Directional &&
-                    (!sun || candidate.intensity > sun.intensity)) sun = candidate;
+            if (!sun) sun = RenderSettings.sun;
             if (!sun) { enabled = false; return; }
             intensity = sun.intensity;
             rotation = sun.transform.eulerAngles.y;

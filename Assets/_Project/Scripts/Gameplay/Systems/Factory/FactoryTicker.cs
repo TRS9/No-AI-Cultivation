@@ -49,7 +49,7 @@ namespace CultivationGame.Systems
         private void Update()
         {
             var background = Services.Get<IBackgroundProduction>();
-            if (_nodes.Count == 0 && !QiNetwork.Instance && background == null) return;
+            if (_nodes.Count == 0 && !Services.Get<QiNetwork>() && background == null) return;
 #if DEVELOPMENT_BUILD || UNITY_EDITOR
             long start = System.Diagnostics.Stopwatch.GetTimestamp();
 #endif
@@ -61,7 +61,7 @@ namespace CultivationGame.Systems
 
         private void Step()
         {
-            var network = QiNetwork.Instance;
+            var network = Services.Get<QiNetwork>();
             const float delta = (float)FactorySimulation.Step;
             if (network && network.isActiveAndEnabled) network.BeginStep(delta);
             // Callbacks can place or dismantle a machine. New nodes join on the next tick.

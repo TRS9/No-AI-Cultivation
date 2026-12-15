@@ -111,7 +111,7 @@ namespace CultivationGame.Systems
             if (requiredRealm == null) return true;
             if (_stats == null)
             {
-                var player = GameObject.FindWithTag("Player");
+                var player = Services.PlayerObject;
                 if (player != null) _stats = player.GetComponent<PlayerStats>();
             }
             return _stats != null && _stats.currentRealm != null && _stats.currentRealm.realmIndex >= requiredRealm.realmIndex;

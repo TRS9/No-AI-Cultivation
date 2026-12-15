@@ -11,6 +11,10 @@ namespace CultivationGame.Systems
     /// </summary>
     public class NPCInteractor : MonoBehaviour, IInteractable, IInteractPrompt
     {
+        private void OnDisable() => SceneRegistry<NPCInteractor>.Unregister(this);
+
+        private void OnEnable() => SceneRegistry<NPCInteractor>.Register(this);
+
         [SerializeField] [Tooltip("NPC identity and dialogue entry point shown when the player interacts.")]
         private NPCData npcData;
         public bool OffersSeals => npcData && npcData.offersSeals;

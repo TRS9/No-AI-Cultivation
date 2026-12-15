@@ -30,15 +30,15 @@ namespace CultivationGame.UI
         public void Restart(string mainSceneName)
         {
             if (!Active) return;
-            if (GameStateMachine.Instance != null) GameStateMachine.Instance.Resume();
-            if (GameStateMachine.Instance != null) GameStateMachine.Instance.CloseAllPanels();
+            if (Services.Get<GameStateMachine>() != null) Services.Get<GameStateMachine>().Resume();
+            if (Services.Get<GameStateMachine>() != null) Services.Get<GameStateMachine>().CloseAllPanels();
             PlayerPersistence.RetireCurrentPlayer();
             MeditationToggledEvent.Publish(false);
             SaveSystem.DeleteSave();
             HotbarArchive.Clear();
 
             WorldState.Clear();
-            if (PillBuffSystem.Instance != null) PillBuffSystem.Instance.ResetSession();
+            if (Services.Get<PillBuffSystem>() != null) Services.Get<PillBuffSystem>().ResetSession();
             WorkshopProgress.Reset();
             ValleyJourney.Reset();
             CultivationBuffs.ResetAll();
@@ -65,8 +65,8 @@ namespace CultivationGame.UI
             if (!Active) return;
             owner.Save();
             End();
-            if (GameStateMachine.Instance != null) GameStateMachine.Instance.Resume();
-            if (GameStateMachine.Instance != null) GameStateMachine.Instance.CloseAllPanels();
+            if (Services.Get<GameStateMachine>() != null) Services.Get<GameStateMachine>().Resume();
+            if (Services.Get<GameStateMachine>() != null) Services.Get<GameStateMachine>().CloseAllPanels();
             MeditationToggledEvent.Publish(false);
             PauseStateChangedEvent.Publish(false);
             HotbarArchive.Clear();

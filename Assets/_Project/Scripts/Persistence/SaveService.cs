@@ -59,7 +59,6 @@ namespace CultivationGame.UI
 
         private static SaveService CurrentService => Services.Get<SaveService>();
 
-        public static SaveService Instance => CurrentService;
 
         private void Awake()
         {
@@ -115,8 +114,8 @@ namespace CultivationGame.UI
         {
             if (string.IsNullOrEmpty(_startupRedirect)) yield break;
             yield return null;
-            if (ObjectiveSystem.Instance != null)
-                ObjectiveSystem.Instance.RestoreProgress(_data.objectiveProgress);
+            if (Services.Get<ObjectiveSystem>() != null)
+                Services.Get<ObjectiveSystem>().RestoreProgress(_data.objectiveProgress);
             string destination = _startupRedirect;
             _startupRedirect = null;
             SceneLoader.Load(destination);
@@ -146,7 +145,7 @@ namespace CultivationGame.UI
             var loader = Services.Get<SceneLoader>();
             if (loader != null && loader.IsLoading) return;
             if (!string.IsNullOrEmpty(_startupRedirect)) return;
-            if (GameStateMachine.Instance != null && GameStateMachine.Instance.IsPaused) return;
+            if (Services.Get<GameStateMachine>() != null && Services.Get<GameStateMachine>().IsPaused) return;
             if (Time.unscaledTime < _nextAutosave) return;
             Save(); // defers the next autosave itself
         }
@@ -196,15 +195,15 @@ namespace CultivationGame.UI
             CaptureSession(_data);
 
             playerBlock.Write(_data);
-            if (ObjectiveSystem.Instance != null)
-                _data.objectiveProgress = ObjectiveSystem.Instance.CaptureProgress();
-            if (PillBuffSystem.Instance != null)
+            if (Services.Get<ObjectiveSystem>() != null)
+                _data.objectiveProgress = Services.Get<ObjectiveSystem>().CaptureProgress();
+            if (Services.Get<PillBuffSystem>() != null)
             {
-                _data.pillBuffs = PillBuffSystem.Instance.CaptureBuffs();
-                _data.pillTolerance = PillBuffSystem.Instance.CaptureTolerance();
+                _data.pillBuffs = Services.Get<PillBuffSystem>().CaptureBuffs();
+                _data.pillTolerance = Services.Get<PillBuffSystem>().CaptureTolerance();
             }
-            if (BreakthroughSystem.Instance != null)
-                _data.breakthroughFailures = BreakthroughSystem.Instance.FailedAttempts;
+            if (Services.Get<BreakthroughSystem>() != null)
+                _data.breakthroughFailures = Services.Get<BreakthroughSystem>().FailedAttempts;
             _data.schemaVersion = SaveData.CurrentVersion;
             _data.savedAtUtcTicks = System.DateTime.UtcNow.Ticks;
             _data.playTimeSeconds += Mathf.Max(0f, Time.unscaledTime - _playtimeMark);
@@ -220,7 +219,7 @@ namespace CultivationGame.UI
             if (session == null || !session.Active) return;
             var fresh = SaveSystem.LoadGame();
             if (fresh == null) return;
-            if (CraftingSystem.Instance != null) CraftingSystem.Instance.CancelCrafting();
+            if (Services.Get<CraftingSystem>() != null) Services.Get<CraftingSystem>().CancelCrafting();
 
             _production.Clear();
             _data = fresh;
@@ -268,10 +267,10 @@ namespace CultivationGame.UI
                 playerBlock.Restore(_data);
                 _pendingPlayerRestore = false;
             }
-            if (ObjectiveSystem.Instance != null)
-                ObjectiveSystem.Instance.RestoreProgress(_data.objectiveProgress);
-            if (BreakthroughSystem.Instance != null)
-                BreakthroughSystem.Instance.RestoreFailedAttempts(_data.breakthroughFailures);
+            if (Services.Get<ObjectiveSystem>() != null)
+                Services.Get<ObjectiveSystem>().RestoreProgress(_data.objectiveProgress);
+            if (Services.Get<BreakthroughSystem>() != null)
+                Services.Get<BreakthroughSystem>().RestoreFailedAttempts(_data.breakthroughFailures);
             PillBuffSystem.EnsureInstance(transform).RestoreState(_data.pillBuffs, _data.pillTolerance);
             SaveRegistry.RestoreWorld();
         }

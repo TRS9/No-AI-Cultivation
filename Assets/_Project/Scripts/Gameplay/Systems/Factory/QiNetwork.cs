@@ -22,7 +22,6 @@ namespace CultivationGame.Systems
     {
         private static QiNetwork CurrentService => Services.Get<QiNetwork>();
 
-        public static QiNetwork Instance => CurrentService;
 
         [Header("Qi Source")]
         [Tooltip("Position of the Qi source (player base / meditation spot). " +
@@ -112,13 +111,6 @@ namespace CultivationGame.Systems
         {
             if (CurrentService != null) return CurrentService;
 
-            var existing = FindFirstObjectByType<QiNetwork>();
-            if (existing != null)
-            {
-                Services.Register(existing);
-                return existing;
-            }
-
             var go = new GameObject("QiNetwork (Runtime)");
             return go.AddComponent<QiNetwork>();
         }
@@ -167,14 +159,14 @@ namespace CultivationGame.Systems
         {
             if (qiSourcePoint != null) return;
 
-            var station = FindFirstObjectByType<CraftingStation>();
+            var station = SceneRegistry<CraftingStation>.First;
             if (station != null)
             {
                 qiSourcePoint = station.transform;
                 return;
             }
 
-            var player = GameObject.FindGameObjectWithTag("Player");
+            var player = Services.PlayerObject;
             if (player != null)
             {
                 qiSourcePoint = player.transform;

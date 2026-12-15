@@ -12,7 +12,7 @@ namespace CultivationGame.Systems
         void OnDisable() => EventBus<PauseStateChangedEvent>.Unsubscribe(ReceivePauseStateChanged);
         void Start()
         {
-            var audio = AudioService.Instance;
+            var audio = Services.Get<AudioService>();
             if (audio && audio.Bank) source.outputAudioMixerGroup = audio.Bank.ambience;
             source.volume = .24f;
         }

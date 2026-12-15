@@ -34,11 +34,11 @@ namespace CultivationGame.UI
             _sprintToggle = _panel?.Q<Toggle>("SprintToggle");
 
             if (_masterSlider != null)
-                _masterSlider.RegisterValueChangedCallback(e => { if (AudioService.Instance) AudioService.Instance.SetMasterVolume(e.newValue); });
+                _masterSlider.RegisterValueChangedCallback(e => { if (Services.Get<AudioService>()) Services.Get<AudioService>().SetMasterVolume(e.newValue); });
             if (_sfxSlider != null)
-                _sfxSlider.RegisterValueChangedCallback(e => { if (AudioService.Instance) AudioService.Instance.SetSFXVolume(e.newValue); });
+                _sfxSlider.RegisterValueChangedCallback(e => { if (Services.Get<AudioService>()) Services.Get<AudioService>().SetSFXVolume(e.newValue); });
             if (_musicSlider != null)
-                _musicSlider.RegisterValueChangedCallback(e => { if (AudioService.Instance) AudioService.Instance.SetMusicVolume(e.newValue); });
+                _musicSlider.RegisterValueChangedCallback(e => { if (Services.Get<AudioService>()) Services.Get<AudioService>().SetMusicVolume(e.newValue); });
             if (_controlsStartupToggle != null)
                 _controlsStartupToggle.RegisterValueChangedCallback(e => GameSettings.ControlsOnStartup = e.newValue);
             if (_sprintToggle != null)
@@ -66,11 +66,11 @@ namespace CultivationGame.UI
         private void SyncOptions()
         {
             GameSettings.Load();
-            if (AudioService.Instance != null)
+            if (Services.Get<AudioService>() != null)
             {
-                if (_masterSlider != null) _masterSlider.SetValueWithoutNotify(AudioService.Instance.MasterVolume);
-                if (_sfxSlider != null) _sfxSlider.SetValueWithoutNotify(AudioService.Instance.SFXVolume);
-                if (_musicSlider != null) _musicSlider.SetValueWithoutNotify(AudioService.Instance.MusicVolume);
+                if (_masterSlider != null) _masterSlider.SetValueWithoutNotify(Services.Get<AudioService>().MasterVolume);
+                if (_sfxSlider != null) _sfxSlider.SetValueWithoutNotify(Services.Get<AudioService>().SFXVolume);
+                if (_musicSlider != null) _musicSlider.SetValueWithoutNotify(Services.Get<AudioService>().MusicVolume);
             }
             if (_controlsStartupToggle != null) _controlsStartupToggle.SetValueWithoutNotify(GameSettings.ControlsOnStartup);
             if (_sprintToggle != null) _sprintToggle.SetValueWithoutNotify(GameSettings.SprintToggle);
@@ -79,34 +79,34 @@ namespace CultivationGame.UI
         private void OnControls()
         {
             _panel.style.display = DisplayStyle.None;
-            FindFirstObjectByType<ControlsOverlayUI>()?.OpenFromMenu();
+            Services.Get<ControlsOverlayUI>()?.OpenFromMenu();
         }
 
-        private void OnResume() => GameStateMachine.Instance?.Resume();
+        private void OnResume() => Services.Get<GameStateMachine>()?.Resume();
 
         private void OnSave()
         {
-            if (SaveService.Instance != null)
+            if (Services.Get<SaveService>() != null)
             {
-                SaveService.Instance.Save();
-                GameStateMachine.Instance?.Resume();
+                Services.Get<SaveService>().Save();
+                Services.Get<GameStateMachine>()?.Resume();
             }
         }
 
         private void OnLoad()
         {
-            if (SaveService.Instance != null)
+            if (Services.Get<SaveService>() != null)
             {
-                SaveService.Instance.Load();
-                GameStateMachine.Instance?.Resume();
+                Services.Get<SaveService>().Load();
+                Services.Get<GameStateMachine>()?.Resume();
             }
         }
 
         private void OnNewGame()
         {
-            if (SaveService.Instance != null)
+            if (Services.Get<SaveService>() != null)
             {
-                SaveService.Instance.NewGame();
+                Services.Get<SaveService>().NewGame();
                 return;
             }
 
@@ -123,7 +123,7 @@ namespace CultivationGame.UI
         /// <summary>Saves and returns to the title screen, where slots and options live.</summary>
         private void OnMainMenu()
         {
-            if (SaveService.Instance != null) { SaveService.Instance.ReturnToTitle(); return; }
+            if (Services.Get<SaveService>() != null) { Services.Get<SaveService>().ReturnToTitle(); return; }
             Time.timeScale = 1f;
             SceneLoader.Load("TitleScreen");
         }

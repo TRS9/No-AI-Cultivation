@@ -55,11 +55,11 @@ namespace CultivationGame.Tests
             Assert.AreEqual(2, SceneManager.sceneCount);
             Assert.IsNotNull(Services.Get<SceneLoader>());
             Assert.IsNotNull(Services.Get<PoolService>());
-            Assert.IsNotNull(AudioService.Instance.Bank);
+            Assert.IsNotNull(Services.Get<AudioService>().Bank);
             foreach (var source in Object.FindObjectsByType<AudioSource>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
                 Assert.IsNotNull(source.outputAudioMixerGroup, source.name);
-                Assert.AreEqual(AudioService.Instance.Bank.mixer, source.outputAudioMixerGroup.audioMixer);
+                Assert.AreEqual(Services.Get<AudioService>().Bank.mixer, source.outputAudioMixerGroup.audioMixer);
             }
         }
 
@@ -69,8 +69,8 @@ namespace CultivationGame.Tests
             Assert.AreEqual(1, Object.FindObjectsByType<Camera>(FindObjectsSortMode.None).Count(c => c.isActiveAndEnabled && c.targetTexture == null));
             Assert.AreEqual(1, Object.FindObjectsByType<UIManager>(FindObjectsSortMode.None).Length);
             Assert.IsNotNull(Camera.main);
-            Assert.IsNotNull(GameStateMachine.Instance);
-            Assert.IsNotNull(SaveService.Instance);
+            Assert.IsNotNull(Services.Get<GameStateMachine>());
+            Assert.IsNotNull(Services.Get<SaveService>());
         }
 
         [UnityTest]
@@ -107,12 +107,12 @@ namespace CultivationGame.Tests
                 AssertRig();
                 Assert.AreSame(player, PlayerPersistence.Current);
             }
-            SaveService.Instance.ReturnToTitle();
+            Services.Get<SaveService>().ReturnToTitle();
             yield return WaitFor("TitleScreen");
             Assert.IsNull(PlayerPersistence.Current);
-            Assert.IsNull(UIManager.Instance);
-            Assert.IsNull(SaveService.Instance);
-            Assert.IsNotNull(AudioService.Instance);
+            Assert.IsNull(Services.Get<UIManager>());
+            Assert.IsNull(Services.Get<SaveService>());
+            Assert.IsNotNull(Services.Get<AudioService>());
         }
     }
 }

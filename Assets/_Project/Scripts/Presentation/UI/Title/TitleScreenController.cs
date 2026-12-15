@@ -82,7 +82,7 @@ namespace CultivationGame.UI
 
         private void Start()
         {
-            if (titleTheme != null && AudioService.Instance != null) AudioService.Instance.FadeMusicTo(titleTheme, 2f);
+            if (titleTheme != null && Services.Get<AudioService>() != null) Services.Get<AudioService>().FadeMusicTo(titleTheme, 2f);
         }
 
         private void Update()
@@ -115,7 +115,7 @@ namespace CultivationGame.UI
             button.clicked += () =>
             {
                 if (_leaving) return;
-                if (clickSound != null && AudioService.Instance != null) AudioService.Instance.PlaySFX(clickSound, ui: true);
+                if (clickSound != null && Services.Get<AudioService>() != null) Services.Get<AudioService>().PlaySFX(clickSound, ui: true);
                 action();
             };
         }
@@ -150,7 +150,7 @@ namespace CultivationGame.UI
             _fadeText.text = caption.ToUpperInvariant();
             _fade.pickingMode = PickingMode.Position;   // swallow clicks during the fade
             _fade.RemoveFromClassList("title-fade--clear");
-            if (AudioService.Instance != null) AudioService.Instance.FadeMusicTo(null, 1.1f);
+            if (Services.Get<AudioService>() != null) Services.Get<AudioService>().FadeMusicTo(null, 1.1f);
             yield return new WaitForSecondsRealtime(1.15f);
             GameStateMachine.BeginLoading();
             SceneLoader.Load(worldScene);
@@ -261,7 +261,7 @@ namespace CultivationGame.UI
 
         private void Click()
         {
-            if (clickSound != null && AudioService.Instance != null) AudioService.Instance.PlaySFX(clickSound, ui: true);
+            if (clickSound != null && Services.Get<AudioService>() != null) Services.Get<AudioService>().PlaySFX(clickSound, ui: true);
         }
 
         private string RealmName(SaveSlotInfo info)
@@ -323,9 +323,9 @@ namespace CultivationGame.UI
 
         private void BindOptions()
         {
-            BindVolume("MasterVolumeSlider", "MasterValue", v => { if (AudioService.Instance != null) AudioService.Instance.SetMasterVolume(v); else GameSettings.MasterVolume = v; });
-            BindVolume("SFXVolumeSlider", "SFXValue", v => { if (AudioService.Instance != null) AudioService.Instance.SetSFXVolume(v); else GameSettings.SfxVolume = v; });
-            BindVolume("MusicVolumeSlider", "MusicValue", v => { if (AudioService.Instance != null) AudioService.Instance.SetMusicVolume(v); else GameSettings.MusicVolume = v; });
+            BindVolume("MasterVolumeSlider", "MasterValue", v => { if (Services.Get<AudioService>() != null) Services.Get<AudioService>().SetMasterVolume(v); else GameSettings.MasterVolume = v; });
+            BindVolume("SFXVolumeSlider", "SFXValue", v => { if (Services.Get<AudioService>() != null) Services.Get<AudioService>().SetSFXVolume(v); else GameSettings.SfxVolume = v; });
+            BindVolume("MusicVolumeSlider", "MusicValue", v => { if (Services.Get<AudioService>() != null) Services.Get<AudioService>().SetMusicVolume(v); else GameSettings.MusicVolume = v; });
             _root.Q<Toggle>("SprintToggle")?.RegisterValueChangedCallback(e => GameSettings.SprintToggle = e.newValue);
             _root.Q<Toggle>("FirstPersonToggle")?.RegisterValueChangedCallback(e => GameSettings.FirstPerson = e.newValue);
             _root.Q<Toggle>("ControlsStartupToggle")?.RegisterValueChangedCallback(e => GameSettings.ControlsOnStartup = e.newValue);

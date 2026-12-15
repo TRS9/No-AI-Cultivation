@@ -1,3 +1,4 @@
+using CultivationGame.Core;
 using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -43,7 +44,7 @@ namespace CultivationGame.UI
         private void Refresh()
         {
             var player = PlayerPersistence.Current;
-            var state = GameStateMachine.Instance;
+            var state = Services.Get<GameStateMachine>();
             var stats = player != null ? player.GetComponent<PlayerStats>() : null;
             var controls = _root.Q<VisualElement>("ControlsOverlay");
             bool hidden = player == null || state == null || state.IsPaused || state.AnyPanelOpen ||
@@ -54,7 +55,7 @@ namespace CultivationGame.UI
             {
                 _nextSearch = Time.unscaledTime + 1;
                 float nearest = float.PositiveInfinity;
-                foreach (var portal in UnityEngine.Object.FindObjectsByType<Portal>(FindObjectsSortMode.None))
+                foreach (var portal in SceneRegistry<Portal>.All)
                 {
                     if (!portal.IsExitPortal || portal.gameObject.scene != SceneManager.GetActiveScene()) continue;
                     float d = (portal.transform.position - player.transform.position).sqrMagnitude;

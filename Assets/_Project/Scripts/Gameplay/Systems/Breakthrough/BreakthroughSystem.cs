@@ -20,7 +20,6 @@ namespace CultivationGame.Systems
         private static BreakthroughSystem CurrentService => Services.Get<BreakthroughSystem>();
 
         /// <summary>The live system, or null once destroyed (see CraftingSystem for why).</summary>
-        public static BreakthroughSystem Instance => CurrentService;
 
         [SerializeField] [Tooltip("Reference to the player's stats, used to read current realm and Qi.")] private PlayerStats playerStats;
         [SerializeField] [Tooltip("Fraction of maximum Qi lost when a sub-stage attempt fails (0–1).")] private float failureQiLoss = 0.1f;

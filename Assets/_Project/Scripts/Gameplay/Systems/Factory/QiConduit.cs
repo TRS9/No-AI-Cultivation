@@ -74,8 +74,8 @@ namespace CultivationGame.Systems
 
         private void OnDestroy()
         {
-            if (QiNetwork.Instance != null)
-                QiNetwork.Instance.UnregisterConduit(this);
+            if (Services.Get<QiNetwork>() != null)
+                Services.Get<QiNetwork>().UnregisterConduit(this);
         }
 
         private void OnEnable() => FactoryTicker.Register(this);
@@ -122,7 +122,7 @@ namespace CultivationGame.Systems
             if (_lastConnected != IsConnected) RangeRing.SetColor(_ring, IsConnected ? ConnectedRing : DisconnectedRing);
             _lastConnected = IsConnected;
 
-            var network = QiNetwork.Instance;
+            var network = Services.Get<QiNetwork>();
             if (IsConnected && network != null && network.TryGetLink(this, out Vector3 target))
             {
                 _link.enabled = true;

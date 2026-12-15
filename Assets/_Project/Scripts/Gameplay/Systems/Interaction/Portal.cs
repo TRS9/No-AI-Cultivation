@@ -6,6 +6,10 @@ namespace CultivationGame.Systems
 {
     public class Portal : MonoBehaviour, IInteractable, IInteractPrompt
     {
+        private void OnDisable() => SceneRegistry<Portal>.Unregister(this);
+
+        private void OnEnable() => SceneRegistry<Portal>.Register(this);
+
         public string InteractPrompt => isExitPortal ? "Portal — Return" : $"Portal — Travel to {destinationScene}";
 
         [SerializeField] [Tooltip("Name of the scene to load when the player interacts with this portal.")] private string destinationScene;

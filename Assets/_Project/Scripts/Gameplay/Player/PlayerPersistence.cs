@@ -30,6 +30,7 @@ namespace CultivationGame.Player
             CameraSystem.RetireCurrentRig();
             var old = CurrentService;
             Services.Unregister(old);
+            Services.PlayerObject = null;
             ReplaceOnNextLoad = false;
             var player = old != null ? old.gameObject : null;
             if (player == null) return;
@@ -60,6 +61,7 @@ namespace CultivationGame.Player
 
             ReplaceOnNextLoad = false;
             Services.Register(this);
+            Services.PlayerObject = gameObject;
             SceneLoader.Keep(gameObject);
         }
 
@@ -72,6 +74,7 @@ namespace CultivationGame.Player
 
         private void OnDestroy()
         {
+            if (Services.PlayerObject == gameObject) Services.PlayerObject = null;
             if (CurrentService == this)
                 Services.Unregister(this);
         }

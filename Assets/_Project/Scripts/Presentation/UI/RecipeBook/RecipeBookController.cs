@@ -26,8 +26,7 @@ namespace CultivationGame.UI
 
         private static RecipeBookController CurrentService => Services.Get<RecipeBookController>();
 
-        /// <summary>Live instance, or null once destroyed (see GameStateMachine.Instance).</summary>
-        public static RecipeBookController Instance => CurrentService;
+        /// <summary>Live instance, or null once destroyed (see Services.Get<GameStateMachine>()).</summary>
 
         private sealed class Product
         {
@@ -68,7 +67,7 @@ namespace CultivationGame.UI
         private PlayerInventory _inventory;
         private PlayerStats _stats;
 
-        public bool IsOpen => GameStateMachine.Instance != null && GameStateMachine.Instance.IsPanelOpen(PanelId);
+        public bool IsOpen => Services.Get<GameStateMachine>() != null && Services.Get<GameStateMachine>().IsPanelOpen(PanelId);
 
         public void InitializeUI(VisualElement root)
         {
@@ -103,7 +102,7 @@ namespace CultivationGame.UI
             _unlocked.RegisterValueChangedCallback(_ => RebuildList());
             _back.clicked += GoBack;
             var close = _panel.Q<Button>("CloseRecipeBookBtn");
-            if (close != null) close.clicked += () => GameStateMachine.Instance?.ClosePanel(PanelId);
+            if (close != null) close.clicked += () => Services.Get<GameStateMachine>()?.ClosePanel(PanelId);
 
             EventBus<PanelStateChangedEvent>.Unsubscribe(ReceivePanelStateChanged);
             EventBus<PanelStateChangedEvent>.Subscribe(ReceivePanelStateChanged);
@@ -128,7 +127,7 @@ namespace CultivationGame.UI
         private void Update()
         {
             if (_panel == null || !SessionInput.Pressed("UI/RecipeBook")) return;
-            var state = GameStateMachine.Instance;
+            var state = Services.Get<GameStateMachine>();
             // Typing a "j" into the search box must not slam the book shut.
             if (state == null || state.IsPaused || GameStateMachine.IsTextInputFocused()) return;
             if (state.IsPanelOpen(PanelId)) state.ClosePanel(PanelId);
@@ -140,7 +139,7 @@ namespace CultivationGame.UI
         {
             _pendingItem = item;
             _pendingChapter = chapter;
-            var state = GameStateMachine.Instance;
+            var state = Services.Get<GameStateMachine>();
             if (state == null || _panel == null) return;
             if (state.IsPanelOpen(PanelId)) ApplyOpenRequest();
             else state.OpenPanel(PanelId);   // OnPanelStateChanged applies the request
@@ -169,7 +168,7 @@ namespace CultivationGame.UI
         {
             _products.Clear();
             _productByItem.Clear();
-            var database = SaveService.Instance != null ? SaveService.Instance.recipeDatabase : null;
+            var database = Services.Get<SaveService>() != null ? Services.Get<SaveService>().recipeDatabase : null;
             if (database?.allRecipes == null) return;
             foreach (var recipe in database.allRecipes.Where(r => r != null && r.IsValid && !r.hideFromPlayerMenu).Distinct())
             {
@@ -534,13 +533,13 @@ namespace CultivationGame.UI
 
         private PlayerInventory Inventory()
         {
-            if (_inventory == null) _inventory = FindFirstObjectByType<PlayerInventory>();
+            if (_inventory == null) _inventory = Services.Get<PlayerInventory>();
             return _inventory;
         }
 
         private RealmDefinition Realm()
         {
-            if (_stats == null) _stats = FindFirstObjectByType<PlayerStats>();
+            if (_stats == null) _stats = Services.Get<PlayerStats>();
             return _stats != null ? _stats.currentRealm : null;
         }
 

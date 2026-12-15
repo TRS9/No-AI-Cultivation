@@ -9,7 +9,6 @@ namespace CultivationGame.Systems
     {
         private static AudioService CurrentService => Services.Get<AudioService>();
 
-        public static AudioService Instance => CurrentService;
 
         [SerializeField] [Tooltip("AudioSource used for background music; auto-created if not assigned.")] private AudioSource musicSource;
 

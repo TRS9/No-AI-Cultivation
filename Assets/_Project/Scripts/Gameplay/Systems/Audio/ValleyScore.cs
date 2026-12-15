@@ -38,7 +38,7 @@ namespace CultivationGame.Systems
                 var source = voices[i] = gameObject.AddComponent<AudioSource>();
                 source.playOnAwake = false;
                 source.clip = stringNote;
-                var audio = AudioService.Instance;
+                var audio = Services.Get<AudioService>();
                 if (audio && audio.Bank) source.outputAudioMixerGroup = audio.Bank.score;
                 source.panStereo = i % 2 == 0 ? -.16f : .16f;
             }
@@ -86,7 +86,7 @@ namespace CultivationGame.Systems
         {
             var source = voices[voice++ % voices.Length];
             source.pitch = Mathf.Pow(2, semitones / 12f);
-            var audio = AudioService.Instance;
+            var audio = Services.Get<AudioService>();
             source.volume = audio && audio.Bank ? gain : gain * GameSettings.MasterVolume * GameSettings.MusicVolume;
             source.Play();
         }

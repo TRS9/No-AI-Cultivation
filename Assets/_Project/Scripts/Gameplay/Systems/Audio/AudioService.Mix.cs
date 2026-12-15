@@ -56,7 +56,7 @@ namespace CultivationGame.Systems
         {
             fightUntil = 0;
             meditating = false;
-            zones = next.name == "MinorRealm" ? FindFirstObjectByType<MinorRealmGenerator>() : null;
+            zones = next.name == "MinorRealm" ? Services.Get<MinorRealmGenerator>() : null;
             nextSample = 0;
             for (int i = 0; i < LoopLimit; i++) Release(i);
         }

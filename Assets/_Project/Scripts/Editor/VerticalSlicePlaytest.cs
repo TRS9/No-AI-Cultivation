@@ -149,7 +149,7 @@ namespace CultivationGame.Editor
 
             var keys = new List<Key>();
             // A panel (machine inspect, crafting) freezes the player — close it like a player would.
-            var gsm = CultivationGame.UI.GameStateMachine.Instance;
+            var gsm = Services.Get<CultivationGame.UI.GameStateMachine>();
             if (gsm != null && (gsm.IsPanelOpen("MachineInspect") || gsm.IsPanelOpen("Crafting") || gsm.IsPanelOpen("Inventory") || gsm.IsPanelOpen("PipeConnection")))
             {
                 if (_panelTimer <= 0f) { Log("closing an open panel (Esc)"); _panelTimer = 0.5f; }
@@ -418,9 +418,9 @@ namespace CultivationGame.Editor
             if (Steer(table.transform.position, keys, sprint: true, stopDistance: 2.8f) && _actionTimer <= 0f)
             {
                 var recipe = AssetDatabase.LoadAssetAtPath<RecipeData>("Assets/_Project/Data/Recipes/RefineIronMarrowPill.asset");
-                bool can = CraftingSystem.Instance != null && CraftingSystem.Instance.CanCraft(recipe);
+                bool can = Services.Get<CraftingSystem>() != null && Services.Get<CraftingSystem>().CanCraft(recipe);
                 Log($"craft attempt: canCraft={can} qi={_stats.currentQi:F0}");
-                if (can) CraftingSystem.Instance.TryCraft(recipe);
+                if (can) Services.Get<CraftingSystem>().TryCraft(recipe);
                 _actionTimer = 7f;
             }
         }

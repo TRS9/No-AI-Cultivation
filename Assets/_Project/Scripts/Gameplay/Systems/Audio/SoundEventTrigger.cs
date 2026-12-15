@@ -159,7 +159,7 @@ namespace CultivationGame.Systems
         {
             if (Time.time - _lastFootstep < 0.18f) return;
             _lastFootstep = Time.time;
-            if (AudioService.Instance) AudioService.Instance.Step(footstepClip, pos);
+            if (Services.Get<AudioService>()) Services.Get<AudioService>().Step(footstepClip, pos);
         }
         private void ReceivePlayerLanded(PlayerLandedEvent value) => HandleLanded(value.Position, value.Strength);
 
@@ -176,14 +176,14 @@ namespace CultivationGame.Systems
         // --- Internals ---
         private void Play2D(SoundClip clip)
         {
-            if (AudioService.Instance != null)
-                AudioService.Instance.PlaySFX(clip);
+            if (Services.Get<AudioService>() != null)
+                Services.Get<AudioService>().PlaySFX(clip);
         }
 
         private void Play3D(SoundClip clip, Vector3 position)
         {
-            if (AudioService.Instance != null)
-                AudioService.Instance.PlaySFX(clip, position);
+            if (Services.Get<AudioService>() != null)
+                Services.Get<AudioService>().PlaySFX(clip, position);
         }
     }
 }

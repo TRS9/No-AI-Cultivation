@@ -61,7 +61,7 @@ namespace CultivationGame.UI
         private void Update()
         {
             if (_panel == null || !_buildMode || _panel.panel == null) return;
-            var state = GameStateMachine.Instance;
+            var state = Services.Get<GameStateMachine>();
             var catalogue = _root.Q<VisualElement>("MachineCataloguePanel");
             bool obscured = state != null && (state.IsPaused || state.AnyPanelOpen) ||
                 catalogue != null && catalogue.resolvedStyle.display != DisplayStyle.None;
@@ -89,7 +89,7 @@ namespace CultivationGame.UI
             {
                 string cost = CultivationGame.Systems.BuildModeController.CostText(machine);
                 string power = machine.qiConsumptionRate > 0f ? $"  ·  {machine.qiConsumptionRate:0.#} Qi/s" : "";
-                var placement = FindFirstObjectByType<CultivationGame.Systems.BuildModeController>();
+                var placement = Services.Get<CultivationGame.Systems.BuildModeController>();
                 _machineLabel.text = _pipeTool
                     ? $"Laying {machine.machineName}  ·  {cost} per 4 m  ·  {placement?.CurrentPipeRoutingModeLabel ?? "Rounded bends"}  ·  R cycles"
                     : $"Placing {machine.machineName}  ·  {cost}{power}";

@@ -52,7 +52,7 @@ namespace CultivationGame.UI
             yield return null;
             SceneLoader.Load("Universe");
             while ((!PlayerPersistence.Current || SceneManager.GetActiveScene().name != "Universe" ||
-                    !Camera.main || !SaveService.Instance) && Time.realtimeSinceStartup < timeout)
+                    !Camera.main || !Services.Get<SaveService>()) && Time.realtimeSinceStartup < timeout)
                 yield return null;
             if (Time.realtimeSinceStartup >= timeout)
             {
@@ -75,7 +75,7 @@ namespace CultivationGame.UI
             _camera.enabled = false;
             _camera.transform.SetPositionAndRotation(camera.transform.position, camera.transform.rotation);
             _camera.targetTexture = _target;
-            var overlay = UIManager.Instance.GetComponent<ControlsOverlayUI>();
+            var overlay = Services.Get<UIManager>().GetComponent<ControlsOverlayUI>();
             if (overlay) overlay.SetVisible(false);
             Time.timeScale = 1;
             yield return new WaitForSecondsRealtime(3);
@@ -145,7 +145,7 @@ namespace CultivationGame.UI
         }
         private void BuildFactory(Vector3 origin)
         {
-            var save = SaveService.Instance;
+            var save = Services.Get<SaveService>();
             var crusher = save.allMachines.First(m=>m.name=="Crusher");
             var furnace = save.allMachines.First(m=>m.name=="Furnace");
             var conduit = save.allMachines.First(m=>m.machineType==CultivationGame.Core.MachineType.QiConduit);

@@ -12,7 +12,6 @@ namespace CultivationGame.Systems
     {
         private static ObjectiveSystem CurrentService => Services.Get<ObjectiveSystem>();
 
-        public static ObjectiveSystem Instance => CurrentService;
         [SerializeField] private ObjectiveSequence sequence;
         [SerializeField] private float pollInterval = .3f;
         private readonly Dictionary<string, int> _counts = new();
@@ -63,7 +62,7 @@ namespace CultivationGame.Systems
         private void ResolvePlayer()
         {
             if (_inventory != null && _stats != null) return;
-            var player = PlayerPersistence.Current != null ? PlayerPersistence.Current.gameObject : GameObject.FindWithTag("Player");
+            var player = PlayerPersistence.Current != null ? PlayerPersistence.Current.gameObject : Services.PlayerObject;
             if (player == null) return;
             _inventory = player.GetComponent<PlayerInventory>();
             _stats = player.GetComponent<PlayerStats>();
@@ -112,8 +111,8 @@ namespace CultivationGame.Systems
                     }
                     Record(i, count, false);
                 }
-                else if (step.condition == ObjectiveConditionType.MachinePowered && step.machine != null && QiNetwork.Instance != null)
-                    foreach (var machine in QiNetwork.Instance.RegisteredMachines)
+                else if (step.condition == ObjectiveConditionType.MachinePowered && step.machine != null && Services.Get<QiNetwork>() != null)
+                    foreach (var machine in Services.Get<QiNetwork>().RegisteredMachines)
                         if (machine != null && machine.MachineData == step.machine && machine.IsPowered) { Record(i, Need(i), false); break; }
             }
             AdvanceReady();

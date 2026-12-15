@@ -52,7 +52,7 @@ namespace CultivationGame.UI
         public void InitializeUI(VisualElement root)
         {
             _root = root;
-            _placement = FindFirstObjectByType<BuildModeController>();
+            _placement = Services.Get<BuildModeController>();
 
             // Prefer elements defined in UXML; fall back to programmatic creation
             _panel = root.Q<VisualElement>("MachineCataloguePanel");
@@ -156,8 +156,8 @@ namespace CultivationGame.UI
         /// <summary>New Game reloads the scene under this persistent UI: re-resolve scene objects.</summary>
         private void OnPlayerSpawned(GameObject player)
         {
-            _placement = FindFirstObjectByType<BuildModeController>();
-            playerInventory = player != null ? player.GetComponent<PlayerInventory>() : FindFirstObjectByType<PlayerInventory>();
+            _placement = Services.Get<BuildModeController>();
+            playerInventory = player != null ? player.GetComponent<PlayerInventory>() : Services.Get<PlayerInventory>();
             if (_isOpen) RebuildGrid();
         }
 
@@ -312,7 +312,7 @@ namespace CultivationGame.UI
             {
                 var machine = _dragPayload;
                 Close();
-                if (_placement == null) _placement = FindFirstObjectByType<BuildModeController>();
+                if (_placement == null) _placement = Services.Get<BuildModeController>();
                 if (_placement != null) _placement.StartPlacement(machine);
                 return;
             }
@@ -394,7 +394,7 @@ namespace CultivationGame.UI
         {
             if (machine == null || machine.buildCost == null || machine.buildCost.Length == 0)
                 return true;
-            if (playerInventory == null) playerInventory = FindFirstObjectByType<PlayerInventory>();
+            if (playerInventory == null) playerInventory = Services.Get<PlayerInventory>();
             if (playerInventory == null) return true;
 
             foreach (var cost in machine.buildCost)

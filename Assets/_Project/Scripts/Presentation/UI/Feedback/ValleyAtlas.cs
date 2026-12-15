@@ -72,7 +72,7 @@ namespace CultivationGame.UI
         private void ReceiveBuildModeToggled(BuildModeToggledEvent value) => BuildMode(value.IsBuildMode);
 
         void BuildMode(bool active) => building = active;
-        void Close() => GameStateMachine.Instance?.ClosePanel(Panel);
+        void Close() => Services.Get<GameStateMachine>()?.ClosePanel(Panel);
 
         private void ReceivePanelStateChanged(PanelStateChangedEvent value) => PanelChanged(value.PanelId, value.IsOpen);
 
@@ -101,10 +101,10 @@ namespace CultivationGame.UI
             cursor = null;
             if (scene.name == "Universe")
             {
-                foreach (var trigger in FindObjectsByType<WorldTrigger>(FindObjectsSortMode.None))
+                foreach (var trigger in SceneRegistry<WorldTrigger>.All)
                     if (ValleyJourney.IndexOf(trigger.TriggerId) >= 0)
                         positions[trigger.TriggerId] = trigger.transform.position;
-                foreach (var npc in FindObjectsByType<NPCInteractor>(FindObjectsSortMode.None))
+                foreach (var npc in SceneRegistry<NPCInteractor>.All)
                     if (npc.OffersSeals) positions["shen"] = npc.transform.position;
             }
             chart.style.display = positions.Count > 0 ? DisplayStyle.Flex : DisplayStyle.None;
@@ -143,7 +143,7 @@ namespace CultivationGame.UI
 
         void Update()
         {
-            var game = GameStateMachine.Instance;
+            var game = Services.Get<GameStateMachine>();
             if (!game || overlay == null) return;
             if (!building && !game.IsPaused && SessionInput.Pressed("UI/Atlas") &&
                 !GameStateMachine.IsTextInputFocused())
@@ -192,7 +192,7 @@ namespace CultivationGame.UI
             var terrain = Terrain.activeTerrain;
             if (!terrain) return;
             var pixels = new Color32[size * size];
-            var paths = FindFirstObjectByType<AuthoredTrailNetwork>();
+            var paths = Services.Get<AuthoredTrailNetwork>();
             var low = new Color(.13f,.29f,.27f);
             var high = new Color(.47f,.57f,.43f);
             for (int y = 0; y < size; ++y)

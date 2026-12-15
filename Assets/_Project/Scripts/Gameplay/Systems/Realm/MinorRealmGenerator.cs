@@ -17,6 +17,10 @@ namespace CultivationGame.Systems
     [DefaultExecutionOrder(-90)]
     public class MinorRealmGenerator : MonoBehaviour
     {
+        private void OnDisable() => Services.Unregister(this);
+
+        private void OnEnable() => Services.Register(this);
+
         [Header("Biome Configs — assign one per biome")]
         [SerializeField] [Tooltip("Array of biome configuration assets; the generator selects one based on the loaded realm's biome type.")] private MinorRealmConfig[] biomeConfigs;
 
@@ -954,9 +958,9 @@ namespace CultivationGame.Systems
             RenderSettings.ambientEquatorColor = new Color(.46f, .57f, .61f);
             RenderSettings.ambientGroundColor = new Color(.29f, .34f, .29f);
             if (config.skyboxMaterial != null) RenderSettings.skybox = config.skyboxMaterial;
-            foreach (var light in FindObjectsByType<Light>(FindObjectsSortMode.None))
+            var light = RenderSettings.sun;
+            if (light && light.type == LightType.Directional && light.gameObject.scene == gameObject.scene)
             {
-                if (light.type != LightType.Directional || light.gameObject.scene != gameObject.scene) continue;
                 light.transform.rotation = Quaternion.Euler(48f, -32f, 0f);
                 light.color = new Color(1f, .94f, .82f);
                 light.intensity = 1.35f;

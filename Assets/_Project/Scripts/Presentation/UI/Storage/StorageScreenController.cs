@@ -65,7 +65,7 @@ namespace CultivationGame.UI
         private void Start()
         {
             if (_panel == null) TryBindPanel();
-            if (playerInventory == null) playerInventory = FindFirstObjectByType<PlayerInventory>();
+            if (playerInventory == null) playerInventory = Services.Get<PlayerInventory>();
         }
 
         private void ReceivePlayerSpawned(PlayerSpawnedEvent value) => OnPlayerSpawned(value.Player);
@@ -80,7 +80,7 @@ namespace CultivationGame.UI
         {
             if (_panel != null) return true;
 
-            var root = _root ?? UIManager.Instance?.Root;
+            var root = _root ?? Services.Get<UIManager>()?.Root;
             if (root == null) return false;
             _root = root;
 
@@ -127,7 +127,7 @@ namespace CultivationGame.UI
             Unbind();
             _container = container;
             _container.Slots.OnChanged += MarkDirty;
-            GameStateMachine.Instance?.OpenPanel(PanelId);
+            Services.Get<GameStateMachine>()?.OpenPanel(PanelId);
         }
 
         private void ReceivePanelStateChanged(PanelStateChangedEvent value) => OnPanelStateChanged(value.PanelId, value.IsOpen);
@@ -159,7 +159,7 @@ namespace CultivationGame.UI
             _container = null;
         }
 
-        private void RequestClose() => GameStateMachine.Instance?.ClosePanel(PanelId);
+        private void RequestClose() => Services.Get<GameStateMachine>()?.ClosePanel(PanelId);
 
         private void ReceiveInventoryChanged(InventoryChangedEvent value) => MarkDirty();
 

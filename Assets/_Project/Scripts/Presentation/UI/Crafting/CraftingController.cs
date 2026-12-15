@@ -59,7 +59,7 @@ namespace CultivationGame.UI
 
             // The table only lists what it can refine; the book explains where every ingredient comes from.
             root.Q<Button>("OpenRecipeBookBtn")?.RegisterCallback<ClickEvent>(e =>
-                RecipeBookController.Instance?.Show(craftingData != null && craftingData.SelectedRecipe != null
+                Services.Get<RecipeBookController>()?.Show(craftingData != null && craftingData.SelectedRecipe != null
                     ? craftingData.SelectedRecipe.outputs[0].item : null, MachineType.None));
 
             if (craftingData != null)
@@ -135,7 +135,7 @@ namespace CultivationGame.UI
 
         private void OnStationInteracted(CraftingStationInteractedEvent _)
         {
-            GameStateMachine.Instance?.OpenPanel("Crafting");
+            Services.Get<GameStateMachine>()?.OpenPanel("Crafting");
         }
 
         private void ReceivePanelStateChanged(PanelStateChangedEvent value) => OnPanelStateChanged(value.PanelId, value.IsOpen);
@@ -161,7 +161,7 @@ namespace CultivationGame.UI
 
         private void RequestClose()
         {
-            GameStateMachine.Instance?.ClosePanel("Crafting");
+            Services.Get<GameStateMachine>()?.ClosePanel("Crafting");
         }
 
         private void OnPropertyChanged(object sender, PropertyChangedEventArgs e)

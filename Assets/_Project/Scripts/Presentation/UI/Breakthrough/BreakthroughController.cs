@@ -74,7 +74,7 @@ namespace CultivationGame.UI
         {
             if (_overlay == null) return;
             _hideSchedule?.Pause(); _finalizeSchedule?.Pause();
-            GameStateMachine.Instance?.OpenPanel(PanelId);
+            Services.Get<GameStateMachine>()?.OpenPanel(PanelId);
             _overlay.style.display = DisplayStyle.Flex;
             _panel.style.display = DisplayStyle.Flex;
             _confirmVisible = true;
@@ -93,7 +93,7 @@ namespace CultivationGame.UI
             var stats = PlayerPersistence.Current != null
                 ? PlayerPersistence.Current.GetComponent<PlayerStats>() : null;
             var realm = stats != null ? stats.currentRealm : null;
-            var system = BreakthroughSystem.Instance;
+            var system = Services.Get<BreakthroughSystem>();
 
             if (realm == null || realm.nextRealm == null || system == null)
             {
@@ -148,7 +148,7 @@ namespace CultivationGame.UI
         {
             if (_resultLabel == null || _overlay == null) return;
             _hideSchedule?.Pause(); _finalizeSchedule?.Pause();
-            GameStateMachine.Instance?.OpenPanel(PanelId);
+            Services.Get<GameStateMachine>()?.OpenPanel(PanelId);
 
             _overlay.style.display = DisplayStyle.Flex;
             _panel.style.display = DisplayStyle.None;
@@ -182,7 +182,7 @@ namespace CultivationGame.UI
 
         private void Hide()
         {
-            GameStateMachine.Instance?.ClosePanel(PanelId);
+            Services.Get<GameStateMachine>()?.ClosePanel(PanelId);
             HideVisuals();
         }
 

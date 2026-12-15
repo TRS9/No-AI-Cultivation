@@ -5,6 +5,10 @@ namespace CultivationGame.Systems
 {
     public class CraftingStation : MonoBehaviour, IInteractable, IInteractPrompt
     {
+        private void OnDisable() => SceneRegistry<CraftingStation>.Unregister(this);
+
+        private void OnEnable() => SceneRegistry<CraftingStation>.Register(this);
+
         [SerializeField] [Tooltip("Name shown in the interact prompt.")] private string displayName = "Alchemy Table";
         public string InteractPrompt => $"{displayName} — Refine pills";
 

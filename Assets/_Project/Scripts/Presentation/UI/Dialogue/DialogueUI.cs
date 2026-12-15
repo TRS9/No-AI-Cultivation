@@ -112,7 +112,7 @@ namespace CultivationGame.UI
             _currentNPC = npcData;
             _openedFrame = Time.frameCount;
             Show();
-            GameStateMachine.Instance?.OpenPanel(PanelId);
+            Services.Get<GameStateMachine>()?.OpenPanel(PanelId);
             DialogueStateChangedEvent.Publish(true);
             ShowNode(startNode);
         }
@@ -224,8 +224,8 @@ namespace CultivationGame.UI
 
         private void EndDialogue()
         {
-            if (GameStateMachine.Instance != null && GameStateMachine.Instance.IsPanelOpen(PanelId))
-                GameStateMachine.Instance.ClosePanel(PanelId);
+            if (Services.Get<GameStateMachine>() != null && Services.Get<GameStateMachine>().IsPanelOpen(PanelId))
+                Services.Get<GameStateMachine>().ClosePanel(PanelId);
             else ResetDialogue();
         }
 

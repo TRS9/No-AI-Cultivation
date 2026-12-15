@@ -1,3 +1,4 @@
+using CultivationGame.Core;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -7,6 +8,10 @@ namespace CultivationGame.Systems
     /// <summary>Authored world-space paths shared by terrain painting and grass clearance.</summary>
     public sealed class AuthoredTrailNetwork : MonoBehaviour
     {
+        private void OnDisable() => Services.Unregister(this);
+
+        private void OnEnable() => Services.Register(this);
+
         [Serializable]
         public struct Trail
         {

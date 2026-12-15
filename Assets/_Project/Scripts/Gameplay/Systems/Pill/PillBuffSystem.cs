@@ -16,7 +16,6 @@ namespace CultivationGame.Systems
     {
         private static PillBuffSystem CurrentService => Services.Get<PillBuffSystem>();
 
-        public static PillBuffSystem Instance => CurrentService;
 
         private enum BuffType { Meditation, Breakthrough, Damage, Defense, Speed }
 

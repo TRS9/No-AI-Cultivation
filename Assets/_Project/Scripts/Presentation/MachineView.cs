@@ -62,7 +62,7 @@ namespace CultivationGame.Systems
         {
             if (_machine != null) _machine.StateChanged -= MarkDirty;
             WorkshopAnimation.Unregister(this);
-            if (sounding && AudioService.Instance) AudioService.Instance.SetMotor(transform, MachineType.None, false);
+            if (sounding && Services.Get<AudioService>()) Services.Get<AudioService>().SetMotor(transform, MachineType.None, false);
             sounding = false;
             ReleaseEffect();
         }
@@ -87,10 +87,10 @@ namespace CultivationGame.Systems
             float distance = hasPlayer ? (position - transform.position).sqrMagnitude : 0;
             bool nearby = distance < 35 * 35;
             bool running = distance < 625 && _status == Status.Running;
-            if ((running || sounding) && AudioService.Instance)
+            if ((running || sounding) && Services.Get<AudioService>())
             {
                 var type = _machine && _machine.MachineData ? _machine.MachineData.machineType : MachineType.ResourceExtractor;
-                AudioService.Instance.SetMotor(transform, type, running);
+                Services.Get<AudioService>().SetMotor(transform, type, running);
                 sounding = running;
             }
             if (nearby && _status == Status.Running && _machine && library)
@@ -160,7 +160,7 @@ namespace CultivationGame.Systems
 
         public static string PowerProblem(BaseMachine machine)
         {
-            bool connected = machine != null && QiNetwork.Instance != null && QiNetwork.Instance.IsPositionPowered(machine.transform.position);
+            bool connected = machine != null && Services.Get<QiNetwork>() != null && Services.Get<QiNetwork>().IsPositionPowered(machine.transform.position);
             return connected ? "Qi supply insufficient — recover Qi or reduce machine demand"
                 : "Outside Qi network — connect a conduit to the source";
         }

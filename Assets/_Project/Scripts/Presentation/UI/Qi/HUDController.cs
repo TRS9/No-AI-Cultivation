@@ -139,7 +139,7 @@ namespace CultivationGame.UI
             if (_chargeBar == null) return;
             var player = CultivationGame.Player.PlayerPersistence.Current;
             var combat = player != null ? player.GetComponent<CultivationGame.Player.PlayerCombatController>() : null;
-            var state = GameStateMachine.Instance;
+            var state = Services.Get<GameStateMachine>();
             bool visible = combat != null && (combat.ChargeProgress > .01f || combat.CounterReady) && !combat.IsDead &&
                 state != null && !state.IsPaused && !state.AnyPanelOpen;
             _chargeBar.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
@@ -184,7 +184,7 @@ namespace CultivationGame.UI
             if (health != null) PlayerHealthChangedEvent.Publish(health.CurrentHealth, health.MaxHealth);
             var movement = player.GetComponent<CultivationGame.Player.PlayerLocomotion>();
             if (movement != null) StaminaChangedEvent.Publish(movement.currentStamina, movement.EffectiveMaxStamina);
-            CultivationGame.Systems.PillBuffSystem.Instance?.PublishActiveBuffs();
+            Services.Get<CultivationGame.Systems.PillBuffSystem>()?.PublishActiveBuffs();
         }
 
         private void ReceiveMeditationToggled(MeditationToggledEvent value) => HandleMeditation(value.IsMeditating);
@@ -215,7 +215,7 @@ namespace CultivationGame.UI
             // Announce ability unlocks once per realm change (skip the initial broadcast).
             if (_lastRealm != null && _lastRealm != realm)
             {
-                var stats = FindFirstObjectByType<CultivationGame.Player.PlayerStats>();
+                var stats = Services.Get<CultivationGame.Player.PlayerStats>();
                 if (stats != null && stats.currentRealm != null && !string.IsNullOrEmpty(stats.currentRealm.unlockText))
                     NotificationEvent.Publish(stats.currentRealm.unlockText, NotificationKind.Success);
             }
@@ -331,12 +331,12 @@ namespace CultivationGame.UI
         private void RefreshInteractPrompt()
         {
             if (_interactPrompt == null) return;
-            bool blocked = GameStateMachine.Instance != null &&
-                (GameStateMachine.Instance.AnyPanelOpen || GameStateMachine.Instance.IsPaused);
+            bool blocked = Services.Get<GameStateMachine>() != null &&
+                (Services.Get<GameStateMachine>().AnyPanelOpen || Services.Get<GameStateMachine>().IsPaused);
             bool visible;
             if (_buildMode)
             {
-                if (!_placementController) _placementController = FindFirstObjectByType<CultivationGame.Systems.BuildModeController>();
+                if (!_placementController) _placementController = Services.Get<CultivationGame.Systems.BuildModeController>();
                 var machine = _placementController ? _placementController.HoveredMachine : null;
                 visible = machine && !_placementController.IsPlacing;
                 _interactPrompt.text = machine is IInteractPrompt prompt ? prompt.InteractPrompt : machine ? machine.name : "";

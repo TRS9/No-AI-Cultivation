@@ -105,7 +105,7 @@ namespace CultivationGame.UI
         }
 
         private bool ShouldShow => _isSpiritSense && _openPanels.Count == 0 &&
-            (GameStateMachine.Instance == null || !GameStateMachine.Instance.IsPaused) &&
+            (Services.Get<GameStateMachine>() == null || !Services.Get<GameStateMachine>().IsPaused) &&
             (_root?.Q<VisualElement>("ControlsOverlay") is not VisualElement controls || controls.style.display.value == DisplayStyle.None);
 
         private void PositionPanel()
@@ -184,9 +184,9 @@ namespace CultivationGame.UI
 
         private void RefreshDashboard()
         {
-            var network = QiNetwork.Instance;
+            var network = Services.Get<QiNetwork>();
             var machines = network != null ? network.RegisteredMachines : null;
-            var stats = PlayerPersistence.Current != null ? PlayerPersistence.Current.GetComponent<PlayerStats>() : FindFirstObjectByType<PlayerStats>();
+            var stats = PlayerPersistence.Current != null ? PlayerPersistence.Current.GetComponent<PlayerStats>() : Services.Get<PlayerStats>();
             double demand = network != null ? network.TotalDemand : 0;
             if (stats != null)
             {

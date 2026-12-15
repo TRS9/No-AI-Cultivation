@@ -147,7 +147,7 @@ namespace CultivationGame.Systems
         {
             if (PlayerPersistence.Current != null)
                 playerInventory = PlayerPersistence.Current.GetComponent<PlayerInventory>();
-            if (playerInventory == null) playerInventory = FindFirstObjectByType<PlayerInventory>();
+            if (playerInventory == null) playerInventory = Services.Get<PlayerInventory>();
             if (playerInventory != null)
             {
                 _player = playerInventory.transform;
@@ -155,7 +155,7 @@ namespace CultivationGame.Systems
             }
             else
             {
-                var tagged = GameObject.FindWithTag("Player");
+                var tagged = Services.PlayerObject;
                 if (tagged != null) { _player = tagged.transform; _playerStats = tagged.GetComponent<PlayerStats>(); }
             }
         }
@@ -166,6 +166,7 @@ namespace CultivationGame.Systems
 
         private void OnEnable()
         {
+            Services.Register(this);
             EventBus<PlayerSpawnedEvent>.Subscribe(Rebind);
             EventBus<BuildModeToggledEvent>.Subscribe(ReceiveBuildModeToggled);
             EventBus<PanelStateChangedEvent>.Subscribe(ReceivePanelStateChanged);
@@ -183,6 +184,7 @@ namespace CultivationGame.Systems
 
         private void OnDisable()
         {
+            Services.Unregister(this);
             EventBus<PlayerSpawnedEvent>.Unsubscribe(Rebind);
             EventBus<BuildModeToggledEvent>.Unsubscribe(ReceiveBuildModeToggled);
             EventBus<PanelStateChangedEvent>.Unsubscribe(ReceivePanelStateChanged);

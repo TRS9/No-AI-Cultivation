@@ -56,7 +56,7 @@ namespace CultivationGame.UI
             _detailDesc = root.Q<Label>("DetailItemDesc");
             _detailUseBtn = root.Q<Button>("DetailUseBtn");
             _detailRecipesBtn = root.Q<Button>("DetailRecipesBtn");
-            if (_detailRecipesBtn != null) _detailRecipesBtn.clicked += () => RecipeBookController.Instance?.Show(_selectedItem.Item);
+            if (_detailRecipesBtn != null) _detailRecipesBtn.clicked += () => Services.Get<RecipeBookController>()?.Show(_selectedItem.Item);
 
             var closeBtn = _panel?.Q<Button>("CloseInventoryBtn");
             if (closeBtn != null)
@@ -75,7 +75,7 @@ namespace CultivationGame.UI
             _tabStats = root.Q<Button>("TabStats");
             _tabRecipes = root.Q<Button>("TabRecipes");
             // The recipe book is its own panel now; the tab is a shortcut into it.
-            if (_tabRecipes != null) _tabRecipes.clicked += () => RecipeBookController.Instance?.Show();
+            if (_tabRecipes != null) _tabRecipes.clicked += () => Services.Get<RecipeBookController>()?.Show();
             _statsPage = root.Q<ScrollView>("PlayerStatsPage");
             BuildStatsPage();
             _tabStats?.RegisterCallback<ClickEvent>(e => ShowStats());
@@ -121,7 +121,7 @@ namespace CultivationGame.UI
         /// </summary>
         private void OnPlayerSpawned(GameObject player)
         {
-            playerInventory = player != null ? player.GetComponent<PlayerInventory>() : FindFirstObjectByType<PlayerInventory>();
+            playerInventory = player != null ? player.GetComponent<PlayerInventory>() : Services.Get<PlayerInventory>();
             if (inventoryData != null)
             {
                 inventoryData.PlayerInventory = playerInventory;
@@ -155,7 +155,7 @@ namespace CultivationGame.UI
 
         private void RequestClose()
         {
-            GameStateMachine.Instance?.ClosePanel("Inventory");
+            Services.Get<GameStateMachine>()?.ClosePanel("Inventory");
         }
 
         private void OnPropertyChanged(object sender, PropertyChangedEventArgs e)
@@ -234,7 +234,7 @@ namespace CultivationGame.UI
             var movement = player.GetComponent<PlayerLocomotion>();
             var health = player.GetComponent<HealthSystem>();
             var realm = stats.currentRealm;
-            double demand = QiNetwork.Instance != null ? QiNetwork.Instance.TotalDemand : 0;
+            double demand = Services.Get<QiNetwork>() != null ? Services.Get<QiNetwork>().TotalDemand : 0;
             double net = stats.CurrentQiRegenRate - demand;
             void Value(string key, string text) { if (_statValues.TryGetValue(key, out var label)) label.text = text; }
             string Rate(double rate) => $"{rate:+0.00;-0.00;0.00} Qi/s";
@@ -255,7 +255,7 @@ namespace CultivationGame.UI
             // Ask the system rather than recomputing: it owns the bottleneck penalty and
             // accumulated insight, and a stats page that disagreed with the confirm
             // dialog would be worse than showing nothing.
-            var breakthrough = CultivationGame.Systems.BreakthroughSystem.Instance;
+            var breakthrough = Services.Get<CultivationGame.Systems.BreakthroughSystem>();
             if (realm == null || realm.nextRealm == null)
                 Value("Breakthrough", "Final realm");
             else if (breakthrough == null)

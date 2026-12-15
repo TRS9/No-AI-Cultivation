@@ -11,7 +11,6 @@ namespace CultivationGame.UI
     {
         private static UIManager CurrentService => Services.Get<UIManager>();
 
-        public static UIManager Instance => CurrentService;
 
         public VisualElement Root { get; private set; }
         private ReturnGuidanceView _returnGuidance;
@@ -20,8 +19,8 @@ namespace CultivationGame.UI
         {
             // UI Toolkit's input module is a separate root in the authored hub.
             // Adopt only this scene's module, including on duplicates that are discarded.
-            foreach (var events in FindObjectsByType<UnityEngine.EventSystems.EventSystem>(FindObjectsSortMode.None))
-                if (events.gameObject.scene == gameObject.scene)
+            foreach (var root in gameObject.scene.GetRootGameObjects())
+                if (root != gameObject && root.TryGetComponent<UnityEngine.EventSystems.EventSystem>(out var events))
                     events.transform.SetParent(transform, true);
             if (CurrentService != null && CurrentService != this)
             {

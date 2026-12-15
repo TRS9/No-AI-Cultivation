@@ -98,7 +98,7 @@ namespace CultivationGame.UI
         {
             if (_panel == null)
                 TryBindPanel();
-            if (playerInventory == null) playerInventory = FindFirstObjectByType<PlayerInventory>();
+            if (playerInventory == null) playerInventory = Services.Get<PlayerInventory>();
         }
 
         private void OnDisable()
@@ -115,10 +115,10 @@ namespace CultivationGame.UI
         {
             if (_panel != null) return true;
 
-            var root = _root ?? UIManager.Instance?.Root;
+            var root = _root ?? Services.Get<UIManager>()?.Root;
             if (root == null)
             {
-                Debug.LogWarning($"[MachineInspectUI] TryBindPanel: root is null (_root={_root != null}, UIManager.Instance={UIManager.Instance != null})");
+                Debug.LogWarning($"[MachineInspectUI] TryBindPanel: root is null (_root={_root != null}, Services.Get<UIManager>()={Services.Get<UIManager>() != null})");
                 return false;
             }
             _root = root;
@@ -233,12 +233,12 @@ namespace CultivationGame.UI
             {
                 // Close first: OpenPanel closes an existing inspector synchronously,
                 // and its Close callback must not erase the new selection.
-                GameStateMachine.Instance?.ClosePanel(PanelId);
+                Services.Get<GameStateMachine>()?.ClosePanel(PanelId);
                 UnsubscribeFromMachine();
                 _currentConnectable = connectable;
                 _currentMachine = machine as BaseMachine; // null for Splitter, Merger, etc.
                 _lastPercent = _lastTimeTenths = int.MinValue; // force a redraw for the new machine
-                GameStateMachine.Instance?.OpenPanel(PanelId);
+                Services.Get<GameStateMachine>()?.OpenPanel(PanelId);
             }
         }
 
@@ -273,7 +273,7 @@ namespace CultivationGame.UI
             int index = _pipeFilterDropdown.index;
             if (index < 0 || index > _pipeFilterItems.Count) return;
             pipe.SetFilter(index > 0 ? _pipeFilterItems[index - 1] : null);
-            if (SaveService.Instance != null) SaveService.Instance.Save();
+            if (Services.Get<SaveService>() != null) Services.Get<SaveService>().Save();
             UpdatePipeFilterUI();
             NotificationEvent.Publish(pipe.FilterItem != null
                 ? $"Pipe filter: {pipe.FilterItem.DisplayName}"
@@ -284,7 +284,7 @@ namespace CultivationGame.UI
         {
             if (_currentConnectable is not SpiritPipe pipe) return;
             pipe.SetFilter(null);
-            if (SaveService.Instance != null) SaveService.Instance.Save();
+            if (Services.Get<SaveService>() != null) Services.Get<SaveService>().Save();
             UpdatePipeFilterUI();
             NotificationEvent.Publish("Pipe filter cleared", NotificationKind.Info);
         }
@@ -357,9 +357,9 @@ namespace CultivationGame.UI
 
             _pipeFilterItems.Clear();
             var seen = new HashSet<ItemData>();
-            if (SaveService.Instance != null && SaveService.Instance.allItems != null)
+            if (Services.Get<SaveService>() != null && Services.Get<SaveService>().allItems != null)
             {
-                foreach (var item in SaveService.Instance.allItems)
+                foreach (var item in Services.Get<SaveService>().allItems)
                     if (item != null && seen.Add(item)) _pipeFilterItems.Add(item);
             }
             // A partially configured SaveService should not make a pipe unusable:
@@ -424,7 +424,7 @@ namespace CultivationGame.UI
 
         private void RequestClose()
         {
-            GameStateMachine.Instance?.ClosePanel(PanelId);
+            Services.Get<GameStateMachine>()?.ClosePanel(PanelId);
         }
 
         private void SubscribeToMachine()
@@ -701,7 +701,7 @@ namespace CultivationGame.UI
         private void EmptyAllToPlayer()
         {
             if (_currentConnectable == null) return;
-            if (playerInventory == null) playerInventory = FindFirstObjectByType<PlayerInventory>();
+            if (playerInventory == null) playerInventory = Services.Get<PlayerInventory>();
             if (playerInventory == null) return;
 
             int moved = TransferAllFromInventory(_currentConnectable.InputInventory);
@@ -721,7 +721,7 @@ namespace CultivationGame.UI
         private void TransferFromPlayer()
         {
             if (_currentMachine == null) return;
-            if (playerInventory == null) playerInventory = FindFirstObjectByType<PlayerInventory>();
+            if (playerInventory == null) playerInventory = Services.Get<PlayerInventory>();
             if (playerInventory == null) return;
 
             var recipe = _currentMachine.CurrentRecipe;

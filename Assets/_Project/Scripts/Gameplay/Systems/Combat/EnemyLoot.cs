@@ -64,7 +64,7 @@ namespace CultivationGame.Systems
             }
 
             // Cache the player reference once for the whole drop sequence
-            GameObject player = GameObject.FindGameObjectWithTag("Player");
+            GameObject player = Services.PlayerObject;
             IInventory inventory = player != null ? player.GetComponent<IInventory>() : null;
 
             foreach (LootResult result in loot)

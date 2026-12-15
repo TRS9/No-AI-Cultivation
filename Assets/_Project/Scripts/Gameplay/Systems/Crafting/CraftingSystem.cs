@@ -15,13 +15,12 @@ namespace CultivationGame.Systems
         /// The live crafting system, or null once it has been destroyed.
         /// <para>
         /// The `!=` here is Unity's overload, which reports a destroyed object as null.
-        /// Callers reach this through `CraftingSystem.Instance?.TryCraft(...)`, and `?.`
+        /// Callers reach this through `Services.Get<CraftingSystem>()?.TryCraft(...)`, and `?.`
         /// is plain reference equality — it would happily call straight into a torn-down
         /// object left over from the previous scene, whose player references are stale.
         /// Collapsing that to a real null here makes every call site behave.
         /// </para>
         /// </summary>
-        public static CraftingSystem Instance => CurrentService;
 
         public PlayerInventory playerInventory;
         public PlayerStats playerStats;

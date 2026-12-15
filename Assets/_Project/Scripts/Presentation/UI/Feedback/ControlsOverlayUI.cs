@@ -11,6 +11,8 @@ namespace CultivationGame.UI
     /// </summary>
     public class ControlsOverlayUI : MonoBehaviour
     {
+        private void OnEnable() => Services.Register(this);
+
         [SerializeField] private InputActionReference toggleAction;
         [SerializeField] [Tooltip("Seconds of movement input after which the card hides itself.")] private float autoHideAfterMovement = 5f;
 
@@ -84,6 +86,7 @@ namespace CultivationGame.UI
 
         private void OnDisable()
         {
+            Services.Unregister(this);
             EventBus<PanelStateChangedEvent>.Unsubscribe(ReceivePanelStateChanged);
             EventBus<PauseStateChangedEvent>.Unsubscribe(ReceivePauseStateChanged);
             EventBus<BuildModeToggledEvent>.Unsubscribe(ReceiveBuildModeToggled);
@@ -125,7 +128,7 @@ namespace CultivationGame.UI
             if (_openedFromMenu)
             {
                 _openedFromMenu = false;
-                GameStateMachine.Instance?.Resume();
+                Services.Get<GameStateMachine>()?.Resume();
             }
         }
 

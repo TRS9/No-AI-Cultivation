@@ -108,7 +108,7 @@ namespace CultivationGame.Tests
         public IEnumerator TearDown()
         {
             foreach (var guid in Object.FindObjectsByType<MachineGuid>(FindObjectsSortMode.None)) Object.Destroy(guid.gameObject);
-            if (QiNetwork.Instance != null) Object.Destroy(QiNetwork.Instance.gameObject);
+            if (Services.Get<QiNetwork>() != null) Object.Destroy(Services.Get<QiNetwork>().gameObject);
             foreach (var o in _created) if (o != null) Object.Destroy(o);
             _created.Clear();
             yield return null;
@@ -390,7 +390,7 @@ namespace CultivationGame.Tests
             yield return new WaitForSeconds(.4f);
             Assert.That(machine.ProcessingTimer,Is.EqualTo(timer));
             Assert.That(_stats.currentQi,Is.EqualTo(qi).Within(.001));
-            Assert.That(QiNetwork.Instance.TotalDemand,Is.Zero);
+            Assert.That(Services.Get<QiNetwork>().TotalDemand,Is.Zero);
             Assert.That(MachineView.EvaluateProduction(machine),Is.EqualTo(MachineView.Status.Standby));
             _save.Save();
             Assert.That(SaveSystem.LoadGame().machineInventories.Single().standby,Is.True);
@@ -610,7 +610,7 @@ namespace CultivationGame.Tests
             yield return new WaitForSeconds(.65f);
             Assert.That(crusher.OutputInventory.HasItem(_dust, 3), Is.True);
             Assert.That(_stats.currentQi, Is.EqualTo(99.9).Within(.0001));
-            Assert.That(QiNetwork.Instance.TotalDemand, Is.Zero);
+            Assert.That(Services.Get<QiNetwork>().TotalDemand, Is.Zero);
         }
 
         [UnityTest]
@@ -712,7 +712,7 @@ namespace CultivationGame.Tests
             _stats.currentRealm.realmIndex = 1; _stats.currentRealm.baseQiRate = 2;
             _stats.currentQi = 20; _stats.isMeditating = false;
             Set(QiNetwork.GetOrCreate(), "qiSourcePoint", _rig.transform);
-            Set(QiNetwork.Instance, "_sourceIsMobile", false);
+            Set(Services.Get<QiNetwork>(), "_sourceIsMobile", false);
             _crush.craftingDuration = 20;
             _crusherData.defaultRecipe = _crush;
             MeditationToggledEvent.Publish(true);

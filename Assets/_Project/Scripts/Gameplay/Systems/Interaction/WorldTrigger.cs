@@ -10,6 +10,10 @@ namespace CultivationGame.Systems
     [RequireComponent(typeof(Collider))]
     public class WorldTrigger : MonoBehaviour
     {
+        private void OnDisable() => SceneRegistry<WorldTrigger>.Unregister(this);
+
+        private void OnEnable() => SceneRegistry<WorldTrigger>.Register(this);
+
         [SerializeField] private string triggerId = "trigger";
         [SerializeField] [Tooltip("Fire every time the player enters instead of only once.")] private bool repeatable;
         [SerializeField] [Tooltip("Optional message shown when the trigger fires.")] private string message;

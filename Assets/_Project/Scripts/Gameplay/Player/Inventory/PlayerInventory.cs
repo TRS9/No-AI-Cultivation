@@ -7,6 +7,10 @@ namespace CultivationGame.Player
 {
     public class PlayerInventory : MonoBehaviour, IInventory
     {
+        private void OnDisable() => Services.Unregister(this);
+
+        private void OnEnable() => Services.Register(this);
+
         public PlayerStats playerStats;
 
         private Dictionary<ItemData, int> items = new Dictionary<ItemData, int>();

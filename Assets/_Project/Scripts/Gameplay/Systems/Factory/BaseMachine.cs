@@ -72,7 +72,7 @@ namespace CultivationGame.Systems
             if (recipe == null) return false;
             if (recipe.requiredRealm == null) return true;
             if (_playerStats == null) _playerStats = PlayerPersistence.Current != null
-                ? PlayerPersistence.Current.GetComponent<PlayerStats>() : FindFirstObjectByType<PlayerStats>();
+                ? PlayerPersistence.Current.GetComponent<PlayerStats>() : Services.Get<PlayerStats>();
             return recipe.IsUnlockedAt(_playerStats != null ? _playerStats.currentRealm : null);
         }
 
@@ -141,8 +141,8 @@ namespace CultivationGame.Systems
 
         private void OnDestroy()
         {
-            if (QiNetwork.Instance != null)
-                QiNetwork.Instance.UnregisterMachine(this);
+            if (Services.Get<QiNetwork>() != null)
+                Services.Get<QiNetwork>().UnregisterMachine(this);
         }
 
         public void FactoryTick(float delta)
@@ -175,7 +175,7 @@ namespace CultivationGame.Systems
 
                 _isStalled = false;
                 double worked = _processor.Work(delta, true);
-                var network = QiNetwork.Instance;
+                var network = Services.Get<QiNetwork>();
                 if (network && machineData) network.RecordWork(machineData.qiConsumptionRate, worked);
                 if (_model.Ready) CompleteProcessing();
             }

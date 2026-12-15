@@ -89,7 +89,7 @@ namespace CultivationGame.UI
             if (dataSource == null) return;
 
             var machineData = dataSource.GetSlot(index);
-            if (placementController == null) placementController = FindFirstObjectByType<BuildModeController>();
+            if (placementController == null) placementController = Services.Get<BuildModeController>();
             if (machineData != null && placementController != null)
                 placementController.StartPlacement(machineData);
         }
@@ -119,7 +119,7 @@ namespace CultivationGame.UI
         /// <summary>The UI outlives scene loads; the placement controller does not.</summary>
         private void OnPlayerSpawned(GameObject player)
         {
-            placementController = FindFirstObjectByType<BuildModeController>();
+            placementController = Services.Get<BuildModeController>();
         }
 
         private void OnSlotDataChanged(int index)

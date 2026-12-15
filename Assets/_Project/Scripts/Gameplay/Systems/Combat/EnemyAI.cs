@@ -507,7 +507,7 @@ namespace CultivationGame.Systems
         {
             if (_cachedPlayer != null) return _cachedPlayer;
 
-            GameObject player = GameObject.FindGameObjectWithTag("Player");
+            GameObject player = Services.PlayerObject;
             if (player != null)
                 _cachedPlayer = player.transform;
 

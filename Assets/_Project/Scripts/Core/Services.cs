@@ -10,7 +10,13 @@ namespace CultivationGame.Core
         private static readonly Dictionary<Type, object> Entries = new();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        public static void Reset() => Entries.Clear();
+        public static void Reset()
+        {
+            Entries.Clear();
+            PlayerObject = null;
+        }
+
+        public static GameObject PlayerObject { get; set; }
 
         public static void Register<T>(T service) where T : class
         {

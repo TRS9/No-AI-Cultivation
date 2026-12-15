@@ -29,7 +29,7 @@ namespace CultivationGame.Tests
             serialized.FindProperty("buildGrid").objectReferenceValue = grid;
             serialized.ApplyModifiedPropertiesWithoutUndo();
             GameObject current = null;
-            var network = QiNetwork.Instance;
+            var network = Services.Get<QiNetwork>();
             try
             {
                 foreach (string id in ids)
@@ -63,7 +63,7 @@ namespace CultivationGame.Tests
             finally
             {
                 if (current) Object.DestroyImmediate(current);
-                if (!network && QiNetwork.Instance) Object.DestroyImmediate(QiNetwork.Instance.gameObject);
+                if (!network && Services.Get<QiNetwork>()) Object.DestroyImmediate(Services.Get<QiNetwork>().gameObject);
                 Object.DestroyImmediate(tool);
             }
         }

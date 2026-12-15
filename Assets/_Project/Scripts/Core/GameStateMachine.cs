@@ -16,7 +16,6 @@ namespace CultivationGame.UI
         [SerializeField] private InputActionReference toggleInventoryAction;
         [SerializeField] private string playerMapName = "Player";
 
-        public static GameStateMachine Instance => Services.Get<GameStateMachine>();
         public static GamePhase Phase { get; private set; }
         public static bool FreeCursorMode { get; private set; }
         public bool IsPaused { get; private set; }
@@ -45,7 +44,7 @@ namespace CultivationGame.UI
 
         private void Awake()
         {
-            if (Instance != null && Instance != this) { Destroy(this); return; }
+            if (Services.Get<GameStateMachine>() != null && Services.Get<GameStateMachine>() != this) { Destroy(this); return; }
             Services.Register(this);
             SceneLoader.Keep(gameObject);
             var asset = pauseAction != null ? pauseAction.action.actionMap.asset : InputSystem.actions;
@@ -64,7 +63,7 @@ namespace CultivationGame.UI
 
         private void OnEnable()
         {
-            if (Instance != this) return;
+            if (Services.Get<GameStateMachine>() != this) return;
             SceneManager.sceneLoaded += OnSceneLoaded;
             if (pauseAction != null) pauseAction.action.performed += OnPauseInput;
             if (toggleInventoryAction != null) toggleInventoryAction.action.performed += OnInventoryInput;
@@ -99,7 +98,7 @@ namespace CultivationGame.UI
         public static void SetFreeCursorMode(bool enabled)
         {
             FreeCursorMode = enabled;
-            if (Instance != null) Instance.ApplyContext();
+            if (Services.Get<GameStateMachine>() != null) Services.Get<GameStateMachine>().ApplyContext();
             else ApplyDefault();
         }
 
@@ -114,7 +113,7 @@ namespace CultivationGame.UI
         public static void BeginLoading()
         {
             Phase = GamePhase.Loading;
-            if (Instance != null) Instance.SetMaps(false, false, false);
+            if (Services.Get<GameStateMachine>() != null) Services.Get<GameStateMachine>().SetMaps(false, false, false);
             Free();
         }
 

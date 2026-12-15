@@ -17,7 +17,7 @@ namespace CultivationGame.UI
         {
             if (_progress == null || _showingWorkshop || _stepTotal < 1 || Time.unscaledTime < _refresh) return;
             _refresh = Time.unscaledTime + .25f;
-            var system = CultivationGame.Systems.ObjectiveSystem.Instance;
+            var system = Services.Get<CultivationGame.Systems.ObjectiveSystem>();
             if (!system || system.CurrentStep == null || system.CurrentIndex != _stepIndex) return;
             int need = Mathf.Max(1, system.CurrentStep.amount);
             int have = Mathf.Clamp(system.CurrentProgress, 0, need);
