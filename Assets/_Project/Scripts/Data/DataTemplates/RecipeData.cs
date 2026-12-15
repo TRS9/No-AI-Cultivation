@@ -6,6 +6,8 @@ using CultivationGame.Core;
 
 namespace CultivationGame.Data
 {
+    public enum RecipeCategory { Automatic, Gathering, Refining, Brewing, PillPress, Handcraft }
+
     [Serializable]
     public struct RecipeIngredient
     {
@@ -31,6 +33,15 @@ namespace CultivationGame.Data
         public float craftingDuration;
         public MachineType requiredMachine;
         public RealmDefinition requiredRealm;
+        [SerializeField] private RecipeCategory _category;
+        public RecipeCategory Category => _category != RecipeCategory.Automatic ? _category : requiredMachine switch
+        {
+            MachineType.PillPress => RecipeCategory.PillPress,
+            MachineType.Mixer or MachineType.Distiller or MachineType.Condenser => RecipeCategory.Brewing,
+            MachineType.ResourceExtractor => RecipeCategory.Gathering,
+            MachineType.None => RecipeCategory.Handcraft,
+            _ => RecipeCategory.Refining
+        };
         [Range(0f, 1f)] public float successRate = 1f;
         public double qiCost;
 

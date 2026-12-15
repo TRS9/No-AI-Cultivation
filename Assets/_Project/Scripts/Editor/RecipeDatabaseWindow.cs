@@ -66,7 +66,7 @@ namespace CultivationGame.Editor
         private void RefreshData()
         {
             // Find all RecipeDatabase assets
-            var dbGuids = AssetDatabase.FindAssets("t:RecipeDatabase");
+            var dbGuids = AssetDatabase.FindAssets("t:RecipeDatabase", new[] { "Assets/_Project/Data" });
             _databases = dbGuids
                 .Select(g => AssetDatabase.LoadAssetAtPath<RecipeDatabase>(AssetDatabase.GUIDToAssetPath(g)))
                 .Where(db => db != null)
@@ -84,7 +84,7 @@ namespace CultivationGame.Editor
             }
 
             // Also find standalone RecipeData assets not referenced in any database
-            var recipeGuids = AssetDatabase.FindAssets("t:RecipeData");
+            var recipeGuids = AssetDatabase.FindAssets("t:RecipeData", new[] { "Assets/_Project/Data" });
             foreach (var g in recipeGuids)
             {
                 var recipe = AssetDatabase.LoadAssetAtPath<RecipeData>(AssetDatabase.GUIDToAssetPath(g));

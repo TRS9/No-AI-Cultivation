@@ -44,7 +44,17 @@ namespace CultivationGame.Tests
             }
             var pills=Assets<PillData>().Where(p=>p.cultivationBoost>0).ToArray();
             Assert.That(pills.Length,Is.GreaterThanOrEqualTo(15));
-            foreach(var p in pills) Assert.That(Reach(p,p.requiredRealm?.realmIndex??0,new HashSet<ItemData>()),Is.True,p.name);
+            foreach (var p in Assets<PillData>())
+            {
+                // Buffs can be consumed before the player learns to produce them.
+                // Verify the earliest advertised recipe for these ungated consumables.
+                int unlock = p.requiredRealm ? p.requiredRealm.realmIndex : 0;
+                if (!p.requiredRealm && p.cultivationBoost <= 0)
+                    unlock = recipes.Where(r => r.outputs.Any(o => o.item == p))
+                        .Select(r => r.requiredRealm ? r.requiredRealm.realmIndex : 0)
+                        .DefaultIfEmpty(0).Min();
+                Assert.That(Reach(p, unlock, new HashSet<ItemData>()), Is.True, p.name);
+            }
             foreach(var r in Assets<RealmDefinition>().Where(r=>r.nextRealm!=null))
             {
                 double best=pills.Where(p=>p.requiredRealm==null||p.requiredRealm.realmIndex<=r.realmIndex).Max(p=>p.cultivationBoost);
