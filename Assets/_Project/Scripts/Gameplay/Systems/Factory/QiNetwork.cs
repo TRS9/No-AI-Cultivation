@@ -37,7 +37,7 @@ namespace CultivationGame.Systems
         private readonly List<BaseMachine> _machines = new();
         private readonly HashSet<QiConduit> _connectedConduits = new();
         private readonly Dictionary<QiConduit, QiConduit> _linkParent = new(); // conduit → conduit it draws from (null = the source)
-        private readonly Queue<QiConduit> _connectivityQueue = new();
+        private readonly QiGridModel _grid = new();
         private ReadOnlyCollection<BaseMachine> _registeredMachines;
 
         private bool _networkDirty = true;
@@ -265,44 +265,20 @@ namespace CultivationGame.Systems
                 ? qiSourcePoint.position
                 : transform.position;
 
-            // Seed: conduits within range of the Qi source
-            var queue = _connectivityQueue;
-            queue.Clear();
-            float sourceRadiusSq = qiSourceRadius * qiSourceRadius;
-            foreach (var conduit in _conduits)
-            {
-                if (conduit == null) continue;
-                if ((conduit.transform.position - sourcePos).sqrMagnitude <= sourceRadiusSq)
-                {
-                    _connectedConduits.Add(conduit);
-                    _linkParent[conduit] = null;
-                    queue.Enqueue(conduit);
-                }
-            }
-
-            // BFS: spread connectivity through conduit chain
-            while (queue.Count > 0)
-            {
-                var current = queue.Dequeue();
-                float connectRadiusSq = current.ConnectionRadius * current.ConnectionRadius;
-                foreach (var other in _conduits)
-                {
-                    if (other == null || _connectedConduits.Contains(other)) continue;
-
-                    float distSq = (current.transform.position - other.transform.position).sqrMagnitude;
-                    if (distSq <= connectRadiusSq)
-                    {
-                        _connectedConduits.Add(other);
-                        _linkParent[other] = current;
-                        queue.Enqueue(other);
-                    }
-                }
-            }
-
-            // Update conduit connected state
             _conduits.RemoveAll(c => c == null);
-            foreach (var conduit in _conduits)
-                conduit.IsConnected = _connectedConduits.Contains(conduit);
+            for (int i = 0; i < _conduits.Count; i++)
+                _grid.Set(i, _conduits[i].transform.position, _conduits[i].ConnectionRadius);
+
+            _grid.Connect(_conduits.Count, sourcePos, qiSourceRadius);
+            for (int i = 0; i < _conduits.Count; i++)
+            {
+                var conduit = _conduits[i];
+                conduit.IsConnected = _grid.Connected(i);
+                if (!conduit.IsConnected) continue;
+                _connectedConduits.Add(conduit);
+                int parent = _grid.Link(i);
+                _linkParent[conduit] = parent < 0 ? null : _conduits[parent];
+            }
         }
 
         // ------------------------------------------------------------------ //

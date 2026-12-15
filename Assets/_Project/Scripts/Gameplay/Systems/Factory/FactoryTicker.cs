@@ -1,0 +1,61 @@
+using System;
+using System.Collections.Generic;
+using CultivationGame.Core;
+using UnityEngine;
+
+namespace CultivationGame.Systems
+{
+    public interface IFactoryNode
+    {
+        void FactoryTick(float delta);
+    }
+
+    /// <summary>Boot owns the clock. Direct entry into a development scene creates a scene-local clock.</summary>
+    [DefaultExecutionOrder(100)]
+    public sealed class FactoryTicker : MonoBehaviour
+    {
+        private readonly FactorySimulation _simulation = new();
+        private readonly List<IFactoryNode> _nodes = new();
+        private readonly List<IFactoryNode> _snapshot = new();
+        private Action _step;
+
+        private void Awake()
+        {
+            _step = Step;
+            Services.Register(this);
+        }
+
+        private void OnDestroy() => Services.Unregister(this);
+
+        public static void Register(IFactoryNode node)
+        {
+            if (!Application.isPlaying) return;
+            var ticker = Services.Get<FactoryTicker>();
+            if (!ticker) ticker = new GameObject("Factory clock").AddComponent<FactoryTicker>();
+            if (!ticker._nodes.Contains(node)) ticker._nodes.Add(node);
+        }
+
+        public static void Unregister(IFactoryNode node)
+        {
+            var ticker = Services.Get<FactoryTicker>();
+            if (ticker) ticker._nodes.Remove(node);
+        }
+
+        private void Update()
+        {
+            if (_nodes.Count == 0) return;
+            _simulation.Advance(Time.deltaTime, _step);
+        }
+
+        private void Step()
+        {
+            // Callbacks can place or dismantle a machine. New nodes join on the next tick.
+            _snapshot.Clear();
+            _snapshot.AddRange(_nodes);
+            foreach (var node in _snapshot)
+                if (node is MonoBehaviour behaviour && behaviour && behaviour.isActiveAndEnabled)
+                    node.FactoryTick((float)FactorySimulation.Step);
+            _snapshot.Clear();
+        }
+    }
+}

@@ -8,7 +8,7 @@ namespace CultivationGame.Systems
     /// A machine centered on an OreVein that automatically extracts resources.
     /// Extracted items go into the output inventory, which can be connected via Spirit Pipes.
     /// </summary>
-    public class ResourceExtractor : MonoBehaviour, IInteractable, IMachineConnectable, IMachineDataReceiver, IInteractPrompt
+    public class ResourceExtractor : MonoBehaviour, IFactoryNode, IInteractable, IMachineConnectable, IMachineDataReceiver, IInteractPrompt
     {
         public string InteractPrompt
         {
@@ -37,7 +37,9 @@ namespace CultivationGame.Systems
 
         private MachineInventory _outputInventory;
         private OreVein _targetVein;
-        private float _extractionTimer;
+        private readonly TransportModel _interval = new();
+        private void OnEnable() => FactoryTicker.Register(this);
+        private void OnDisable() => FactoryTicker.Unregister(this);
         private float _baseExtractionInterval;
 
         // --- Public API ---
@@ -58,26 +60,11 @@ namespace CultivationGame.Systems
             FindNearestVein();
         }
 
-        private void Update()
+        public void FactoryTick(float delta)
         {
-            if (!HasTarget)
-            {
-                // Try to find a new vein periodically
-                _extractionTimer += Time.deltaTime;
-                if (_extractionTimer >= extractionInterval)
-                {
-                    _extractionTimer = 0f;
-                    FindNearestVein();
-                }
-                return;
-            }
-
-            _extractionTimer += Time.deltaTime;
-            if (_extractionTimer >= extractionInterval)
-            {
-                _extractionTimer = 0f;
-                TryExtract();
-            }
+            if (!_interval.Due(delta, extractionInterval)) return;
+            if (HasTarget) TryExtract();
+            else FindNearestVein();
         }
 
         public void SetMachineData(MachineData data)

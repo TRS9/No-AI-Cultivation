@@ -19,7 +19,7 @@ namespace CultivationGame.Systems
     /// (splitting and merging stay the Splitter's and Merger's job): the upstream pipe hands
     /// its cargo to the downstream pipe's transit buffer, which that pipe then empties.
     /// </summary>
-    public class SpiritPipe : MonoBehaviour, IInteractable, IMachineDataReceiver, IInteractPrompt, IMachineConnectable
+    public class SpiritPipe : MonoBehaviour, IFactoryNode, IInteractable, IMachineDataReceiver, IInteractPrompt, IMachineConnectable
     {
         public string InteractPrompt
         {
@@ -60,7 +60,7 @@ namespace CultivationGame.Systems
         private MachineInventory _transit;
         private bool _openEnded;
         private Vector3 _openEndPoint;
-        private float _transferTimer;
+        private readonly TransportModel _transfer = new();
         private bool _isConnected;
         private int _costUnits = 1;
         private int _recentTransfers;
@@ -83,8 +83,8 @@ namespace CultivationGame.Systems
         internal static uint LayoutVersion { get; private set; }
         internal static void InvalidateLayout() => LayoutVersion++;
 
-        private void OnEnable() { Registry.Add(this); InvalidateLayout(); }
-        private void OnDisable() { Registry.Remove(this); InvalidateLayout(); }
+        private void OnEnable() { Registry.Add(this); FactoryTicker.Register(this); InvalidateLayout(); }
+        private void OnDisable() { Registry.Remove(this); FactoryTicker.Unregister(this); InvalidateLayout(); }
 
         // --- Public API ---
         public MachineData MachineData => machineData;
@@ -118,14 +118,14 @@ namespace CultivationGame.Systems
         public float Length => _visual != null && _visual.IsLaidOut ? _visual.Length : 0f;
         public PipeRoutingMode RoutingMode => routingMode;
 
-        private void Update()
+        public void FactoryTick(float delta)
         {
             // An open-ended run still tracks its source machine, so the geometry follows a
             // machine that is moved; it simply carries nothing until the chain is finished.
-            if (!_isConnected) { if (IsOpenEnded) FollowOpenEndLayout(); return; }
+            if (!_isConnected) { if (IsOpenEnded) FollowOpenEndLayout(delta); return; }
 
             // Restored/repositioned machines retain their fitted connections.
-            layoutCheck -= Time.deltaTime;
+            layoutCheck -= delta;
             if (layoutCheck <= 0)
             {
                 layoutCheck = .2f;
@@ -140,15 +140,10 @@ namespace CultivationGame.Systems
                 }
             }
 
-            _flowTimer -= Time.deltaTime;
+            _flowTimer -= delta;
             if (_flowTimer <= 0f) { _flowTimer = 4f; _recentTransfers = 0; }
 
-            _transferTimer += Time.deltaTime;
-            if (_transferTimer >= transferInterval)
-            {
-                _transferTimer = 0f;
-                TransferItems();
-            }
+            if (_transfer.Due(delta, transferInterval)) TransferItems();
         }
 
         /// <summary>
@@ -223,9 +218,9 @@ namespace CultivationGame.Systems
                 _visual.LayoutToPoint(source, _openEndPoint, routingMode);
         }
 
-        private void FollowOpenEndLayout()
+        private void FollowOpenEndLayout(float delta)
         {
-            layoutCheck -= Time.deltaTime;
+            layoutCheck -= delta;
             if (layoutCheck > 0) return;
             layoutCheck = .2f;
             var sm = _source as MonoBehaviour;
@@ -298,18 +293,11 @@ namespace CultivationGame.Systems
                 var itemToTransfer = FindTransferableItem();
                 if (itemToTransfer == null) return;
 
-                int removed = sourceOutput.TryRemove(itemToTransfer, 1);
-                if (removed > 0)
-                {
-                    int accepted = destInput.TryAdd(itemToTransfer, removed);
-                    if (accepted < removed)
-                        sourceOutput.TryAdd(itemToTransfer, removed - accepted);
-                    if (accepted == 0) return;
-                    if (_source is Splitter routedSource) routedSource.RecordOutput(this);
-                    _recentTransfers++;
-                    _lastItemName = itemToTransfer.DisplayName;
-                    _visual?.Pulse();
-                }
+                if (TransportModel.Transfer(sourceOutput, destInput, itemToTransfer, 1) == 0) return;
+                if (_source is Splitter routedSource) routedSource.RecordOutput(this);
+                _recentTransfers++;
+                _lastItemName = itemToTransfer.DisplayName;
+                if (_visual) _visual.Pulse();
             }
         }
 

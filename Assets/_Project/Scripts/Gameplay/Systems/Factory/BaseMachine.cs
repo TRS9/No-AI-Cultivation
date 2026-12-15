@@ -12,7 +12,7 @@ namespace CultivationGame.Systems
     /// Idle machines only re-check their recipe when something relevant changed
     /// (inventory contents, recipe, power) instead of every frame.
     /// </summary>
-    public class BaseMachine : MonoBehaviour, IInteractable, IMachineConnectable, IMachineDataReceiver, IInteractPrompt
+    public class BaseMachine : MonoBehaviour, IFactoryNode, IInteractable, IMachineConnectable, IMachineDataReceiver, IInteractPrompt
     {
         public string InteractPrompt
         {
@@ -38,9 +38,8 @@ namespace CultivationGame.Systems
 
         private MachineInventory _inputInventory;
         private MachineInventory _outputInventory;
-        private float _processingTimer;
-        private float _processingDuration;
-        private bool _isProcessing;
+        private readonly MachineModel _model = new();
+        public MachineState State => _model.State;
         private bool _isStalled;
         private bool _isPowered;
         private bool _recheckRecipe = true;
@@ -53,8 +52,8 @@ namespace CultivationGame.Systems
         public RecipeData CurrentRecipe => currentRecipe;
         public IItemBuffer InputInventory => _inputInventory;
         public IItemBuffer OutputInventory => _outputInventory;
-        public bool IsProcessing => _isProcessing;
-        public bool IsWaitingForOutput => _isProcessing && _processingTimer >= _processingDuration;
+        public bool IsProcessing => _model.Running;
+        public bool IsWaitingForOutput => _model.Ready;
         public RecipeData ProcessingRecipe => _processingRecipe;
         public bool IsStandby { get; private set; }
 
@@ -76,11 +75,13 @@ namespace CultivationGame.Systems
 
         private void OnEnable()
         {
+            FactoryTicker.Register(this);
             EventBus<RealmChangedEvent>.Subscribe(ReceiveRealmChanged);
             EventBus<PlayerSpawnedEvent>.Subscribe(ReceivePlayerSpawned);
         }
         private void OnDisable()
         {
+            FactoryTicker.Unregister(this);
             EventBus<RealmChangedEvent>.Unsubscribe(ReceiveRealmChanged);
             EventBus<PlayerSpawnedEvent>.Unsubscribe(ReceivePlayerSpawned);
         }
@@ -114,11 +115,11 @@ namespace CultivationGame.Systems
             }
         }
 
-        public float ProcessingProgress => _processingDuration > 0f
-            ? Mathf.Clamp01(_processingTimer / _processingDuration) : 0f;
+        public float ProcessingProgress => ProcessingDuration > 0f
+            ? Mathf.Clamp01(ProcessingTimer / ProcessingDuration) : 0f;
 
-        public float ProcessingTimer => _processingTimer;
-        public float ProcessingDuration => _processingDuration;
+        public float ProcessingTimer => (float)_model.Progress;
+        public float ProcessingDuration => (float)_model.Duration;
 
         private void Awake()
         {
@@ -141,18 +142,25 @@ namespace CultivationGame.Systems
                 QiNetwork.Instance.UnregisterMachine(this);
         }
 
-        private void Update()
+        public void FactoryTick(float delta)
         {
-            if (IsStandby) return;
-            if (_isProcessing)
+            if (IsStandby) { _model.Advance(0, true, IsPowered, false); return; }
+            if (!_model.Running && _recheckRecipe)
+            {
+                _recheckRecipe = false;
+                TryStartProcessing();
+            }
+            if (_model.Running)
             {
                 if (IsWaitingForOutput)
                 {
+                    _model.Advance(0, false, IsPowered, HasOutputSpace(_processingRecipe));
                     CompleteProcessing();
                     return;
                 }
                 if (!IsPowered)
                 {
+                    _model.Advance(0, false, false, false);
                     if (!_isStalled)
                     {
                         _isStalled = true;
@@ -163,16 +171,8 @@ namespace CultivationGame.Systems
                 }
 
                 _isStalled = false;
-                _processingTimer = Mathf.Min(_processingTimer + Time.deltaTime, _processingDuration);
-                if (_processingTimer >= _processingDuration)
-                {
-                    CompleteProcessing();
-                }
-            }
-            else if (_recheckRecipe)
-            {
-                _recheckRecipe = false;
-                TryStartProcessing();
+                _model.Advance(delta, false, true, true);
+                if (_model.Ready) CompleteProcessing();
             }
         }
 
@@ -248,7 +248,7 @@ namespace CultivationGame.Systems
             if (currentRecipe.requiredMachine != machineData.machineType) return;
             if (!IsPowered || IsStandby || !IsRecipeUnlocked(currentRecipe)) return;
 
-            if (!HasRequiredInputs(currentRecipe)) return;
+            if (!HasRequiredInputs(currentRecipe)) { _model.AwaitInput(); return; }
 
             // Check output has space for all outputs
             if (!HasOutputSpace(currentRecipe)) return;
@@ -262,33 +262,15 @@ namespace CultivationGame.Systems
 
             // Start processing timer
             float speedMult = machineData.processingSpeed > 0f ? machineData.processingSpeed : 1f;
-            _processingDuration = currentRecipe.craftingDuration / speedMult;
             _processingRecipe = currentRecipe;
-            _processingTimer = 0f;
-            _isProcessing = true;
+            _model.Begin(RecipeExecutor.Duration(currentRecipe, speedMult));
             _isStalled = false;
             StateChanged?.Invoke();
         }
 
-        public bool HasRequiredInputs(RecipeData recipe)
-        {
-            if (recipe == null || !recipe.IsValid || _inputInventory == null) return false;
-            foreach (var input in recipe.inputs)
-            {
-                if (input.item == null) continue;
-                long required = recipe.TotalRequired(input.item);
-                if (required > int.MaxValue || !_inputInventory.HasItem(input.item, (int)required)) return false;
-            }
-            return true;
-        }
+        public bool HasRequiredInputs(RecipeData recipe) => RecipeExecutor.HasIngredients(recipe, _inputInventory);
 
-        public bool HasOutputSpace(RecipeData recipe)
-        {
-            if (recipe == null || !recipe.IsValid || _outputInventory == null) return false;
-            long total = 0;
-            foreach (var output in recipe.outputs) total += output.amount;
-            return total <= int.MaxValue && _outputInventory.HasSpace((int)total);
-        }
+        public bool HasOutputSpace(RecipeData recipe) => RecipeExecutor.CanUnload(recipe, _outputInventory);
 
         /// <summary>Resume a paid-for batch without consuming its ingredients again.</summary>
         public void RestoreProcessing(RecipeData recipe, float timer, float duration)
@@ -299,9 +281,7 @@ namespace CultivationGame.Systems
                 float.IsNaN(duration) || float.IsInfinity(duration) || duration < 0f) return;
 
             _processingRecipe = recipe;
-            _processingDuration = duration;
-            _processingTimer = Mathf.Clamp(timer, 0f, duration);
-            _isProcessing = true;
+            _model.Begin(duration, timer);
             StateChanged?.Invoke();
         }
 
@@ -323,7 +303,7 @@ namespace CultivationGame.Systems
             }
             _warnedOutputFull = false;
             var completedRecipe = _processingRecipe;
-            _isProcessing = false;
+            _model.Finish();
             _processingRecipe = null;
             MarkRecipeDirty(); // immediately try the next cycle
 
