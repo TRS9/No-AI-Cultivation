@@ -1,5 +1,7 @@
 # Umbau des Kultivierungsspiels
 
+Der aktuelle Prüfstand und die Änderungen seit diesem Bericht stehen in der [zweiten Umbauphase](REWORK_2.md).
+
 Stand 15. Dezember 2026 auf `codex/analyze-and-optimize-game`. Der Ausgangspunkt ist mit `pre-rework` markiert. Das Projekt bleibt im bestehenden OneDrive-Ordner. Der historische Git-Verlauf wurde nicht umgeschrieben.
 
 ## Wichtiger Vorfall bei der Prüfung
