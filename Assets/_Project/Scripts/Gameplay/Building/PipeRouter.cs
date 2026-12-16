@@ -137,11 +137,12 @@ namespace CultivationGame.Gameplay.Building
                 // continues from. That is how a delivery reaches past one run's length
                 // without a chest parked in the middle as a relay.
                 _pipeOpenEnd = b;
-                _pipeOpenEndValid = _pipeLength <= build.maxPipeLength;
+                _pipeOpenEndValid = _pipeLength <= build.EffectivePipeLength;
                 _pipePreview.SetPreviewValid(_pipeOpenEndValid);
                 if (!_pipeOpenEndValid)
                 {
-                    build.SetValidity(false, PlacementBlock.TooLong, $"Too long ({_pipeLength:F0} m, max {build.maxPipeLength:F0} m)");
+                    build.SetValidity(false, PlacementBlock.TooLong,
+                        $"Too long ({_pipeLength:F0} m, max {build.EffectivePipeLength:F0} m)");
                     return;
                 }
                 string shortfall = build.DescribeMissingResources(build._selectedMachine, _pipeUnits);
@@ -174,10 +175,10 @@ namespace CultivationGame.Gameplay.Building
                 build.SetValidity(false, PlacementBlock.Obstructed, $"{Name(target)} takes no input — pick a Crusher, Furnace or Storage");
                 return;
             }
-            if (_pipeLength > build.maxPipeLength)
+            if (_pipeLength > build.EffectivePipeLength)
             {
                 _pipePreview.SetPreviewValid(false);
-                build.SetValidity(false, PlacementBlock.TooLong, $"Too long ({_pipeLength:F0} m, max {build.maxPipeLength:F0} m)");
+                build.SetValidity(false, PlacementBlock.TooLong, $"Too long ({_pipeLength:F0} m, max {build.EffectivePipeLength:F0} m)");
                 return;
             }
             if (IsAlreadyConnected(_pipeSource, target))
@@ -236,6 +237,7 @@ namespace CultivationGame.Gameplay.Building
             bool endPlacement = false)
         {
             if (pipeData == null || source == null || destination == null) return null;
+            if (!PipeUnlocked(pipeData)) return null;
             var sm = source as MonoBehaviour;
             var dm = destination as MonoBehaviour;
             if (sm == null || dm == null || sm == dm) return null;
@@ -269,6 +271,7 @@ namespace CultivationGame.Gameplay.Building
         public SpiritPipe TryPlacePipeToOpenEnd(MachineData pipeData, IMachineConnectable source, Vector3 endPoint)
         {
             if (pipeData == null || source == null) return null;
+            if (!PipeUnlocked(pipeData)) return null;
             if (source is not MonoBehaviour sm || sm == null) return null;
             string refusal = DescribeUnusableSource(source);
             if (refusal != null) { NotificationEvent.Publish(refusal, NotificationKind.Warning); return null; }
@@ -295,15 +298,25 @@ namespace CultivationGame.Gameplay.Building
                 : null;
         }
 
+        /// <summary>Pipes open with Qi Refinement; Mortal carries by hand (GAME_DESIGN 5.2).</summary>
+        private bool PipeUnlocked(MachineData pipeData)
+        {
+            if (build._playerStats == null || pipeData.IsUnlockedAt(build._playerStats.currentRealm)) return true;
+            string realm = pipeData.requiredCultivationRealm.realmName;
+            NotificationEvent.Publish($"{pipeData.machineName} requires {realm} — carry by hand until then",
+                NotificationKind.Warning);
+            return false;
+        }
+
         private SpiritPipe BuildPipe(MachineData pipeData, IMachineConnectable source, IMachineConnectable destination,
             List<Vector3> route, bool endPlacement)
         {
             var sm = source as MonoBehaviour;
             Vector3 a = route[0], b = route[route.Count - 1];
             float length = SpiritPipeRoute.Length(route);
-            if (length > build.maxPipeLength)
+            if (length > build.EffectivePipeLength)
             {
-                NotificationEvent.Publish($"Too long ({length:F0} m, max {build.maxPipeLength:F0} m)", NotificationKind.Warning);
+                NotificationEvent.Publish($"Too long ({length:F0} m, max {build.EffectivePipeLength:F0} m)", NotificationKind.Warning);
                 return null;
             }
             int units = CostUnitsFor(length);

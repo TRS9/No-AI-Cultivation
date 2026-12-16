@@ -264,11 +264,13 @@ namespace CultivationGame.Player
         }
 
         /// <summary>A meridian pill: permanent regeneration up to the realm's meridian cap. Returns the regen gained.</summary>
-        public double AddMeridian(double amount)
+        /// <param name="reach">The pill's own ceiling (its tier's meridian cap); the realm's cap applies as well.</param>
+        public double AddMeridian(double amount, double reach = double.PositiveInfinity)
         {
             if (!(amount > 0) || double.IsInfinity(amount)) return 0;
             double before = MeridianBonus;
-            MeridianBonus = System.Math.Max(before, System.Math.Min(before + amount, MeridianCap));
+            double limit = System.Math.Min(MeridianCap, reach);
+            MeridianBonus = System.Math.Max(before, System.Math.Min(before + amount, limit));
             return MeridianBonus - before;
         }
 

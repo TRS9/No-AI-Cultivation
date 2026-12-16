@@ -50,9 +50,7 @@ namespace CultivationGame.Gameplay.Building
             }
 
             // Realm requirement
-            if (machine.requiredCultivationRealm != null && build._playerStats != null &&
-                (build._playerStats.currentRealm == null ||
-                    build._playerStats.currentRealm.realmIndex < machine.requiredCultivationRealm.realmIndex))
+            if (build._playerStats != null && !machine.IsUnlockedAt(build._playerStats.currentRealm))
             {
                 block = PlacementBlock.RealmTooLow;
                 detail = $"Requires {machine.requiredCultivationRealm.realmName}";

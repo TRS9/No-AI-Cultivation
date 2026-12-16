@@ -176,6 +176,15 @@ namespace CultivationGame.Player
         private CapsuleCollider _capsule;
         private PlayerCombatController _combat;
         private PlayerStats _stats;
+
+        private float RealmPerks(System.Func<CultivationGame.Data.RealmDefinition, float> perk)
+        {
+            var stats = _stats != null ? _stats : (_stats = GetComponent<PlayerStats>());
+            return stats != null && stats.currentRealm != null ? Mathf.Max(0f, perk(stats.currentRealm)) : 0f;
+        }
+
+        /// <summary>Sub-stage movement perk: walking and sprinting alike.</summary>
+        private float RealmSpeedFactor => 1f + RealmPerks(r => r.perkMoveSpeed);
         private Vector3 _groundNormal = Vector3.up;
         private float _jumpBufferedUntil = float.NegativeInfinity;
         private bool _jumpConsumed;
@@ -357,7 +366,8 @@ namespace CultivationGame.Player
             bool wantsJump = !isControlBlocked && Time.time <= _jumpBufferedUntil;
             if (wantsJump && !_jumpConsumed && (_isGrounded || Time.time - _lastGroundedTime <= CoyoteTime))
             {
-                Launch(jumpForce, false);
+                // Height grows with the square of launch speed, so the perk scales the force by its root.
+                Launch(jumpForce * Mathf.Sqrt(1f + RealmPerks(r => r.perkJumpHeight)), false);
             }
             else if (wantsJump && !_qiLeapConsumed && HasQiLeap && !_isGrounded && CanAffordQiLeap())
             {

@@ -22,11 +22,15 @@ MonoBehaviour:
   meridianCap: 11.75
   bathRequirements:
   - item: {fileID: 11400000, guid: 254ad0d0d6863d947811b92b1f45d481, type: 2}
-    amount: 20
+    amount: 60
   - item: {fileID: 11400000, guid: 6432a538d364a26b5135f270f7f2baea, type: 2}
-    amount: 20
+    amount: 60
   - item: {fileID: 11400000, guid: e8367e084be94a42be5554d833557c68, type: 2}
-    amount: 40
+    amount: 120
+  perkMoveSpeed: 0.06
+  perkJumpHeight: 0.08
+  perkBuildReach: 2
+  perkPipeReach: 4
   spiritSenseRange: 48
   subStage: 4
   baseDamage: 50

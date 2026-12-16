@@ -34,6 +34,16 @@ namespace CultivationGame.Data
                  "Only read on the last step of a major realm.")]
         public List<RecipeIngredient> bathRequirements = new();
 
+        [Header("Sub-stage perks (running totals at this step)")]
+        [Tooltip("Extra movement speed as a fraction (0.08 = +8%), walking and sprinting.")]
+        public float perkMoveSpeed;
+        [Tooltip("Extra jump height as a fraction (0.1 = +10%). Qi Leap is unaffected.")]
+        public float perkJumpHeight;
+        [Tooltip("Extra build reach in metres.")]
+        public float perkBuildReach;
+        [Tooltip("Extra length a single Spirit Pipe run may span, in metres.")]
+        public float perkPipeReach;
+
         [Header("Spirit Sense")]
         [Tooltip("Maximum zoom distance for the Spirit Sense camera at this realm")]
         public float spiritSenseRange = 30f;

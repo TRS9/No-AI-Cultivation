@@ -181,7 +181,7 @@ namespace CultivationGame.Persistence
             }
             Processor processor = null;
             if (data.machineType is MachineType.Furnace or MachineType.Crusher or MachineType.Mixer or
-                MachineType.Distiller or MachineType.Condenser or MachineType.PillPress)
+                MachineType.Distiller or MachineType.Condenser or MachineType.PillPress or MachineType.SpiritField)
             {
                 var recipe = Recipe(state?.recipeId);
                 if (!string.IsNullOrEmpty(state?.recipeId) && !recipe) return false;

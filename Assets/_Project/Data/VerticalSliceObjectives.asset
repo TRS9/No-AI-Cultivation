@@ -79,11 +79,10 @@ MonoBehaviour:
     triggerId: 
     realm: {fileID: 0}
   - id: 199d557fb2174648ad10456eeb3fbb18
-    title: Connect the chain with Spirit Pipes
-    hint: Select Spirit Pipe in build mode, click the Extractor (source), then click
-      the Crusher (destination). Lay a second pipe Crusher to Furnace. Pipes cost
-      1 Iron Ore per 4 m. Machines only run while you have Qi - meditate with G (3
-      Qi/s; the two machines draw 1.4 Qi/s).
+    title: Run the chain by hand
+    hint: Mortals have no pipes yet. Press E on the Extractor and use Take All, then
+      E on the Crusher and Insert. Carry the dust to the Furnace the same way. Machines
+      only run while you have Qi; meditate with G.
     condition: 2
     item: {fileID: 11400000, guid: 82d1bc56afc746ecac9946bd85a39065, type: 2}
     amount: 2
@@ -93,7 +92,7 @@ MonoBehaviour:
     realm: {fileID: 0}
   - id: ddbbeb99cf3c4e5bb6fd924c54de8367
     title: Collect 2 Iron Ingots
-    hint: Press E on the Furnace and use Take All. Or pipe the ingots into a Storage.
+    hint: Press E on the Furnace and use Take All.
     condition: 0
     item: {fileID: 11400000, guid: 82d1bc56afc746ecac9946bd85a39065, type: 2}
     amount: 2
@@ -114,8 +113,8 @@ MonoBehaviour:
     realm: {fileID: 0}
   - id: b9879e1b5a5c4ef1b472330efb815b2a
     title: Consume the pill
-    hint: Use Iron Marrow Pill from your inventory for +240 permanent cultivation.
-      Keep producing pills for the next realm.
+    hint: 'Use the Iron Marrow Pill from your inventory with a full pool: what overflows
+      becomes your new maximum Qi.'
     condition: 4
     item: {fileID: 11400000, guid: 31e6f939e6674ecba55ea1392465740b, type: 2}
     amount: 1
@@ -156,6 +155,18 @@ MonoBehaviour:
     recipe: {fileID: 0}
     triggerId: 
     realm: {fileID: 11400000, guid: efb29ca98e5dd554e9c07598585fd7a4, type: 2}
+  - id: lay-spirit-pipes
+    title: Connect the chain with Spirit Pipes
+    hint: Qi Refinement opens Spirit Pipes. In build mode pick Spirit Pipe, click
+      the Extractor, then the Crusher; lay a second run from the Crusher to the Furnace.
+      No more carrying by hand.
+    condition: 1
+    item: {fileID: 0}
+    amount: 2
+    machine: {fileID: 11400000, guid: eabc4eae2b914baebb17fb3130b6e5eb, type: 2}
+    recipe: {fileID: 0}
+    triggerId: 
+    realm: {fileID: 0}
   - id: ed8570fafb6d4976a31ffb73d922067f
     title: Pass the Spirit Gate to the north
     hint: Your new realm opens the gate. Beyond it lies the Jade Terrace - press

@@ -49,7 +49,7 @@ namespace CultivationGame.Tests
                     foreach (var renderer in lod.renderers) Assert.IsNotNull(renderer, data.name);
                 count++;
             }
-            Assert.AreEqual(14, count);
+            Assert.AreEqual(15, count);
         }
 
         [Test]

@@ -22,7 +22,7 @@ namespace CultivationGame.Tests
         {
             var position = new Vector3(550, 240, 560);
             var ids = AssetDatabase.FindAssets("t:MachineData", new[] { "Assets/_Project/Data/Machines" });
-            Assert.AreEqual(14, ids.Length);
+            Assert.AreEqual(15, ids.Length);
             var seen = new HashSet<string>();
             var tool = new GameObject("Test workshop");
             tool.SetActive(false);

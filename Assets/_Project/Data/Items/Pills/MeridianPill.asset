@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.PillData
   itemId: 31097c43eea7d564697b0869037a6a49
   stackSize: 100
-  description: Opens the meridians a little further. Each dose fills a tenth of your
-    realm's meridian cap with permanent regeneration; the cap rises with every major
-    realm.
+  description: 'Opens the meridians a little further: each dose adds a tenth of the
+    Qi Refinement meridian cap as permanent regeneration. It reaches no further than
+    that cap; Foundation needs a better meridian pill.'
   qiValue: 0
   icon: {fileID: 21300000, guid: f855de5d403223a4b908e1d5ab4cc729, type: 3}
   collectionEffect: {fileID: 0}
@@ -29,6 +29,7 @@ MonoBehaviour:
   qiAmount: 0
   qiCap: 0
   meridianShare: 0.1
+  meridianTier: {fileID: 11400000, guid: efb29ca98e5dd554e9c07598585fd7a4, type: 2}
   cultivationSpeedMultiplier: 1
   buffDuration: 0
   damageBoost: 0

@@ -42,6 +42,13 @@ namespace CultivationGame.Data
                  "(0.1 = ten doses). A share rather than a flat Qi/s, so the same pill keeps its worth " +
                  "as the cap rises realm by realm.")]
         [Range(0f, 1f)] public float meridianShare;
+        [Tooltip("Meridian pills only: any step of the major realm this pill belongs to. It fills meridians up to " +
+                 "that realm's cap and no further, so each major realm needs its own, better meridian pill " +
+                 "(closes the build-cap-delete loophole, GAME_DESIGN 2.3).")]
+        public RealmDefinition meridianTier;
+
+        /// <summary>Highest meridian bonus (Qi/s) this pill can reach: its tier realm's cap.</summary>
+        public double MeridianReach => meridianTier != null ? meridianTier.MeridianCap : double.PositiveInfinity;
         [Tooltip("Multiplier applied to meditationQiRate for buffDuration seconds (1 = no bonus)")]
         public float cultivationSpeedMultiplier = 1f;
         [Tooltip("Duration of temporal buffs in seconds")]

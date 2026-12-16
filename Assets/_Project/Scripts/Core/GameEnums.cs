@@ -31,7 +31,9 @@ namespace CultivationGame.Core
         // inserting above would silently repoint existing assets at the wrong machine.
         ItemBarrel,
         // The major-realm breakthrough: filled by pipe like the Space Elevator, then stepped into.
-        MedicineBath
+        MedicineBath,
+        // Farming from Foundation: plants a seed herb with fertiliser and returns several.
+        SpiritField
     }
 
     /// <summary>How an enemy fights. Append only — serialized on EnemyData assets.</summary>

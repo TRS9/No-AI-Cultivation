@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 249dc837571f2914c87bd740b5bb575c, type: 3}
+  m_Name: PressHeavenMeridianPill
+  m_EditorClassIdentifier: Game.Data::CultivationGame.Data.RecipeData
+  recipeId: 5dac12edb3a7470449688c2f9a392582
+  recipeName: Press Heavenly Meridian Pill
+  description: Meridian pill for Ascension.
+  hideFromPlayerMenu: 0
+  inputs:
+  - item: {fileID: 11400000, guid: b5af48bc23a5c0645b3c5d35b76a29a4, type: 2}
+    amount: 3
+  - item: {fileID: 11400000, guid: 2c40c0ce600cf094c992c4434ac657f9, type: 2}
+    amount: 1
+  - item: {fileID: 11400000, guid: 00f769632049efa4c897eef27151929a, type: 2}
+    amount: 2
+  outputs:
+  - item: {fileID: 11400000, guid: 7508e1b857208654f8af5d1a78f87e9c, type: 2}
+    amount: 1
+  craftingDuration: 28
+  requiredMachine: 6
+  requiredRealm: {fileID: 11400000, guid: d3b68c8b1cbc5a64aae1e6fb9750b9de, type: 2}
+  isAlternate: 0
+  _category: 0
+  successRate: 1
+  qiCost: 0

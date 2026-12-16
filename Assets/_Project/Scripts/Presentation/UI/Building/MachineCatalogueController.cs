@@ -225,10 +225,12 @@ namespace CultivationGame.Presentation.UI.Building
                 if (machine == null) continue;
 
                 bool canAfford = CanAfford(machine);
+                var vitals = Services.Get<IPlayerVitals>();
+                bool unlocked = machine.IsUnlockedAt(vitals != null ? vitals.currentRealm : null);
 
                 var slot = new VisualElement();
                 slot.AddToClassList("catalogue-slot");
-                if (!canAfford)
+                if (!canAfford || !unlocked)
                     slot.AddToClassList("catalogue-slot--locked");
 
                 // Machine icon
@@ -254,7 +256,8 @@ namespace CultivationGame.Presentation.UI.Building
                 string costText = machine.buildCost == null || machine.buildCost.Length == 0 ? "free" :
                     string.Join(", ", System.Array.ConvertAll(machine.buildCost, cost =>
                         cost.item != null ? cost.amount + " " + cost.item.DisplayName : ""));
-                var costLabel = new Label(costText + (machine.qiConsumptionRate > 0f ? $"  ⚡{machine.qiConsumptionRate:0.#}/s+" : ""));
+                var costLabel = new Label(!unlocked ? $"Unlocks at {machine.requiredCultivationRealm.realmName}"
+                    : costText + (machine.qiConsumptionRate > 0f ? $"  ⚡{machine.qiConsumptionRate:0.#}/s+" : ""));
                 costLabel.AddToClassList("catalogue-slot__cost");
                 if (!canAfford) costLabel.AddToClassList("catalogue-slot__cost--missing");
                 slot.Add(costLabel);

@@ -81,8 +81,8 @@ namespace CultivationGame.Tests
             Assert.IsNull(Assets<MachineData>().Single(m => m.machineType == MachineType.PillPress).requiredCultivationRealm);
             Assert.IsFalse(Assets<PillData>().Any(p => p.name == "BreakthroughPill"));
             Assert.IsFalse(recipes.Any(r => r == null || r.name.Contains("Breakthrough")));
-            var meridian = Assets<PillData>().Single(p => p.kind == PillKind.Meridian);
-            Assert.That(meridian.meridianShare, Is.InRange(0.01f, 1f));
+            foreach (var meridian in Assets<PillData>().Where(p => p.kind == PillKind.Meridian))
+                Assert.That(meridian.meridianShare, Is.InRange(0.01f, 1f), meridian.name);
             var biomes = Assets<MinorRealmConfig>().ToDictionary(x => x.name);
             Assert.AreSame(steps[1], biomes["Biome_StoneMountain"].requiredRealm);
             Assert.AreSame(steps[3], biomes["Biome_SpiritForest"].requiredRealm);
@@ -181,7 +181,8 @@ namespace CultivationGame.Tests
             bool Reach(ItemData item,int realm,HashSet<ItemData> path)
             {
                 if(!path.Add(item))return false;
-                var sources=recipes.Where(r=>r.outputs.Any(o=>o.item==item)).ToArray();
+                // Self-seeding recipes (spirit fields) multiply a crop that already exists in the wild.
+                var sources=recipes.Where(r=>r.outputs.Any(o=>o.item==item)&&r.inputs.All(i=>i.item!=item)).ToArray();
                 bool result=sources.Length==0 ? item is RawMaterialData || item is EssenceData
                     : sources.Any(r=>(r.requiredRealm==null||r.requiredRealm.realmIndex<=realm)&&
                         (r.requiredMachine==MachineType.None || machines.Any(m=>m.machineType==r.requiredMachine&&
@@ -190,7 +191,7 @@ namespace CultivationGame.Tests
                 return result;
             }
             var pills = Assets<PillData>();
-            Assert.AreEqual(17, pills.Length);
+            Assert.AreEqual(22, pills.Length);
             foreach (var pill in pills)
             {
                 var sources = recipes.Where(r => r.outputs.Any(o => o.item == pill)).ToArray();

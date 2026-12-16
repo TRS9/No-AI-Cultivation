@@ -172,7 +172,7 @@ namespace CultivationGame.Player
         {
             Vector3 velocity = Velocity;
             Vector3 horizontal = new Vector3(velocity.x, 0, velocity.z);
-            float speedScale = _currentSpeed * _moveDirection.magnitude * CultivationBuffs.SpeedMultiplier;
+            float speedScale = _currentSpeed * _moveDirection.magnitude * CultivationBuffs.SpeedMultiplier * RealmSpeedFactor;
             Vector3 desired = _targetMoveVector * speedScale;
             float rate = _isGrounded ? (_moveDirection.sqrMagnitude > .01f ? acceleration : braking) : airAcceleration;
             // A pivot plants the feet: brake hard, then accelerate into the new direction.

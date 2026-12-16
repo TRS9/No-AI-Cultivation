@@ -110,13 +110,17 @@ namespace CultivationGame.Systems
         public string CurrentBlockDetail => _blockDetail;
         public MachineData SelectedMachine => _selectedMachine;
         public int Rotation => _rotation;
-        public float MaxPipeLength => maxPipeLength;
+        public float MaxPipeLength => EffectivePipeLength;
+
+        private CultivationGame.Data.RealmDefinition PerkRealm => _playerStats != null ? _playerStats.currentRealm : null;
+        /// <summary>Longest single run, with the sub-stage pipe-reach perk.</summary>
+        internal float EffectivePipeLength => maxPipeLength + (PerkRealm != null ? Mathf.Max(0f, PerkRealm.perkPipeReach) : 0f);
         public float PipeCostSegment => pipeCostSegment;
         private static Vector3 ScreenCenter => new Vector3(Screen.width * 0.5f, Screen.height * 0.5f, 0f);
 
         /// <summary>Build range from the player: wider while the Spirit Sense camera is active.</summary>
-        internal float BuildRange => GameStateMachine.FreeCursorMode ? Mathf.Max(maxBuildDistance, spiritSenseBuildDistance)
-            : maxBuildDistance;
+        internal float BuildRange => (GameStateMachine.FreeCursorMode ? Mathf.Max(maxBuildDistance, spiritSenseBuildDistance)
+            : maxBuildDistance) + (PerkRealm != null ? Mathf.Max(0f, PerkRealm.perkBuildReach) : 0f);
 
         // ------------------------------------------------------------------ //
         //  Initialization

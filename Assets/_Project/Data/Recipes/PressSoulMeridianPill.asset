@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 249dc837571f2914c87bd740b5bb575c, type: 3}
+  m_Name: PressSoulMeridianPill
+  m_EditorClassIdentifier: Game.Data::CultivationGame.Data.RecipeData
+  recipeId: ec0e0a3ac7453504fa6573743f526704
+  recipeName: Press Soul Channel Pill
+  description: Meridian pill for Nascent Soul.
+  hideFromPlayerMenu: 0
+  inputs:
+  - item: {fileID: 11400000, guid: b5af48bc23a5c0645b3c5d35b76a29a4, type: 2}
+    amount: 3
+  - item: {fileID: 11400000, guid: 3a352097ac343e3489a3c086f0f7fa36, type: 2}
+    amount: 1
+  - item: {fileID: 11400000, guid: 558be4ec4d7bf1c4282d6f255adfb60c, type: 2}
+    amount: 1
+  outputs:
+  - item: {fileID: 11400000, guid: 5575facc4abcb1649b079b5092ac2f33, type: 2}
+    amount: 1
+  craftingDuration: 20
+  requiredMachine: 6
+  requiredRealm: {fileID: 11400000, guid: ee83eab7de05841458d52ec7c4804696, type: 2}
+  isAlternate: 0
+  _category: 0
+  successRate: 1
+  qiCost: 0

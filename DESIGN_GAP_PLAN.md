@@ -22,6 +22,11 @@ open.** WP-1 was done in a separate pass; WP-2…WP-9 followed in one pass.
 | WP-8 | Slice chain: … consume the pill → reach the Mortal ceiling → build a bath → break through in the bath. Recipe gates follow "entering realm k unlocks the pill for k+1" |
 | WP-9 | Save version 4 (no migration); this status; GAMEPLAN.md marked superseded |
 | Qi scaling (16 Dec) | `MachineData.QiDraw(recipe)` = rate × `RecipeData.QiScale` (base regen of the unlocking realm), billed in `Processor`; `RecipeData.ScaledQiCost` for hand-crafting; `PlayerStats.healCostShare` (full heal = 10% of max Qi). Tests: `QiScalingTests`, `FactoryChainTests.TierRecipe_*` |
+| Transport gate (16 Dec) | SpiritPipe / Splitter / Merger `requiredCultivationRealm` = Qi Refinement I; `MachineData.IsUnlockedAt` used by `PlacementValidator`, `PipeRouter` (both pipe entry points) and the build menu; slice step 7 is now "Run the chain by hand", "Connect the chain with Spirit Pipes" follows the bath breakthrough |
+| Sub-stage perks (16 Dec) | `RealmDefinition.perkMoveSpeed/perkJumpHeight/perkBuildReach/perkPipeReach` (running totals); applied in `PlayerLocomotion` (speed, jump force ×√(1+h)) and `BuildModeController.BuildRange` / `EffectivePipeLength`; announced by `RealmAdvance`, listed on the inventory stats page |
+| Meridian tiers (16 Dec) | `PillData.meridianTier` + `MeridianReach`; `PlayerStats.AddMeridian(amount, reach)`; 5 new pills (Earth Vein, Golden Channel, Soul Channel, Four Axis, Heavenly) with Pill Press recipes gated at each realm's first step |
+| Volume (16 Dec) | `Data/DataTemplates/ProductionPlan` (machine-seconds per recipe, raw materials, machines for a time window); cultivation pill `qiAmount` rescaled, Qi Refinement bath ×3. Tests: `ProgressionRulesTests` |
+| Spirit Field (16 Dec) | `MachineType.SpiritField` (appended), `Data/Machines/SpiritField.asset`, `P_SpiritField.prefab` (Mixer body + sprouts, placeholder), recipes `PlantSpiritHerb` / `PlantSpiritGrass`; `ProductionPlan` nets out self-seeding inputs; background production runs it |
 
 ---
 
