@@ -104,9 +104,13 @@ namespace CultivationGame.Gameplay.Progression
                         maxGained = stats.AbsorbCultivationQi(pill.qiAmount, pill.qiCap);
                         break;
                     case PillKind.Meridian:
-                        regenGained = stats.AddMeridian(pill.meridianShare * stats.MeridianCap);
+                    {
+                        // A dose is a share of the pill's own tier cap (or the realm's, if lower).
+                        double tierCap = System.Math.Min(stats.MeridianCap, pill.MeridianReach);
+                        regenGained = stats.AddMeridian(pill.meridianShare * tierCap, pill.MeridianReach);
                         if (pill.qiAmount > 0) stats.AddQi(pill.qiAmount);
                         break;
+                    }
                     default:
                         if (pill.qiAmount > 0) stats.AddQi(pill.qiAmount * effectiveness);
                         break;

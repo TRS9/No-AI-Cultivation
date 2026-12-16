@@ -281,6 +281,10 @@ Nothing blocks the base structure right now. Deferred to the detail phase, after
 | 2026-12-15 | Three pill families: cultivation, meridian, utility. The next pill's recipe is unlocked on entering a major realm. |
 | 2026-12-15 | Abilities such as Qi Leap cost a very small amount of Qi. |
 | 2026-12-16 | Qi prices scale with the ladder. A machine draws its rate × the tier of the recipe it runs (the base regeneration of the realm that unlocks the recipe, Mortal = 1); hand-crafting costs scale the same way; a full heal costs 10% of maximum Qi. Qi Leap stays a small flat cost, as decided above. |
+| 2026-12-16 | Implemented as decided, numbers **[Proposed]**: pipes, splitter and merger unlock at Qi Refinement I (Mortal hand-carries with Take All / Insert). Sub-stage perks per step: +1.5% move speed, +2% jump height, +0.5 m build reach, +1 m pipe reach (Ascension Peak: +36%, +48%, +12 m, +24 m). Inventory slots are not a perk yet: the bag has no slot limit. |
+| 2026-12-16 | One meridian pill per major realm (Qi Refinement → Ascension); each fills only up to its own realm's meridian cap, a tenth of that cap per dose. **[Proposed]** recipes in TIER_PLAN.md. |
+| 2026-12-16 | Volume, numbers **[Proposed]**: hand-taken cultivation pills per major realm 30 → 50 → 75 → 100 → 125 → ~170; the Qi Refinement bath list tripled so every bath from the second major realm needs at least ~2 machine-hours. Measured by `ProductionPlan` (machine-seconds through the whole recipe tree). |
+| 2026-12-16 | Spirit Field (appended `MachineType.SpiritField`), unlocked at Foundation: plants one herb or grass with fertiliser and harvests 4 or 3, so herbs are farmed instead of gathered. Numbers and look **[Proposed]**. |
 | 2026-12-15 | Review accepted: |
 | | • Cut the ladder from 23 major realms to 5–7, each a change in how the game plays. Replaces "keep all 23". |
 | | • Outage trips the whole factory and restarts at a refill threshold; priority switches come mid-game. |

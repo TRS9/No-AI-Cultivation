@@ -66,7 +66,10 @@ namespace CultivationGame.Presentation.UI.Feedback
             if (value.RegenGained > 0) parts.Add($"+{value.RegenGained * 60:0.#} Qi/min regen");
             if (value.Refilled > 0.5) parts.Add($"{value.Refilled:N0} Qi restored");
             if (pill.kind == PillKind.Cultivation && value.MaxQiGained <= 0.5) parts.Add("no further growth from this pill");
-            if (pill.kind == PillKind.Meridian && value.RegenGained <= 0) parts.Add("meridians are full for this realm");
+            if (pill.kind == PillKind.Meridian && value.RegenGained <= 0)
+                parts.Add(pill.meridianTier != null && pill.MeridianReach < double.PositiveInfinity
+                    ? $"meridians already open as far as this pill reaches ({pill.MeridianReach * 60:0.#} Qi/min)"
+                    : "meridians are full for this realm");
             string text = parts.Count > 0 ? $"{name}: {string.Join(" · ", parts)}" : $"{name} consumed";
             if (value.Effectiveness < 0.99f) text += $" ({Mathf.RoundToInt(value.Effectiveness * 100)}% potency — tolerance)";
             return text;

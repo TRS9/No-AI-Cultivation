@@ -345,11 +345,11 @@ namespace CultivationGame.Editor
         private static bool _connected;
         private static void ConnectAndPower(List<Key> keys)
         {
+            // Mortal has no pipes (they open with Qi Refinement): carry ore and dust by hand, the way
+            // Take All + Insert in the machine panel does it.
+            HandCarry();
             if (!_connected)
             {
-                // Pipes cost ore per 4 m run; top up first so a shortfall doesn't read as a placement bug.
-                var pipeCost = AssetDatabase.LoadAssetAtPath<MachineData>("Assets/_Project/Data/Machines/SpiritPipe.asset");
-                if (pipeCost != null && _placement.DescribeMissingResources(pipeCost, 4) != null) { MineIron(keys, 8); return; }
                 var extractor = UnityEngine.Object.FindFirstObjectByType<ResourceExtractor>();
                 var crusher = UnityEngine.Object.FindObjectsByType<BaseMachine>(FindObjectsSortMode.None).FirstOrDefault(m => m.MachineData != null && m.MachineData.machineType == MachineType.Crusher);
                 var furnace = UnityEngine.Object.FindObjectsByType<BaseMachine>(FindObjectsSortMode.None).FirstOrDefault(m => m.MachineData != null && m.MachineData.machineType == MachineType.Furnace);
@@ -357,13 +357,7 @@ namespace CultivationGame.Editor
                 var db = AssetDatabase.LoadAssetAtPath<RecipeDatabase>("Assets/_Project/Data/Recipes/RecipeDatabase.asset");
                 crusher.SetRecipe(db.allRecipes.First(r => r.name == "CrushIronOre"));
                 furnace.SetRecipe(db.allRecipes.First(r => r.name == "SmeltIron"));
-                // Same call the pipe tool makes after the player clicked source then destination.
-                var p1 = _placement.TryPlacePipe(pipeCost, extractor, crusher);
-                var p2 = _placement.TryPlacePipe(pipeCost, crusher, furnace);
-                if (p1 != null) _placed.Add(p1.gameObject);
-                if (p2 != null) _placed.Add(p2.gameObject);
-                Log($"pipes laid: extractor→crusher={(p1 != null && p1.IsConnected)} ({(p1 != null ? p1.Length : 0f):F1} m, {(p1 != null ? p1.CostUnits : 0)} ore), crusher→furnace={(p2 != null && p2.IsConnected)} ({(p2 != null ? p2.Length : 0f):F1} m, {(p2 != null ? p2.CostUnits : 0)} ore); extractor target={(extractor.HasTarget)}");
-                if (p1 == null || p2 == null) { _phaseNote += "pipe laying failed; "; _actionTimer = 2f; return; } // retry after topping up ore
+                Log($"chain ready for hand carrying; extractor target={extractor.HasTarget}");
                 _connected = true;
                 _actionTimer = 1f;
             }
@@ -371,6 +365,26 @@ namespace CultivationGame.Editor
             Meditate(keys, MeditationSpot());
         }
 
+
+        private static void HandCarry()
+        {
+            var extractor = UnityEngine.Object.FindFirstObjectByType<ResourceExtractor>();
+            var machines = UnityEngine.Object.FindObjectsByType<BaseMachine>(FindObjectsSortMode.None);
+            var crusher = machines.FirstOrDefault(m => m.MachineData != null && m.MachineData.machineType == MachineType.Crusher);
+            var furnace = machines.FirstOrDefault(m => m.MachineData != null && m.MachineData.machineType == MachineType.Furnace);
+            void Move(CultivationGame.Simulation.Factory.IItemBuffer from, BaseMachine to)
+            {
+                if (from == null || to == null) return;
+                foreach (var pair in from.Items.ToList())
+                {
+                    if (to.CurrentRecipe == null || to.CurrentRecipe.TotalRequired(pair.Key) <= 0) continue;
+                    int moved = to.AddInput(pair.Key, pair.Value);
+                    if (moved > 0) from.TryRemove(pair.Key, moved);
+                }
+            }
+            if (extractor != null) Move(extractor.OutputInventory, crusher);
+            if (crusher != null) Move(crusher.OutputInventory, furnace);
+        }
 
         private static void Meditate(List<Key> keys, Vector3 spot)
         {

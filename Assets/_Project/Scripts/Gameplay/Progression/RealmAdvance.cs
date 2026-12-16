@@ -29,6 +29,10 @@ namespace CultivationGame.Gameplay.Progression
             if (to.baseQiRate > from.baseQiRate) gains.Add($"Regen {from.baseQiRate:0.#}→{to.baseQiRate:0.#}/s");
             if (to.spiritSenseRange > from.spiritSenseRange) gains.Add($"Spirit Sense {to.spiritSenseRange:F0}m");
             if (major && to.MeridianCap > from.MeridianCap) gains.Add($"Meridian cap {to.MeridianCap:0.#}/s");
+            if (to.perkMoveSpeed > from.perkMoveSpeed) gains.Add($"Move speed +{to.perkMoveSpeed:P0}");
+            if (to.perkJumpHeight > from.perkJumpHeight) gains.Add($"Jump +{to.perkJumpHeight:P0}");
+            if (to.perkBuildReach > from.perkBuildReach) gains.Add($"Build reach +{to.perkBuildReach:0.#} m");
+            if (to.perkPipeReach > from.perkPipeReach) gains.Add($"Pipe reach +{to.perkPipeReach:0.#} m");
 
             string title = major ? $"Breakthrough — {to.realmName}" : to.realmName;
             NotificationEvent.Publish(gains.Count > 0 ? $"{title} — {string.Join(" · ", gains)}" : title,

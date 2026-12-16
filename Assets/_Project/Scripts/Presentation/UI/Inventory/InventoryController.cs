@@ -219,15 +219,14 @@ namespace CultivationGame.Presentation.UI.Inventory
             Row("Passive", "Passive regeneration"); Row("Meditation", "Meditation bonus");
             Row("Demand", "Active machine consumption"); Row("NetPassive", "Balance while exploring");
             Row("NetCurrent", "Balance right now"); Row("Reserve", "Qi reserve at current draw");
-            var note = new Label("Crafted pills are the main source of permanent cultivation. " +
-                "Meditation restores Qi and health. Machine " +
-                "power, healing and combat spend Qi without consuming cultivation. " +
-                "Passive Qi begins at Qi Refinement and grows with your realm.");
+            var note = new Label("Cultivation pills taken with a full pool raise your maximum Qi up to the realm's " +
+                "ceiling; the Medicine Bath carries you past it. Machines, healing and abilities spend stored Qi; " +
+                "regeneration grows with your realm and your meridians.");
             note.AddToClassList("player-stat-note"); _statsPage.Add(note);
             Heading("Body & abilities");
             Row("Health", "Health"); Row("Stamina", "Stamina"); Row("Damage", "Base attack damage (with buffs)");
             Row("Defense", "Damage reduction (with buffs)"); Row("Speed", "Movement speed bonus");
-            Row("Leap", "Qi Leap / double jump"); Row("Breakthrough", "Next step");
+            Row("Leap", "Qi Leap / double jump"); Row("Perks", "Sub-stage perks"); Row("Breakthrough", "Next step");
         }
 
         private void ShowStats()
@@ -254,17 +253,20 @@ namespace CultivationGame.Presentation.UI.Inventory
             Value("Cultivation", stats.AtRealmCeiling ? $"Ceiling {stats.RealmCeiling:N0} — Medicine Bath"
                 : $"Max Qi {stats.MaxQi:N0} / {stats.NextTarget:N0}");
             Value("Meridians", $"{stats.MeridianBonus * 60:0.#} / {stats.MeridianCap * 60:0.#} Qi/min");
-            if (stats.FactoryTripped) Value("Reserve", "Factory tripped — restarts at 25% Qi");
             Value("Passive", Rate(stats.PassiveQiRate));
             Value("Meditation", Rate(stats.MeditationBonusRate) + (stats.isMeditating ? " (active)" : " (while meditating)"));
             Value("Demand", $"{demand:F2} Qi/s"); Value("NetPassive", Rate(stats.PassiveQiRate - demand));
             Value("NetCurrent", Rate(net));
-            Value("Reserve", net < -.001 ? $"About {stats.currentQi / -net:F0} seconds until empty" : "Sustainable at current consumption");
+            Value("Reserve", stats.FactoryTripped ? "Factory tripped — restarts at 25% Qi"
+                : net < -.001 ? $"About {stats.currentQi / -net:F0} seconds until empty" : "Sustainable at current consumption");
             Value("Health", health != null ? $"{health.CurrentHealth:F0} / {health.MaxHealth:F0}" : "—");
             Value("Stamina", movement != null ? $"{movement.currentStamina:F0} / {movement.EffectiveMaxStamina:F0}" : "—");
             Value("Damage", $"{(realm != null ? realm.baseDamage : 5) * CultivationBuffs.DamageMultiplier:F1}");
             Value("Defense", $"{(realm != null ? realm.baseDefense : 0) * CultivationBuffs.DefenseMultiplier:F1}");
-            Value("Speed", $"{(CultivationBuffs.SpeedMultiplier - 1) * 100:+0;-0;0}%");
+            float speed = CultivationBuffs.SpeedMultiplier * (1f + (realm != null ? realm.perkMoveSpeed : 0f));
+            Value("Speed", $"{(speed - 1) * 100:+0;-0;0}%");
+            Value("Perks", realm == null ? "—" : $"Speed +{realm.perkMoveSpeed:P0} · Jump +{realm.perkJumpHeight:P0} · " +
+                $"Build reach +{realm.perkBuildReach:0.#} m · Pipe reach +{realm.perkPipeReach:0.#} m");
             Value("Leap", stats.HasQiLeap ? "Unlocked — press Jump again in the air" : "Unlocks at Qi Refinement");
             Value("Breakthrough", realm && realm.nextRealm ? realm.nextRealm.realmName : "Final realm");
         }
@@ -395,8 +397,10 @@ namespace CultivationGame.Presentation.UI.Inventory
                 {
                     PillKind.Cultivation => $"Cultivation pill: {effect.qiAmount:N0} Qi; the overflow raises maximum Qi, " +
                         $"up to {effect.qiCap:N0}.",
-                    PillKind.Meridian => $"Meridian pill: fills {effect.meridianShare:P0} of your realm's meridian cap " +
-                        "(permanent regeneration).",
+                    PillKind.Meridian => $"Meridian pill: each dose opens {effect.meridianShare:P0} of its tier's meridian cap" +
+                        (effect.meridianTier != null
+                            ? $" ({effect.meridianTier.majorRealm}, up to {effect.MeridianReach * 60:0.#} Qi/min)" : "") +
+                        " as permanent regeneration. Higher realms need a better meridian pill.",
                     _ => effect.UsesTolerance ? $"Utility pill: full potency {effect.maxDailyUses}× a day." : ""
                 };
                 if (!string.IsNullOrEmpty(rule)) _detailDesc.text = rule + "\n\n" + _detailDesc.text;

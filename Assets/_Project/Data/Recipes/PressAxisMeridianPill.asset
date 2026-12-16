@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 249dc837571f2914c87bd740b5bb575c, type: 3}
+  m_Name: PressAxisMeridianPill
+  m_EditorClassIdentifier: Game.Data::CultivationGame.Data.RecipeData
+  recipeId: ca2a4342aed45e5419ae881a59cf25f1
+  recipeName: Press Four Axis Meridian Pill
+  description: Meridian pill for Soul Transformation.
+  hideFromPlayerMenu: 0
+  inputs:
+  - item: {fileID: 11400000, guid: b5af48bc23a5c0645b3c5d35b76a29a4, type: 2}
+    amount: 3
+  - item: {fileID: 11400000, guid: 221c3619d5d3e7844b9868eb4e850a2e, type: 2}
+    amount: 1
+  - item: {fileID: 11400000, guid: 8e20201c989e6114fb810ec78fa1e69f, type: 2}
+    amount: 2
+  outputs:
+  - item: {fileID: 11400000, guid: a876a709e7af0f045b8adc0835f849e0, type: 2}
+    amount: 1
+  craftingDuration: 24
+  requiredMachine: 6
+  requiredRealm: {fileID: 11400000, guid: d15393eaf793ceb40834df123b3e53ab, type: 2}
+  isAlternate: 0
+  _category: 0
+  successRate: 1
+  qiCost: 0

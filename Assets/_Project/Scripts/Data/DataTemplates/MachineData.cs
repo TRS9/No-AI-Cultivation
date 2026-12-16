@@ -33,6 +33,10 @@ namespace CultivationGame.Data
         [Header("Requirements")]
         public RealmDefinition requiredCultivationRealm;
 
+        /// <summary>Whether a cultivator at <paramref name="realm"/> may build this. A missing requirement is open to all.</summary>
+        public bool IsUnlockedAt(RealmDefinition realm) =>
+            requiredCultivationRealm == null || (realm != null && realm.realmIndex >= requiredCultivationRealm.realmIndex);
+
         [Header("Machine Stats")]
         public float processingSpeed = 1f;
         public int inputSlots = 1;

@@ -98,7 +98,7 @@ namespace CultivationGame.Tests
         public IEnumerator AllStationRoofsSupportTheCapsuleWithinThreeCentimetres()
         {
             var guids = UnityEditor.AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/_Project/Prefabs/Machines" });
-            Assert.That(guids.Length, Is.EqualTo(14));
+            Assert.That(guids.Length, Is.EqualTo(15));
             foreach (string guid in guids)
             {
                 string path = UnityEditor.AssetDatabase.GUIDToAssetPath(guid);

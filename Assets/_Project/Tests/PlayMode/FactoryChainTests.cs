@@ -411,6 +411,33 @@ namespace CultivationGame.Tests
         }
 
         [UnityTest]
+        public IEnumerator TransportGate_PipesWaitForQiRefinement_AndSubStagePerksExtendReach()
+        {
+            var qiRef = Track(ScriptableObject.CreateInstance<RealmDefinition>());
+            qiRef.realmIndex = 1; qiRef.realmName = "Qi Refinement"; qiRef.qiThreshold = 100; qiRef.baseQiRate = 0;
+            _pipeData.requiredCultivationRealm = qiRef;
+            var a = Place(_storageData, new Vector3(6, 0, 0)).GetComponent<StorageContainer>();
+            var b = Place(_storageData, new Vector3(10, 0, 0)).GetComponent<StorageContainer>();
+
+            Assert.That(_placement.TryPlacePipe(_pipeData, a, b), Is.Null, "Mortal carries by hand");
+            Assert.That(_placement.TryPlacePipeToOpenEnd(_pipeData, a, new Vector3(6, 1, 4)), Is.Null, "Open-ended runs too");
+            Assert.That(Object.FindObjectsByType<SpiritPipe>(FindObjectsSortMode.None), Is.Empty);
+
+            Vector3 far = _grid.SnapToGrid(new Vector3(8, 0, 10));
+            _placement.Evaluate(far, _storageData, 0, out var before, out _);
+            Assert.That(before, Is.EqualTo(PlacementBlock.TooFar), "16 m is beyond the 14 m base reach");
+            float pipeReach = _placement.MaxPipeLength;
+
+            qiRef.perkBuildReach = 6f; qiRef.perkPipeReach = 3f;
+            _stats.currentRealm = qiRef;
+            Assert.That(_placement.TryPlacePipe(_pipeData, a, b), Is.Not.Null, "Pipes open with Qi Refinement");
+            Assert.That(_placement.MaxPipeLength, Is.EqualTo(pipeReach + 3f).Within(1e-4f));
+            _placement.Evaluate(far, _storageData, 0, out var after, out _);
+            Assert.That(after, Is.Not.EqualTo(PlacementBlock.TooFar), "The build-reach perk covers it");
+            yield return null;
+        }
+
+        [UnityTest]
         public IEnumerator RecipeRealmRequirement_PreservesInputsAndUnlocksWithoutInteraction()
         {
             var required=Track(ScriptableObject.CreateInstance<RealmDefinition>());

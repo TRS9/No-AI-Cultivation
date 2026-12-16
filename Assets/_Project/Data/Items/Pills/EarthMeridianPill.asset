@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c43b63715e8d6844dac35b05deadc19d, type: 3}
+  m_Name: EarthMeridianPill
+  m_EditorClassIdentifier: Game.Data::CultivationGame.Data.PillData
+  itemId: 5cdc31fe122647719075734398e5c88a
+  stackSize: 100
+  description: 'Opens the meridians further: each dose adds a tenth of the Foundation
+    meridian cap as permanent regeneration, and reaches no further than that cap.'
+  qiValue: 0
+  icon: {fileID: 21300000, guid: f8e389cd86206b04d844ae44d5dc8eb1, type: 3}
+  collectionEffect: {fileID: 0}
+  itemType: 1
+  pillName: Earth Vein Meridian Pill
+  pillColor: {r: 0.75, g: 0.55, b: 0.3, a: 1}
+  grade: 0
+  kind: 2
+  pillTier: 2
+  qiAmount: 0
+  qiCap: 0
+  meridianShare: 0.1
+  meridianTier: {fileID: 11400000, guid: d2bcfcf8e0982854e938e83fd2424e41, type: 2}
+  cultivationSpeedMultiplier: 1
+  buffDuration: 0
+  damageBoost: 0
+  defenseBoost: 0
+  speedBoost: 0
+  maxDailyUses: 0
+  sideEffects: 

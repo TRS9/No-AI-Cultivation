@@ -41,7 +41,7 @@ namespace CultivationGame.Data
         {
             MachineType.PillPress => RecipeCategory.PillPress,
             MachineType.Mixer or MachineType.Distiller or MachineType.Condenser => RecipeCategory.Brewing,
-            MachineType.ResourceExtractor => RecipeCategory.Gathering,
+            MachineType.ResourceExtractor or MachineType.SpiritField => RecipeCategory.Gathering,
             MachineType.None => RecipeCategory.Handcraft,
             _ => RecipeCategory.Refining
         };
