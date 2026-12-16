@@ -110,22 +110,6 @@ namespace CultivationGame.Data
         [Range(0f, 1f)] public float maxHeight;
     }
 
-    [System.Serializable]
-    public struct ResourceSpawnEntry
-    {
-        [Tooltip("OreVein data asset defining the resource, yield, and prefab.")]
-        public OreVeinData oreVeinData;
-
-        [Tooltip("Minimum number of veins to spawn.")]
-        public int minCount;
-
-        [Tooltip("Maximum number of veins to spawn.")]
-        public int maxCount;
-
-        [Tooltip("Relative spawn weight — higher values make this entry more likely in weighted selection.")]
-        [Min(0.01f)] public float spawnWeight;
-    }
-
     /// <summary>
     /// A kind of hostile that inhabits this biome. Without these a realm is a risk-free
     /// resource field: the Qi absorbed from a kill is the main reason to leave the hub,
@@ -211,9 +195,16 @@ namespace CultivationGame.Data
         public GameObject[] essencePrefabs;
         public int essenceCount = 5;
 
-        [Header("Ore Veins")]
-        [Tooltip("Resource entries defining which ore veins can spawn and how many.")]
-        public ResourceSpawnEntry[] availableResources;
+        [Header("Crash Site Caches")]
+        [Tooltip("Wreckage caches scattered through the realm. Minor realms have no ore veins and allow " +
+                 "no building; these caches (pills, ingredient bundles, recipe manuals) are why you come.")]
+        [Min(0)] public int cacheCount = 5;
+        [Tooltip("Rolled once per cache from the realm seed.")]
+        public LootDrop[] cacheLoot;
+        [Tooltip("Alternate recipes this realm's caches can hold, one manual per cache, in order.")]
+        public RecipeData[] alternateRecipes;
+        [Tooltip("Optional cache model. Without one a plain crate is built.")]
+        public GameObject cachePrefab;
 
         [Header("Hostiles")]
         [Tooltip("Which enemies inhabit this biome, and how many spawn points each gets.")]
@@ -225,11 +216,13 @@ namespace CultivationGame.Data
         [Tooltip("Minimum distance between two enemy spawn points.")]
         [Min(2f)] public float minEnemySpacing = 18f;
 
-        [Tooltip("Minimum world-space distance between any two ore veins.")]
-        [Min(1f)] public float minVeinSpacing = 5f;
+        [Tooltip("Minimum world-space distance between any two caches.")]
+        [UnityEngine.Serialization.FormerlySerializedAs("minVeinSpacing")]
+        [Min(1f)] public float minCacheSpacing = 5f;
 
-        [Tooltip("Maximum terrain slope (degrees) on which an ore vein can spawn.")]
-        [Range(0f, 60f)] public float maxVeinSlopeDegrees = 30f;
+        [Tooltip("Maximum terrain slope (degrees) on which a cache can sit.")]
+        [UnityEngine.Serialization.FormerlySerializedAs("maxVeinSlopeDegrees")]
+        [Range(0f, 60f)] public float maxCacheSlopeDegrees = 30f;
 
         [Header("Heightmap Smoothing")]
         [Tooltip("Box-blur iterations on the final heightmap. Higher = smoother terrain.")]

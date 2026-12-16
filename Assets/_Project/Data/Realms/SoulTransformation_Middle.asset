@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aec5fee4d888ffc4dad11632e7687ac7, type: 3}
+  m_Name: SoulTransformation_Middle
+  m_EditorClassIdentifier: Game.Data::CultivationGame.Data.RealmDefinition
+  realmName: Soul Transformation Middle
+  realmIndex: 18
+  majorRealm: 5
+  description: Refine the spirit beyond the body.
+  qiThreshold: 420000
+  qiCeiling: 0
+  baseQiRate: 4200
+  meridianCap: 0
+  bathRequirements: []
+  spiritSenseRange: 76
+  subStage: 2
+  baseDamage: 120
+  baseDefense: 46
+  staminaBonus: 92
+  grantsQiLeap: 1
+  unlockText: 
+  nextRealm: {fileID: 11400000, guid: 03f9a67b280335f45b2181f4232be852, type: 2}

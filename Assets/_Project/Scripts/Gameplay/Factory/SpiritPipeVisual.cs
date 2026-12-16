@@ -127,6 +127,7 @@ namespace CultivationGame.Gameplay.Factory
             mesh.SetColors(colors);
             mesh.SetUVs(3, finish);
             mesh.SetTriangles(triangles, 0);
+            mesh.RecalculateTangents();
             block ??= new MaterialPropertyBlock();
             surface.GetPropertyBlock(block);
             block.SetFloat(LengthId, Length);

@@ -14,7 +14,7 @@ namespace CultivationGame.Systems
         public bool Corrupt;
         public int RealmIndex;
         public string RealmName;
-        public double Cultivation;
+        public double MaxQi;
         public string Scene;
         public DateTime SavedAtLocal;
         public double PlaySeconds;
@@ -161,7 +161,7 @@ namespace CultivationGame.Systems
                 var data = SaveArchive.Read(File.ReadAllText(path));
                 info.RealmIndex = data.currentRealmIndex;
                 info.RealmName = data.realmName;
-                info.Cultivation = data.cultivationProgress;
+                info.MaxQi = data.maxQi;
                 info.Scene = data.currentScene;
                 info.PlaySeconds = data.playTimeSeconds;
                 if (data.journey != null)

@@ -66,7 +66,7 @@ namespace CultivationGame.Tests
             _conduitData = Machine("QiConduit", MachineType.QiConduit, 1, 0f, (_ore, 2));
 
             // Player stub: inventory, stats with a realm that has Qi
-            var realm = Track(ScriptableObject.CreateInstance<RealmDefinition>()); realm.realmName = "Mortal"; realm.qiCapacity = 100; realm.realmIndex = 0;
+            var realm = Track(ScriptableObject.CreateInstance<RealmDefinition>()); realm.realmName = "Mortal"; realm.qiThreshold = 100; realm.realmIndex = 0; realm.baseQiRate = 0;
             _player = Track(new GameObject("Player", typeof(CapsuleCollider), typeof(Rigidbody)));
             _player.tag = "Player"; _player.transform.position = new Vector3(8, 1, -6); _player.layer = 8; // Machine layer: distinct from the test terrain (Default)
             _player.GetComponent<Rigidbody>().isKinematic = true;
@@ -414,7 +414,7 @@ namespace CultivationGame.Tests
         public IEnumerator RecipeRealmRequirement_PreservesInputsAndUnlocksWithoutInteraction()
         {
             var required=Track(ScriptableObject.CreateInstance<RealmDefinition>());
-            required.realmIndex=1;required.realmName="Qi Refinement";required.baseQiRate=0;
+            required.realmIndex=1;required.realmName="Qi Refinement";required.baseQiRate=0;required.qiThreshold=100;
             _crush.requiredRealm=required;
             _crush.craftingDuration=1f;
             var machine=Place(_crusherData,new Vector3(6,0,0)).GetComponent<BaseMachine>();
@@ -442,11 +442,12 @@ namespace CultivationGame.Tests
             health.TakeDamage(.5f);
             _stats.currentQi=10;
             _stats.meditationQiRate=0;_stats.meditationFloorRate=0;
-            _stats.meditationHealRate=100;_stats.qiPerHealth=.15f;
+            _stats.meditationHealRate=100;_stats.healCostShare=.1f;
             _stats.isMeditating=true;
             yield return new WaitForSeconds(.25f);
             Assert.That(health.CurrentHealth,Is.EqualTo(health.MaxHealth));
-            Assert.That(_stats.currentQi,Is.EqualTo(10-.5*.15).Within(.001));
+            // A full heal costs a tenth of max Qi, so half a point costs that share of 0.5/MaxHealth.
+            Assert.That(_stats.currentQi,Is.EqualTo(10-.5*_stats.MaxQi*.1/health.MaxHealth).Within(.001));
         }
 
         [UnityTest]
@@ -526,7 +527,7 @@ namespace CultivationGame.Tests
             _stats.AddQi(-1000);
             yield return new WaitForSeconds(.3f);
             Assert.That(MachineView.EvaluateProduction(machine), Is.EqualTo(MachineView.Status.Unpowered));
-            Assert.That(MachineView.Describe(MachineView.Status.Unpowered, machine), Does.Contain("Qi supply insufficient"));
+            Assert.That(MachineView.Describe(MachineView.Status.Unpowered, machine), Does.Contain("Outage"), "An empty pool trips the factory until it refills to 25%.");
             machine.transform.position = new Vector3(70, 0, 70);
             Assert.That(MachineView.PowerProblem(machine), Does.Contain("Outside Qi network"));
             MeditationToggledEvent.Publish(false);
@@ -636,6 +637,25 @@ namespace CultivationGame.Tests
             Assert.That(crusher.OutputInventory.HasItem(_dust, 3), Is.True);
             Assert.That(_stats.currentQi, Is.EqualTo(99.9).Within(.0001));
             Assert.That(Services.Get<QiNetwork>().TotalDemand, Is.Zero);
+        }
+
+        [UnityTest]
+        public IEnumerator TierRecipe_DrawsItsTierMultipleOfTheMachineRate()
+        {
+            // A recipe unlocked by a realm with ten times the Mortal base rate draws ten times the machine's rate.
+            var tier = Track(ScriptableObject.CreateInstance<RealmDefinition>());
+            tier.realmIndex = 0; tier.realmName = "Tier"; tier.qiThreshold = 100; tier.baseQiRate = 10;
+            _crush.requiredRealm = tier;
+            _crush.craftingDuration = .05f;
+            _crusherData.qiConsumptionRate = 2f;
+            Assert.That(_crusherData.QiDraw(_crush), Is.EqualTo(20).Within(1e-9));
+            var crusher = Place(_crusherData, new Vector3(6, 0, 0)).GetComponent<BaseMachine>();
+            Place(_conduitData, new Vector3(8, 0, -4));
+            crusher.SetRecipe(_crush);
+            crusher.AddInput(_ore, 2);
+            yield return new WaitForSeconds(.65f);
+            Assert.That(crusher.OutputInventory.HasItem(_dust, 3), Is.True);
+            Assert.That(_stats.currentQi, Is.EqualTo(100 - 20 * .05).Within(.0001));
         }
 
         [UnityTest]

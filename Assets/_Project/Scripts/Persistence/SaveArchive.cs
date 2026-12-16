@@ -24,12 +24,12 @@ namespace CultivationGame.Persistence
             ["session"] = new[] { "savedAtUtcTicks", "playTimeSeconds", "realmName", "currentScene" },
             ["player"] = new[]
             {
-                "currentQi", "cultivationProgress", "currentRealmIndex", "currentHealth", "maxHealth",
+                "currentQi", "maxQi", "meridianBonus", "factoryTripped", "currentRealmIndex", "currentHealth", "maxHealth",
                 "positionX", "positionY", "positionZ", "rotationY", "inventoryEntries", "hotbarMachineIds"
             },
             ["progress"] = new[]
             {
-                "objectiveProgress", "journey", "workshop", "pillBuffs", "pillTolerance", "breakthroughFailures"
+                "objectiveProgress", "journey", "workshop", "pillBuffs", "pillTolerance", "foundRecipeIds"
             },
             ["world"] = new[] { "collectedEssenceIds", "spawnerEntries", "oreVeinEntries" },
             ["travel"] = new[]

@@ -191,7 +191,7 @@ namespace CultivationGame.Dev
             var stats = PlayerPersistence.Current.GetComponent<PlayerStats>();
             // Separate benchmark realm to keep supply above one full step of aggregate demand.
             var benchmarkRealm = Instantiate(stats.currentRealm);
-            benchmarkRealm.qiCapacity = Math.Max(benchmarkRealm.qiCapacity, 1000);
+            benchmarkRealm.qiThreshold = Math.Max(benchmarkRealm.qiThreshold, 1000);
             stats.currentRealm = benchmarkRealm;
             stats.AddQi(stats.MaxQi);
             var crush = save.recipeDatabase.allRecipes.First(r=>r.name=="CrushIronOre");

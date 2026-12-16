@@ -13,18 +13,19 @@ MonoBehaviour:
   m_Name: NascentSoul_Middle
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.RealmDefinition
   realmName: Nascent Soul Middle
-  realmIndex: 20
+  realmIndex: 14
+  majorRealm: 4
   description: Soul autonomy and the beginning of true immortality.
-  qiCapacity: 470
-  cultivationRequired: 36540
-  meditationCultivationRate: 1.26875
-  baseQiRate: 3.85
-  breakthroughSuccessRate: 0.9
+  qiThreshold: 105000
+  qiCeiling: 0
+  baseQiRate: 1050
+  meridianCap: 0
+  bathRequirements: []
   spiritSenseRange: 70
   subStage: 2
   baseDamage: 105
   baseDefense: 40
   staminaBonus: 80
-  grantsQiLeap: 0
+  grantsQiLeap: 1
   unlockText: 
-  nextRealm: {fileID: 11400000, guid: 5e242d45da2be18479e5e411faf69e51, type: 2}
+  nextRealm: {fileID: 11400000, guid: 0de00b7cb4c5bdc47b5b59c82130cacc, type: 2}

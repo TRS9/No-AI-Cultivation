@@ -274,7 +274,7 @@ namespace CultivationGame.Tests
             realm.realmIndex = 2; realm.grantsQiLeap = false;
             // The leap costs Qi, so a cultivator who can actually afford it is the
             // case this test is about. Starvation is covered separately below.
-            realm.qiCapacity = 100; stats.currentQi = 50;
+            realm.qiThreshold = 100; stats.currentQi = 50;
             try
             {
                 Assert.That(movement.HasQiLeap, Is.True, "Stage II must retain the stage I unlock.");
@@ -304,7 +304,7 @@ namespace CultivationGame.Tests
             var realm = ScriptableObject.CreateInstance<CultivationGame.Data.RealmDefinition>();
             var stats = root.AddComponent<PlayerStats>(); stats.currentRealm = realm;
             realm.realmIndex = 2; realm.grantsQiLeap = false;
-            realm.qiCapacity = 100; realm.baseQiRate = 0; stats.currentQi = 0;
+            realm.qiThreshold = 100; realm.baseQiRate = 0; stats.currentQi = 0;
             try
             {
                 Assert.That(movement.HasQiLeap, Is.True, "The unlock is a realm property, not a Qi check.");

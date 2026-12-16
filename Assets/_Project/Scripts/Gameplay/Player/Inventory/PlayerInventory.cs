@@ -50,21 +50,6 @@ namespace CultivationGame.Player
         public void UsePill(PillData pill)
         {
             if (pill == null || !items.ContainsKey(pill) || items[pill] <= 0) return;
-            playerStats ??= GetComponent<PlayerStats>();
-            if (pill.requiredRealm != null && (playerStats == null || playerStats.currentRealm == null ||
-                playerStats.currentRealm.realmIndex < pill.requiredRealm.realmIndex))
-            {
-                NotificationEvent.Publish($"{pill.DisplayName} requires {pill.requiredRealm.realmName}.", NotificationKind.Warning);
-                return;
-            }
-            if (pill.cultivationBoost > 0 && playerStats != null &&
-                (playerStats.currentRealm?.nextRealm == null || playerStats.CultivationReady))
-            {
-                NotificationEvent.Publish("Cultivation is full — break through before taking another cultivation pill.",
-                    NotificationKind.Warning);
-                return;
-            }
-
             items[pill]--;
             if (items[pill] <= 0) items.Remove(pill);
 

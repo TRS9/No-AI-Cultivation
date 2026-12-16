@@ -1,24 +1,38 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace CultivationGame.Data
 {
+    public enum MajorRealm
+    {
+        Mortal, QiRefinement, FoundationEstablishment, GoldenCore, NascentSoul, SoulTransformation, Ascension
+    }
+
     [CreateAssetMenu(fileName = "NewRealm", menuName = "Cultivation/Realm Definition")]
     public class RealmDefinition : ScriptableObject
     {
         [Header("Identity")]
         public string realmName;
         public int realmIndex;
+        public MajorRealm majorRealm;
         [TextArea] public string description;
 
         [Header("Qi Requirements")]
-        public double qiCapacity = 100;
-        [Tooltip("Permanent cultivation needed for the next realm. Separate from usable Qi.")]
-        public double cultivationRequired = 300;
-        [Tooltip("Slow permanent progress per second of meditation; pills supply the bulk.")]
-        public double meditationCultivationRate = 0.1;
-        [Tooltip("Passive Qi per second from Qi Refinement onward. Meditation adds its own bonus on top.")]
+        [Tooltip("Maximum Qi required to enter this step.")]
+        public double qiThreshold;
+        [Tooltip("Hard limit on growth. Only the last step of each major realm has a ceiling.")]
+        public double qiCeiling;
+        [Tooltip("Base Qi per second while at this step, authored as a share of the threshold.")]
         public double baseQiRate = 1;
-        [Range(0f, 1f)] public float breakthroughSuccessRate = 1f;
+        [Tooltip("Most permanent regeneration (Qi/s) meridian pills can add while in this major realm. " +
+                 "Only read on the last step of a major realm. It rises with each major realm so the " +
+                 "meridian line never becomes obsolete.")]
+        public double meridianCap;
+
+        [Header("Medicine Bath")]
+        [Tooltip("What the medicine bath must hold before stepping into the next major realm. " +
+                 "Only read on the last step of a major realm.")]
+        public List<RecipeIngredient> bathRequirements = new();
 
         [Header("Spirit Sense")]
         [Tooltip("Maximum zoom distance for the Spirit Sense camera at this realm")]
@@ -44,5 +58,35 @@ namespace CultivationGame.Data
 
         [Header("Progression")]
         public RealmDefinition nextRealm;
+
+        /// <summary>True for the step that ends a major realm (the one the medicine bath leads out of).</summary>
+        public bool IsLastStep => nextRealm == null || nextRealm.majorRealm != majorRealm;
+
+        /// <summary>The last step of this step's major realm.</summary>
+        public RealmDefinition LastStep
+        {
+            get
+            {
+                var step = this;
+                for (int guard = 0; guard < 64 && !step.IsLastStep; guard++) step = step.nextRealm;
+                return step;
+            }
+        }
+
+        /// <summary>Maximum Qi cannot grow past this until the medicine bath opens the next major realm.</summary>
+        public double MajorCeiling
+        {
+            get
+            {
+                var last = LastStep;
+                return last.qiCeiling > 0 ? last.qiCeiling : double.PositiveInfinity;
+            }
+        }
+
+        /// <summary>Most regeneration meridian pills can add while in this major realm.</summary>
+        public double MeridianCap => System.Math.Max(0, LastStep.meridianCap);
+
+        /// <summary>What the bath asks for to leave this major realm.</summary>
+        public IReadOnlyList<RecipeIngredient> BathRequirements => LastStep.bathRequirements;
     }
 }

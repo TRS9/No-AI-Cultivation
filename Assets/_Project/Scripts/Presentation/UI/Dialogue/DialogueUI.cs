@@ -151,7 +151,7 @@ namespace CultivationGame.Presentation.UI.Dialogue
             if (node.offersValleyOath)
             {
                 if (ValleyJourney.TakeOath())
-                    NotificationEvent.Publish("Oath of the Five   /   +25% cultivation from meditation", NotificationKind.Success);
+                    NotificationEvent.Publish("You swore the Oath of the Five with Elder Shen.", NotificationKind.Success);
                 else _fullText = ValleyJourney.State.oath ? node.completedText : node.waitingText;
             }
             if (_typewriterCoroutine != null)

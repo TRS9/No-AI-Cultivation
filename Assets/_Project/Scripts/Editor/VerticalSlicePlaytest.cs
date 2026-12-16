@@ -443,12 +443,14 @@ namespace CultivationGame.Editor
 
         private static void Breakthrough(List<Key> keys)
         {
-            if (_stats.currentQi >= _stats.MaxQi)
+            var bath = UnityEngine.Object.FindFirstObjectByType<CultivationGame.Gameplay.Factory.MedicineBath>();
+            if (bath != null && _stats.AtRealmCeiling)
             {
                 if (_actionTimer <= 0f)
                 {
-                    Log($"breakthrough attempt from {_stats.RealmName}");
-                    AttemptBreakthroughEvent.Publish();
+                    bath.DepositFrom(_inventory);
+                    Log($"medicine bath from {_stats.RealmName}: {bath.DeliveredCount}/{bath.RequiredCount}");
+                    bath.TryStepIn(_stats);
                     _actionTimer = 2f;
                 }
                 return;

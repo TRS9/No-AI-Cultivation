@@ -49,6 +49,7 @@ namespace CultivationGame.Gameplay.Factory
         private double _budget;
         internal double RemainingQi => System.Math.Max(0, _budget - _charge);
         private bool _sourceIsMobile;
+        // Mirrors the player's breaker (PlayerStats.FactoryTripped): off at 0 Qi, back at 25%.
         private bool _playerHasQi = true;
 
         // --- Public API ---
@@ -143,7 +144,10 @@ namespace CultivationGame.Gameplay.Factory
 
         private void HandleQiChanged(double current, double max)
         {
-            bool hasQi = current > 0.0;
+            var vitals = Services.Get<CultivationGame.Gameplay.IPlayerVitals>();
+            // An empty pool powers nothing even before the breaker has seen it; a tripped breaker
+            // keeps the factory dark until the pool refills to the restart threshold.
+            bool hasQi = current > 0.0 && (vitals == null || !vitals.FactoryTripped);
             if (hasQi != _playerHasQi)
             {
                 _playerHasQi = hasQi;
@@ -174,7 +178,7 @@ namespace CultivationGame.Gameplay.Factory
         {
             _charge = 0;
             var vitals = Services.Get<CultivationGame.Gameplay.IPlayerVitals>();
-            _budget = vitals == null ? 0 : vitals.currentQi;
+            _budget = vitals == null || vitals.FactoryTripped ? 0 : vitals.currentQi;
             if (vitals != null) HandleQiChanged(_budget, vitals.MaxQi);
             RefreshPower(delta);
         }
@@ -309,7 +313,7 @@ namespace CultivationGame.Gameplay.Factory
             if (machine.MachineData != null && machine.MachineData.qiConsumptionRate <= 0f)
                 return true;
 
-            // Power is cut for consuming machines when the player has no Qi left.
+            // Power is cut for consuming machines while the player's breaker is tripped.
             if (!_playerHasQi)
                 return false;
 

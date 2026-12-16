@@ -120,3 +120,33 @@
 
 .breakthrough-result--success { color: var(--ok); }
 .breakthrough-result--failure { color: var(--bad); }
+
+/* ===== Medicine bath requirement list ===== */
+.bath-requirements {
+    margin-top: var(--sp-2);
+    margin-bottom: var(--sp-2);
+}
+
+.bath-row {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 3px var(--sp-2);
+    border-bottom-width: 1px;
+    border-color: var(--gold-line);
+}
+
+.bath-row__name {
+    color: var(--text-soft);
+    font-size: var(--fs-sm);
+}
+
+.bath-row__count {
+    color: var(--text-soft);
+    font-size: var(--fs-sm);
+    -unity-font-style: bold;
+}
+
+.bath-row--done .bath-row__name,
+.bath-row--done .bath-row__count {
+    color: var(--gold);
+}

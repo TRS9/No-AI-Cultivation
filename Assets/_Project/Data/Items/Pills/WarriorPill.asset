@@ -22,12 +22,12 @@ MonoBehaviour:
   pillName: Warrior Pill
   pillColor: {r: 1, g: 0.4, b: 0.13333334, a: 1}
   grade: 1
+  kind: 0
   pillTier: 2
-  qiBoost: 0
-  cultivationBoost: 0
-  requiredRealm: {fileID: 0}
+  qiAmount: 0
+  qiCap: 0
+  regenAmount: 0
   cultivationSpeedMultiplier: 1
-  breakthroughBonus: 0
   buffDuration: 90
   damageBoost: 0.2
   defenseBoost: 0.1

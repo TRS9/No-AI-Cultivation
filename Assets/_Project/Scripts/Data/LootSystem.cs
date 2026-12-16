@@ -3,6 +3,7 @@ using UnityEngine;
 
 namespace CultivationGame.Data
 {
+    [System.Serializable]
     public struct LootResult
     {
         public ItemData item;

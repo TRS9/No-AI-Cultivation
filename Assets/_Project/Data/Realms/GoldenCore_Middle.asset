@@ -13,18 +13,19 @@ MonoBehaviour:
   m_Name: GoldenCore_Middle
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.RealmDefinition
   realmName: Golden Core Middle
-  realmIndex: 17
+  realmIndex: 10
+  majorRealm: 3
   description: Compression of power; the core acts as a future inner-world hub.
-  qiCapacity: 370
-  cultivationRequired: 24670
-  meditationCultivationRate: 0.9860111910471624
-  baseQiRate: 3.27
-  breakthroughSuccessRate: 0.9
+  qiThreshold: 26250
+  qiCeiling: 0
+  baseQiRate: 262.5
+  meridianCap: 0
+  bathRequirements: []
   spiritSenseRange: 64
   subStage: 2
   baseDamage: 90
   baseDefense: 34
   staminaBonus: 68
-  grantsQiLeap: 0
+  grantsQiLeap: 1
   unlockText: 
-  nextRealm: {fileID: 11400000, guid: cb6cabffbb40f7941914e2d4d2724adb, type: 2}
+  nextRealm: {fileID: 11400000, guid: 654df6bae6b024d4ca7efe82a2b28725, type: 2}

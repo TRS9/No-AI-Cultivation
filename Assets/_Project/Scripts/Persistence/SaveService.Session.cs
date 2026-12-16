@@ -56,6 +56,8 @@ namespace CultivationGame.Persistence
                 WorldState.Clear();
                 WorldState.CollectedIds.UnionWith(ids);
             }),
+            new Global<List<string>>("recipes", 4, d => d.foundRecipeIds, (d, v) => d.foundRecipeIds = v,
+                RecipeUnlocks.Capture, RecipeUnlocks.Restore),
             new Global<List<SpawnerSaveEntry>>("spawners", 3, d => d.spawnerEntries, (d, v) => d.spawnerEntries = v,
                 () => WorldState.SpawnerTimestamps.Select(pair =>
                 new SpawnerSaveEntry { spawnerId = pair.Key, collectedAtTicks = pair.Value }).ToList(), entries =>

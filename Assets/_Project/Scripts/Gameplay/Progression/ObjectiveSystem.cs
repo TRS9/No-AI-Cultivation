@@ -51,6 +51,7 @@ namespace CultivationGame.Gameplay.Progression
             EventBus<RealmBreakthroughEvent>.Subscribe(ReceiveRealmBreakthrough);
             EventBus<WorldTriggerReachedEvent>.Subscribe(ReceiveWorldTriggerReached);
             EventBus<MeditationToggledEvent>.Subscribe(ReceiveMeditationToggled);
+            EventBus<MaxQiChangedEvent>.Subscribe(ReceiveMaxQiChanged);
         }
         private void OnDisable()
         {
@@ -63,7 +64,9 @@ namespace CultivationGame.Gameplay.Progression
             EventBus<RealmBreakthroughEvent>.Unsubscribe(ReceiveRealmBreakthrough);
             EventBus<WorldTriggerReachedEvent>.Unsubscribe(ReceiveWorldTriggerReached);
             EventBus<MeditationToggledEvent>.Unsubscribe(ReceiveMeditationToggled);
+            EventBus<MaxQiChangedEvent>.Unsubscribe(ReceiveMaxQiChanged);
         }
+        private void ReceiveMaxQiChanged(MaxQiChangedEvent value) => PollState();
         private void Start() { ResolvePlayer(); Announce(); }
         private void ResolvePlayer()
         {
@@ -102,6 +105,10 @@ namespace CultivationGame.Gameplay.Progression
                     _inventory.GetItems().TryGetValue(step.item, out int have);
                     Record(i, have, false);
                 }
+                else if (step.condition == ObjectiveConditionType.QiCeilingReached && _stats != null &&
+                    (_stats.AtRealmCeiling || (step.realm != null && _stats.currentRealm != null &&
+                        _stats.currentRealm.realmIndex > step.realm.realmIndex)))
+                    Record(i, Need(i), false);
                 else if (step.condition == ObjectiveConditionType.Breakthrough && step.realm != null &&
                     _stats != null && _stats.currentRealm != null && _stats.currentRealm.realmIndex >= step.realm.realmIndex)
                     Record(i, Need(i), false);

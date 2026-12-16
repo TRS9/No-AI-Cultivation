@@ -91,7 +91,7 @@ namespace CultivationGame.Presentation.UI.Feedback
             if (_machineLabel != null)
             {
                 string cost = Services.Get<IPlacementCommands>()?.CostText(machine) ?? "";
-                string power = machine.qiConsumptionRate > 0f ? $"  ·  {machine.qiConsumptionRate:0.#} Qi/s" : "";
+                string power = machine.qiConsumptionRate > 0f ? $"  ·  from {machine.qiConsumptionRate:0.#} Qi/s" : "";
                 var placement = Services.Get<IPlacementCommands>();
                 _machineLabel.text = _pipeTool
                     ? $"Laying {machine.machineName}  ·  {cost} per 4 m  ·  " +

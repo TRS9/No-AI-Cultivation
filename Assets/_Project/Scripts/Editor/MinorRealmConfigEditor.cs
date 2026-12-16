@@ -292,16 +292,19 @@ namespace CultivationGame.Editor
             GUILayout.Space(2);
 
             // ── Ore Veins ─────────────────────────────────────────────────────
-            _showOreVeins = SectionFoldout("  ORE VEINS", ColOreVeins, _showOreVeins);
+            _showOreVeins = SectionFoldout("  CRASH SITE CACHES", ColOreVeins, _showOreVeins);
             if (_showOreVeins)
             {
                 EditorGUILayout.BeginVertical(_boxStyle);
-                Prop("availableResources", "Resource Entries", "OreVein entries with count ranges and spawn weights.");
+                Prop("cacheCount", "Cache Count", "Wreckage caches per realm.");
+                Prop("cacheLoot", "Cache Loot", "Rolled once per cache from the realm seed.");
+                Prop("alternateRecipes", "Recipe Manuals", "Alternate recipes found in caches, one per cache.");
+                Prop("cachePrefab", "Cache Prefab", "Optional model; a plain crate is built without one.");
                 GUILayout.Space(4);
                 SubHeader("Placement Constraints");
                 EditorGUI.indentLevel++;
-                Prop("minVeinSpacing",       "Min Spacing",     "Minimum world-space distance between any two ore veins.");
-                Prop("maxVeinSlopeDegrees",  "Max Slope (deg)", "Maximum terrain slope angle for ore vein placement.");
+                Prop("minCacheSpacing",      "Min Spacing",     "Minimum world-space distance between any two caches.");
+                Prop("maxCacheSlopeDegrees", "Max Slope (deg)", "Maximum terrain slope angle for a cache.");
                 EditorGUI.indentLevel--;
                 EditorGUILayout.EndVertical();
             }

@@ -100,12 +100,31 @@
     letter-spacing: var(--track-label);
 }
 
-.cultivation-label {
+.qi-goal-label {
     font-size: 12px;
     color: var(--text-soft);
     margin-top: 3px;
     white-space: normal;
     max-width: 250px;
+}
+
+/* Regeneration against the factory's draw. Warm when the factory drains the pool,
+   red while the breaker is tripped. */
+.power-label {
+    font-size: 12px;
+    color: var(--text-soft);
+    margin-top: 2px;
+    white-space: normal;
+    max-width: 250px;
+}
+
+.power-label--draining {
+    color: var(--warn);
+}
+
+.power-label--tripped {
+    color: var(--bad);
+    -unity-font-style: bold;
 }
 
 .hud-divider {

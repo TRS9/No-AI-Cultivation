@@ -155,6 +155,8 @@ namespace CultivationGame.Editor
                 pickup.Initialize(herb, 1, 75f, $"slice_herb_{i}");
             }
 
+            PlaceSpiritGrass(hub.transform, interactable);
+
             // --- Spirit Gate + Jade Terrace to the north ---
             BuildGateAndTerrace(hub.transform, table, copperVein, stoneVein, veinPrefab, interactable, terrain);
 
@@ -262,7 +264,7 @@ namespace CultivationGame.Editor
             var barrier = Prim(gateGo, PrimitiveType.Cube, "Barrier", gate + new Vector3(0f, 2.6f, 0f), new Vector3(5.8f, 5.2f, 0.3f), jade, interactable, keepCollider: true);
             var gateComp = gateGo.AddComponent<RealmGate>();
             var so = new SerializedObject(gateComp);
-            so.FindProperty("requiredRealm").objectReferenceValue = AssetDatabase.LoadAssetAtPath<RealmDefinition>("Assets/_Project/Data/Realms/QiRefinement_I.asset");
+            so.FindProperty("requiredRealm").objectReferenceValue = AssetDatabase.LoadAssetAtPath<RealmDefinition>("Assets/_Project/Data/Realms/QiRefinement_Initial.asset");
             so.FindProperty("barrier").objectReferenceValue = barrier;
             so.FindProperty("gateName").stringValue = "Spirit Gate";
             so.ApplyModifiedProperties();
@@ -289,7 +291,13 @@ namespace CultivationGame.Editor
 
             if (veinPrefab != null)
             {
-                foreach (var (data, offset, name) in new[] { (copper, new Vector3(-8f, 3.38f, 8f), "Copper Vein"), (copper, new Vector3(-4f, 3.38f, 12f), "Copper Vein"), (stone, new Vector3(6f, 3.38f, 10f), "Spirit Stone Vein") })
+                // Minor realms are crash sites without veins, so every raw material is mined at home:
+                // crystal and jade sit on the terrace beside the copper and spirit stone.
+                var crystalVein = AssetDatabase.LoadAssetAtPath<OreVeinData>("Assets/_Project/Data/Items/OreVeins/CrystalVein.asset");
+                var jadeVein = AssetDatabase.LoadAssetAtPath<OreVeinData>("Assets/_Project/Data/Items/OreVeins/JadeVein.asset");
+                foreach (var (data, offset, name) in new[] { (copper, new Vector3(-8f, 3.38f, 8f), "Copper Vein"), (copper, new Vector3(-4f, 3.38f, 12f), "Copper Vein"), (stone, new Vector3(6f, 3.38f, 10f), "Spirit Stone Vein"),
+                    (crystalVein, new Vector3(10f, 3.38f, 6f), "Crystal Vein"), (crystalVein, new Vector3(1f, 3.38f, 11f), "Crystal Vein"),
+                    (jadeVein, new Vector3(-11f, 3.38f, 4f), "Jade Vein"), (jadeVein, new Vector3(11f, 3.38f, 11f), "Jade Vein") })
                 {
                     if (data == null) continue;
                     var vein = (GameObject)PrefabUtility.InstantiatePrefab(veinPrefab, parent);
@@ -302,6 +310,38 @@ namespace CultivationGame.Editor
                 }
             }
             Sign(parent, terrace + new Vector3(0f, 3.2f, 2f), "JADE TERRACE — copper, spirit stone, portal to the Grotto", 180f);
+        }
+
+        /// <summary>Spirit grass tufts around the clearing: the hand-refined Spirit Pill needs them and
+        /// every raw material has to exist in the valley (minor realms are crash sites now).
+        /// Idempotent, so it can also be run on its own against the open scene.</summary>
+        internal static void PlaceSpiritGrass(Transform hub, int interactable)
+        {
+            var grass = AssetDatabase.LoadAssetAtPath<ItemData>("Assets/_Project/Data/Items/RawMaterials/SpiritGrass.asset");
+            if (grass == null || hub == null) return;
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/World/P_SpiritGrass.prefab");
+            if (!prefab) throw new System.InvalidOperationException("Missing Spirit Grass prefab.");
+            var spots = new[] { new Vector3(-4f, 0f, 5f), new Vector3(8f, 0f, -4f), new Vector3(16f, 0f, 2f),
+                new Vector3(-11f, 0f, -1f), new Vector3(6f, 0f, 18f), new Vector3(-18f, 0f, 8f) };
+            int terrainMask = 1 << LayerMask.NameToLayer("Terrain");
+            for (int i = 0; i < spots.Length; i++)
+            {
+                string id = $"slice_grass_{i}";
+                var old = hub.Find("SpiritGrass_" + i);
+                if (old != null) Undo.DestroyObjectImmediate(old.gameObject);
+                var node = new GameObject("SpiritGrass_" + i);
+                Undo.RegisterCreatedObjectUndo(node, "Spirit grass");
+                node.transform.SetParent(hub, false);
+                var top = Spawn + spots[i] + Vector3.up * 40f;
+                float ground = Physics.Raycast(top, Vector3.down, out var hit, 80f, terrainMask) ? hit.point.y : Spawn.y;
+                node.transform.position = new Vector3(top.x, ground + 0.05f, top.z);
+                node.layer = interactable;
+                var plant = (GameObject)PrefabUtility.InstantiatePrefab(prefab, node.transform);
+                plant.transform.localRotation = Quaternion.Euler(0f, 137f * i, 0f);
+                PrefabUtility.RecordPrefabInstancePropertyModifications(plant.transform);
+                var col = node.AddComponent<SphereCollider>(); col.radius = 0.55f; col.center = Vector3.up * 0.25f;
+                node.AddComponent<ItemPickup>().Initialize(grass, 2, 75f, id, animated: false);
+            }
         }
 
         private static GameObject BuildGuardPrefab()

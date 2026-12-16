@@ -19,6 +19,8 @@ namespace CultivationGame.Simulation.Factory
         public int renewableYield;
         public float respawnSeconds;
         public string[] allowed;
+        /// <summary>Optional: most of each <see cref="allowed"/> item the input may hold (the medicine bath's list).</summary>
+        public int[] limits;
     }
 
     /// <summary>Unloaded sites run on the same game clock. Only asset definitions survive scene teardown.</summary>
@@ -78,7 +80,12 @@ namespace CultivationGame.Simulation.Factory
             {
                 if (Destination.Processor != null) return Destination.Processor.CanReceiveAutomatically(item);
                 var allowed = Destination.Profile.allowed;
-                return allowed == null || allowed.Length == 0 || Array.IndexOf(allowed, item.ItemId) >= 0;
+                if (allowed == null || allowed.Length == 0) return true;
+                int index = Array.IndexOf(allowed, item.ItemId);
+                if (index < 0) return false;
+                var limits = Destination.Profile.limits;
+                if (limits == null || index >= limits.Length) return true;
+                return Destination.Input.Items.TryGetValue(item, out int held) ? held < limits[index] : limits[index] > 0;
             }
 
             private bool IsTurn()

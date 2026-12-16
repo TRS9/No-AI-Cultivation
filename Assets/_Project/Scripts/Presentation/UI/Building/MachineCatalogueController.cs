@@ -254,12 +254,14 @@ namespace CultivationGame.Presentation.UI.Building
                 string costText = machine.buildCost == null || machine.buildCost.Length == 0 ? "free" :
                     string.Join(", ", System.Array.ConvertAll(machine.buildCost, cost =>
                         cost.item != null ? cost.amount + " " + cost.item.DisplayName : ""));
-                var costLabel = new Label(costText + (machine.qiConsumptionRate > 0f ? $"  ⚡{machine.qiConsumptionRate:0.#}/s" : ""));
+                var costLabel = new Label(costText + (machine.qiConsumptionRate > 0f ? $"  ⚡{machine.qiConsumptionRate:0.#}/s+" : ""));
                 costLabel.AddToClassList("catalogue-slot__cost");
                 if (!canAfford) costLabel.AddToClassList("catalogue-slot__cost--missing");
                 slot.Add(costLabel);
                 slot.tooltip = (string.IsNullOrEmpty(machine.description) ? "" : machine.description + "\n") +
-                    "Cost: " + costText + (machine.qiConsumptionRate > 0f ? $"\nDraws {machine.qiConsumptionRate:0.#} Qi/s while working"
+                    "Cost: " + costText + (machine.qiConsumptionRate > 0f
+                        ? $"\nDraws {machine.qiConsumptionRate:0.#} Qi/s on Mortal recipes, " +
+                          "times the recipe's tier on higher ones"
                         : "\nNeeds no Qi") +
                     "\nClick to place · drag to a hotbar slot";
 

@@ -13,18 +13,25 @@ MonoBehaviour:
   m_Name: GoldenCore_Peak
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.RealmDefinition
   realmName: Golden Core Peak
-  realmIndex: 18
+  realmIndex: 12
+  majorRealm: 3
   description: Compression of power; the core acts as a future inner-world hub.
-  qiCapacity: 400
-  cultivationRequired: 28120
-  meditationCultivationRate: 1.0700152207001523
-  baseQiRate: 3.45
-  breakthroughSuccessRate: 0.9
+  qiThreshold: 48750
+  qiCeiling: 60000
+  baseQiRate: 487.5
+  meridianCap: 243.75
+  bathRequirements:
+  - item: {fileID: 11400000, guid: e81da7c98dda74445b92c882c202130b, type: 2}
+    amount: 60
+  - item: {fileID: 11400000, guid: 00f769632049efa4c897eef27151929a, type: 2}
+    amount: 40
+  - item: {fileID: 11400000, guid: 8e20201c989e6114fb810ec78fa1e69f, type: 2}
+    amount: 30
   spiritSenseRange: 66
-  subStage: 3
+  subStage: 4
   baseDamage: 95
   baseDefense: 36
   staminaBonus: 72
-  grantsQiLeap: 0
+  grantsQiLeap: 1
   unlockText: 
   nextRealm: {fileID: 11400000, guid: ee83eab7de05841458d52ec7c4804696, type: 2}

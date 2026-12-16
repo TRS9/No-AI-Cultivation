@@ -34,8 +34,6 @@ namespace CultivationGame.Persistence
                 data.pillBuffs = buffs.CaptureBuffs();
                 data.pillTolerance = buffs.CaptureTolerance();
             }
-            var attempts = Services.Get<BreakthroughSystem>();
-            if (attempts) data.breakthroughFailures = attempts.FailedAttempts;
         }
 
         public void RestoreObjectives(SaveData data)
@@ -48,8 +46,6 @@ namespace CultivationGame.Persistence
         {
             var data = (SaveData)snapshot;
             RestoreObjectives(data);
-            var attempts = Services.Get<BreakthroughSystem>();
-            if (attempts) attempts.RestoreFailedAttempts(data.breakthroughFailures);
             PillBuffSystem.EnsureInstance(root).RestoreState(data.pillBuffs, data.pillTolerance);
         }
 

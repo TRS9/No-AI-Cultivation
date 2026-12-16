@@ -13,18 +13,25 @@ MonoBehaviour:
   m_Name: FoundationEstablishment_Peak
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.RealmDefinition
   realmName: Foundation Establishment Peak
-  realmIndex: 12
+  realmIndex: 8
+  majorRealm: 2
   description: Locking in meridian purity and future potential.
-  qiCapacity: 250
-  cultivationRequired: 12810
-  meditationCultivationRate: 0.6842948717948719
-  baseQiRate: 2.51
-  breakthroughSuccessRate: 0.9
+  qiThreshold: 12000
+  qiCeiling: 15000
+  baseQiRate: 120
+  meridianCap: 60
+  bathRequirements:
+  - item: {fileID: 11400000, guid: 95d4caf1a2eacea46b64aa338ccdf7ec, type: 2}
+    amount: 40
+  - item: {fileID: 11400000, guid: 4716758e4c8f41244a0b19b5a73f14e3, type: 2}
+    amount: 30
+  - item: {fileID: 11400000, guid: da9e791fb6be681469e1ea815aff1af3, type: 2}
+    amount: 30
   spiritSenseRange: 54
-  subStage: 3
+  subStage: 4
   baseDamage: 65
   baseDefense: 24
   staminaBonus: 48
-  grantsQiLeap: 0
+  grantsQiLeap: 1
   unlockText: 
-  nextRealm: {fileID: 11400000, guid: 1d4ffe48eb6eebc46ab4d4fcca0a0b10, type: 2}
+  nextRealm: {fileID: 11400000, guid: 023e6d3909725be43b4bd2f20b203255, type: 2}

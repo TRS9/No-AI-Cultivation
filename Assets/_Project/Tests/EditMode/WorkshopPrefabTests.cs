@@ -33,9 +33,10 @@ namespace CultivationGame.Tests
                     Assert.IsNotNull(mesh);
                     Assert.Greater(mesh.vertexCount, 0);
                     Assert.AreEqual(mesh.subMeshCount, renderer.sharedMaterials.Length, data.name);
-                    if (AssetDatabase.GetAssetPath(mesh).StartsWith("Assets/_Project/Art/WorkshopBakes/"))
+                    if (data.machineType != MachineType.SpiritPipe)
                     {
                         Assert.AreEqual(1, mesh.subMeshCount, data.name);
+                        Assert.AreEqual(mesh.vertexCount, mesh.tangents.Length, data.name);
                         Assert.AreEqual(4, mesh.GetVertexAttributeDimension(UnityEngine.Rendering.VertexAttribute.TexCoord0));
                         Assert.AreEqual(4, mesh.GetVertexAttributeDimension(UnityEngine.Rendering.VertexAttribute.TexCoord2));
                         Assert.AreEqual(4, mesh.GetVertexAttributeDimension(UnityEngine.Rendering.VertexAttribute.TexCoord3));
@@ -48,7 +49,43 @@ namespace CultivationGame.Tests
                     foreach (var renderer in lod.renderers) Assert.IsNotNull(renderer, data.name);
                 count++;
             }
-            Assert.AreEqual(13, count);
+            Assert.AreEqual(14, count);
+        }
+
+        [Test]
+        public void MedicineBathHasDedicatedArtAndOneInlet()
+        {
+            var bath = AssetDatabase.LoadAssetAtPath<MachineData>("Assets/_Project/Data/Machines/MedicineBath.asset");
+            Assert.AreEqual("MedicineBath", bath.icon.name);
+            Assert.AreEqual(0, bath.outputSlots);
+            var sockets = bath.prefab.GetComponentsInChildren<CultivationGame.Gameplay.Factory.MachinePipeSocket>(true);
+            Assert.AreEqual(1, sockets.Length);
+            Assert.IsTrue(sockets[0].acceptsInput && !sockets[0].providesOutput);
+            var visual = bath.prefab.transform.Find("Visual");
+            foreach (var name in new[] { "LotusBasin", "Decoction", "StatusLens" })
+            {
+                var part = visual.Find(name);
+                var mesh = part.GetComponent<MeshFilter>().sharedMesh;
+                var materials = part.GetComponent<MeshRenderer>().sharedMaterials;
+                Assert.AreEqual(mesh.subMeshCount, materials.Length);
+                Assert.IsTrue(System.Array.TrueForAll(materials, m => m != null));
+            }
+        }
+
+        [Test]
+        public void CrashSitesUseSearchableCoffersWithSeparateLids()
+        {
+            var ids = AssetDatabase.FindAssets("t:MinorRealmConfig", new[] { "Assets/_Project/Data/Biomes" });
+            Assert.IsNotEmpty(ids);
+            foreach (var id in ids)
+            {
+                var biome = AssetDatabase.LoadAssetAtPath<MinorRealmConfig>(AssetDatabase.GUIDToAssetPath(id));
+                var cache = biome.cachePrefab;
+                Assert.IsNotNull(cache, biome.name);
+                Assert.IsNotNull(cache.GetComponent<Collider>());
+                Assert.IsNotNull(cache.transform.Find("Body").GetComponent<MeshFilter>().sharedMesh);
+                Assert.IsNotNull(cache.transform.Find("Lid").GetComponent<MeshFilter>().sharedMesh);
+            }
         }
 
         [TestCase(MachineType.Furnace)]

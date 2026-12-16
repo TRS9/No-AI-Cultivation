@@ -102,7 +102,7 @@ namespace CultivationGame.Gameplay.Crafting
         private bool HasRequirements(RecipeData recipe)
         {
             if (!recipe.IsValid) return false;
-            if (playerStats != null && playerStats.currentQi < recipe.qiCost) return false;
+            if (playerStats != null && playerStats.currentQi < recipe.ScaledQiCost) return false;
             if (!recipe.IsUnlockedAt(playerStats != null ? playerStats.currentRealm : null)) return false;
 
             foreach (var ingredient in recipe.inputs)
@@ -121,10 +121,10 @@ namespace CultivationGame.Gameplay.Crafting
             if (recipe == null || !recipe.IsValid) return "Invalid recipe";
             if (_isCrafting) return "Already crafting";
             if (playerInventory == null) return "No inventory";
-            if (playerStats != null && playerStats.currentQi < recipe.qiCost)
-                return $"Need {recipe.qiCost:0} Qi (have {playerStats.currentQi:0}) — meditate with G";
+            if (playerStats != null && playerStats.currentQi < recipe.ScaledQiCost)
+                return $"Need {recipe.ScaledQiCost:N0} Qi (have {playerStats.currentQi:N0}) — meditate with G";
             if (!recipe.IsUnlockedAt(playerStats != null ? playerStats.currentRealm : null))
-                return $"Requires {recipe.requiredRealm.realmName}";
+                return recipe.LockedReason(playerStats != null ? playerStats.currentRealm : null);
             var missing = new System.Collections.Generic.List<string>();
             var seen = new System.Collections.Generic.HashSet<ItemData>();
             foreach (var ingredient in recipe.inputs)
@@ -172,8 +172,8 @@ namespace CultivationGame.Gameplay.Crafting
                 yield break;
             }
 
-            if (recipe.qiCost > 0)
-                AddQiEvent.Publish(-recipe.qiCost);
+            if (recipe.ScaledQiCost > 0)
+                AddQiEvent.Publish(-recipe.ScaledQiCost);
 
             foreach (var ingredient in recipe.inputs)
             {

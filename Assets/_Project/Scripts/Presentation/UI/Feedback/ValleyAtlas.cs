@@ -138,7 +138,7 @@ namespace CultivationGame.Presentation.UI.Feedback
             }
             int index = ValleyJourney.IndexOf(selected);
             excerpt.text = index >= 0 ? (ValleyJourney.Found(index) ? ValleyJourney.Sites[index].Memory : ValleyJourney.Sites[index].Clue)
-                : state.oath ? "Oath of the Five   /   Meditation grants 25% more cultivation."
+                : state.oath ? "You swore the Oath of the Five with Elder Shen."
                 : ValleyJourney.Ready ? "Ask Elder Shen to take the oath. He waits at the outpost."
                 : "Visit the five marks, defeat three enemies and finish twelve machine batches. " +
                     "Choose a stop to track it. Choose it again to clear.";

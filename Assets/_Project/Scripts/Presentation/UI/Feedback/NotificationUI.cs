@@ -52,16 +52,24 @@ namespace CultivationGame.Presentation.UI.Feedback
 
         private void HandleRealmChanged(string realm, string sub) { }
 
-        private void ReceivePillEffectsApplied(PillEffectsAppliedEvent value) => HandlePill(value.Pill, value.Effectiveness);
+        private void ReceivePillEffectsApplied(PillEffectsAppliedEvent value) => Show(DescribePill(value),
+            value.Effectiveness > 0.3f ? NotificationKind.Success : NotificationKind.Warning);
 
-        private void HandlePill(PillData pill, float effectiveness)
+        /// <summary>One line on what a dose did: maximum gained, regen gained, Qi refilled, tolerance.</summary>
+        public static string DescribePill(PillEffectsAppliedEvent value)
         {
-            if (pill == null) return;
-            string text = effectiveness >= 0.99f ? $"{pill.pillName} consumed"
-                : $"{pill.pillName} consumed ({Mathf.RoundToInt(effectiveness * 100)}% potency — tolerance)";
-            if (pill.cultivationBoost > 0) text = $"{pill.pillName}: +{pill.cultivationBoost:N0} cultivation" +
-                (effectiveness < .99f ? " (temporary buffs reduced by tolerance)" : "");
-            Show(text, effectiveness > 0.3f ? NotificationKind.Success : NotificationKind.Warning);
+            var pill = value.Pill;
+            if (pill == null) return null;
+            string name = pill.DisplayName;
+            var parts = new System.Collections.Generic.List<string>();
+            if (value.MaxQiGained > 0.5) parts.Add($"+{value.MaxQiGained:N0} max Qi");
+            if (value.RegenGained > 0) parts.Add($"+{value.RegenGained * 60:0.#} Qi/min regen");
+            if (value.Refilled > 0.5) parts.Add($"{value.Refilled:N0} Qi restored");
+            if (pill.kind == PillKind.Cultivation && value.MaxQiGained <= 0.5) parts.Add("no further growth from this pill");
+            if (pill.kind == PillKind.Meridian && value.RegenGained <= 0) parts.Add("meridians are full for this realm");
+            string text = parts.Count > 0 ? $"{name}: {string.Join(" · ", parts)}" : $"{name} consumed";
+            if (value.Effectiveness < 0.99f) text += $" ({Mathf.RoundToInt(value.Effectiveness * 100)}% potency — tolerance)";
+            return text;
         }
 
         private void ReceiveNotification(NotificationEvent value) => Show(value.Message, value.Kind);

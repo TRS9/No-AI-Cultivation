@@ -36,9 +36,9 @@ namespace CultivationGame.Gameplay.Interaction
             : item is EssenceData ess && !string.IsNullOrEmpty(ess.essenceName) ? ess.essenceName
             : item.name;
 
-        public void Initialize(ItemData data, int count, float respawn, string id)
+        public void Initialize(ItemData data, int count, float respawn, string id, bool animated = true)
         {
-            item = data; amount = count; respawnSeconds = respawn; uniqueId = id;
+            item = data; amount = count; respawnSeconds = respawn; uniqueId = id; animate = animated;
         }
 
         private void Awake()

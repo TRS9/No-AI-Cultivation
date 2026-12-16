@@ -47,7 +47,7 @@ namespace CultivationGame.Tests
             var json = SaveArchive.Write(new SaveData());
             Assert.Throws<NotSupportedException>(() => SaveArchive.Read(json.Replace("\"version\": 1", "\"version\": 99")));
             Assert.Throws<InvalidDataException>(() => SaveArchive.Read(json.Replace("\"currentQi\"", "\"lostQi\"")));
-            Assert.Throws<InvalidDataException>(() => SaveArchive.Read("{\"schemaVersion\":3}"));
+            Assert.Throws<InvalidDataException>(() => SaveArchive.Read("{\"schemaVersion\":" + SaveData.CurrentVersion + "}"));
         }
     }
 }

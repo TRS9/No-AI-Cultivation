@@ -43,6 +43,7 @@ namespace CultivationGame.Persistence
             if (Services.Get<PillBuffSystem>() != null) Services.Get<PillBuffSystem>().ResetSession();
             WorkshopProgress.Reset();
             ValleyJourney.Reset();
+            RecipeUnlocks.Restore(null);
             CultivationBuffs.ResetAll();
             SceneTransitionData.ResetAll();
             Time.timeScale = 1f;
@@ -76,6 +77,7 @@ namespace CultivationGame.Persistence
             WorldState.Clear();
             WorkshopProgress.Reset();
             ValleyJourney.Reset();
+            RecipeUnlocks.Restore(null);
             CultivationBuffs.ResetAll();
             SceneTransitionData.ResetAll();
             Time.timeScale = 1f;

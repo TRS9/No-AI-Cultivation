@@ -428,8 +428,8 @@ LODGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5555076931240898093}
   serializedVersion: 2
-  m_LocalReferencePoint: {x: 0, y: 1.5359999, z: 0.000000059604645}
-  m_Size: 3.0719998
+  m_LocalReferencePoint: {x: 0, y: 1.5360007, z: 0.000000059604645}
+  m_Size: 3.0719981
   m_FadeMode: 0
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
@@ -855,6 +855,18 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: -6089857715820507862, guid: 0bd8a35047563af4587de2cff665e7f6, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -6089857715820507862, guid: 0bd8a35047563af4587de2cff665e7f6, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 71b03019d6ddc7341b7c650cae26fb1e, type: 2}
+    - target: {fileID: -1270243240432992445, guid: 0bd8a35047563af4587de2cff665e7f6, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: 5afcbafa704f8f244a071953fdac0a49, type: 2}
     - target: {fileID: 519423241184416855, guid: 0bd8a35047563af4587de2cff665e7f6, type: 3}
       propertyPath: m_Layer
       value: 8
@@ -951,7 +963,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4848139822078327926, guid: 1eddf0e3ecd5389469c4bf6edc87738a, type: 3}
       propertyPath: m_Name
-      value: QiConduit
+      value: P_QiConduit
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

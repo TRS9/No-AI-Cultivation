@@ -27,6 +27,9 @@ namespace CultivationGame.Gameplay.Building
         {
             detail = "";
             block = PlacementBlock.None;
+            // Minor realms are crash sites: the rule outranks every other, grid or not.
+            if (CultivationGame.Gameplay.Save.SceneTransitionData.IsMinorRealm)
+            { block = PlacementBlock.NoBuildZone; detail = "Nothing can be built in a minor realm"; return; }
             if (machine == null || build.buildGrid == null) { block = PlacementBlock.NoTerrain; return; }
             // Callers may pass any nearby point; the rules always judge the footprint centre.
             bool isExtractor = machine.machineType == MachineType.ResourceExtractor;

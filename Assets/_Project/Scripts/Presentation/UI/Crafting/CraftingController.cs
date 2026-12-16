@@ -203,7 +203,7 @@ namespace CultivationGame.Presentation.UI.Crafting
                 ? "Select a recipe to see its ingredients." : craftingData.CraftBlockReason;
             var recipe = craftingData.SelectedRecipe;
             if (_facts != null) _facts.text = recipe == null ? "" :
-                $"{recipe.craftingDuration:0.#} seconds  ·  {recipe.qiCost:0.#} Qi  ·  {recipe.successRate * 100:0}% success";
+                $"{recipe.craftingDuration:0.#} seconds  ·  {recipe.ScaledQiCost:N0} Qi  ·  {recipe.successRate * 100:0}% success";
             if (_craftProgress != null)
                 _craftProgress.style.display = craftingData.IsCrafting ? DisplayStyle.Flex : DisplayStyle.None;
         }

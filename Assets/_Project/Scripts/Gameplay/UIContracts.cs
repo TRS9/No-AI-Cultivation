@@ -18,22 +18,24 @@ namespace CultivationGame.Gameplay
     public interface IPlayerVitals
     {
         double currentQi { get; }
-        double cultivationProgress { get; }
         RealmDefinition currentRealm { get; }
         bool isMeditating { get; }
         double MaxQi { get; }
-        double CultivationRequired { get; }
-        double MeditationCultivationRate { get; }
-        double BreakthroughQiCost { get; }
+        /// <summary>The next sub-stage threshold, or the ceiling on a major realm's last step.</summary>
+        double NextTarget { get; }
+        double RealmCeiling { get; }
+        bool AtRealmCeiling { get; }
+        double MeridianBonus { get; }
+        double MeridianCap { get; }
         double PassiveQiRate { get; }
         double MeditationBonusRate { get; }
         double CurrentQiRegenRate { get; }
-        bool CultivationReady { get; }
-        bool CanBreakthrough { get; }
+        /// <summary>The factory's breaker: tripped at 0 Qi, closed again at 25% of maximum.</summary>
+        bool FactoryTripped { get; }
         bool HasQiLeap { get; }
         string RealmName { get; }
         string SubStage { get; }
-        void BroadcastCultivation();
+        void BroadcastMaxQi();
     }
 
     public interface ICraftingQuery

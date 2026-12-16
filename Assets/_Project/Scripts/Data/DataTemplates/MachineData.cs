@@ -41,7 +41,12 @@ namespace CultivationGame.Data
         public RecipeData defaultRecipe;
 
         [Header("Qi")]
-        [Tooltip("Qi consumed per second while processing. 0 = no Qi consumption.")]
+        [Tooltip("Qi per second while processing a Mortal-tier recipe; higher-tier recipes multiply it " +
+                 "by their tier (RecipeData.QiScale). 0 = no Qi consumption.")]
         public float qiConsumptionRate = 1f;
+
+        /// <summary>Qi per second this machine draws while working on <paramref name="recipe"/>.</summary>
+        public double QiDraw(RecipeData recipe) =>
+            System.Math.Max(0d, qiConsumptionRate) * (recipe != null ? recipe.QiScale : 1d);
     }
 }

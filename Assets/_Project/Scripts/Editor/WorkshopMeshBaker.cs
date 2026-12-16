@@ -45,7 +45,7 @@ namespace CultivationGame.Editor
             var parts = group.GetComponentsInChildren<MeshRenderer>(true)
                 .Where(r => IsStaticPart(r) && r.GetComponentInParent<CultivationGame.Systems.MachineMechanism>()).ToArray();
             var body = parts.SingleOrDefault(r => r.name.StartsWith("WorkshopBody"));
-            if (!body || parts.Length < 2) return false;
+            if (!body) return false;
             var filter = body.GetComponent<MeshFilter>();
             var byMaterial = new Dictionary<Material, List<CombineInstance>>();
             var origin = body.transform.worldToLocalMatrix;
@@ -90,6 +90,7 @@ namespace CultivationGame.Editor
                 baked.Clear(false);
                 baked.CombineMeshes(sources.ToArray(), true, false);
                 baked.RecalculateBounds();
+                baked.RecalculateTangents();
                 if (!AssetDatabase.Contains(baked)) AssetDatabase.CreateAsset(baked, path);
                 else EditorUtility.SetDirty(baked);
                 filter.sharedMesh = baked;

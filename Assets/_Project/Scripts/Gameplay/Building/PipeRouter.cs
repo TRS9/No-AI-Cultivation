@@ -290,7 +290,7 @@ namespace CultivationGame.Gameplay.Building
                     ? $"That pipe already delivers to {Name(pipe.Destination)} — a pipe feeds one destination"
                     : "That pipe has no source yet";
             }
-            return source.OutputInventory == null
+            return source.OutputInventory is null or SealedBuffer
                 ? $"{Name(source)} has no output — start from a machine that produces items"
                 : null;
         }

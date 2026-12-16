@@ -19,7 +19,7 @@ namespace CultivationGame.Gameplay.Progression
         private static PillBuffSystem CurrentService => Services.Get<PillBuffSystem>();
 
 
-        private enum BuffType { Meditation, Breakthrough, Damage, Defense, Speed }
+        private enum BuffType { Meditation, Damage, Defense, Speed }
 
         private class ActiveBuff
         {
@@ -82,26 +82,41 @@ namespace CultivationGame.Gameplay.Progression
             }
             _useCount.TryGetValue(key, out int used);
 
-            float effectiveness = pill.maxDailyUses <= 0
-                ? 1f
-                : Mathf.Max(0f, 1f - (float)used / pill.maxDailyUses);
+            // Tolerance is for utility pills only. Cultivation and meridian pills are the
+            // factory's volume product; capping them per day would make the ladder a wait.
+            float effectiveness = pill.UsesTolerance
+                ? Mathf.Max(0f, 1f - (float)used / pill.maxDailyUses)
+                : 1f;
+            if (pill.UsesTolerance) _useCount[key] = used + 1;
 
-            _useCount[key] = used + 1;
-
-            if (pill.qiBoost > 0)
-                AddQiEvent.Publish(pill.qiBoost * effectiveness);
-
-            var player = CultivationGame.Player.PlayerPersistence.Current;
-            if (player != null && pill.cultivationBoost > 0)
-                player.GetComponent<CultivationGame.Player.PlayerStats>()?.AddCultivation(pill.cultivationBoost);
+            var stats = Services.Get<CultivationGame.Player.PlayerStats>();
+            double refilled = 0, maxGained = 0, regenGained = 0;
+            if (stats == null)
+            {
+                if (pill.qiAmount > 0) AddQiEvent.Publish(pill.qiAmount * effectiveness);
+            }
+            else
+            {
+                double before = stats.currentQi;
+                switch (pill.kind)
+                {
+                    case PillKind.Cultivation:
+                        maxGained = stats.AbsorbCultivationQi(pill.qiAmount, pill.qiCap);
+                        break;
+                    case PillKind.Meridian:
+                        regenGained = stats.AddMeridian(pill.meridianShare * stats.MeridianCap);
+                        if (pill.qiAmount > 0) stats.AddQi(pill.qiAmount);
+                        break;
+                    default:
+                        if (pill.qiAmount > 0) stats.AddQi(pill.qiAmount * effectiveness);
+                        break;
+                }
+                refilled = System.Math.Max(0, stats.currentQi - before - maxGained);
+            }
 
             if (pill.cultivationSpeedMultiplier > 1f && pill.buffDuration > 0f)
                 StartBuff(BuffType.Meditation, "Meditation",
                     (pill.cultivationSpeedMultiplier - 1f) * effectiveness, pill);
-
-            if (pill.breakthroughBonus > 0f && pill.buffDuration > 0f)
-                StartBuff(BuffType.Breakthrough, "Breakthrough",
-                    pill.breakthroughBonus * effectiveness, pill);
 
             // Combat buffs (Phase 8)
             if (pill.damageBoost > 0f && pill.buffDuration > 0f)
@@ -113,7 +128,7 @@ namespace CultivationGame.Gameplay.Progression
             if (pill.speedBoost > 0f && pill.buffDuration > 0f)
                 StartBuff(BuffType.Speed, "Speed", pill.speedBoost * effectiveness, pill);
 
-            PillEffectsAppliedEvent.Publish(pill, effectiveness);
+            PillEffectsAppliedEvent.Publish(pill, effectiveness, refilled, maxGained, regenGained);
         }
 
         private void StartBuff(BuffType type, string buffName, float delta, PillData pill)
@@ -146,7 +161,6 @@ namespace CultivationGame.Gameplay.Progression
             switch (type)
             {
                 case BuffType.Meditation:   CultivationBuffs.MeditationRateMultiplier += delta; break;
-                case BuffType.Breakthrough: CultivationBuffs.BreakthroughBonus        += delta; break;
                 case BuffType.Damage:       CultivationBuffs.DamageMultiplier         += delta; break;
                 case BuffType.Defense:      CultivationBuffs.DefenseMultiplier        += delta; break;
                 case BuffType.Speed:        CultivationBuffs.SpeedMultiplier          += delta; break;

@@ -8,7 +8,7 @@ namespace CultivationGame.Persistence
     [Serializable]
     public class SaveData
     {
-        public const int CurrentVersion = 3;
+        public const int CurrentVersion = 4;
         public int schemaVersion;
         public List<ObjectiveProgressSaveEntry> objectiveProgress = new();
         public JourneySave journey = new();
@@ -24,7 +24,9 @@ namespace CultivationGame.Persistence
 
         // Player Stats
         public double currentQi;
-        public double cultivationProgress;
+        public double maxQi;
+        public double meridianBonus;
+        public bool factoryTripped;
         public int currentRealmIndex;
 
         // Player Health (Phase 8)
@@ -66,8 +68,7 @@ namespace CultivationGame.Persistence
         // Ore Vein State
         public List<OreVeinSaveEntry> oreVeinEntries = new List<OreVeinSaveEntry>();
 
-        // Failed breakthrough attempts at the current realm. Insight is earned progress,
-        // so reloading must not hand back a bottleneck the player already softened.
-        public int breakthroughFailures;
+        // Alternate recipes found in minor-realm caches (RecipeData.RecipeId).
+        public List<string> foundRecipeIds = new List<string>();
     }
 }

@@ -63,6 +63,7 @@ namespace CultivationGame.Persistence
         {
             EventBus<PlayerSpawnedEvent>.Subscribe(BindPlayer);
             ValleyJourney.Reset();
+            RecipeUnlocks.Restore(null);
             gameObject.AddComponent<JourneyTracker>();
             gameObject.AddComponent<ValleyScore>();
         }

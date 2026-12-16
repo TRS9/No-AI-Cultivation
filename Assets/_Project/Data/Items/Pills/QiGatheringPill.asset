@@ -23,15 +23,15 @@ MonoBehaviour:
   pillName: Qi Gathering Pill
   pillColor: {r: 0.53333336, g: 1, b: 0.6666667, a: 1}
   grade: 0
+  kind: 1
   pillTier: 1
-  qiBoost: 50
-  cultivationBoost: 600
-  requiredRealm: {fileID: 11400000, guid: 3725f5944c9cbb84cb438b87cea13f1b, type: 2}
+  qiAmount: 130
+  qiCap: 3000
+  regenAmount: 0
   cultivationSpeedMultiplier: 1.5
-  breakthroughBonus: 0
   buffDuration: 60
   damageBoost: 0
   defenseBoost: 0
   speedBoost: 0
-  maxDailyUses: 3
+  maxDailyUses: 0
   sideEffects: May cause mild dizziness.

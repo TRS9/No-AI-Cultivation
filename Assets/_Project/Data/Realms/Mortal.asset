@@ -14,12 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.RealmDefinition
   realmName: Mortal
   realmIndex: 0
+  majorRealm: 0
   description: 
-  qiCapacity: 100
-  cultivationRequired: 300
-  meditationCultivationRate: 0.1
+  qiThreshold: 100
+  qiCeiling: 400
   baseQiRate: 1
-  breakthroughSuccessRate: 1
+  meridianCap: 0.5
+  bathRequirements:
+  - item: {fileID: 11400000, guid: 82d1bc56afc746ecac9946bd85a39065, type: 2}
+    amount: 6
+  - item: {fileID: 11400000, guid: 31e6f939e6674ecba55ea1392465740b, type: 2}
+    amount: 1
   spiritSenseRange: 30
   subStage: 0
   baseDamage: 5

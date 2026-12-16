@@ -74,15 +74,27 @@ namespace CultivationGame.Data
     {
         public PillData Pill { get; }
         public float Effectiveness { get; }
+        /// <summary>Qi put back into the pool, up to the maximum.</summary>
+        public double Refilled { get; }
+        /// <summary>Permanent maximum Qi the dose added.</summary>
+        public double MaxQiGained { get; }
+        /// <summary>Permanent regeneration (Qi/s) the dose added.</summary>
+        public double RegenGained { get; }
 
-        public PillEffectsAppliedEvent(PillData pill, float effectiveness)
+        public PillEffectsAppliedEvent(PillData pill, float effectiveness, double refilled = 0,
+            double maxQiGained = 0, double regenGained = 0)
         {
             Pill = pill;
             Effectiveness = effectiveness;
+            Refilled = refilled;
+            MaxQiGained = maxQiGained;
+            RegenGained = regenGained;
         }
 
-        public static void Publish(PillData pill, float effectiveness) =>
-            EventBus<PillEffectsAppliedEvent>.Raise(new PillEffectsAppliedEvent(pill, effectiveness));
+        public static void Publish(PillData pill, float effectiveness, double refilled = 0,
+            double maxQiGained = 0, double regenGained = 0) =>
+            EventBus<PillEffectsAppliedEvent>.Raise(
+                new PillEffectsAppliedEvent(pill, effectiveness, refilled, maxQiGained, regenGained));
     }
 
     public readonly struct MachinePlacedEvent : IGameEvent

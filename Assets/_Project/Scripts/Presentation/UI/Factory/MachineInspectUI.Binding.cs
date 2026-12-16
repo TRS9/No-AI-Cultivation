@@ -57,7 +57,8 @@ namespace CultivationGame.Presentation.UI.Factory
             if (_powerLabel != null)
             {
                 var data = _currentConnectable.MachineData;
-                float rate = data != null ? data.qiConsumptionRate : 0f;
+                var recipe = _currentMachine != null ? _currentMachine.CurrentRecipe : null;
+                double rate = data != null ? data.QiDraw(recipe) : 0;
                 if (rate <= 0f) _powerLabel.text = "Power: none needed";
                 else
                 {
@@ -66,7 +67,8 @@ namespace CultivationGame.Presentation.UI.Factory
                         !_currentMachine.IsStandby;
                     string supply = powered ? (drawing ? "drawing Qi" : "connected") : MachineView.PowerProblem(_currentMachine);
                     if (_currentMachine != null && _currentMachine.IsStandby) supply = "standby — no Qi draw";
-                    _powerLabel.text = $"Power: {rate:0.#} Qi/s while working  ·  {supply}";
+                    string tier = recipe != null && recipe.QiScale > 1 ? $" (tier ×{recipe.QiScale:N0})" : "";
+                    _powerLabel.text = $"Power: {rate:N1} Qi/s while working{tier}  ·  {supply}";
                 }
             }
         }
@@ -166,7 +168,7 @@ namespace CultivationGame.Presentation.UI.Factory
             {
                 var recipe = _availableRecipes[i];
                 choices.Add(recipe.recipeName + (_currentMachine.IsRecipeUnlocked(recipe) ? ""
-                    : $" — requires {recipe.requiredRealm.realmName}"));
+                    : " — " + recipe.LockedReason(Services.Get<IPlayerVitals>()?.currentRealm).ToLowerInvariant()));
                 if (_currentMachine.CurrentRecipe == _availableRecipes[i])
                     selectedIndex = i;
             }

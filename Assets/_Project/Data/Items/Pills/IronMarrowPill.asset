@@ -23,15 +23,15 @@ MonoBehaviour:
   pillName: Iron Marrow Pill
   pillColor: {r: 0.6, g: 0.62, b: 0.7, a: 1}
   grade: 0
+  kind: 1
   pillTier: 1
-  qiBoost: 45
-  cultivationBoost: 240
-  requiredRealm: {fileID: 11400000, guid: 1cef270aa9c5fe449b6d27945d285364, type: 2}
+  qiAmount: 150
+  qiCap: 400
+  regenAmount: 0
   cultivationSpeedMultiplier: 2
-  breakthroughBonus: 0
   buffDuration: 60
   damageBoost: 0
   defenseBoost: 0.1
   speedBoost: 0
-  maxDailyUses: 3
+  maxDailyUses: 0
   sideEffects: Tastes of rust. Repeated doses lose potency.

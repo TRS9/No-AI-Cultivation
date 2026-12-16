@@ -25,7 +25,8 @@ namespace CultivationGame.Persistence
             var loader = Services.Get<SceneLoader>();
             if (loader && loader.IsLoading) return;
             var stats = owner.playerStats;
-            double charge = world.Tick(stats.currentQi, stats.currentRealm);
+            // The breaker is shared with the live factory: a tripped site stands still too.
+            double charge = world.Tick(stats.FactoryTripped ? 0 : stats.currentQi, stats.currentRealm);
             if (charge > 0) stats.AddQi(-charge);
         }
 
@@ -83,6 +84,13 @@ namespace CultivationGame.Persistence
                     break;
                 case ItemBarrel barrel:
                     profile.allowed = barrel.AcceptedItems?.Select(i => i ? i.ItemId : "").ToArray();
+                    break;
+                case MedicineBath bath:
+                    // Frozen at departure: the bath takes what the current list still lacks.
+                    var wanted = bath.Requirements.Where(r => r.item).GroupBy(r => r.item)
+                        .Select(g => (id: g.Key.ItemId, amount: g.Sum(r => r.amount))).ToArray();
+                    profile.allowed = wanted.Length > 0 ? wanted.Select(w => w.id).ToArray() : new[] { "" };
+                    profile.limits = wanted.Select(w => w.amount).ToArray();
                     break;
                 case ResourceExtractor extractor:
                     profile.interval = extractor.Interval;

@@ -638,8 +638,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 21416720f154bfe4fa6c1868d5482572, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game.Systems::CultivationGame.Systems.MachinePipeSocket
-  acceptsInput: 0
-  providesOutput: 1
+  _acceptsInput: 0
+  _providesOutput: 1
 --- !u!1 &4151361098430397405
 GameObject:
   m_ObjectHideFlags: 0
@@ -952,8 +952,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 21416720f154bfe4fa6c1868d5482572, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game.Systems::CultivationGame.Systems.MachinePipeSocket
-  acceptsInput: 1
-  providesOutput: 0
+  _acceptsInput: 1
+  _providesOutput: 0
 --- !u!1 &6266838586784029039
 GameObject:
   m_ObjectHideFlags: 0

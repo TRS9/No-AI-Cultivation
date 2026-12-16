@@ -123,11 +123,32 @@ MonoBehaviour:
     recipe: {fileID: 0}
     triggerId: 
     realm: {fileID: 0}
+  - id: reach-mortal-ceiling
+    title: Raise your Qi to the Mortal ceiling
+    hint: 'Take Iron Marrow Pills with a full pool: their Qi overflows into your
+      maximum, up to 400.'
+    condition: 9
+    item: {fileID: 0}
+    amount: 1
+    machine: {fileID: 0}
+    recipe: {fileID: 0}
+    triggerId: 
+    realm: {fileID: 11400000, guid: 1cef270aa9c5fe449b6d27945d285364, type: 2}
+  - id: build-medicine-bath
+    title: Build a Medicine Bath
+    hint: Open the build menu (B) and place a Medicine Bath. Pipes can feed it like
+      any machine.
+    condition: 1
+    item: {fileID: 0}
+    amount: 1
+    machine: {fileID: 11400000, guid: d81f10e1aa3b3fb4c86d94cf30143816, type: 2}
+    recipe: {fileID: 0}
+    triggerId: 
+    realm: {fileID: 0}
   - id: ce20f3690e094c6a8e7eaa4869b99fe7
-    title: Break through to Qi Refinement I
-    hint: Refine and consume cultivation pills until the cultivation meter is full.
-      Keep 20% of your Qi reserve available, then attempt a breakthrough. Running
-      machines do not consume cultivation.
+    title: Break through in the Medicine Bath
+    hint: "Fill the bath's list \u2014 6 Iron Ingots and 1 Iron Marrow Pill \u2014
+      by pipe or by hand (E), then step in."
     condition: 5
     item: {fileID: 0}
     amount: 1

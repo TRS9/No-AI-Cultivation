@@ -1,3 +1,4 @@
+using CultivationGame.Gameplay;
 using UnityEngine;
 using CultivationGame.Core;
 using CultivationGame.Data;
@@ -156,8 +157,11 @@ namespace CultivationGame.Systems
         {
             bool connected = machine != null && Services.Get<QiNetwork>() != null &&
                 Services.Get<QiNetwork>().IsPositionPowered(machine.transform.position);
-            return connected ? "Qi supply insufficient — recover Qi or reduce machine demand"
-                : "Outside Qi network — connect a conduit to the source";
+            if (!connected) return "Outside Qi network — connect a conduit to the source";
+            var vitals = Services.Get<IPlayerVitals>();
+            return vitals != null && vitals.FactoryTripped
+                ? "Outage — your Qi ran dry; the factory restarts at 25% Qi"
+                : "Qi supply insufficient — recover Qi or reduce machine demand";
         }
 
         public static string Describe(Status status, BaseMachine machine = null)
@@ -171,8 +175,8 @@ namespace CultivationGame.Systems
                 case Status.NoVein: return "No vein beneath the drill";
                 case Status.Passive: return "Active";
                 case Status.Standby: return "Standby — batch preserved, no Qi draw";
-                case Status.RealmLocked: return machine != null && machine.CurrentRecipe && machine.CurrentRecipe.requiredRealm
-                    ? $"Requires {machine.CurrentRecipe.requiredRealm.realmName}" : "Recipe locked";
+                case Status.RealmLocked: return machine != null && machine.CurrentRecipe
+                    ? machine.CurrentRecipe.LockedReason(Services.Get<IPlayerVitals>()?.currentRealm) : "Recipe locked";
                 default: return machine != null && machine.CurrentRecipe == null ? "No recipe selected" : "Ready";
             }
         }

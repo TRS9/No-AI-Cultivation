@@ -1,5 +1,8 @@
 # Prison Realm: Alchemy Factory — Entwicklungsplan
 
+> **Überholt (15.12.2026).** Gilt nicht mehr. Aktuell: [GAME_CONCEPT.md](GAME_CONCEPT.md),
+> [GAME_DESIGN.md](GAME_DESIGN.md), [GAME_ROADMAP.md](GAME_ROADMAP.md).
+
 ## Konzept-Zusammenfassung
 Moderner Chemiker wird in eine Kultivierungswelt reinkarniert, in ein Gefängnis-Realm verbannt.
 Zusammen mit anderen Gefangenen revolutioniert er die Alchemie, um mit Realm-Breaking Pills auszubrechen.

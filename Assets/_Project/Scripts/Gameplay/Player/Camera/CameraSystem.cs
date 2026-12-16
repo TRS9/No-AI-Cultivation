@@ -323,6 +323,13 @@ namespace CultivationGame.Player
         private void SetBuildMode(bool enabled)
         {
             if (_isBuildMode == enabled) return;
+            // Minor realms are crash sites to scavenge, not factory ground.
+            if (enabled && CultivationGame.Gameplay.Save.SceneTransitionData.IsMinorRealm)
+            {
+                NotificationEvent.Publish("Nothing can be built in a minor realm — scavenge it and return home.",
+                    NotificationKind.Warning);
+                return;
+            }
             _isBuildMode = enabled;
 
             BuildModeToggledEvent.Publish(_isBuildMode);

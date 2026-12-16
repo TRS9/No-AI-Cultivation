@@ -30,6 +30,10 @@ namespace CultivationGame.Presentation.UI.Qi
         private IVisualElementScheduledItem _chargeSchedule;
         private IVisualElementScheduledItem _meditationFadeSchedule;
         private IVisualElementScheduledItem _breakthroughBlinkSchedule;
+        private IVisualElementScheduledItem _powerSchedule;
+        private Label _qiGoalLabel;
+        private Label _powerLabel;
+        private double _smoothedDemand;
         private bool _blinkState;
         private bool _buildMode;
         private string _interactionLabel;
@@ -46,8 +50,13 @@ namespace CultivationGame.Presentation.UI.Qi
             var hud = root.Q<VisualElement>("HUD");
             _qiCircle = root.Q<LiquidCircle>("QiCircle");
             _realmNameLabel = root.Q<Label>("RealmNameLabel");
-            EventBus<CultivationChangedEvent>.Unsubscribe(ReceiveCultivationChanged);
-            EventBus<CultivationChangedEvent>.Subscribe(ReceiveCultivationChanged);
+            EventBus<MaxQiChangedEvent>.Unsubscribe(ReceiveMaxQiChanged);
+            EventBus<MaxQiChangedEvent>.Subscribe(ReceiveMaxQiChanged);
+            EventBus<QiBreakerChangedEvent>.Unsubscribe(ReceiveBreakerChanged);
+            EventBus<QiBreakerChangedEvent>.Subscribe(ReceiveBreakerChanged);
+            _qiGoalLabel = root.Q<Label>("QiGoalLabel");
+            _powerLabel = root.Q<Label>("PowerLabel");
+            _powerSchedule = root.schedule.Execute(RefreshPower).Every(250);
             _breakthroughBtn = root.Q<Button>("BreakthroughBtn");
             _meditationBonusLabel = root.Q<Label>("MeditationBonusLabel");
             _interactPrompt = root.Q<Label>("InteractPrompt");
@@ -177,7 +186,7 @@ namespace CultivationGame.Presentation.UI.Qi
             {
                 QiChangedEvent.Publish(stats.currentQi, stats.MaxQi);
                 RealmChangedEvent.Publish(stats.RealmName, stats.SubStage);
-                stats.BroadcastCultivation();
+                stats.BroadcastMaxQi();
                 HandleMeditation(stats.isMeditating);
             }
             // The HUD is persistent and survives scene reloads, so a stale streak chip
@@ -215,19 +224,14 @@ namespace CultivationGame.Presentation.UI.Qi
 
         private void HandleRealmUnlock(string realm, string sub)
         {
-            // Announce ability unlocks once per realm change (skip the initial broadcast).
-            if (_lastRealm != null && _lastRealm != realm)
-            {
-                var stats = Services.Get<IPlayerVitals>();
-                if (stats != null && stats.currentRealm != null && !string.IsNullOrEmpty(stats.currentRealm.unlockText))
-                    NotificationEvent.Publish(stats.currentRealm.unlockText, NotificationKind.Success);
-            }
+            // Unlock texts are announced by RealmAdvance with the rest of the gains.
             _lastRealm = realm;
         }
 
         private void OnDisable()
         {
-            EventBus<CultivationChangedEvent>.Unsubscribe(ReceiveCultivationChanged);
+            EventBus<MaxQiChangedEvent>.Unsubscribe(ReceiveMaxQiChanged);
+            EventBus<QiBreakerChangedEvent>.Unsubscribe(ReceiveBreakerChanged);
             EventBus<PanelStateChangedEvent>.Unsubscribe(ReceivePanelStateChanged);
             EventBus<PauseStateChangedEvent>.Unsubscribe(ReceivePauseStateChanged);
             EventBus<InteractTargetChangedEvent>.Unsubscribe(ReceiveInteractTargetChanged);
@@ -247,19 +251,56 @@ namespace CultivationGame.Presentation.UI.Qi
             _breakthroughBlinkSchedule?.Pause();
             _buffTimerSchedule?.Pause();
             _chargeSchedule?.Pause();
+            _powerSchedule?.Pause();
         }
 
-        private void OnBreakthroughClicked(ClickEvent evt) => BreakthroughConfirmRequestedEvent.Publish();
+        private void OnBreakthroughClicked(ClickEvent evt) =>
+            NotificationEvent.Publish("Your Qi has reached this realm's ceiling. Fill a Medicine Bath's list and step in " +
+                "to break through.", NotificationKind.Info);
 
-        private void ReceiveCultivationChanged(CultivationChangedEvent value) => HandleCultivation(value.Current, value.Required);
+        private void ReceiveMaxQiChanged(MaxQiChangedEvent value) => HandleMaxQi(value.Max, value.Target, value.AtCeilingStep);
 
-        private void HandleCultivation(double current, double required)
+        /// <summary>The goal line under the realm name: next sub-stage, or the ceiling the bath opens.</summary>
+        private void HandleMaxQi(double max, double target, bool atCeilingStep)
         {
-            var label = _root?.Q<Label>("CultivationLabel");
-            if (label == null) return;
-            var stats = CultivationGame.Player.PlayerPersistence.Current?.GetComponent<IPlayerVitals>();
-            label.text = stats != null && stats.currentRealm?.nextRealm == null ? "Cultivation complete"
-                : $"Cultivation {current:N0} / {required:N0}";
+            if (_qiGoalLabel == null) return;
+            var stats = Services.Get<IPlayerVitals>();
+            bool last = stats != null && stats.currentRealm != null && stats.currentRealm.LastStep.nextRealm == null;
+            _qiGoalLabel.text = FormatGoal(max, target, atCeilingStep, last);
+        }
+
+        public static string FormatGoal(double max, double target, bool atCeilingStep, bool finalRealm)
+        {
+            if (finalRealm && atCeilingStep && max >= target) return $"Max Qi {max:N0} · the summit";
+            if (atCeilingStep)
+                return max >= target ? $"Max Qi {max:N0} · ceiling — Medicine Bath" : $"Max Qi {max:N0} / {target:N0} ceiling";
+            return $"Max Qi {max:N0} / {target:N0} next stage";
+        }
+
+        private void ReceiveBreakerChanged(QiBreakerChangedEvent value) => RefreshPower();
+
+        /// <summary>Regeneration against what the factory is drawing, smoothed so batch starts don't flicker it.</summary>
+        private void RefreshPower()
+        {
+            if (_powerLabel == null) return;
+            var stats = Services.Get<IPlayerVitals>();
+            var network = Services.Get<CultivationGame.Gameplay.Factory.QiNetwork>();
+            if (stats == null) { _powerLabel.text = ""; return; }
+            double demand = network != null ? network.TotalDemand : 0;
+            _smoothedDemand += (demand - _smoothedDemand) * 0.35;
+            if (demand <= 0 && _smoothedDemand < 0.05) _smoothedDemand = 0;
+            _powerLabel.text = FormatPower(stats.CurrentQiRegenRate, _smoothedDemand, stats.FactoryTripped);
+            _powerLabel.EnableInClassList("power-label--tripped", stats.FactoryTripped);
+            bool draining = !stats.FactoryTripped && _smoothedDemand > stats.CurrentQiRegenRate + 1e-3;
+            _powerLabel.EnableInClassList("power-label--draining", draining);
+        }
+
+        public static string FormatPower(double regenPerSecond, double demandPerSecond, bool tripped)
+        {
+            string regen = $"{regenPerSecond * 60:N0}/min";
+            if (tripped) return $"FACTORY TRIPPED · regen {regen} · restarts at 25%";
+            if (demandPerSecond <= 0) return $"Regen {regen} · factory idle";
+            return $"Regen {regen} · factory {demandPerSecond * 60:N0}/min";
         }
 
         private void OnPropertyChanged(object sender, PropertyChangedEventArgs e)

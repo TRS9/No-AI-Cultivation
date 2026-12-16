@@ -147,6 +147,8 @@ namespace CultivationGame.Player
         [SerializeField] private float respawnDelay = 3f;
         [Tooltip("Fraction of current Qi lost on death (0–1).")]
         [Range(0f, 1f)] [SerializeField] private float deathQiLossFraction = 0.2f;
+        /// <summary>Share of the pool lost on death; healing must always cost less.</summary>
+        public float DeathQiLossFraction => deathQiLossFraction;
 
         public bool IsDead => healthSystem != null && healthSystem.IsDead;
         public bool IsDodging { get; private set; }

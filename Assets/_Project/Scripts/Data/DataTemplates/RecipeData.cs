@@ -33,6 +33,9 @@ namespace CultivationGame.Data
         public float craftingDuration;
         public MachineType requiredMachine;
         public RealmDefinition requiredRealm;
+        [Tooltip("An alternate recipe stays locked until the player finds its manual in a minor realm, " +
+                 "whatever their realm.")]
+        public bool isAlternate;
         [SerializeField] private RecipeCategory _category;
         public RecipeCategory Category => _category != RecipeCategory.Automatic ? _category : requiredMachine switch
         {
@@ -43,10 +46,33 @@ namespace CultivationGame.Data
             _ => RecipeCategory.Refining
         };
         [Range(0f, 1f)] public float successRate = 1f;
+        [Tooltip("Hand-crafting Qi cost at the recipe's own tier, in Mortal units; see ScaledQiCost.")]
         public double qiCost;
 
-        public bool IsUnlockedAt(RealmDefinition realm) => requiredRealm == null ||
-            (realm != null && realm.realmIndex >= requiredRealm.realmIndex);
+        /// <summary>
+        /// Qi prices of this recipe are multiples of the base regeneration of the realm that unlocks it
+        /// (Mortal = 1 Qi/s). Qi grows exponentially up the ladder, so a flat price would fade to nothing;
+        /// tied to the recipe's tier, a new tier always costs about what the first one did at Mortal,
+        /// while old recipes stay cheap and can run in volume.
+        /// </summary>
+        public double QiScale => requiredRealm != null ? System.Math.Max(1d, requiredRealm.baseQiRate) : 1d;
+
+        /// <summary>Qi spent to hand-craft one batch.</summary>
+        public double ScaledQiCost => System.Math.Max(0d, qiCost) * QiScale;
+
+        public bool IsUnlockedAt(RealmDefinition realm) =>
+            (!isAlternate || RecipeUnlocks.IsFound(RecipeId)) &&
+            (requiredRealm == null || (realm != null && realm.realmIndex >= requiredRealm.realmIndex));
+
+        /// <summary>Why the recipe is locked at <paramref name="realm"/>: the realm comes first; past it,
+        /// an alternate recipe still waits for its manual from crash-site wreckage.</summary>
+        public string LockedReason(RealmDefinition realm)
+        {
+            if (requiredRealm != null && (realm == null || realm.realmIndex < requiredRealm.realmIndex))
+                return $"Requires {requiredRealm.realmName}";
+            return isAlternate && !RecipeUnlocks.IsFound(RecipeId)
+                ? "Alternate recipe — search minor-realm wreckage" : "Locked";
+        }
 
         /// <summary>
         /// Returns true if the recipe has valid inputs and outputs.
@@ -99,6 +125,32 @@ namespace CultivationGame.Data
                 messages.Add("craftingDuration is <= 0.");
 
             return messages;
+        }
+    }
+
+    /// <summary>
+    /// Alternate recipes the player has found in minor realms. Session state: saved with the
+    /// game and cleared on New Game, like the valley journey.
+    /// </summary>
+    public static class RecipeUnlocks
+    {
+        private static readonly HashSet<string> Found = new(StringComparer.Ordinal);
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetOnLoad() => Found.Clear();
+
+        public static bool IsFound(string recipeId) => !string.IsNullOrEmpty(recipeId) && Found.Contains(recipeId);
+
+        /// <summary>Records a find. Returns false when it was already known.</summary>
+        public static bool Find(RecipeData recipe) => recipe != null && Found.Add(recipe.RecipeId);
+
+        public static List<string> Capture() => Found.OrderBy(id => id, StringComparer.Ordinal).ToList();
+
+        public static void Restore(List<string> ids)
+        {
+            Found.Clear();
+            if (ids == null) return;
+            foreach (string id in ids) if (!string.IsNullOrEmpty(id)) Found.Add(id);
         }
     }
 }

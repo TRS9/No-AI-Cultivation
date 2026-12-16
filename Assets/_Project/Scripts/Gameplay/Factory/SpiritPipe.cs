@@ -325,6 +325,7 @@ namespace CultivationGame.Gameplay.Factory
         {
             BaseMachine machine => machine.CanReceiveAutomatically(item),
             ItemBarrel barrel => barrel.AcceptsItem(item),
+            MedicineBath bath => bath.AcceptsItem(item),
             _ => true
         };
 

@@ -12,14 +12,16 @@ namespace CultivationGame.Tests
         [Test]
         public void RoundTripKeepsProgressAndWorldCoordinates()
         {
-            var source = new SaveData { schemaVersion = SaveData.CurrentVersion, currentQi = 42, currentRealmIndex = 3, positionX = 123, cultivationProgress = 800 };
+            var source = new SaveData { schemaVersion = SaveData.CurrentVersion, currentQi = 42, currentRealmIndex = 3, positionX = 123, maxQi = 800, meridianBonus = 1.5, factoryTripped = true };
             source.buildingEntries.Add(new BuildingSaveEntry { guid = "g1", machineId = "crusher-id", posX = 10, sceneKey = "Universe" });
             var data = JsonUtility.FromJson<SaveData>(JsonUtility.ToJson(source));
             SaveSystem.Validate(data);
             Assert.That(data.currentQi, Is.EqualTo(42));
             Assert.That(data.currentRealmIndex, Is.EqualTo(3));
             Assert.That(data.positionX, Is.EqualTo(123));
-            Assert.That(data.cultivationProgress, Is.EqualTo(800));
+            Assert.That(data.maxQi, Is.EqualTo(800));
+            Assert.That(data.meridianBonus, Is.EqualTo(1.5));
+            Assert.That(data.factoryTripped, Is.True);
             Assert.That(data.buildingEntries[0].posX, Is.EqualTo(10));
             Assert.That(data.buildingEntries[0].machineId, Is.EqualTo("crusher-id"));
             Assert.That(data.buildingEntries[0].sceneKey, Is.EqualTo("Universe"));

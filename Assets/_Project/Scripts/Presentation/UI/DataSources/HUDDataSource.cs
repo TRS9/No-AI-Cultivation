@@ -203,7 +203,7 @@ namespace CultivationGame.Presentation.UI.DataSources
 
         public void Subscribe()
         {
-            EventBus<CultivationChangedEvent>.Subscribe(ReceiveCultivationChanged);
+            EventBus<MaxQiChangedEvent>.Subscribe(ReceiveMaxQiChanged);
             EventBus<StaminaChangedEvent>.Subscribe(ReceiveStaminaChanged);
             EventBus<QiChangedEvent>.Subscribe(ReceiveQiChanged);
             EventBus<AfterRealmBreakthroughEvent>.Subscribe(HandleBreakthrough);
@@ -218,7 +218,7 @@ namespace CultivationGame.Presentation.UI.DataSources
 
         public void Unsubscribe()
         {
-            EventBus<CultivationChangedEvent>.Unsubscribe(ReceiveCultivationChanged);
+            EventBus<MaxQiChangedEvent>.Unsubscribe(ReceiveMaxQiChanged);
             EventBus<StaminaChangedEvent>.Unsubscribe(ReceiveStaminaChanged);
             EventBus<QiChangedEvent>.Unsubscribe(ReceiveQiChanged);
             EventBus<AfterRealmBreakthroughEvent>.Unsubscribe(HandleBreakthrough);
@@ -264,7 +264,6 @@ namespace CultivationGame.Presentation.UI.DataSources
         {
             QiProgress = maxQi > 0 ? (float)(currentQi / maxQi) : 0f;
             QiLabel = $"Qi\n{currentQi:F0}/{maxQi:F0}";
-            // Qi reserves and permanent cultivation jointly determine readiness.
             RefreshReadiness();
         }
 
@@ -273,13 +272,12 @@ namespace CultivationGame.Presentation.UI.DataSources
             RefreshReadiness();
         }
 
-        private void ReceiveCultivationChanged(CultivationChangedEvent value) => HandleCultivation(value.Current, value.Required);
-
-        private void HandleCultivation(double current, double required) => RefreshReadiness();
+        private void ReceiveMaxQiChanged(MaxQiChangedEvent value) => RefreshReadiness();
         private void RefreshReadiness()
         {
             var player = CultivationGame.Player.PlayerPersistence.Current;
-            BreakthroughReady = player != null && player.GetComponent<IPlayerVitals>()?.CanBreakthrough == true;
+            // "Ready" now means the realm's ceiling is reached: only the medicine bath goes on.
+            BreakthroughReady = player != null && player.GetComponent<IPlayerVitals>()?.AtRealmCeiling == true;
         }
 
         private void ReceiveRealmChanged(RealmChangedEvent value) => HandleRealmChanged(value.RealmName, value.SubStage);

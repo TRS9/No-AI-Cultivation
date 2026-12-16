@@ -23,7 +23,9 @@ namespace CultivationGame.Data
         /// <summary>Any machine of type 'machine' is currently powered.</summary>
         MachinePowered,
         /// <summary>The player started meditating.</summary>
-        Meditated
+        Meditated,
+        /// <summary>Maximum Qi stands at the current major realm's ceiling (only the medicine bath goes on).</summary>
+        QiCeilingReached
     }
 
     [Serializable]

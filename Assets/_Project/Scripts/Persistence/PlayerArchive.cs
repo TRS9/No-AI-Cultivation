@@ -29,7 +29,9 @@ namespace CultivationGame.Persistence
             if (owner.playerStats != null && owner.playerInventory != null && owner.playerTransform != null)
             {
                 _data.currentQi = owner.playerStats.currentQi;
-                _data.cultivationProgress = owner.playerStats.cultivationProgress;
+                _data.maxQi = owner.playerStats.MaxQi;
+                _data.meridianBonus = owner.playerStats.MeridianBonus;
+                _data.factoryTripped = owner.playerStats.FactoryTripped;
                 _data.currentRealmIndex = owner.playerStats.currentRealm != null ? owner.playerStats.currentRealm.realmIndex : 0;
                 _data.realmName = owner.playerStats.currentRealm != null ? owner.playerStats.currentRealm.realmName : null;
                 _data.positionX = owner.playerTransform.position.x;
@@ -63,17 +65,12 @@ namespace CultivationGame.Persistence
             }
 
             // Restore realm
-            var realm = owner.allRealms?.Find(r => r.realmIndex == data.currentRealmIndex);
-            if (realm != null) owner.playerStats.currentRealm = realm;
-            owner.playerStats.currentQi = data.currentQi;
-            owner.playerStats.cultivationProgress = data.cultivationProgress;
-            if (double.IsNaN(owner.playerStats.cultivationProgress) || double.IsInfinity(owner.playerStats.cultivationProgress))
-                owner.playerStats.cultivationProgress = 0;
-            owner.playerStats.cultivationProgress = System.Math.Clamp(owner.playerStats.cultivationProgress, 0,
-                owner.playerStats.CultivationRequired * 2);
-            owner.playerStats.BroadcastCultivation();
-            QiChangedEvent.Publish(owner.playerStats.currentQi, owner.playerStats.MaxQi);
-            RealmChangedEvent.Publish(owner.playerStats.RealmName, owner.playerStats.SubStage);
+            var realm = owner.allRealms?.Find(r => r.realmIndex == data.currentRealmIndex) ?? owner.playerStats.currentRealm;
+            static double Finite(double value) => double.IsNaN(value) || double.IsInfinity(value) ? 0 : value;
+            // Maximum Qi never exceeds the realm's ceiling; a save edited past it is pulled back.
+            double max = Finite(data.maxQi);
+            if (realm != null) max = System.Math.Min(max, realm.MajorCeiling);
+            owner.playerStats.RestorePool(realm, max, Finite(data.currentQi), Finite(data.meridianBonus), data.factoryTripped);
 
             // Restore position — must set rb.position directly so the physics world
             // matches the transform; otherwise the Rigidbody overrides the teleport.

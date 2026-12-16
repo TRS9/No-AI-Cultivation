@@ -55,13 +55,15 @@ namespace CultivationGame.Tests
                 Assert.That(sockets.Length,Is.GreaterThan(0),data.name);
                 foreach(var socket in sockets)Assert.That(socket.acceptsInput^socket.providesOutput,Is.True,data.name+" has ambiguous port");
                 var inputs=sockets.Where(s=>s.acceptsInput).ToArray();var outputs=sockets.Where(s=>s.providesOutput).ToArray();
-                Assert.That(outputs.Length,Is.GreaterThan(0),data.name);
+                // The medicine bath only swallows its list; everything else hands something on.
+                if(data.machineType==MachineType.MedicineBath)Assert.That(outputs.Length,Is.Zero,data.name);
+                else Assert.That(outputs.Length,Is.GreaterThan(0),data.name);
                 if(data.machineType==MachineType.ResourceExtractor)Assert.That(inputs.Length,Is.Zero,data.name);
                 else Assert.That(inputs.Length,Is.GreaterThan(0),data.name);
                 foreach(var input in inputs)foreach(var output in outputs)
                     Assert.That(Vector3.Distance(input.transform.position,output.transform.position),Is.GreaterThan(.35f),data.name);
                 var machine=data.prefab.GetComponents<MonoBehaviour>().FirstOrDefault(m=>m is IMachineConnectable);
-                if(machine&&inputs.Length>0)
+                if(machine&&inputs.Length>0&&outputs.Length>0)
                 {
                     var target=machine.transform.position+machine.transform.right*10;
                     var a=SpiritPipeRoute.Endpoint(machine,target,false);var b=SpiritPipeRoute.Endpoint(machine,target,true);

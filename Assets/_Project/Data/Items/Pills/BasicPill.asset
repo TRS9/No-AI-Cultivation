@@ -24,12 +24,12 @@ MonoBehaviour:
   pillName: Basic Pill
   pillColor: {r: 1, g: 0, b: 0, a: 1}
   grade: 0
+  kind: 1
   pillTier: 1
-  qiBoost: 15
-  cultivationBoost: 60
-  requiredRealm: {fileID: 11400000, guid: 1cef270aa9c5fe449b6d27945d285364, type: 2}
+  qiAmount: 130
+  qiCap: 1700
+  regenAmount: 0
   cultivationSpeedMultiplier: 1
-  breakthroughBonus: 0
   buffDuration: 90
   damageBoost: 0
   defenseBoost: 0

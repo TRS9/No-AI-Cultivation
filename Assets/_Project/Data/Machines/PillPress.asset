@@ -15,7 +15,7 @@ MonoBehaviour:
   machineId: 7de3da4657024cbdb1934fd750bae51c
   _previousMachineIds: []
   machineName: Pill Press
-  description: Presses pills in batches. Requires Qi Refinement I.
+  description: Presses pills in batches. Requires Qi Refinement Initial.
   icon: {fileID: 21300000, guid: 1bccb2058cca1154080c2951e5163c27, type: 3}
   machineType: 6
   prefab: {fileID: 6457503018613323320, guid: 1a8ae08286981394a81158521721821e, type: 3}
@@ -25,7 +25,7 @@ MonoBehaviour:
     amount: 10
   - item: {fileID: 11400000, guid: e8367e084be94a42be5554d833557c68, type: 2}
     amount: 4
-  requiredCultivationRealm: {fileID: 11400000, guid: efb29ca98e5dd554e9c07598585fd7a4, type: 2}
+  requiredCultivationRealm: {fileID: 0}
   processingSpeed: 1
   inputSlots: 3
   outputSlots: 1

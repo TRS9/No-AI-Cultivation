@@ -214,19 +214,20 @@ namespace CultivationGame.Presentation.UI.Inventory
             }
             Heading("Cultivation & Qi balance");
             Row("Realm", "Realm"); Row("Qi", "Stored Qi");
-            Row("Cultivation", "Cultivation progress"); Row("Study", "Meditation cultivation");
+            Row("Cultivation", "Next goal");
+            Row("Meridians", "Meridian regen");
             Row("Passive", "Passive regeneration"); Row("Meditation", "Meditation bonus");
             Row("Demand", "Active machine consumption"); Row("NetPassive", "Balance while exploring");
             Row("NetCurrent", "Balance right now"); Row("Reserve", "Qi reserve at current draw");
             var note = new Label("Crafted pills are the main source of permanent cultivation. " +
-                "Meditation adds slow progress and restores usable Qi. Machine " +
+                "Meditation restores Qi and health. Machine " +
                 "power, healing and combat spend Qi without consuming cultivation. " +
                 "Passive Qi begins at Qi Refinement and grows with your realm.");
             note.AddToClassList("player-stat-note"); _statsPage.Add(note);
             Heading("Body & abilities");
             Row("Health", "Health"); Row("Stamina", "Stamina"); Row("Damage", "Base attack damage (with buffs)");
             Row("Defense", "Damage reduction (with buffs)"); Row("Speed", "Movement speed bonus");
-            Row("Leap", "Qi Leap / double jump"); Row("Breakthrough", "Breakthrough success chance");
+            Row("Leap", "Qi Leap / double jump"); Row("Breakthrough", "Next step");
         }
 
         private void ShowStats()
@@ -250,8 +251,10 @@ namespace CultivationGame.Presentation.UI.Inventory
             void Value(string key, string text) { if (_statValues.TryGetValue(key, out var label)) label.text = text; }
             string Rate(double rate) => $"{rate:+0.00;-0.00;0.00} Qi/s";
             Value("Realm", stats.RealmName); Value("Qi", $"{stats.currentQi:F1} / {stats.MaxQi:F0}");
-            Value("Cultivation", $"{stats.cultivationProgress:N0} / {stats.CultivationRequired:N0}");
-            Value("Study", $"{stats.MeditationCultivationRate * 60:N1} / min (while meditating)");
+            Value("Cultivation", stats.AtRealmCeiling ? $"Ceiling {stats.RealmCeiling:N0} — Medicine Bath"
+                : $"Max Qi {stats.MaxQi:N0} / {stats.NextTarget:N0}");
+            Value("Meridians", $"{stats.MeridianBonus * 60:0.#} / {stats.MeridianCap * 60:0.#} Qi/min");
+            if (stats.FactoryTripped) Value("Reserve", "Factory tripped — restarts at 25% Qi");
             Value("Passive", Rate(stats.PassiveQiRate));
             Value("Meditation", Rate(stats.MeditationBonusRate) + (stats.isMeditating ? " (active)" : " (while meditating)"));
             Value("Demand", $"{demand:F2} Qi/s"); Value("NetPassive", Rate(stats.PassiveQiRate - demand));
@@ -263,21 +266,7 @@ namespace CultivationGame.Presentation.UI.Inventory
             Value("Defense", $"{(realm != null ? realm.baseDefense : 0) * CultivationBuffs.DefenseMultiplier:F1}");
             Value("Speed", $"{(CultivationBuffs.SpeedMultiplier - 1) * 100:+0;-0;0}%");
             Value("Leap", stats.HasQiLeap ? "Unlocked — press Jump again in the air" : "Unlocks at Qi Refinement");
-            // Ask the system rather than recomputing: it owns the bottleneck penalty and
-            // accumulated insight, and a stats page that disagreed with the confirm
-            // dialog would be worse than showing nothing.
-            var breakthrough = Services.Get<CultivationGame.Gameplay.Progression.BreakthroughSystem>();
-            if (realm == null || realm.nextRealm == null)
-                Value("Breakthrough", "Final realm");
-            else if (breakthrough == null)
-                Value("Breakthrough", $"{Mathf.Clamp01(realm.breakthroughSuccessRate + CultivationBuffs.BreakthroughBonus):P0}");
-            else
-            {
-                bool bottleneck = CultivationGame.Gameplay.Progression.BreakthroughSystem.IsMajorBoundary(realm);
-                string insight = breakthrough.CurrentInsight > 0f ? $"  ·  insight +{breakthrough.CurrentInsight:P0}" : "";
-                Value("Breakthrough", $"{breakthrough.SuccessChance(realm):P0}{(bottleneck ? "  ·  BOTTLENECK" : "")}{insight}");
-                Value("OnFailure", $"Lose {breakthrough.PendingQiLoss(realm):P0} of your Qi");
-            }
+            Value("Breakthrough", realm && realm.nextRealm ? realm.nextRealm.realmName : "Final realm");
         }
 
         private void ApplyFilterAndRebuild()
@@ -394,16 +383,24 @@ namespace CultivationGame.Presentation.UI.Inventory
             if (_detailName != null) _detailName.text = displayName;
             if (_detailType != null) _detailType.text = data.ItemType.ToString();
             if (_detailQi != null)
-                _detailQi.text = data.Item is PillData dose ? $"{dose.qiBoost:N0} restored" : data.Item != null
+                _detailQi.text = data.Item is PillData dose ? $"{dose.qiAmount:N0} Qi" : data.Item != null
                 ? data.Item.qiValue.ToString() : "0";
 
             // Description
             if (_detailDesc != null)
                 _detailDesc.text = data.Item != null ? data.Item.description : "";
-            if (_detailDesc != null && data.Item is PillData cultivationPill && cultivationPill.cultivationBoost > 0)
-                _detailDesc.text = $"+{cultivationPill.cultivationBoost:N0} permanent cultivation per dose.\n" +
-                    (cultivationPill.requiredRealm != null ? $"Requires {cultivationPill.requiredRealm.realmName}.\n" : "") +
-                    "Cultivation potency does not diminish with repeated use.\n\n" + _detailDesc.text;
+            if (_detailDesc != null && data.Item is PillData effect)
+            {
+                string rule = effect.kind switch
+                {
+                    PillKind.Cultivation => $"Cultivation pill: {effect.qiAmount:N0} Qi; the overflow raises maximum Qi, " +
+                        $"up to {effect.qiCap:N0}.",
+                    PillKind.Meridian => $"Meridian pill: fills {effect.meridianShare:P0} of your realm's meridian cap " +
+                        "(permanent regeneration).",
+                    _ => effect.UsesTolerance ? $"Utility pill: full potency {effect.maxDailyUses}× a day." : ""
+                };
+                if (!string.IsNullOrEmpty(rule)) _detailDesc.text = rule + "\n\n" + _detailDesc.text;
+            }
 
             // Grade row: only for pills
             bool isPill = data.Item is PillData;

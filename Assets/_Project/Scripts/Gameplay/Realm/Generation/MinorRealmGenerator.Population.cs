@@ -21,14 +21,14 @@ namespace CultivationGame.Gameplay.Realm
             {
                 var g = context.Generator;
                 var config = context.Config;
-                g.SpawnResources(config);
+                g.SpawnCaches(config);
                 g.BuildNavigation();
                 g.SpawnEnemies(config);
             }
         }
 
         // -------------------------------------------------------------------------
-        // Ore Veins — weighted, slope-checked, spacing-enforced resource spawning
+        // Crash-site caches — slope-checked, spacing-enforced loot
         // -------------------------------------------------------------------------
 
         /// <summary>
@@ -76,7 +76,7 @@ namespace CultivationGame.Gameplay.Realm
 
                     float groundY = SampleY(candidate.x, candidate.y);
                     if (groundY <= waterHeight) continue;
-                    if (SampleSlope(candidate.x, candidate.y) > config.maxVeinSlopeDegrees) continue;
+                    if (SampleSlope(candidate.x, candidate.y) > config.maxCacheSlopeDegrees) continue;
                     if (!NavMesh.SamplePosition(new Vector3(candidate.x, groundY, candidate.y), out var navHit, 2f, NavMesh.AllAreas))
                         continue;
 
@@ -100,83 +100,95 @@ namespace CultivationGame.Gameplay.Realm
             if (index > 0) Debug.Log($"[MinorRealm] placed {index} enemy spawn point(s)");
         }
 
-        private void SpawnResources(MinorRealmConfig config)
+        /// <summary>
+        /// Scatters wreckage caches. Minor realms are crash sites: no veins, no building, only
+        /// what can be carried home. Loot is rolled here, inside the seeded generation, so a
+        /// realm always regenerates the same caches with the same contents.
+        /// </summary>
+        private void SpawnCaches(MinorRealmConfig config)
         {
-            if (config.availableResources == null || config.availableResources.Length == 0) return;
+            if (config.cacheCount <= 0) return;
 
             float safeRadius = _halfSize * 0.8f;
             float waterHeight = config.water.enabled ? config.water.waterLevel * config.maxHeight : -1f;
-            var   placed      = new List<Vector2>();
-            int   veinIndex   = 0;
+            var placed = new List<Vector2>();
+            int attempts = 0;
+            int index = 0;
 
-            foreach (var entry in config.availableResources)
+            while (index < config.cacheCount && attempts < config.cacheCount * 30)
             {
-                if (entry.oreVeinData == null || entry.oreVeinData.prefab == null) continue;
+                attempts++;
+                Vector2 candidate = Random.insideUnitCircle * safeRadius;
+                if (candidate.magnitude < spawnClearRadius || _trails.DistanceAt(candidate) < 5f) continue;
+                // Most caches can be spotted from a trail; a few reward off-path exploration.
+                if (index < Mathf.CeilToInt(config.cacheCount * .7f) && _trails.DistanceAt(candidate) > 24f) continue;
+                if (HasNeighbour(placed, candidate, config.minCacheSpacing)) continue;
+                float groundY = SampleY(candidate.x, candidate.y);
+                if (groundY <= waterHeight) continue;
+                if (SampleSlope(candidate.x, candidate.y) > config.maxCacheSlopeDegrees) continue;
+                if (Physics.CheckSphere(new Vector3(candidate.x, groundY + 1.6f, candidate.y), 0.9f,
+                        Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+                    continue;
 
-                int count       = Random.Range(entry.minCount, entry.maxCount + 1);
-                int maxAttempts = count * 20;
-                int attempts    = 0;
-                int spawned     = 0;
-
-                while (spawned < count && attempts < maxAttempts)
-                {
-                    attempts++;
-                    Vector2 candidate = Random.insideUnitCircle * safeRadius;
-
-                    if (candidate.magnitude < spawnClearRadius || _trails.DistanceAt(candidate) < 5f) continue;
-                    // Most veins can be discovered from a trail; a few reward off-path exploration.
-                    if (spawned < Mathf.CeilToInt(count * .7f) && _trails.DistanceAt(candidate) > 24f) continue;
-                    if (HasNeighbour(placed, candidate, config.minVeinSpacing)) continue;
-
-                    float groundY = SampleY(candidate.x, candidate.y);
-
-                    // Skip underwater positions
-                    if (groundY <= waterHeight) continue;
-
-                    // Slope check — reject steep terrain
-                    if (SampleSlope(candidate.x, candidate.y) > config.maxVeinSlopeDegrees) continue;
-
-                    // Physics overlap check — avoid spawning inside other objects.
-                    // The probe floats above the surface so the terrain collider
-                    // itself never triggers a rejection.
-                    Vector3 worldPos = new Vector3(candidate.x, groundY + 0.5f, candidate.y);
-                    if (Physics.CheckSphere(new Vector3(candidate.x, groundY + 1.6f, candidate.y), 0.9f,
-                            Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
-                        continue;
-
-                    // Imported deposits can have a corrective root rotation (e.g. -90 X).
-                    // Replacing that with identity stood flat ore meshes on their edge.
-                    var instance = TryInstantiate(entry.oreVeinData.prefab, worldPos, entry.oreVeinData.prefab.transform.localRotation,
-                                                  setTerrainLayer: false);
-
-                    if (instance != null)
-                    {
-                        var depositRenderers = instance.GetComponentsInChildren<Renderer>();
-                        if (depositRenderers.Length > 0)
-                        {
-                            var depositBounds = depositRenderers[0].bounds;
-                            for (int r = 1; r < depositRenderers.Length; r++) depositBounds.Encapsulate(depositRenderers[r].bounds);
-                            instance.transform.position += Vector3.up * (groundY - .03f - depositBounds.min.y);
-                        }
-                        var oreVein = instance.GetComponent<OreVein>();
-                        if (oreVein != null)
-                        {
-                            // Deterministic ID — the same seed regenerates the same
-                            // world, so vein identity must survive regeneration for
-                            // depletion state to persist across save/load.
-                            oreVein.Initialize(entry.oreVeinData,
-                                $"realm_{SceneTransitionData.RealmSeed}_vein_{veinIndex}");
-                            veinIndex++;
-                        }
-
-                        if (_interactableLayer != -1)
-                            SetLayerRecursive(instance, _interactableLayer, -1);
-
-                        placed.Add(candidate);
-                        spawned++;
-                    }
-                }
+                var position = new Vector3(candidate.x, groundY, candidate.y);
+                var rotation = Quaternion.Euler(0f, Random.Range(0f, 360f), 0f);
+                var loot = LootSystem.GenerateLoot(config.cacheLoot);
+                RecipeData manual = config.alternateRecipes != null && index < config.alternateRecipes.Length
+                    ? config.alternateRecipes[index] : null;
+                var cache = BuildCache(config, position, rotation, out var lid);
+                if (cache == null) continue;
+                var component = cache.GetComponent<LootCache>() ?? cache.AddComponent<LootCache>();
+                // Deterministic ID — the same seed regenerates the same realm, so the
+                // opened state survives save/load and revisits.
+                component.Initialize($"realm_{SceneTransitionData.RealmSeed}_cache_{index}", loot, manual, lid);
+                if (_interactableLayer != -1) SetLayerRecursive(cache, _interactableLayer, -1);
+                placed.Add(candidate);
+                index++;
             }
+            if (index > 0) Debug.Log($"[MinorRealm] placed {index} crash-site cache(s)");
+        }
+
+        private GameObject BuildCache(MinorRealmConfig config, Vector3 position, Quaternion rotation, out GameObject lid)
+        {
+            lid = null;
+            if (config.cachePrefab != null)
+            {
+                var instance = TryInstantiate(config.cachePrefab, position, rotation, setTerrainLayer: false);
+                if (instance != null) lid = instance.transform.Find("Lid")?.gameObject;
+                return instance;
+            }
+            // A plain crate: body and lid. The lid disappears once the cache is opened.
+            var root = new GameObject("Crash Cache");
+            root.transform.SetParent(transform, false);
+            root.transform.SetPositionAndRotation(position, rotation);
+            var body = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            body.name = "Body";
+            body.transform.SetParent(root.transform, false);
+            body.transform.localPosition = new Vector3(0f, .35f, 0f);
+            body.transform.localScale = new Vector3(1.2f, .7f, .8f);
+            lid = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            lid.name = "Lid";
+            lid.transform.SetParent(root.transform, false);
+            lid.transform.localPosition = new Vector3(0f, .78f, 0f);
+            lid.transform.localScale = new Vector3(1.28f, .16f, .88f);
+            Object.Destroy(lid.GetComponent<Collider>());
+            var material = CacheMaterial();
+            if (material != null)
+            {
+                body.GetComponent<Renderer>().sharedMaterial = material;
+                lid.GetComponent<Renderer>().sharedMaterial = material;
+            }
+            return root;
+        }
+
+        private static Material _cacheMaterial;
+        private static Material CacheMaterial()
+        {
+            if (_cacheMaterial != null) return _cacheMaterial;
+            var shader = Shader.Find("Universal Render Pipeline/Lit");
+            if (shader == null) return null;
+            _cacheMaterial = new Material(shader) { name = "Crash Cache", color = new Color(.55f, .42f, .22f) };
+            return _cacheMaterial;
         }
 
         private void BuildNavigation()

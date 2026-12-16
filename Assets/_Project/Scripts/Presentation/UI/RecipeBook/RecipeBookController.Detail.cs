@@ -104,7 +104,7 @@ namespace CultivationGame.Presentation.UI.RecipeBook
 
             string duration = $"{Mathf.Max(0, recipe.craftingDuration):0.#}s";
             card.Q<Label>("MethodHint").text = byHand
-                ? $"Refined by hand at an alchemy table · {duration} · {recipe.qiCost:0.#} Qi · {recipe.successRate:P0} success"
+                ? $"Refined by hand at an alchemy table · {duration} · {recipe.ScaledQiCost:N0} Qi · {recipe.successRate:P0} success"
                 : $"Load a {StationName(recipe.requiredMachine)} and it runs on its own · {duration} per batch at base speed";
 
             var seen = new HashSet<ItemData>();
@@ -179,7 +179,7 @@ namespace CultivationGame.Presentation.UI.RecipeBook
                 view.Availability.EnableInClassList("recipe-book-availability--ready", unlocked && batches > 0);
                 view.Availability.EnableInClassList("recipe-book-availability--locked", !unlocked);
                 if (!unlocked)
-                    view.Availability.text = $"Unlocks at {recipe.requiredRealm.realmName}" +
+                    view.Availability.text = recipe.LockedReason(realm) +
                         (batches > 0 ? $" · you already carry ingredients for {batches}" : "");
                 else if (batches > 0)
                     view.Availability.text = $"Ingredients for {batches} batch{(batches == 1 ? "" : "es")}" +

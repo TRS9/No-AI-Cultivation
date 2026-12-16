@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-15 16:46:03Z" end-time="2026-12-15 16:46:13Z" duration="9,4809937">
+  <test-suite type="TestSuite" id="1120" name="No AI Cultivation" fullname="No AI Cultivation" runstate="Runnable" testcasecount="105" result="Passed" start-time="2026-12-15 16:46:03Z" end-time="2026-12-15 16:46:13Z" duration="9.480994" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1114" name="Game.Tests.PlayMode.dll" fullname="C:/Users/trs13/OneDrive/Dokumente/Cultivation Games/Unity/No AI Cultivation/Library/ScriptAssemblies/Game.Tests.PlayMode.dll" runstate="Runnable" testcasecount="105" result="Passed" start-time="2026-12-15 16:46:03Z" end-time="2026-12-15 16:46:13Z" duration="9.458615" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="19388" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1115" name="CultivationGame" fullname="CultivationGame" runstate="Runnable" testcasecount="105" result="Passed" start-time="2026-12-15 16:46:03Z" end-time="2026-12-15 16:46:13Z" duration="9.451619" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1116" name="Tests" fullname="CultivationGame.Tests" runstate="Runnable" testcasecount="105" result="Passed" start-time="2026-12-15 16:46:03Z" end-time="2026-12-15 16:46:13Z" duration="9.445710" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1061" name="SessionLifecycleTests" fullname="CultivationGame.Tests.SessionLifecycleTests" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" testcasecount="39" result="Passed" start-time="2026-12-15 16:46:03Z" end-time="2026-12-15 16:46:13Z" duration="9.438606" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1063" name="ValleyOathSurvivesReload" fullname="CultivationGame.Tests.SessionLifecycleTests.ValleyOathSurvivesReload" methodname="ValleyOathSurvivesReload" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="1130382060" result="Passed" start-time="2026-12-15 16:46:03Z" end-time="2026-12-15 16:46:13Z" duration="9.408733" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\1cd02767-a378-4094-9dd0-e987967788e7.json
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+Saving results to: C:\Users\trs13\OneDrive\Dokumente\Cultivation Games\Unity\No AI Cultivation\ArtSource\Playtests\Tests-PlayMode.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

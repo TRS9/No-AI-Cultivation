@@ -102,6 +102,28 @@ namespace CultivationGame.Tests
         }
 
         [UnityTest]
+        public IEnumerator Valley_EveryRecipeInputIsCraftableOrFoundAtHome()
+        {
+            yield return null;
+            // Minor realms are crash sites, so the valley alone must supply every raw material.
+            var recipes = Services.Get<SaveService>().recipeDatabase.allRecipes
+                .Where(r => r != null && r.IsValid && !r.isAlternate && !r.hideFromPlayerMenu).ToArray();
+            var crafted = new HashSet<ItemData>(recipes.SelectMany(r => r.outputs).Select(o => o.item));
+            var found = new HashSet<ItemData>(Object.FindObjectsByType<OreVein>(FindObjectsSortMode.None)
+                .Where(v => v.VeinData != null).Select(v => (ItemData)v.VeinData.resource));
+            var pickups = Object.FindObjectsByType<ItemPickup>(FindObjectsSortMode.None);
+            found.UnionWith(pickups.Select(p => p.Item));
+            var grass = pickups.Where(p => p.SaveKey.StartsWith("ItemPickup/slice_grass_")).ToArray();
+            Assert.That(grass.Length, Is.EqualTo(6));
+            foreach (var plant in grass)
+                Assert.That(plant.transform.Find("P_SpiritGrass").GetComponent<MeshFilter>().sharedMesh, Is.Not.Null);
+            var missing = recipes.SelectMany(r => r.inputs).Select(i => i.item).Distinct()
+                .Where(item => item != null && !crafted.Contains(item) && !found.Contains(item))
+                .Select(item => item.name).ToArray();
+            Assert.That(missing, Is.Empty, "Raw materials with no vein or pickup in the valley: " + string.Join(", ", missing));
+        }
+
+        [UnityTest]
         public IEnumerator SearchFocusSuppressesShortcutsAndEscapeConsumesOneLayer()
         {
             var game = Services.Get<GameStateMachine>();
@@ -164,8 +186,13 @@ namespace CultivationGame.Tests
             game.CloseAllPanels();
             ValleyJourney.State.batches = 12;
             ValleyJourney.State.victories = 3;
-            dialogue.StartDialogue(npc, oath.nextNode);
+            var notices = new List<string>();
+            void Capture(NotificationEvent value) => notices.Add(value.Message);
+            EventBus<NotificationEvent>.Subscribe(Capture);
+            try { dialogue.StartDialogue(npc, oath.nextNode); }
+            finally { EventBus<NotificationEvent>.Unsubscribe(Capture); }
             Assert.IsTrue(ValleyJourney.State.oath);
+            Assert.That(notices.Single(text => text.Contains("Oath of the Five")), Does.Not.Contain("25%"));
             game.CloseAllPanels();
             Services.Get<SaveService>().Save();
             ValleyJourney.Reset();
@@ -174,6 +201,11 @@ namespace CultivationGame.Tests
             yield return null;
             Assert.IsTrue(ValleyJourney.State.oath);
             Assert.AreEqual(5, ValleyJourney.Count);
+            Services.Get<GameStateMachine>().OpenPanel("ValleyAtlas");
+            yield return null;
+            var atlas = Services.Get<UIManager>().Root.Q("ValleyAtlas");
+            var log = atlas.Q<Label>(className: "atlas-excerpt").text;
+            Assert.That(log, Does.Contain("Oath of the Five").And.Not.Contain("25%"));
         }
 
         private static T Field<T>(object owner, string name) =>
@@ -186,50 +218,97 @@ namespace CultivationGame.Tests
         }
 
         [UnityTest]
+        public IEnumerator RealmLadder_NewSessionKeepsRecipeGatesButAllowsFoundPills()
+        {
+            var save = Services.Get<SaveService>();
+            var stats = PlayerPersistence.Current.GetComponent<PlayerStats>();
+            var inventory = stats.GetComponent<PlayerInventory>();
+            Assert.AreEqual(25, save.allRealms.Count);
+            Assert.AreSame(save.allRealms[0], stats.currentRealm);
+            Assert.AreEqual(MajorRealm.Mortal, stats.currentRealm.majorRealm);
+            Assert.Less(stats.healCostShare, stats.GetComponent<PlayerCombatController>().DeathQiLossFraction,
+                "Healing must cost less than the death penalty");
+            for (int i = 1; i < save.allRealms.Count; i++)
+                Assert.AreSame(save.allRealms[i], save.allRealms[i - 1].nextRealm);
+            var gate = Object.FindFirstObjectByType<RealmGate>();
+            Assert.AreSame(save.allRealms[1], Field<RealmDefinition>(gate, "requiredRealm"));
+            var recipes = save.recipeDatabase.allRecipes;
+            RecipeData Recipe(string name) => recipes.Single(r => r.name == name);
+            Assert.IsTrue(Recipe("RefineIronMarrowPill").IsUnlockedAt(stats.currentRealm));
+            Assert.IsTrue(Recipe("PressQiGatheringPill").IsUnlockedAt(stats.currentRealm),
+                "Entering a major realm unlocks the next realm's pill before it is needed.");
+            Assert.IsFalse(Recipe("PressFoundationPill").IsUnlockedAt(stats.currentRealm));
+            var advanced = Recipe("PressOpenHeavenPill");
+            var found = save.allItems.OfType<PillData>().Single(p => p.name == "OpenHeavenPill");
+            Assert.IsFalse(advanced.IsUnlockedAt(stats.currentRealm));
+            Assert.IsTrue(advanced.IsUnlockedAt(save.allRealms.Last()));
+            double max = stats.MaxQi;
+            stats.isMeditating = true;
+            yield return null;
+            stats.isMeditating = false;
+            Assert.AreEqual(max, stats.MaxQi, "Meditation refills the pool; it never raises maximum Qi.");
+            stats.currentQi = stats.MaxQi;
+            inventory.AddItem(found);
+            inventory.UsePill(found);
+            Assert.IsFalse(inventory.HasItem(found));
+            Assert.That(stats.MaxQi, Is.EqualTo(stats.RealmCeiling), "A found high pill still stops at the realm's ceiling.");
+            Assert.AreSame(save.allRealms[0], stats.currentRealm, "Only the medicine bath crosses a major ceiling.");
+            Assert.IsFalse(advanced.IsUnlockedAt(stats.currentRealm));
+        }
+
+        [UnityTest]
         public IEnumerator CultivationEconomy_PillsRemainPotentAndProgressSurvivesSaveLoad()
         {
             var stats=PlayerPersistence.Current.GetComponent<PlayerStats>();
             var inv=stats.GetComponent<PlayerInventory>();
             var save=Services.Get<SaveService>();
-            stats.currentRealm=save.allRealms.First(r=>r.realmIndex==6);stats.cultivationProgress=0;
-            var pill=save.allItems.OfType<PillData>().First(p=>p.name=="IronMarrowPill");
+            stats.currentRealm=save.allRealms.First(r=>r.realmIndex==1);stats.MaxQi=400;stats.currentQi=400;
+            var pill=save.allItems.OfType<PillData>().First(p=>p.name=="BasicPill");
+            Assert.That(pill.kind,Is.EqualTo(PillKind.Cultivation));
             inv.AddItem(pill,8);
-            for(int i=0;i<8;i++)inv.UsePill(pill);
-            Assert.That(stats.cultivationProgress,Is.EqualTo(pill.cultivationBoost*8),"Daily buff tolerance must not shut down the cultivation economy.");
-            double progress=stats.cultivationProgress;
-            stats.AddQi(-stats.MaxQi);Assert.That(stats.cultivationProgress,Is.EqualTo(progress));
-            save.Save();stats.cultivationProgress=0;save.Load();yield return null;
+            for(int i=0;i<8;i++){stats.currentQi=stats.MaxQi;inv.UsePill(pill);}
+            double expected=System.Math.Min(400+8*pill.qiAmount,pill.qiCap);
+            Assert.That(stats.MaxQi,Is.EqualTo(expected).Within(1e-6),"Daily tolerance must not touch cultivation pills.");
+            Assert.That(stats.currentRealm.realmIndex,Is.GreaterThan(1),"Sub-stages follow maximum Qi on their own.");
+            double max=stats.MaxQi;var realm=stats.currentRealm;
+            stats.AddQi(-stats.MaxQi);Assert.That(stats.MaxQi,Is.EqualTo(max),"Draining the pool never undoes a pill.");
+            save.Save();stats.MaxQi=0;save.Load();yield return null;
             stats=PlayerPersistence.Current.GetComponent<PlayerStats>();
-            Assert.That(stats.cultivationProgress,Is.EqualTo(progress));
-            Assert.That(SaveSystem.LoadGame().cultivationProgress,Is.EqualTo(progress));
-            var powerful=save.allItems.OfType<PillData>().First(p=>p.name=="OpenHeavenPill");
-            inv=stats.GetComponent<PlayerInventory>();inv.AddItem(powerful);inv.UsePill(powerful);
-            Assert.That(inv.HasItem(powerful),Is.True,"Locked pills must not be wasted or skip the ladder.");
-            Assert.That(stats.cultivationProgress,Is.EqualTo(progress));
-            stats.AddCultivation(stats.CultivationRequired);
-            inv.AddItem(pill,1);inv.UsePill(pill);
-            Assert.That(inv.HasItem(pill),Is.True,"Do not waste additional doses once a breakthrough is ready.");
+            Assert.That(stats.MaxQi,Is.EqualTo(max).Within(1e-6));
+            Assert.That(stats.currentRealm,Is.SameAs(realm));
+            Assert.That(SaveSystem.LoadGame().maxQi,Is.EqualTo(max).Within(1e-6));
         }
 
         [UnityTest]
-        public IEnumerator CultivationEconomy_FullQiDoesNotUnlockBreakthroughAndSuccessPreservesOverflow()
+        public IEnumerator CultivationEconomy_MedicineBathAtTheCeilingOpensTheNextMajorRealm()
         {
             var stats=PlayerPersistence.Current.GetComponent<PlayerStats>();
-            var system=Services.Get<BreakthroughSystem>();
-            var realm=stats.currentRealm;
-            stats.currentQi=stats.MaxQi;stats.cultivationProgress=0;
-            system.AttemptBreakthrough();Assert.That(stats.currentRealm,Is.SameAs(realm));
-            stats.AddCultivation(stats.CultivationRequired+35);
-            QiChangedEvent.Publish(stats.currentQi,stats.MaxQi);
+            var save=Services.Get<SaveService>();
+            var root=Services.Get<UIManager>().Root;
             var hud=Field<HUDDataSource>(Services.Get<UIManager>().GetComponent<HUDController>(),"hudData");
-            Assert.That(hud.BreakthroughReady,Is.True);
-            double expectedQi=stats.currentQi-stats.BreakthroughQiCost;
-            system.AttemptBreakthrough();yield return null;
-            Assert.That(stats.currentRealm,Is.SameAs(realm.nextRealm));
-            Assert.That(stats.cultivationProgress,Is.EqualTo(35));
-            Assert.That(stats.currentQi,Is.GreaterThanOrEqualTo(expectedQi));
-            Assert.That(hud.BreakthroughReady,Is.False);
-            Assert.That(Services.Get<UIManager>().Root.Q<Label>("CultivationLabel").text,Does.Contain("35"));
+            stats.currentRealm=save.allRealms[0];stats.MaxQi=0;stats.currentQi=stats.MaxQi;
+            stats.BroadcastMaxQi();QiChangedEvent.Publish(stats.currentQi,stats.MaxQi);
+            Assert.That(hud.BreakthroughReady,Is.False,"A full pool is not the ceiling.");
+            var go=new GameObject("Test bath");var bath=go.AddComponent<MedicineBath>();
+            try
+            {
+                Assert.That(bath.Requirements,Is.Not.Empty,"Mortal must have a bath list.");
+                foreach(var entry in bath.Requirements)bath.Contents.TryAdd(entry.item,entry.amount);
+                Assert.That(bath.IsComplete,Is.True);
+                Assert.That(bath.TryStepIn(stats),Is.False,"A full list alone does not open the next realm.");
+                stats.AbsorbCultivationQi(1e6,1e9);
+                QiChangedEvent.Publish(stats.currentQi,stats.MaxQi);
+                Assert.That(stats.MaxQi,Is.EqualTo(stats.RealmCeiling));
+                Assert.That(hud.BreakthroughReady,Is.True);
+                Assert.That(root.Q<Label>("QiGoalLabel").text,Does.Contain("Medicine Bath"));
+                Assert.That(Services.Get<BreakthroughSystem>().StepIntoBath(bath),Is.True);
+                yield return null;
+                Assert.That(stats.currentRealm,Is.SameAs(save.allRealms[1]));
+                Assert.That(bath.Contents.TotalCount(),Is.Zero);
+                Assert.That(hud.BreakthroughReady,Is.False);
+                Assert.That(root.Q<Label>("QiGoalLabel").text,Does.Contain(save.allRealms[2].qiThreshold.ToString("N0")));
+            }
+            finally{Object.Destroy(go);Services.Get<GameStateMachine>().CloseAllPanels();}
         }
 
         [UnityTest]
@@ -238,15 +317,19 @@ namespace CultivationGame.Tests
             var save=Services.Get<SaveService>();
             var stats=PlayerPersistence.Current.GetComponent<PlayerStats>();
             stats.currentRealm=save.allRealms.First(r=>r.realmIndex==1);
-            stats.cultivationProgress=0;stats.AddCultivation(75);double expected=stats.cultivationProgress;
+            stats.MaxQi=400;stats.currentQi=400;stats.AbsorbCultivationQi(300,1e9);stats.AddMeridian(1);
+            double expected=stats.MaxQi;double meridian=stats.MeridianBonus;
+            Assert.That(expected,Is.EqualTo(700).Within(1e-6));
             save.Save();save.Load();yield return null;
             stats=PlayerPersistence.Current.GetComponent<PlayerStats>();
-            Assert.That(stats.cultivationProgress,Is.EqualTo(expected).Within(.001),"Reload must restore cultivation exactly, never recompute it from Qi.");
+            Assert.That(stats.MaxQi,Is.EqualTo(expected).Within(.001),"Reload must restore maximum Qi exactly.");
+            Assert.That(stats.MeridianBonus,Is.EqualTo(meridian).Within(1e-9));
             save.NewGame();yield return null;yield return null;yield return null;
             yield return WaitForValley();
             stats=PlayerPersistence.Current.GetComponent<PlayerStats>();
             Assert.That(stats.currentRealm.realmIndex,Is.Zero);
-            Assert.That(stats.cultivationProgress,Is.Zero);
+            Assert.That(stats.MaxQi,Is.EqualTo(save.allRealms[0].qiThreshold));
+            Assert.That(stats.MeridianBonus,Is.Zero);
         }
 
         [UnityTest]
@@ -254,9 +337,9 @@ namespace CultivationGame.Tests
         {
             var save=Services.Get<SaveService>();
             var stats=PlayerPersistence.Current.GetComponent<PlayerStats>();
-            stats.currentRealm=save.allRealms.First(r=>r.realmIndex==77);
+            stats.currentRealm=save.allRealms.Single(r=>!r.nextRealm);
             RealmChangedEvent.Publish(stats.RealmName,stats.SubStage);
-            var recipes=save.recipeDatabase.allRecipes.Where(r=>r.outputs.Any(o=>o.item.name.EndsWith("Nectar") || o.item is PillData p&&p.pillTier>=2&&p.cultivationBoost>0)).ToArray();
+            var recipes=save.recipeDatabase.allRecipes.Where(r=>!r.isAlternate&&r.outputs.Any(o=>o.item.name.EndsWith("Nectar") || o.item is PillData p&&p.pillTier>=2&&p.kind==PillKind.Cultivation)).ToArray();
             Assert.That(recipes.Length,Is.EqualTo(24));
             foreach(var recipe in recipes)
             {
@@ -299,7 +382,7 @@ namespace CultivationGame.Tests
             var size = capsule.bounds.size;
             try
             {
-                realm.realmIndex = 9; realm.qiCapacity = 100; stats.currentRealm = realm;
+                realm.realmIndex = 9; realm.qiThreshold = 100; stats.currentRealm = realm;
                 stats.ToggleMeditation();
                 Services.Get<GameStateMachine>().CloseAllPanels(); Services.Get<GameStateMachine>().Resume();
                 yield return new WaitForSeconds(1.2f);
@@ -802,12 +885,15 @@ namespace CultivationGame.Tests
                   Assert.That(grass.Length, Is.GreaterThan(0).And.LessThan(230), context + " bounded meadow chunks");
                   Assert.That(grass.All(g => g.GetComponent<Collider>() == null), Is.True, context + " grass must not block traversal");
                   previousGrassMeshes = grass.Select(g => g.sharedMesh).ToArray();
-                  foreach (var vein in generator.GetComponentsInChildren<OreVein>())
+                  // Crash sites: nothing to mine, only wreckage to search.
+                  Assert.That(generator.GetComponentsInChildren<OreVein>(), Is.Empty, context + " minor realms have no veins");
+                  var caches = generator.GetComponentsInChildren<LootCache>();
+                  Assert.That(caches.Length, Is.GreaterThan(0), context + " crash-site caches");
+                  foreach (var cache in caches)
                   {
-                      Assert.That(Quaternion.Angle(vein.transform.rotation, vein.VeinData.prefab.transform.localRotation), Is.LessThan(.01f), context + " deposit import orientation");
-                      var renderer = vein.GetComponent<Renderer>();
-                      float ground = terrain.SampleHeight(vein.transform.position) + terrain.transform.position.y;
-                      Assert.That(renderer.bounds.min.y - ground, Is.EqualTo(-.03f).Within(.02f), context + " deposit grounded");
+                      float ground = terrain.SampleHeight(cache.transform.position) + terrain.transform.position.y;
+                      Assert.That(Mathf.Abs(cache.transform.position.y - ground), Is.LessThan(1.5f), context + " cache grounded");
+                      Assert.That(cache.UniqueId, Does.StartWith("realm_" + seeds[b] + "_cache_"), context);
                   }
                   Assert.That(player.GetComponent<PlayerLocomotion>().IsGrounded(), Is.True, context);
                 Assert.That(new Vector2(player.transform.position.x, player.transform.position.z).magnitude, Is.LessThan(2), context);
@@ -841,6 +927,51 @@ namespace CultivationGame.Tests
                     Assert.That(agent.enabled && agent.isOnNavMesh, Is.True, context + " enemy=" + enemy.name);
                 }
             }
+        }
+
+        [UnityTest]
+        public IEnumerator CrashSite_CacheGivesLootAndManualOnceAndBuildingIsRefused()
+        {
+            var player = PlayerPersistence.Current;
+            var inventory = player.GetComponent<PlayerInventory>();
+            RecipeUnlocks.Restore(null);
+            SceneTransitionData.CaptureBeforeTransition();
+            SceneTransitionData.SetReturn("Universe", player.transform.position, 0);
+            SceneTransitionData.SetRealm(BiomeType.StoneMountain, 438516744);
+            yield return SceneManager.LoadSceneAsync("MinorRealm");
+            yield return new WaitForSeconds(.5f);
+            Assert.That(SceneTransitionData.IsMinorRealm, Is.True);
+
+            var camera = Object.FindFirstObjectByType<CameraSystem>();
+            typeof(CameraSystem).GetMethod("SetBuildMode", BindingFlags.NonPublic | BindingFlags.Instance)
+                .Invoke(camera, new object[] { true });
+            Assert.That((bool)typeof(CameraSystem).GetField("_isBuildMode", BindingFlags.NonPublic | BindingFlags.Instance)
+                .GetValue(camera), Is.False, "Build mode must stay closed in a crash site.");
+
+            var caches = Object.FindObjectsByType<LootCache>(FindObjectsSortMode.None);
+            var cache = caches.FirstOrDefault(c => c.Manual != null) ?? caches.First();
+            int Total() => inventory.GetItems().Values.Sum();
+            int before = Total();
+            var lid = cache.transform.Find("Lid");
+            Assert.IsTrue(lid.gameObject.activeSelf);
+            int loot = cache.Contents.Sum(c => c.amount);
+            cache.Interact(player.gameObject);
+            Assert.That(cache.IsOpened, Is.True);
+            Assert.IsFalse(lid.gameObject.activeSelf);
+            Assert.IsTrue(cache.transform.Find("Body").gameObject.activeSelf);
+            Assert.That(Total(), Is.EqualTo(before + loot), "Every item in the cache goes to the bag.");
+            if (cache.Manual != null) Assert.That(RecipeUnlocks.IsFound(cache.Manual.RecipeId), Is.True);
+            cache.Interact(player.gameObject);
+            Assert.That(Total(), Is.EqualTo(before + loot), "An opened cache gives nothing twice.");
+
+            var save = Services.Get<SaveService>();
+            save.Save();
+            RecipeUnlocks.Restore(null);
+            save.Load(); yield return null;
+            if (cache.Manual != null)
+                Assert.That(RecipeUnlocks.IsFound(cache.Manual.RecipeId), Is.True, "Found manuals survive a reload.");
+            SceneTransitionData.IsMinorRealm = false;
+            RecipeUnlocks.Restore(null);
         }
 
         [UnityTest]
@@ -1155,29 +1286,29 @@ namespace CultivationGame.Tests
         public IEnumerator PillEffectsAndToleranceSurviveGrottoPortalRoundTripAndLoad()
         {
             var player = PlayerPersistence.Current;
-            var pill = Services.Get<SaveService>().allItems.OfType<PillData>().First(p => p.cultivationSpeedMultiplier > 1 && p.buffDuration > 20 && p.maxDailyUses > 0);
+            var pill = Services.Get<SaveService>().allItems.OfType<PillData>().First(p => p.UsesTolerance && p.damageBoost > 0 && p.buffDuration > 20);
             var inventory = player.GetComponent<PlayerInventory>();
             inventory.AddItem(pill, 1);
             inventory.UsePill(pill);
-            float multiplier = CultivationBuffs.MeditationRateMultiplier;
+            float multiplier = CultivationBuffs.DamageMultiplier;
             Assert.That(multiplier, Is.GreaterThan(1));
             Services.Get<SaveService>().Save();
             Services.Get<PillBuffSystem>().ResetSession();
             Services.Get<SaveService>().Load();
-            Assert.That(CultivationBuffs.MeditationRateMultiplier, Is.EqualTo(multiplier).Within(.001));
+            Assert.That(CultivationBuffs.DamageMultiplier, Is.EqualTo(multiplier).Within(.001));
             Assert.That(Services.Get<PillBuffSystem>().UseCount(pill), Is.EqualTo(1));
             var entrance = Object.FindObjectsByType<Portal>(FindObjectsSortMode.None).First(p => Field<string>(p, "destinationScene") == "Grotto");
             entrance.Interact(player.gameObject);
             yield return null; yield return new WaitForSeconds(.6f);
             Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo("Grotto"));
             Assert.That(PlayerPersistence.Current, Is.SameAs(player));
-            Assert.That(CultivationBuffs.MeditationRateMultiplier, Is.EqualTo(multiplier).Within(.001));
+            Assert.That(CultivationBuffs.DamageMultiplier, Is.EqualTo(multiplier).Within(.001));
             var exit = Object.FindObjectsByType<Portal>(FindObjectsSortMode.None).First(p => Field<bool>(p, "isExitPortal"));
             exit.Interact(player.gameObject);
             yield return null; yield return new WaitForSeconds(.6f);
             yield return WaitForValley();
             Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo("Universe"));
-            Assert.That(CultivationBuffs.MeditationRateMultiplier, Is.EqualTo(multiplier).Within(.001));
+            Assert.That(CultivationBuffs.DamageMultiplier, Is.EqualTo(multiplier).Within(.001));
             Assert.That(Services.Get<PillBuffSystem>().UseCount(pill), Is.EqualTo(1));
         }
 
@@ -1228,7 +1359,8 @@ namespace CultivationGame.Tests
                 Assert.That(Services.Get<UIManager>(), Is.SameAs(ui), "The surviving UI must remain functional.");
                 Assert.That(Object.FindObjectsByType<UIManager>(FindObjectsSortMode.None).Length, Is.EqualTo(1));
                 Assert.That(player.currentRealm, Is.SameAs(startingRealm));
-                Assert.That(player.currentQi, Is.EqualTo(startingQi).Within(.01));
+                // Mortal regenerates now, so allow a moment of regen between the two readings.
+                Assert.That(player.currentQi, Is.EqualTo(startingQi).Within(player.PassiveQiRate * 1.5 + .01));
                 Assert.That(player.GetComponent<PlayerInventory>().GetItems(), Is.Empty);
                 Assert.That(Services.Get<SaveService>().playerStats, Is.SameAs(player));
                 Assert.That(hud.RealmName, Is.EqualTo(startingRealm.realmName));
@@ -1320,7 +1452,7 @@ namespace CultivationGame.Tests
             var player = PlayerPersistence.Current.GetComponent<PlayerStats>();
             player.currentQi = 0;
             yield return new WaitForSeconds(.3f);
-            Assert.That(player.currentQi, Is.Zero, "Mortal has no passive regeneration.");
+            Assert.That(player.currentQi, Is.GreaterThan(0), "Mortals regenerate at their realm's base rate: it powers the first machines.");
             var firstRealm = Services.Get<SaveService>().allRealms.First(r=>r.realmIndex==1);
             player.currentRealm = firstRealm;
             yield return new WaitForSeconds(.5f);
@@ -1469,12 +1601,13 @@ namespace CultivationGame.Tests
         }
 
         [UnityTest]
-        public IEnumerator BuildUi_BreakthroughIsCenteredExclusiveAndCancelsOldResultTimers()
+        public IEnumerator BuildUi_MedicineBathIsCenteredExclusiveAndCancelsOldResultTimers()
         {
             var root=Services.Get<UIManager>().Root;
             Services.Get<UIManager>().GetComponent<ControlsOverlayUI>().SetVisible(false);
             PlayerPersistence.Current.GetComponent<PlayerStats>().ToggleMeditation();
             yield return new WaitForSecondsRealtime(.8f);
+            var bath=new GameObject("Test bath").AddComponent<MedicineBath>();
             var dashboard=root.Q<VisualElement>("FactoryDashboardPanel");
             Assert.That(dashboard.resolvedStyle.display,Is.EqualTo(DisplayStyle.Flex));
             var width=root.style.width;var height=root.style.height;var grow=root.style.flexGrow;
@@ -1483,7 +1616,7 @@ namespace CultivationGame.Tests
                 foreach(var size in new[]{new Vector2(390,582),new Vector2(900,560),new Vector2(1280,720)})
                 {
                     root.style.flexGrow=0;root.style.width=size.x;root.style.height=size.y;
-                    BreakthroughConfirmRequestedEvent.Publish();
+                    MedicineBathInteractedEvent.Publish(bath);
                     yield return new WaitForSecondsRealtime(.2f);
                     var dialog=root.Q<VisualElement>("BreakthroughPanel");
                     Assert.That(Services.Get<GameStateMachine>().IsPanelOpen("Breakthrough"),Is.True);
@@ -1499,14 +1632,14 @@ namespace CultivationGame.Tests
                 }
                 RealmBreakthroughEvent.Publish(true,"Qi Refinement II");
                 yield return new WaitForSecondsRealtime(1.65f);
-                BreakthroughConfirmRequestedEvent.Publish();
+                MedicineBathInteractedEvent.Publish(bath);
                 yield return new WaitForSecondsRealtime(.9f);
                 Assert.That(Services.Get<GameStateMachine>().IsPanelOpen("Breakthrough"),Is.True,"Old result timer must not close a new confirmation.");
                 Services.Get<GameStateMachine>().CloseAllPanels();
                 yield return null;
                 Assert.That(root.Q<VisualElement>("BreakthroughOverlay").resolvedStyle.display,Is.EqualTo(DisplayStyle.None));
             }
-            finally {root.style.width=width;root.style.height=height;root.style.flexGrow=grow;}
+            finally {root.style.width=width;root.style.height=height;root.style.flexGrow=grow;Object.Destroy(bath.gameObject);}
         }
 
         [UnityTest]

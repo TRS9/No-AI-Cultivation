@@ -13,18 +13,19 @@ MonoBehaviour:
   m_Name: FoundationEstablishment_Initial
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.RealmDefinition
   realmName: Foundation Establishment Initial
-  realmIndex: 10
+  realmIndex: 5
+  majorRealm: 2
   description: Locking in meridian purity and future potential.
-  qiCapacity: 220
-  cultivationRequired: 9860
-  meditationCultivationRate: 0.608641975308642
-  baseQiRate: 2.33
-  breakthroughSuccessRate: 0.9
+  qiThreshold: 3000
+  qiCeiling: 0
+  baseQiRate: 30
+  meridianCap: 0
+  bathRequirements: []
   spiritSenseRange: 50
   subStage: 1
   baseDamage: 55
   baseDefense: 20
   staminaBonus: 40
-  grantsQiLeap: 0
+  grantsQiLeap: 1
   unlockText: 
   nextRealm: {fileID: 11400000, guid: 603e36f2b15a02f459a195cca91ec9b2, type: 2}
