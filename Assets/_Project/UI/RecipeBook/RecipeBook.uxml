@@ -1,0 +1,41 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Template name="BookIngredient" src="BookIngredient.uxml"/>
+    <ui:Template name="BookMethod" src="BookMethod.uxml"/>
+    <ui:Template name="BookEntry" src="BookEntry.uxml"/>
+    <Style src="../Global.uss"/>
+    <Style src="RecipeBook.uss"/>
+    <ui:VisualElement name="RecipeBookPanel" class="panel recipe-book-panel" style="display: none;">
+        <ui:VisualElement class="panel-header">
+            <ui:VisualElement class="recipe-book-titles">
+                <ui:Label text="RECIPE BOOK" class="panel-title"/>
+                <ui:Label name="BookProgress" class="panel-subtitle"/>
+            </ui:VisualElement>
+            <ui:Button text="✕" name="CloseRecipeBookBtn" class="close-btn"/>
+        </ui:VisualElement>
+        <ui:VisualElement class="recipe-book-cover">
+            <ui:VisualElement class="recipe-book-spread">
+                <ui:VisualElement name="BookIndexPage" class="recipe-book-leaf recipe-book-leaf--index">
+                    <ui:Label text="INDEX" class="recipe-book-leaf__title"/>
+                    <ui:TextField name="BookSearch" class="recipe-book-search"/>
+                    <ui:VisualElement name="BookChapters" class="recipe-book-chapters"/>
+                    <ui:VisualElement class="recipe-book-filters">
+                        <ui:Label name="BookSummary" class="recipe-book-summary"/>
+                        <ui:Toggle name="BookUnlocked" label="Unlocked only" class="recipe-book-toggle"/>
+                        <ui:Button name="BookBack" text="‹  Back" class="recipe-book-back" style="display: none;"/>
+                    </ui:VisualElement>
+                    <ui:ScrollView name="BookRecipes" class="recipe-book-list" mode="Vertical" horizontal-scroller-visibility="Hidden"/>
+                </ui:VisualElement>
+                <ui:VisualElement class="recipe-book-spine" picking-mode="Ignore">
+                    <ui:VisualElement class="recipe-book-spine__shade recipe-book-spine__shade--left" picking-mode="Ignore"/>
+                    <ui:VisualElement class="recipe-book-spine__fold" picking-mode="Ignore"/>
+                    <ui:VisualElement class="recipe-book-spine__shade recipe-book-spine__shade--right" picking-mode="Ignore"/>
+                </ui:VisualElement>
+                <ui:VisualElement class="recipe-book-leaf recipe-book-leaf--detail">
+                    <ui:ScrollView name="BookDetail" class="recipe-book-detail" mode="Vertical" horizontal-scroller-visibility="Hidden"/>
+                    <ui:VisualElement class="recipe-book-ribbon" picking-mode="Ignore"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Label text="J  open or close anywhere   ·   select an ingredient to turn to its page   ·   Esc  close" class="recipe-book-footer"/>
+    </ui:VisualElement>
+</ui:UXML>

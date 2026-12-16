@@ -12,18 +12,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c43b63715e8d6844dac35b05deadc19d, type: 3}
   m_Name: BasicPill
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.PillData
-  description: Basic Pill
+  itemId: 2a797f48754822a43b3ef93f00d025f7
+  stackSize: 100
+  description: "A coarse mortal-grade pill. Steadies the Qi just enough to soften
+    a bottleneck \u2014 half the help of a true Breakthrough Pill, but you can make
+    it nine realms earlier."
   qiValue: 5
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 6cc189693afe8804c84849b27b17dbe1, type: 3}
   collectionEffect: {fileID: 0}
   itemType: 1
   pillName: Basic Pill
   pillColor: {r: 1, g: 0, b: 0, a: 1}
   grade: 0
+  kind: 1
   pillTier: 1
-  qiBoost: 0
+  qiAmount: 130
+  qiCap: 1700
+  regenAmount: 0
   cultivationSpeedMultiplier: 1
-  breakthroughBonus: 0
-  buffDuration: 0
-  maxDailyUses: 1
+  buffDuration: 90
+  damageBoost: 0
+  defenseBoost: 0
+  speedBoost: 0
+  maxDailyUses: 0
   sideEffects: 

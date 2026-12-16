@@ -1,0 +1,118 @@
+/* =============================================================================
+   POPUP MENUS — the list a DropdownField opens.
+   Unity attaches that list to the panel's root, ABOVE the UIDocument, so nothing in
+   Global.uss reaches it: it rendered as the editor's light grey list with arrow
+   buttons and a horizontal scrollbar. The runtime theme (UnityDefaultRuntimeTheme.tss)
+   imports this sheet instead. Global.uss :root variables are not inherited up here,
+   so colours are literal copies of those tokens.
+   ========================================================================== */
+
+.unity-base-dropdown__container-outer {
+    background-color: rgb(9, 21, 11);           /* --ink-800 */
+    border-width: 1px;
+    border-color: rgba(184, 146, 54, 0.62);     /* --gold-line-strong */
+    border-radius: 6px;
+    padding: 4px 0;
+}
+
+.unity-base-dropdown__container-inner {
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    margin: 0;
+}
+
+.unity-base-dropdown__item {
+    height: auto;
+    min-height: 28px;
+    margin: 0 4px;
+    padding: 3px 8px 3px 4px;
+    border-radius: 3px;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.unity-base-dropdown__item:hover,
+.unity-base-dropdown__item:focus {
+    background-color: rgba(180, 140, 50, 0.24);  /* --gold-wash */
+}
+
+.unity-base-dropdown__label {
+    color: rgb(232, 234, 219);                   /* --text */
+    font-size: 13px;
+    white-space: normal;                         /* long "requires …" names wrap, no sideways scroll */
+    -unity-text-align: middle-left;
+    margin: 0;
+    padding: 0;
+}
+
+.unity-base-dropdown__item:hover .unity-base-dropdown__label,
+.unity-base-dropdown__item:focus .unity-base-dropdown__label {
+    color: rgb(255, 216, 128);                   /* --gold-bright */
+}
+
+.unity-base-dropdown__item:checked .unity-base-dropdown__label {
+    color: rgb(212, 168, 74);                    /* --gold */
+    -unity-font-style: bold;
+}
+
+.unity-base-dropdown__checkmark {
+    -unity-background-image-tint-color: rgb(212, 168, 74);
+    width: 12px;
+    height: 12px;
+    margin-right: 6px;
+}
+
+.unity-base-dropdown__separator-line {
+    background-color: rgba(140, 110, 40, 0.38);
+}
+
+/* ---- The list's scrollbar: the same slim thumb as Global.uss ---- */
+.unity-base-dropdown .unity-scroller--horizontal,
+.unity-base-dropdown .unity-scroller__low-button,
+.unity-base-dropdown .unity-scroller__high-button {
+    display: none;
+}
+
+.unity-base-dropdown .unity-scroller--vertical {
+    width: 12px;
+    min-width: 12px;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+}
+
+.unity-base-dropdown .unity-scroller--vertical .unity-scroller__slider {
+    width: 12px;
+    margin: 0;
+    min-height: 0;
+}
+
+.unity-base-dropdown .unity-scroller .unity-slider .unity-base-slider__drag-container { margin: 0; }
+
+.unity-base-dropdown .unity-scroller--vertical .unity-slider .unity-base-slider__tracker {
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: 5px;
+    width: 2px;
+    height: auto;
+    margin: 0;
+    border-width: 0;
+    border-radius: 1px;
+    background-color: rgba(212, 168, 74, 0.12);
+}
+
+.unity-base-dropdown .unity-scroller--vertical .unity-slider .unity-base-slider__dragger {
+    left: 3px;
+    width: 6px;
+    min-height: 32px;
+    margin: 0;
+    border-width: 0;
+    border-radius: 3px;
+    background-color: rgba(212, 168, 74, 0.42);
+}
+
+.unity-base-dropdown .unity-scroller--vertical .unity-slider .unity-base-slider__dragger:hover,
+.unity-base-dropdown .unity-scroller--vertical .unity-slider .unity-base-slider__dragger:active {
+    background-color: rgb(212, 168, 74);
+}
+
+.unity-base-dropdown .unity-scroller .unity-slider .unity-base-slider__dragger-border { display: none; }

@@ -1,0 +1,133 @@
+Assets/_Project/Shaders/AlphaClipExample 3.shadergraph: supported=True errors=False
+Assets/_Project/Shaders/ColorExample.shadergraph: supported=True errors=False
+Assets/_Project/Shaders/DitherExample 4.shadergraph: supported=True errors=False
+Assets/_Project/Shaders/Effects/FlowLine.shadergraph: supported=True errors=False
+Assets/_Project/Shaders/Effects/QiBolt.shadergraph: supported=True errors=False
+Assets/_Project/Shaders/Effects/QiRune.shadergraph: supported=True errors=False
+Assets/_Project/Shaders/Style/CharacterSurface.shadergraph: supported=True errors=False
+Assets/_Project/Shaders/Style/EnemySurface.shadergraph: supported=True errors=False
+Assets/_Project/Shaders/Style/LandscapeSurface.shadergraph: supported=True errors=False
+Assets/_Project/Shaders/Style/MachineHover.shadergraph: supported=True errors=False
+Assets/_Project/Shaders/Style/MeadowWind.shadergraph: supported=True errors=False
+Assets/_Project/Shaders/Style/OreVeinSurface.shadergraph: supported=True errors=False
+Assets/_Project/Shaders/Style/PlacementHologram.shadergraph: supported=True errors=False
+Assets/_Project/Shaders/Style/RealmPortal.shadergraph: supported=True errors=False
+Assets/_Project/Shaders/Style/RealmWater.shadergraph: supported=True errors=False
+Assets/_Project/Shaders/Style/SpiritOrb.shadergraph: supported=True errors=False
+Assets/_Project/Shaders/TextGraph.shadergraph: supported=True errors=False
+Assets/_Project/Shaders/TextureExample 1.shadergraph: supported=True errors=False
+Assets/_Project/Shaders/TransparencyExample 2.shadergraph: supported=True errors=False
+Assets/_Project/Shaders/Waves.shadergraph: supported=True errors=False
+Assets/_Project/Shaders/Workshop/MachineGlow.shadergraph: supported=True errors=False
+Assets/_Project/Shaders/Workshop/QiFlow.shadergraph: supported=True errors=False
+Assets/_Project/Shaders/Workshop/WorkshopQi.shadergraph: supported=True errors=False
+Assets/_Project/Shaders/Workshop/WorkshopSurface.shadergraph: supported=True errors=False
+Base Layer/Movement motion=Blend Tree
+ ->Fall exit=False:0,82 duration=0,06
+ ->IdleFidget exit=False:0,82 duration=0,25
+ ->TurnLeft exit=False:0,82 duration=0,05
+ ->TurnRight exit=False:0,82 duration=0,05
+ ->Pivot exit=False:0,82 duration=0,04
+Base Layer/Jump motion=Jump
+ ->Fall exit=False:0,82 duration=0,06
+ ->Land exit=False:0,82 duration=0,06
+Base Layer/Fall motion=Fall
+ ->Land exit=False:0,82 duration=0,06
+Base Layer/Land motion=Land
+ ->Movement exit=False:0,82 duration=0,045
+ ->Movement exit=True:0,82 duration=0,06
+ ->Fall exit=False:0,82 duration=0,06
+Base Layer/Meditate motion=Meditate
+ ->Movement exit=False:0,82 duration=0,15
+Base Layer/Death motion=Death
+ ->GetUp exit=False:0,82 duration=0,12
+Base Layer/Dodge motion=Dodge
+ ->Movement exit=True:0,82 duration=0,06
+Base Layer/TurnLeft motion=TurnLeft
+ ->Movement exit=True:0,82 duration=0,1
+ ->Fall exit=False:0,82 duration=0,06
+Base Layer/TurnRight motion=TurnRight
+ ->Movement exit=True:0,82 duration=0,1
+ ->Fall exit=False:0,82 duration=0,06
+Base Layer/Pivot motion=Pivot
+ ->Movement exit=True:0,82 duration=0,08
+ ->Fall exit=False:0,82 duration=0,06
+Base Layer/GetUp motion=GetUp
+ ->Movement exit=True:0,9 duration=0,15
+Base Layer/Breakthrough motion=Breakthrough
+ ->Movement exit=True:0,92 duration=0,2
+ ->Fall exit=False:0,82 duration=0,06
+Base Layer/IdleFidget motion=IdleFidget
+ ->Movement exit=False:0,82 duration=0,15
+ ->Movement exit=True:0,95 duration=0,25
+ ->Fall exit=False:0,82 duration=0,06
+Base Layer/QiLeap motion=QiLeap
+ ->Land exit=False:0,82 duration=0,06
+ ->Fall exit=True:0,9 duration=0,12
+Upper Body/Empty motion=
+Upper Body/Attack motion=Attack
+ ->Empty exit=True:0,82 duration=0,06
+ ->Empty exit=False:0,82 duration=0,06
+ ->Empty exit=False:0,82 duration=0,06
+Upper Body/Hurt motion=Hurt
+ ->Empty exit=True:0,82 duration=0,12
+ ->Empty exit=False:0,82 duration=0,06
+ ->Empty exit=False:0,82 duration=0,06
+Upper Body/Craft motion=Craft
+ ->Empty exit=False:0,82 duration=0,08
+ ->Empty exit=False:0,82 duration=0,06
+ ->Empty exit=False:0,82 duration=0,06
+Upper Body/Attack2 motion=Attack2
+ ->Empty exit=True:0,82 duration=0,06
+ ->Empty exit=False:0,82 duration=0,06
+ ->Empty exit=False:0,82 duration=0,06
+Upper Body/HeavyCharge motion=HeavyCharge
+ ->Empty exit=False:0,82 duration=0,08
+ ->Empty exit=False:0,82 duration=0,06
+ ->Empty exit=False:0,82 duration=0,06
+Upper Body/HeavyAttack motion=HeavyAttack
+ ->Empty exit=True:0,82 duration=0,12
+ ->Empty exit=False:0,82 duration=0,06
+ ->Empty exit=False:0,82 duration=0,06
+Upper Body/Interact motion=Interact
+ ->Empty exit=True:0,82 duration=0,12
+ ->Empty exit=False:0,82 duration=0,06
+ ->Empty exit=False:0,82 duration=0,06
+Upper Body/Mine motion=Mine
+ ->Empty exit=True:0,82 duration=0,12
+ ->Empty exit=False:0,82 duration=0,06
+ ->Empty exit=False:0,82 duration=0,06
+Upper Body/DrinkPill motion=DrinkPill
+ ->Empty exit=True:0,82 duration=0,12
+ ->Empty exit=False:0,82 duration=0,06
+ ->Empty exit=False:0,82 duration=0,06
+Upper Body/Cast motion=Cast
+ ->Empty exit=True:0,82 duration=0,12
+ ->Empty exit=False:0,82 duration=0,06
+ ->Empty exit=False:0,82 duration=0,06
+Idle 3s loop=True events=
+Walk 0,8000001s loop=True events=OnFootstep@0,016,OnFootstep@0,416
+Run 0,6666667s loop=True events=OnFootstep@0,01333333,OnFootstep@0,3466667
+Jump 0,3s loop=False events=
+Fall 1s loop=True events=
+Land 0,3s loop=False events=
+Meditate 4s loop=True events=
+Death 1s loop=False events=
+Dodge 0,3333333s loop=False events=
+TurnLeft 0,3333333s loop=False events=
+TurnRight 0,3333333s loop=False events=
+Pivot 0,3s loop=False events=
+GetUp 1s loop=False events=
+Breakthrough 1,466667s loop=False events=
+IdleFidget 2s loop=False events=
+QiLeap 0,5666667s loop=False events=
+Attack 0,4s loop=False events=OnAttackImpact@0,18
+Hurt 0,3s loop=False events=
+Craft 1s loop=True events=
+Attack2 0,4s loop=False events=OnAttackImpact@0,18
+HeavyCharge 1s loop=True events=
+HeavyAttack 0,5s loop=False events=OnAttackImpact@0,16
+Interact 0,4666667s loop=False events=
+Mine 0,6666667s loop=False events=
+DrinkPill 0,7666667s loop=False events=
+Cast 0,5666667s loop=False events=

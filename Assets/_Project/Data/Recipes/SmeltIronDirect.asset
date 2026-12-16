@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 249dc837571f2914c87bd740b5bb575c, type: 3}
+  m_Name: SmeltIronDirect
+  m_EditorClassIdentifier: Game.Data::CultivationGame.Data.RecipeData
+  recipeId: 
+  recipeName: Iron Ingot (Direct Smelt)
+  description: 'Alternate: smelts raw ore without crushing it first. Wasteful, but
+    skips the crusher.'
+  hideFromPlayerMenu: 0
+  inputs:
+  - item: {fileID: 11400000, guid: 98407529277e04a42886f1dc6beb7720, type: 2}
+    amount: 3
+  outputs:
+  - item: {fileID: 11400000, guid: 82d1bc56afc746ecac9946bd85a39065, type: 2}
+    amount: 1
+  craftingDuration: 6
+  requiredMachine: 1
+  requiredRealm: {fileID: 0}
+  isAlternate: 1
+  _category: 0
+  successRate: 1
+  qiCost: 0

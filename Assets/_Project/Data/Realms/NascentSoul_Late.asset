@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aec5fee4d888ffc4dad11632e7687ac7, type: 3}
+  m_Name: NascentSoul_Late
+  m_EditorClassIdentifier: Game.Data::CultivationGame.Data.RealmDefinition
+  realmName: Nascent Soul Late
+  realmIndex: 15
+  majorRealm: 4
+  description: Soul autonomy and the beginning of true immortality.
+  qiThreshold: 150000
+  qiCeiling: 0
+  baseQiRate: 1500
+  meridianCap: 0
+  bathRequirements: []
+  spiritSenseRange: 71
+  subStage: 3
+  baseDamage: 107.5
+  baseDefense: 41
+  staminaBonus: 82
+  grantsQiLeap: 1
+  unlockText: 
+  nextRealm: {fileID: 11400000, guid: 5e242d45da2be18479e5e411faf69e51, type: 2}

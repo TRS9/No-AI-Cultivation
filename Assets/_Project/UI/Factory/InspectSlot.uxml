@@ -1,0 +1,6 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement class="inspect-slot">
+        <ui:VisualElement name="SlotIcon" class="inspect-slot__icon"/>
+        <ui:Label name="SlotText" class="inspect-slot__label"/>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,1780 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="88" result="Failed(Child)" total="88" passed="85" failed="3" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-15 09:31:58Z" end-time="2026-12-15 09:39:05Z" duration="426,1796709">
+  <test-suite type="TestSuite" id="1099" name="No AI Cultivation" fullname="No AI Cultivation" runstate="Runnable" testcasecount="88" result="Failed" site="Child" start-time="2026-12-15 09:31:58Z" end-time="2026-12-15 09:39:05Z" duration="426.179671" total="88" passed="85" failed="3" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1093" name="Game.Movement.Tests.dll" fullname="C:/Users/trs13/OneDrive/Dokumente/Cultivation Games/Unity/No AI Cultivation/Library/ScriptAssemblies/Game.Movement.Tests.dll" runstate="Runnable" testcasecount="88" result="Failed" site="Child" start-time="2026-12-15 09:31:58Z" end-time="2026-12-15 09:39:05Z" duration="426.157555" total="88" passed="85" failed="3" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="17448" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1094" name="CultivationGame" fullname="CultivationGame" runstate="Runnable" testcasecount="88" result="Failed" site="Child" start-time="2026-12-15 09:31:58Z" end-time="2026-12-15 09:39:05Z" duration="426.148605" total="88" passed="85" failed="3" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1095" name="Tests" fullname="CultivationGame.Tests" runstate="Runnable" testcasecount="88" result="Failed" site="Child" start-time="2026-12-15 09:31:58Z" end-time="2026-12-15 09:39:05Z" duration="426.140313" total="88" passed="85" failed="3" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1001" name="FactoryChainTests" fullname="CultivationGame.Tests.FactoryChainTests" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" testcasecount="30" result="Passed" start-time="2026-12-15 09:31:58Z" end-time="2026-12-15 09:32:19Z" duration="20.856928" total="30" passed="30" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1019" name="Chain_ExtractorCrusherFurnaceStorage_ProducesIngotsWhenPowered" fullname="CultivationGame.Tests.FactoryChainTests.Chain_ExtractorCrusherFurnaceStorage_ProducesIngotsWhenPowered" methodname="Chain_ExtractorCrusherFurnaceStorage_ProducesIngotsWhenPowered" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="743873038" result="Passed" start-time="2026-12-15 09:31:58Z" end-time="2026-12-15 09:32:05Z" duration="6.769957" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+            <test-case id="1013" name="Chest_SaveLoadPreservesSlotPositionsAndDoesNotDuplicateSharedBuffer" fullname="CultivationGame.Tests.FactoryChainTests.Chest_SaveLoadPreservesSlotPositionsAndDoesNotDuplicateSharedBuffer" methodname="Chest_SaveLoadPreservesSlotPositionsAndDoesNotDuplicateSharedBuffer" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="1076500100" result="Passed" start-time="2026-12-15 09:32:05Z" end-time="2026-12-15 09:32:06Z" duration="0.381262" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\a7ca379e-137b-444e-a9f4-a8ea436014bb.json
+Setting linear velocity of a kinematic body is not supported.
+Setting angular velocity of a kinematic body is not supported.
+]]></output>
+            </test-case>
+            <test-case id="1031" name="Conduit_ReportsLinkAndPowerCoverage" fullname="CultivationGame.Tests.FactoryChainTests.Conduit_ReportsLinkAndPowerCoverage" methodname="Conduit_ReportsLinkAndPowerCoverage" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="1496887299" result="Passed" start-time="2026-12-15 09:32:06Z" end-time="2026-12-15 09:32:06Z" duration="0.052288" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1014" name="Dashboard_ReportsActualBatchBlockedOutputAndQiSupply" fullname="CultivationGame.Tests.FactoryChainTests.Dashboard_ReportsActualBatchBlockedOutputAndQiSupply" methodname="Dashboard_ReportsActualBatchBlockedOutputAndQiSupply" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="420154384" result="Passed" start-time="2026-12-15 09:32:06Z" end-time="2026-12-15 09:32:07Z" duration="0.945085" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1027" name="Extractor_MayCoverItsVeinAndNeedsOne" fullname="CultivationGame.Tests.FactoryChainTests.Extractor_MayCoverItsVeinAndNeedsOne" methodname="Extractor_MayCoverItsVeinAndNeedsOne" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="612150618" result="Passed" start-time="2026-12-15 09:32:07Z" end-time="2026-12-15 09:32:07Z" duration="0.040978" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1020" name="Extractor_SnapsToNonGridVeinCenterAndCannotMineBesideIt" fullname="CultivationGame.Tests.FactoryChainTests.Extractor_SnapsToNonGridVeinCenterAndCannotMineBesideIt" methodname="Extractor_SnapsToNonGridVeinCenterAndCannotMineBesideIt" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="758093118" result="Passed" start-time="2026-12-15 09:32:07Z" end-time="2026-12-15 09:32:08Z" duration="0.959280" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1026" name="Grid_EvenFootprintsAreCentredOnTheirCells" fullname="CultivationGame.Tests.FactoryChainTests.Grid_EvenFootprintsAreCentredOnTheirCells" methodname="Grid_EvenFootprintsAreCentredOnTheirCells" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="386348289" result="Passed" start-time="2026-12-15 09:32:08Z" end-time="2026-12-15 09:32:08Z" duration="0.067674" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1018" name="LimitedVein_StillDepletesAndReportsRemaining" fullname="CultivationGame.Tests.FactoryChainTests.LimitedVein_StillDepletesAndReportsRemaining" methodname="LimitedVein_StillDepletesAndReportsRemaining" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="1233024833" result="Passed" start-time="2026-12-15 09:32:08Z" end-time="2026-12-15 09:32:08Z" duration="0.071012" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1015" name="MachineFeedback_UsesCombinedIngredientsAndDetectsFullOutputBeforeStarting" fullname="CultivationGame.Tests.FactoryChainTests.MachineFeedback_UsesCombinedIngredientsAndDetectsFullOutputBeforeStarting" methodname="MachineFeedback_UsesCombinedIngredientsAndDetectsFullOutputBeforeStarting" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="299033678" result="Passed" start-time="2026-12-15 09:32:08Z" end-time="2026-12-15 09:32:08Z" duration="0.075909" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1011" name="MeditationHealing_OnlyChargesForMissingHealth" fullname="CultivationGame.Tests.FactoryChainTests.MeditationHealing_OnlyChargesForMissingHealth" methodname="MeditationHealing_OnlyChargesForMissingHealth" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="905168722" result="Passed" start-time="2026-12-15 09:32:08Z" end-time="2026-12-15 09:32:08Z" duration="0.325680" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1022" name="PassiveQi_SustainsAffordableMachines_AndExcessDemandDrainsReserve" fullname="CultivationGame.Tests.FactoryChainTests.PassiveQi_SustainsAffordableMachines_AndExcessDemandDrainsReserve" methodname="PassiveQi_SustainsAffordableMachines_AndExcessDemandDrainsReserve" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="1681124853" result="Passed" start-time="2026-12-15 09:32:08Z" end-time="2026-12-15 09:32:11Z" duration="2.570597" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1012" name="Pipe_MixedChestSkipsBlockedItemAndFillsExistingStack" fullname="CultivationGame.Tests.FactoryChainTests.Pipe_MixedChestSkipsBlockedItemAndFillsExistingStack" methodname="Pipe_MixedChestSkipsBlockedItemAndFillsExistingStack" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="1912340635" result="Passed" start-time="2026-12-15 09:32:11Z" end-time="2026-12-15 09:32:11Z" duration="0.443722" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1007" name="PipeChain_CarriesItemsPastOneRun_OneWayOnly_AndSurvivesSaveLoad" fullname="CultivationGame.Tests.FactoryChainTests.PipeChain_CarriesItemsPastOneRun_OneWayOnly_AndSurvivesSaveLoad" methodname="PipeChain_CarriesItemsPastOneRun_OneWayOnly_AndSurvivesSaveLoad" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="837753555" result="Passed" start-time="2026-12-15 09:32:11Z" end-time="2026-12-15 09:32:11Z" duration="0.079076" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\ac5a12a9-b8d2-44c3-bf1c-0aaaf377fc05.json
+Setting linear velocity of a kinematic body is not supported.
+Setting angular velocity of a kinematic body is not supported.
+]]></output>
+            </test-case>
+            <test-case id="1008" name="PipeChain_DismantlingARunLeavesTheFeedOpenAndRefundsWhatItCarried" fullname="CultivationGame.Tests.FactoryChainTests.PipeChain_DismantlingARunLeavesTheFeedOpenAndRefundsWhatItCarried" methodname="PipeChain_DismantlingARunLeavesTheFeedOpenAndRefundsWhatItCarried" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="1527448242" result="Passed" start-time="2026-12-15 09:32:11Z" end-time="2026-12-15 09:32:11Z" duration="0.062298" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1030" name="Pipes_ChargePerLengthRejectDuplicatesAndRefund" fullname="CultivationGame.Tests.FactoryChainTests.Pipes_ChargePerLengthRejectDuplicatesAndRefund" methodname="Pipes_ChargePerLengthRejectDuplicatesAndRefund" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="1647822415" result="Passed" start-time="2026-12-15 09:32:11Z" end-time="2026-12-15 09:32:12Z" duration="1.049340" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1029" name="Pipes_FitRotatedSocketsFollowMovedMachinesAndKeepCurvedUVs" fullname="CultivationGame.Tests.FactoryChainTests.Pipes_FitRotatedSocketsFollowMovedMachinesAndKeepCurvedUVs" methodname="Pipes_FitRotatedSocketsFollowMovedMachinesAndKeepCurvedUVs" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="1818742237" result="Passed" start-time="2026-12-15 09:32:12Z" end-time="2026-12-15 09:32:13Z" duration="0.350988" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1028" name="Pipes_SharedSocketFittingSurvivesDismantlingFirstRun" fullname="CultivationGame.Tests.FactoryChainTests.Pipes_SharedSocketFittingSurvivesDismantlingFirstRun" methodname="Pipes_SharedSocketFittingSurvivesDismantlingFirstRun" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="1016925142" result="Passed" start-time="2026-12-15 09:32:13Z" end-time="2026-12-15 09:32:13Z" duration="0.447882" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1021" name="Placement_RejectsObstructionSlopeRangeAndMissingResources" fullname="CultivationGame.Tests.FactoryChainTests.Placement_RejectsObstructionSlopeRangeAndMissingResources" methodname="Placement_RejectsObstructionSlopeRangeAndMissingResources" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="1756506659" result="Passed" start-time="2026-12-15 09:32:13Z" end-time="2026-12-15 09:32:13Z" duration="0.099083" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1024" name="PlacementTool_GhostFollowsAimAndConfirmPlaces_ThenPipeToolPicksSource" fullname="CultivationGame.Tests.FactoryChainTests.PlacementTool_GhostFollowsAimAndConfirmPlaces_ThenPipeToolPicksSource" methodname="PlacementTool_GhostFollowsAimAndConfirmPlaces_ThenPipeToolPicksSource" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="41183156" result="Passed" start-time="2026-12-15 09:32:13Z" end-time="2026-12-15 09:32:14Z" duration="0.413637" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1010" name="RecipeRealmRequirement_PreservesInputsAndUnlocksWithoutInteraction" fullname="CultivationGame.Tests.FactoryChainTests.RecipeRealmRequirement_PreservesInputsAndUnlocksWithoutInteraction" methodname="RecipeRealmRequirement_PreservesInputsAndUnlocksWithoutInteraction" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="1080451003" result="Passed" start-time="2026-12-15 09:32:14Z" end-time="2026-12-15 09:32:15Z" duration="1.701546" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1025" name="RepeatPlacementKeepsPreviewAndRechecksOccupiedCellsAndCosts" fullname="CultivationGame.Tests.FactoryChainTests.RepeatPlacementKeepsPreviewAndRechecksOccupiedCellsAndCosts" methodname="RepeatPlacementKeepsPreviewAndRechecksOccupiedCellsAndCosts" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="67112699" result="Passed" start-time="2026-12-15 09:32:15Z" end-time="2026-12-15 09:32:15Z" duration="0.060450" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1005" name="RoutingJunctions_LegacyMergerOutputIsRestoredWithoutLoss" fullname="CultivationGame.Tests.FactoryChainTests.RoutingJunctions_LegacyMergerOutputIsRestoredWithoutLoss" methodname="RoutingJunctions_LegacyMergerOutputIsRestoredWithoutLoss" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="1134703005" result="Passed" start-time="2026-12-15 09:32:15Z" end-time="2026-12-15 09:32:16Z" duration="0.088333" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\a8db63df-2b10-437c-a05f-970b3e52e54c.json
+Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\a8db63df-2b10-437c-a05f-970b3e52e54c.json
+Setting linear velocity of a kinematic body is not supported.
+Setting angular velocity of a kinematic body is not supported.
+Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\a8db63df-2b10-437c-a05f-970b3e52e54c.json
+]]></output>
+            </test-case>
+            <test-case id="1006" name="RoutingJunctions_MergesTwoInputsAndReturnsARejectedDelivery" fullname="CultivationGame.Tests.FactoryChainTests.RoutingJunctions_MergesTwoInputsAndReturnsARejectedDelivery" methodname="RoutingJunctions_MergesTwoInputsAndReturnsARejectedDelivery" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="64008307" result="Passed" start-time="2026-12-15 09:32:16Z" end-time="2026-12-15 09:32:16Z" duration="0.049112" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1004" name="RoutingJunctions_SplitterAlternatesAndSkipsBlockedOrFilteredBranches" fullname="CultivationGame.Tests.FactoryChainTests.RoutingJunctions_SplitterAlternatesAndSkipsBlockedOrFilteredBranches" methodname="RoutingJunctions_SplitterAlternatesAndSkipsBlockedOrFilteredBranches" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="1107162105" result="Passed" start-time="2026-12-15 09:32:16Z" end-time="2026-12-15 09:32:16Z" duration="0.062484" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1003" name="RoutingJunctions_WorkWithNormalPlacementAndRoundTripSharedBuffers" fullname="CultivationGame.Tests.FactoryChainTests.RoutingJunctions_WorkWithNormalPlacementAndRoundTripSharedBuffers" methodname="RoutingJunctions_WorkWithNormalPlacementAndRoundTripSharedBuffers" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="536632300" result="Passed" start-time="2026-12-15 09:32:16Z" end-time="2026-12-15 09:32:16Z" duration="0.064253" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\0b4004c3-058c-448f-9c5f-93b0131ed5ca.json
+Setting linear velocity of a kinematic body is not supported.
+Setting angular velocity of a kinematic body is not supported.
+]]></output>
+            </test-case>
+            <test-case id="1023" name="SaveLoad_RestoresEveryMachinePipeAndBuffer" fullname="CultivationGame.Tests.FactoryChainTests.SaveLoad_RestoresEveryMachinePipeAndBuffer" methodname="SaveLoad_RestoresEveryMachinePipeAndBuffer" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="1924138573" result="Passed" start-time="2026-12-15 09:32:16Z" end-time="2026-12-15 09:32:16Z" duration="0.104742" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\79435211-1574-4215-a336-1ed78217cd14.json
+Setting linear velocity of a kinematic body is not supported.
+Setting angular velocity of a kinematic body is not supported.
+]]></output>
+            </test-case>
+            <test-case id="1009" name="Standby_PreservesPaidBatchAcrossSaveAndStopsQiDrain" fullname="CultivationGame.Tests.FactoryChainTests.Standby_PreservesPaidBatchAcrossSaveAndStopsQiDrain" methodname="Standby_PreservesPaidBatchAcrossSaveAndStopsQiDrain" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="254447708" result="Passed" start-time="2026-12-15 09:32:16Z" end-time="2026-12-15 09:32:18Z" duration="2.474488" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\ed0a82d0-f716-4821-9079-71b01817946f.json
+Setting linear velocity of a kinematic body is not supported.
+Setting angular velocity of a kinematic body is not supported.
+]]></output>
+            </test-case>
+            <test-case id="1017" name="UnlimitedVein_NeverDepletesAndAlwaysFillsTheRequest" fullname="CultivationGame.Tests.FactoryChainTests.UnlimitedVein_NeverDepletesAndAlwaysFillsTheRequest" methodname="UnlimitedVein_NeverDepletesAndAlwaysFillsTheRequest" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="630206628" result="Passed" start-time="2026-12-15 09:32:18Z" end-time="2026-12-15 09:32:18Z" duration="0.069658" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1016" name="VeinLoad_ReplacesPendingRespawnTimer" fullname="CultivationGame.Tests.FactoryChainTests.VeinLoad_ReplacesPendingRespawnTimer" methodname="VeinLoad_ReplacesPendingRespawnTimer" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="1341782961" result="Passed" start-time="2026-12-15 09:32:18Z" end-time="2026-12-15 09:32:19Z" duration="0.872707" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1002" name="VeinValidation_DefersParticleCreationAndRefreshesOnlyOnce" fullname="CultivationGame.Tests.FactoryChainTests.VeinValidation_DefersParticleCreationAndRefreshesOnlyOnce" methodname="VeinValidation_DefersParticleCreationAndRefreshesOnlyOnce" classname="CultivationGame.Tests.FactoryChainTests" runstate="Runnable" seed="1021360372" result="Passed" start-time="2026-12-15 09:32:19Z" end-time="2026-12-15 09:32:19Z" duration="0.063713" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1032" name="PlayerMovementTests" fullname="CultivationGame.Tests.PlayerMovementTests" classname="CultivationGame.Tests.PlayerMovementTests" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-12-15 09:32:19Z" end-time="2026-12-15 09:32:40Z" duration="20.670763" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1039" name="Backstab_RequiresPositionBehindTargetAndImpactCannotRepeat" fullname="CultivationGame.Tests.PlayerMovementTests.Backstab_RequiresPositionBehindTargetAndImpactCannotRepeat" methodname="Backstab_RequiresPositionBehindTargetAndImpactCannotRepeat" classname="CultivationGame.Tests.PlayerMovementTests" runstate="Runnable" seed="689873371" result="Passed" start-time="2026-12-15 09:32:19Z" end-time="2026-12-15 09:32:20Z" duration="0.632426" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1033" name="DeepWater_FloatsMovesAndRespectsMeditationBlocking" fullname="CultivationGame.Tests.PlayerMovementTests.DeepWater_FloatsMovesAndRespectsMeditationBlocking" methodname="DeepWater_FloatsMovesAndRespectsMeditationBlocking" classname="CultivationGame.Tests.PlayerMovementTests" runstate="Runnable" seed="1070128158" result="Passed" start-time="2026-12-15 09:32:20Z" end-time="2026-12-15 09:32:24Z" duration="3.879511" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1035" name="FloatingBody_SettlesAndFallsWhenWaterIsRemoved" fullname="CultivationGame.Tests.PlayerMovementTests.FloatingBody_SettlesAndFallsWhenWaterIsRemoved" methodname="FloatingBody_SettlesAndFallsWhenWaterIsRemoved" classname="CultivationGame.Tests.PlayerMovementTests" runstate="Runnable" seed="1889461268" result="Passed" start-time="2026-12-15 09:32:24Z" end-time="2026-12-15 09:32:27Z" duration="3.675313" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1046" name="HardLanding_PlantsFeetDespiteHeldForwardInput" fullname="CultivationGame.Tests.PlayerMovementTests.HardLanding_PlantsFeetDespiteHeldForwardInput" methodname="HardLanding_PlantsFeetDespiteHeldForwardInput" classname="CultivationGame.Tests.PlayerMovementTests" runstate="Runnable" seed="573397263" result="Passed" start-time="2026-12-15 09:32:27Z" end-time="2026-12-15 09:32:29Z" duration="1.395618" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1037" name="HeavyAttack_BlockedInputCancelsChargeAndAReleasedChargePaysOnce" fullname="CultivationGame.Tests.PlayerMovementTests.HeavyAttack_BlockedInputCancelsChargeAndAReleasedChargePaysOnce" methodname="HeavyAttack_BlockedInputCancelsChargeAndAReleasedChargePaysOnce" classname="CultivationGame.Tests.PlayerMovementTests" runstate="Runnable" seed="989872364" result="Passed" start-time="2026-12-15 09:32:29Z" end-time="2026-12-15 09:32:31Z" duration="2.109101" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1042" name="Jump_HasBoundedHeight_AndSettlesWithoutHorizontalDrift" fullname="CultivationGame.Tests.PlayerMovementTests.Jump_HasBoundedHeight_AndSettlesWithoutHorizontalDrift" methodname="Jump_HasBoundedHeight_AndSettlesWithoutHorizontalDrift" classname="CultivationGame.Tests.PlayerMovementTests" runstate="Runnable" seed="714967622" result="Passed" start-time="2026-12-15 09:32:31Z" end-time="2026-12-15 09:32:33Z" duration="1.690134" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1045" name="MeditationAndDeath_BlockMovementAndJump_UntilBothAreCleared" fullname="CultivationGame.Tests.PlayerMovementTests.MeditationAndDeath_BlockMovementAndJump_UntilBothAreCleared" methodname="MeditationAndDeath_BlockMovementAndJump_UntilBothAreCleared" classname="CultivationGame.Tests.PlayerMovementTests" runstate="Runnable" seed="1221604628" result="Passed" start-time="2026-12-15 09:32:33Z" end-time="2026-12-15 09:32:33Z" duration="0.488430" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1038" name="PerfectDodge_OnlyRefundsOnceAndOnlyInsideItsInvulnerabilityWindow" fullname="CultivationGame.Tests.PlayerMovementTests.PerfectDodge_OnlyRefundsOnceAndOnlyInsideItsInvulnerabilityWindow" methodname="PerfectDodge_OnlyRefundsOnceAndOnlyInsideItsInvulnerabilityWindow" classname="CultivationGame.Tests.PlayerMovementTests" runstate="Runnable" seed="1899876110" result="Passed" start-time="2026-12-15 09:32:33Z" end-time="2026-12-15 09:32:34Z" duration="0.440545" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1040" name="QiLeap_PersistsAboveFirstStage_AndAllowsOnlyOneAirJump" fullname="CultivationGame.Tests.PlayerMovementTests.QiLeap_PersistsAboveFirstStage_AndAllowsOnlyOneAirJump" methodname="QiLeap_PersistsAboveFirstStage_AndAllowsOnlyOneAirJump" classname="CultivationGame.Tests.PlayerMovementTests" runstate="Runnable" seed="1471655068" result="Passed" start-time="2026-12-15 09:32:34Z" end-time="2026-12-15 09:32:34Z" duration="0.844688" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1041" name="QiLeap_WithoutQi_DoesNotFireAndLeavesTheFallIntact" fullname="CultivationGame.Tests.PlayerMovementTests.QiLeap_WithoutQi_DoesNotFireAndLeavesTheFallIntact" methodname="QiLeap_WithoutQi_DoesNotFireAndLeavesTheFallIntact" classname="CultivationGame.Tests.PlayerMovementTests" runstate="Runnable" seed="2109935086" result="Passed" start-time="2026-12-15 09:32:34Z" end-time="2026-12-15 09:32:35Z" duration="0.702883" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1036" name="RangedBolt_ReachesAnElevatedTargetAndStopsAtCover" fullname="CultivationGame.Tests.PlayerMovementTests.RangedBolt_ReachesAnElevatedTargetAndStopsAtCover" methodname="RangedBolt_ReachesAnElevatedTargetAndStopsAtCover" classname="CultivationGame.Tests.PlayerMovementTests" runstate="Runnable" seed="458189925" result="Passed" start-time="2026-12-15 09:32:35Z" end-time="2026-12-15 09:32:36Z" duration="0.981897" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1034" name="ShallowWater_WadesOnTheFloorWithoutTreatingWaterAsGround" fullname="CultivationGame.Tests.PlayerMovementTests.ShallowWater_WadesOnTheFloorWithoutTreatingWaterAsGround" methodname="ShallowWater_WadesOnTheFloorWithoutTreatingWaterAsGround" classname="CultivationGame.Tests.PlayerMovementTests" runstate="Runnable" seed="1357931826" result="Passed" start-time="2026-12-15 09:32:36Z" end-time="2026-12-15 09:32:38Z" duration="1.573269" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1043" name="SprintRelease_BrakesWithinPointThreeFiveMetres" fullname="CultivationGame.Tests.PlayerMovementTests.SprintRelease_BrakesWithinPointThreeFiveMetres" methodname="SprintRelease_BrakesWithinPointThreeFiveMetres" classname="CultivationGame.Tests.PlayerMovementTests" runstate="Runnable" seed="840616832" result="Passed" start-time="2026-12-15 09:32:38Z" end-time="2026-12-15 09:32:39Z" duration="0.880933" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1044" name="UphillSprint_StaysGrounded" fullname="CultivationGame.Tests.PlayerMovementTests.UphillSprint_StaysGrounded" methodname="UphillSprint_StaysGrounded" classname="CultivationGame.Tests.PlayerMovementTests" runstate="Runnable" seed="281330937" result="Passed" start-time="2026-12-15 09:32:39Z" end-time="2026-12-15 09:32:40Z" duration="1.362684" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1047" name="SessionLifecycleTests" fullname="CultivationGame.Tests.SessionLifecycleTests" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" testcasecount="34" result="Failed" site="Child" start-time="2026-12-15 09:32:40Z" end-time="2026-12-15 09:37:20Z" duration="280.459044" total="34" passed="31" failed="3" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1069" name="Alchemy_ButtonReenablesAfterCraftAndRefreshesQiAndReopening" fullname="CultivationGame.Tests.SessionLifecycleTests.Alchemy_ButtonReenablesAfterCraftAndRefreshesQiAndReopening" methodname="Alchemy_ButtonReenablesAfterCraftAndRefreshesQiAndReopening" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="250214670" result="Passed" start-time="2026-12-15 09:32:40Z" end-time="2026-12-15 09:33:59Z" duration="79.307956" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\a4bf7d95-f9eb-4966-bb49-0db32c8f4f09.json
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+            <test-case id="1079" name="BuildUi_BreakthroughIsCenteredExclusiveAndCancelsOldResultTimers" fullname="CultivationGame.Tests.SessionLifecycleTests.BuildUi_BreakthroughIsCenteredExclusiveAndCancelsOldResultTimers" methodname="BuildUi_BreakthroughIsCenteredExclusiveAndCancelsOldResultTimers" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="1917789677" result="Passed" start-time="2026-12-15 09:33:59Z" end-time="2026-12-15 09:34:05Z" duration="5.542228" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+            <test-case id="1078" name="BuildUi_KeepsHotbarCenteredAndPlacementStatusCompact" fullname="CultivationGame.Tests.SessionLifecycleTests.BuildUi_KeepsHotbarCenteredAndPlacementStatusCompact" methodname="BuildUi_KeepsHotbarCenteredAndPlacementStatusCompact" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="1140316012" result="Passed" start-time="2026-12-15 09:34:05Z" end-time="2026-12-15 09:34:07Z" duration="2.621401" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+            <test-case id="1080" name="BuildUi_MachineHoverUsesGraphRespectsOcclusionAndClears" fullname="CultivationGame.Tests.SessionLifecycleTests.BuildUi_MachineHoverUsesGraphRespectsOcclusionAndClears" methodname="BuildUi_MachineHoverUsesGraphRespectsOcclusionAndClears" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="1264413841" result="Failed" start-time="2026-12-15 09:34:07Z" end-time="2026-12-15 09:34:09Z" duration="1.606218" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  Expected: same as <Crusher(Clone) (CultivationGame.Systems.BaseMachine)>
+  But was:  null
+]]></message>
+                <stack-trace><![CDATA[at CultivationGame.Tests.SessionLifecycleTests+<BuildUi_MachineHoverUsesGraphRespectsOcclusionAndClears>d__40.MoveNext () [0x0058e] in C:\Users\trs13\OneDrive\Dokumente\Cultivation Games\Unity\No AI Cultivation\Assets\_Project\Tests\PlayMode\SessionLifecycleTests.cs:1343
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\Library\PackageCache\com.unity.test-framework@0b7a23ab2e1d\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+            <test-case id="1060" name="ColdLoad_GrottoBootstrapsRigAndRetainsReturnTicket" fullname="CultivationGame.Tests.SessionLifecycleTests.ColdLoad_GrottoBootstrapsRigAndRetainsReturnTicket" methodname="ColdLoad_GrottoBootstrapsRigAndRetainsReturnTicket" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="178311210" result="Passed" start-time="2026-12-15 09:34:09Z" end-time="2026-12-15 09:34:23Z" duration="14.172364" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\5fb7a9cc-a4a7-4e93-8a50-2e1be5bbd1f1.json
+Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\5fb7a9cc-a4a7-4e93-8a50-2e1be5bbd1f1.json
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\5fb7a9cc-a4a7-4e93-8a50-2e1be5bbd1f1.json
+There can be only one active Event System.
+Cannot find matching control scheme for Player (all control schemes are already paired to matching devices)
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+            <test-case id="1052" name="CultivationEconomy_AllNewNectarAndPillBatchesProcessOnRealMachines" fullname="CultivationGame.Tests.SessionLifecycleTests.CultivationEconomy_AllNewNectarAndPillBatchesProcessOnRealMachines" methodname="CultivationEconomy_AllNewNectarAndPillBatchesProcessOnRealMachines" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="778184188" result="Passed" start-time="2026-12-15 09:34:23Z" end-time="2026-12-15 09:34:28Z" duration="4.597396" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+            <test-case id="1050" name="CultivationEconomy_FullQiDoesNotUnlockBreakthroughAndSuccessPreservesOverflow" fullname="CultivationGame.Tests.SessionLifecycleTests.CultivationEconomy_FullQiDoesNotUnlockBreakthroughAndSuccessPreservesOverflow" methodname="CultivationEconomy_FullQiDoesNotUnlockBreakthroughAndSuccessPreservesOverflow" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="1841401168" result="Passed" start-time="2026-12-15 09:34:28Z" end-time="2026-12-15 09:34:29Z" duration="1.303832" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+Breakthrough successful! New realm: Qi Refinement I
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+            <test-case id="1049" name="CultivationEconomy_PillsRemainPotentAndProgressSurvivesSaveLoad" fullname="CultivationGame.Tests.SessionLifecycleTests.CultivationEconomy_PillsRemainPotentAndProgressSurvivesSaveLoad" methodname="CultivationEconomy_PillsRemainPotentAndProgressSurvivesSaveLoad" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="2128449968" result="Passed" start-time="2026-12-15 09:34:29Z" end-time="2026-12-15 09:34:30Z" duration="1.277142" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\74c6da93-7ffc-47d4-ad69-bf49e08a1b53.json
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+            <test-case id="1051" name="CultivationEconomy_ProgressSurvivesReloadAndNewGameResetsIt" fullname="CultivationGame.Tests.SessionLifecycleTests.CultivationEconomy_ProgressSurvivesReloadAndNewGameResetsIt" methodname="CultivationEconomy_ProgressSurvivesReloadAndNewGameResetsIt" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="1375439808" result="Passed" start-time="2026-12-15 09:34:30Z" end-time="2026-12-15 09:34:33Z" duration="2.282367" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\753e15c1-4561-4450-9cc1-23596595f28f.json
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There can be only one active Event System.
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+            <test-case id="1054" name="EffectsPolish_FullBodyActionsSuppressUpperBodyOverride" fullname="CultivationGame.Tests.SessionLifecycleTests.EffectsPolish_FullBodyActionsSuppressUpperBodyOverride" methodname="EffectsPolish_FullBodyActionsSuppressUpperBodyOverride" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="587030371" result="Passed" start-time="2026-12-15 09:34:33Z" end-time="2026-12-15 09:34:34Z" duration="1.357340" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+            <test-case id="1055" name="EffectsPolish_RuneFollowsSlopeFadesAndReleasesMesh" fullname="CultivationGame.Tests.SessionLifecycleTests.EffectsPolish_RuneFollowsSlopeFadesAndReleasesMesh" methodname="EffectsPolish_RuneFollowsSlopeFadesAndReleasesMesh" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="2073694899" result="Passed" start-time="2026-12-15 09:34:34Z" end-time="2026-12-15 09:34:36Z" duration="2.303789" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+            <test-case id="1077" name="FactoryOverview_KeepsStylesFitsBelowObjectiveAndTabsStayInteractive" fullname="CultivationGame.Tests.SessionLifecycleTests.FactoryOverview_KeepsStylesFitsBelowObjectiveAndTabsStayInteractive" methodname="FactoryOverview_KeepsStylesFitsBelowObjectiveAndTabsStayInteractive" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="2077764776" result="Failed" start-time="2026-12-15 09:34:36Z" end-time="2026-12-15 09:34:39Z" duration="2.538672" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  Factory panel must block world input underneath it.
+  Expected: True
+  But was:  False
+]]></message>
+                <stack-trace><![CDATA[at CultivationGame.Tests.SessionLifecycleTests+<FactoryOverview_KeepsStylesFitsBelowObjectiveAndTabsStayInteractive>d__37.MoveNext () [0x002ad] in C:\Users\trs13\OneDrive\Dokumente\Cultivation Games\Unity\No AI Cultivation\Assets\_Project\Tests\PlayMode\SessionLifecycleTests.cs:1197
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\Library\PackageCache\com.unity.test-framework@0b7a23ab2e1d\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+            <test-case id="1064" name="GeneratedRealms_HaveDryConnectedTrailsWaterAndWorkingEnemies" fullname="CultivationGame.Tests.SessionLifecycleTests.GeneratedRealms_HaveDryConnectedTrailsWaterAndWorkingEnemies" methodname="GeneratedRealms_HaveDryConnectedTrailsWaterAndWorkingEnemies" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="148161128" result="Passed" start-time="2026-12-15 09:34:39Z" end-time="2026-12-15 09:34:50Z" duration="11.561234" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\6a342eca-cc2f-4fcd-bcca-62fd4060d212.json
+[MinorRealm] placed 5 enemy spawn point(s)
+Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\6a342eca-cc2f-4fcd-bcca-62fd4060d212.json
+[MinorRealm] placed 6 enemy spawn point(s)
+Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\6a342eca-cc2f-4fcd-bcca-62fd4060d212.json
+[MinorRealm] placed 5 enemy spawn point(s)
+Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\6a342eca-cc2f-4fcd-bcca-62fd4060d212.json
+[MinorRealm] placed 7 enemy spawn point(s)
+Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\6a342eca-cc2f-4fcd-bcca-62fd4060d212.json
+[MinorRealm] placed 5 enemy spawn point(s)
+]]></output>
+            </test-case>
+            <test-case id="1059" name="Grotto_PreservesCameraGroundPauseExitAndNewGame" fullname="CultivationGame.Tests.SessionLifecycleTests.Grotto_PreservesCameraGroundPauseExitAndNewGame" methodname="Grotto_PreservesCameraGroundPauseExitAndNewGame" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="1273336084" result="Failed" start-time="2026-12-15 09:34:50Z" end-time="2026-12-15 09:34:54Z" duration="3.554718" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  Escape must still reach the pause controller in Grotto.
+  Expected: True
+  But was:  False
+]]></message>
+                <stack-trace><![CDATA[at CultivationGame.Tests.SessionLifecycleTests+<Grotto_PreservesCameraGroundPauseExitAndNewGame>d__19.MoveNext () [0x00328] in C:\Users\trs13\OneDrive\Dokumente\Cultivation Games\Unity\No AI Cultivation\Assets\_Project\Tests\PlayMode\SessionLifecycleTests.cs:448
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\Library\PackageCache\com.unity.test-framework@0b7a23ab2e1d\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\149784fc-9f43-4fc9-b19e-35a77e87f270.json
+]]></output>
+            </test-case>
+            <test-case id="1063" name="GrottoExit_RecoversMissingReturnTicket" fullname="CultivationGame.Tests.SessionLifecycleTests.GrottoExit_RecoversMissingReturnTicket" methodname="GrottoExit_RecoversMissingReturnTicket" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="1350138492" result="Passed" start-time="2026-12-15 09:34:54Z" end-time="2026-12-15 09:35:00Z" duration="6.047799" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\f9eb358d-007f-413f-bca5-c88fa2b56c02.json
+Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\f9eb358d-007f-413f-bca5-c88fa2b56c02.json
+There can be only one active Event System.
+Cannot find matching control scheme for Player (all control schemes are already paired to matching devices)
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+            <test-case id="1067" name="Inventory_FirstOpenAndReopenShowAllItemsWithoutTabClick" fullname="CultivationGame.Tests.SessionLifecycleTests.Inventory_FirstOpenAndReopenShowAllItemsWithoutTabClick" methodname="Inventory_FirstOpenAndReopenShowAllItemsWithoutTabClick" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="1930294462" result="Passed" start-time="2026-12-15 09:35:00Z" end-time="2026-12-15 09:35:01Z" duration="1.235747" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+            <test-case id="1070" name="Load_RestoresGatheredPickupAndClosesPreviouslyOpenedGate" fullname="CultivationGame.Tests.SessionLifecycleTests.Load_RestoresGatheredPickupAndClosesPreviouslyOpenedGate" methodname="Load_RestoresGatheredPickupAndClosesPreviouslyOpenedGate" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="1038011700" result="Passed" start-time="2026-12-15 09:35:01Z" end-time="2026-12-15 09:35:04Z" duration="3.206967" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\d31f9de0-d17e-4d6a-9752-4f85d0b9f78f.json
+Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\d31f9de0-d17e-4d6a-9752-4f85d0b9f78f.json
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+            <test-case id="1081" name="MachineInspector_ContainsRowsAndHidesDashboard" fullname="CultivationGame.Tests.SessionLifecycleTests.MachineInspector_ContainsRowsAndHidesDashboard" methodname="MachineInspector_ContainsRowsAndHidesDashboard" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="743402511" result="Passed" start-time="2026-12-15 09:35:04Z" end-time="2026-12-15 09:35:07Z" duration="2.109123" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+            <test-case id="1053" name="MeditationMovement_RealmHoverPreservesPhysicsAndCancels" fullname="CultivationGame.Tests.SessionLifecycleTests.MeditationMovement_RealmHoverPreservesPhysicsAndCancels" methodname="MeditationMovement_RealmHoverPreservesPhysicsAndCancels" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="1278630508" result="Passed" start-time="2026-12-15 09:35:07Z" end-time="2026-12-15 09:35:16Z" duration="9.207388" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+            <test-case id="1074" name="MinorRealm_SaveAndPortalReturnPreserveInventoryAndSeed" fullname="CultivationGame.Tests.SessionLifecycleTests.MinorRealm_SaveAndPortalReturnPreserveInventoryAndSeed" methodname="MinorRealm_SaveAndPortalReturnPreserveInventoryAndSeed" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="1351465569" result="Passed" start-time="2026-12-15 09:35:16Z" end-time="2026-12-15 09:35:21Z" duration="5.599413" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\3cf358df-12d2-4391-b616-73e136f6910c.json
+[MinorRealm] placed 5 enemy spawn point(s)
+Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\3cf358df-12d2-4391-b616-73e136f6910c.json
+Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\3cf358df-12d2-4391-b616-73e136f6910c.json
+There can be only one active Event System.
+Cannot find matching control scheme for Player (all control schemes are already paired to matching devices)
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+            <test-case id="1065" name="MountainArrival_AvoidsCliffEdge" fullname="CultivationGame.Tests.SessionLifecycleTests.MountainArrival_AvoidsCliffEdge" methodname="MountainArrival_AvoidsCliffEdge" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="1835817493" result="Passed" start-time="2026-12-15 09:35:21Z" end-time="2026-12-15 09:35:28Z" duration="6.196221" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\f2395454-f4f4-41eb-acbf-6befd1b77b6a.json
+[MinorRealm] placed 5 enemy spawn point(s)
+]]></output>
+            </test-case>
+            <test-case id="1073" name="NewGameButton_Twice_ResetsPlayerTutorialAndLiveUI" fullname="CultivationGame.Tests.SessionLifecycleTests.NewGameButton_Twice_ResetsPlayerTutorialAndLiveUI" methodname="NewGameButton_Twice_ResetsPlayerTutorialAndLiveUI" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="2059480637" result="Passed" start-time="2026-12-15 09:35:28Z" end-time="2026-12-15 09:35:34Z" duration="6.541642" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\f7ba65dc-86b8-4ef0-9a62-4cd560422936.json
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There can be only one active Event System.
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\f7ba65dc-86b8-4ef0-9a62-4cd560422936.json
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\f7ba65dc-86b8-4ef0-9a62-4cd560422936.json
+Cannot find matching control scheme for Player (all control schemes are already paired to matching devices)
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+            <test-case id="1072" name="PillEffectsAndToleranceSurviveGrottoPortalRoundTripAndLoad" fullname="CultivationGame.Tests.SessionLifecycleTests.PillEffectsAndToleranceSurviveGrottoPortalRoundTripAndLoad" methodname="PillEffectsAndToleranceSurviveGrottoPortalRoundTripAndLoad" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="1645431388" result="Passed" start-time="2026-12-15 09:35:34Z" end-time="2026-12-15 09:35:39Z" duration="4.866456" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\5b00a93c-eb6a-46e6-aacb-3c7e4339ff4b.json
+Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\5b00a93c-eb6a-46e6-aacb-3c7e4339ff4b.json
+Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\5b00a93c-eb6a-46e6-aacb-3c7e4339ff4b.json
+There can be only one active Event System.
+Cannot find matching control scheme for Player (all control schemes are already paired to matching devices)
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+            <test-case id="1076" name="PillHUD_GroupsTwoDosesAndClearsOnReset" fullname="CultivationGame.Tests.SessionLifecycleTests.PillHUD_GroupsTwoDosesAndClearsOnReset" methodname="PillHUD_GroupsTwoDosesAndClearsOnReset" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="1428287050" result="Passed" start-time="2026-12-15 09:35:39Z" end-time="2026-12-15 09:35:40Z" duration="1.383583" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\be20926c-9516-4840-b3ec-c4160bde0211.json
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+            <test-case id="1066" name="RealmPortalEntry_CompletesObjectiveAcrossReturn" fullname="CultivationGame.Tests.SessionLifecycleTests.RealmPortalEntry_CompletesObjectiveAcrossReturn" methodname="RealmPortalEntry_CompletesObjectiveAcrossReturn" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="1237127648" result="Passed" start-time="2026-12-15 09:35:40Z" end-time="2026-12-15 09:35:51Z" duration="10.957455" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\5186b25e-3607-459a-a007-c3c262c15497.json
+[MinorRealm] placed 7 enemy spawn point(s)
+Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\5186b25e-3607-459a-a007-c3c262c15497.json
+There can be only one active Event System.
+Cannot find matching control scheme for Player (all control schemes are already paired to matching devices)
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+            <test-case id="1068" name="RecipeBook_OnePagePerProductTracesChainsAndOpensFromInventory" fullname="CultivationGame.Tests.SessionLifecycleTests.RecipeBook_OnePagePerProductTracesChainsAndOpensFromInventory" methodname="RecipeBook_OnePagePerProductTracesChainsAndOpensFromInventory" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="362306853" result="Passed" start-time="2026-12-15 09:35:51Z" end-time="2026-12-15 09:35:53Z" duration="1.529026" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+            <test-case id="1075" name="StatsPage_ShowsLiveRealmRates_AndTableGeometryMatchesStation" fullname="CultivationGame.Tests.SessionLifecycleTests.StatsPage_ShowsLiveRealmRates_AndTableGeometryMatchesStation" methodname="StatsPage_ShowsLiveRealmRates_AndTableGeometryMatchesStation" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="1903971145" result="Passed" start-time="2026-12-15 09:35:53Z" end-time="2026-12-15 09:35:55Z" duration="2.475945" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+            <test-case id="1062" name="StorageScreen_DepositAndTakeAllConserveItems" fullname="CultivationGame.Tests.SessionLifecycleTests.StorageScreen_DepositAndTakeAllConserveItems" methodname="StorageScreen_DepositAndTakeAllConserveItems" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="1304323860" result="Passed" start-time="2026-12-15 09:35:55Z" end-time="2026-12-15 09:35:57Z" duration="1.947152" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+            <test-case id="1057" name="StyleCast_EnemyVariantsKeepMaterialColoursAndCombatLifecycle" fullname="CultivationGame.Tests.SessionLifecycleTests.StyleCast_EnemyVariantsKeepMaterialColoursAndCombatLifecycle" methodname="StyleCast_EnemyVariantsKeepMaterialColoursAndCombatLifecycle" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="2137674816" result="Passed" start-time="2026-12-15 09:35:57Z" end-time="2026-12-15 09:36:12Z" duration="14.737146" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+            <test-case id="1056" name="StyleCast_PlayerUsesOwnSkeletonAndDialogueClosesCleanly" fullname="CultivationGame.Tests.SessionLifecycleTests.StyleCast_PlayerUsesOwnSkeletonAndDialogueClosesCleanly" methodname="StyleCast_PlayerUsesOwnSkeletonAndDialogueClosesCleanly" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="1700106565" result="Passed" start-time="2026-12-15 09:36:12Z" end-time="2026-12-15 09:36:14Z" duration="1.458905" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+            <test-case id="1071" name="Tutorial_OutOfOrderEvidenceAndPartialProgressSurviveLoad" fullname="CultivationGame.Tests.SessionLifecycleTests.Tutorial_OutOfOrderEvidenceAndPartialProgressSurviveLoad" methodname="Tutorial_OutOfOrderEvidenceAndPartialProgressSurviveLoad" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="1605188823" result="Passed" start-time="2026-12-15 09:36:14Z" end-time="2026-12-15 09:36:15Z" duration="1.270527" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\9f236d0c-197e-49c1-8d28-4b49b64fb389.json
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+            <test-case id="1058" name="TutorialCompletion_HidesAndDoesNotReappearUntilNewTutorial" fullname="CultivationGame.Tests.SessionLifecycleTests.TutorialCompletion_HidesAndDoesNotReappearUntilNewTutorial" methodname="TutorialCompletion_HidesAndDoesNotReappearUntilNewTutorial" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="578726580" result="Passed" start-time="2026-12-15 09:36:15Z" end-time="2026-12-15 09:36:21Z" duration="6.506199" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+            <test-case id="1048" name="ValleyOathSurvivesReload" fullname="CultivationGame.Tests.SessionLifecycleTests.ValleyOathSurvivesReload" methodname="ValleyOathSurvivesReload" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="780627436" result="Passed" start-time="2026-12-15 09:36:21Z" end-time="2026-12-15 09:36:23Z" duration="1.707907" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\a3accc0f-f15e-4ee2-91d7-0cad27475d55.json
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+            <test-case id="1061" name="Workshop_CommissionSurvivesTravelAndRewardsOnlyOnce" fullname="CultivationGame.Tests.SessionLifecycleTests.Workshop_CommissionSurvivesTravelAndRewardsOnlyOnce" methodname="Workshop_CommissionSurvivesTravelAndRewardsOnlyOnce" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="659108183" result="Passed" start-time="2026-12-15 09:36:23Z" end-time="2026-12-15 09:37:20Z" duration="57.427582" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\07fdb52b-caf4-485e-9ff7-82882b0c8854.json
+[SaveManager] Machine 'Furnace' had no GUID — assigning one now.
+[SaveManager] Machine 'QiConduit' had no GUID — assigning one now.
+Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\07fdb52b-caf4-485e-9ff7-82882b0c8854.json
+Spiel gespeichert unter: C:/Users/trs13/AppData/Local/Temp/DefaultCompany/No AI Cultivation\07fdb52b-caf4-485e-9ff7-82882b0c8854.json
+There can be only one active Event System.
+Cannot find matching control scheme for Player (all control schemes are already paired to matching devices)
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+[MS_StylizedTreeCollision] (Runtime) Removed collider from LOD0: SM_ChinaPina01_LOD0
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1082" name="TraversalCourseTests" fullname="CultivationGame.Tests.TraversalCourseTests" classname="CultivationGame.Tests.TraversalCourseTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-12-15 09:37:20Z" end-time="2026-12-15 09:39:05Z" duration="104.139580" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1090" name="Beam_NarrowPathWithGap_IsCrossedWithOneJump" fullname="CultivationGame.Tests.TraversalCourseTests.Beam_NarrowPathWithGap_IsCrossedWithOneJump" methodname="Beam_NarrowPathWithGap_IsCrossedWithOneJump" classname="CultivationGame.Tests.TraversalCourseTests" runstate="Runnable" seed="777637894" result="Passed" start-time="2026-12-15 09:37:20Z" end-time="2026-12-15 09:37:30Z" duration="9.769899" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1088" name="Downhill30_StaysGroundedWithoutFallFlicker" fullname="CultivationGame.Tests.TraversalCourseTests.Downhill30_StaysGroundedWithoutFallFlicker" methodname="Downhill30_StaysGroundedWithoutFallFlicker" classname="CultivationGame.Tests.TraversalCourseTests" runstate="Runnable" seed="494473666" result="Passed" start-time="2026-12-15 09:37:30Z" end-time="2026-12-15 09:37:32Z" duration="1.550232" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1086" name="Jump_WorksWhileStandingOnAPlacedMachine" fullname="CultivationGame.Tests.TraversalCourseTests.Jump_WorksWhileStandingOnAPlacedMachine" methodname="Jump_WorksWhileStandingOnAPlacedMachine" classname="CultivationGame.Tests.TraversalCourseTests" runstate="Runnable" seed="1792599655" result="Passed" start-time="2026-12-15 09:37:32Z" end-time="2026-12-15 09:37:33Z" duration="1.228786" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1089" name="Ledges_DropsLandSafely_And_TowerDropIsHardLanding" fullname="CultivationGame.Tests.TraversalCourseTests.Ledges_DropsLandSafely_And_TowerDropIsHardLanding" methodname="Ledges_DropsLandSafely_And_TowerDropIsHardLanding" classname="CultivationGame.Tests.TraversalCourseTests" runstate="Runnable" seed="1178097220" result="Passed" start-time="2026-12-15 09:37:33Z" end-time="2026-12-15 09:37:46Z" duration="12.726046" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1087" name="Slopes_UpTo40Degrees_AreClimbed_And50DegreesIsNot" fullname="CultivationGame.Tests.TraversalCourseTests.Slopes_UpTo40Degrees_AreClimbed_And50DegreesIsNot" methodname="Slopes_UpTo40Degrees_AreClimbed_And50DegreesIsNot" classname="CultivationGame.Tests.TraversalCourseTests" runstate="Runnable" seed="1208828886" result="Passed" start-time="2026-12-15 09:37:46Z" end-time="2026-12-15 09:38:07Z" duration="20.984230" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1084" name="Stairs_EveryClimbableStepHeight_IsClimbedWhileSprinting" fullname="CultivationGame.Tests.TraversalCourseTests.Stairs_EveryClimbableStepHeight_IsClimbedWhileSprinting" methodname="Stairs_EveryClimbableStepHeight_IsClimbedWhileSprinting" classname="CultivationGame.Tests.TraversalCourseTests" runstate="Runnable" seed="2144004889" result="Passed" start-time="2026-12-15 09:38:07Z" end-time="2026-12-15 09:38:22Z" duration="15.231328" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1083" name="Stairs_EveryStepHeight_IsClimbedAndDescendedWithoutJumping" fullname="CultivationGame.Tests.TraversalCourseTests.Stairs_EveryStepHeight_IsClimbedAndDescendedWithoutJumping" methodname="Stairs_EveryStepHeight_IsClimbedAndDescendedWithoutJumping" classname="CultivationGame.Tests.TraversalCourseTests" runstate="Runnable" seed="1013157210" result="Passed" start-time="2026-12-15 09:38:22Z" end-time="2026-12-15 09:38:45Z" duration="22.765644" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1085" name="StandingStill_OnStairsAndSlope_DoesNotSlide" fullname="CultivationGame.Tests.TraversalCourseTests.StandingStill_OnStairsAndSlope_DoesNotSlide" methodname="StandingStill_OnStairsAndSlope_DoesNotSlide" classname="CultivationGame.Tests.TraversalCourseTests" runstate="Runnable" seed="2005817015" result="Passed" start-time="2026-12-15 09:38:45Z" end-time="2026-12-15 09:38:59Z" duration="13.845738" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1091" name="TurnInPlace_ReversesFacingQuicklyWithoutDrift" fullname="CultivationGame.Tests.TraversalCourseTests.TurnInPlace_ReversesFacingQuicklyWithoutDrift" methodname="TurnInPlace_ReversesFacingQuicklyWithoutDrift" classname="CultivationGame.Tests.TraversalCourseTests" runstate="Runnable" seed="498556941" result="Passed" start-time="2026-12-15 09:38:59Z" end-time="2026-12-15 09:39:00Z" duration="1.006262" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1092" name="Walls_HalfMetreWallBlocksWalking_AndIsJumpedOver" fullname="CultivationGame.Tests.TraversalCourseTests.Walls_HalfMetreWallBlocksWalking_AndIsJumpedOver" methodname="Walls_HalfMetreWallBlocksWalking_AndIsJumpedOver" classname="CultivationGame.Tests.TraversalCourseTests" runstate="Runnable" seed="340179163" result="Passed" start-time="2026-12-15 09:39:00Z" end-time="2026-12-15 09:39:05Z" duration="5.014682" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:\Users\trs13\OneDrive\Dokumente\Cultivation Games\Unity\No AI Cultivation\ArtSource\Playtests\Tests-PlayMode.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

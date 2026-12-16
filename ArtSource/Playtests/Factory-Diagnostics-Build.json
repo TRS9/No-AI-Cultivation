@@ -1,0 +1,22 @@
+{
+  "result": "Succeeded",
+  "outputPath": "C:/Users/trs13/OneDrive/Dokumente/Cultivation Games/Unity/No AI Cultivation/Builds/FactoryUpdate/PrisonRealm.exe",
+  "totalSizeBytes": 602753388,
+  "buildTimeMs": 80304,
+  "totalWarnings": 12,
+  "totalErrors": 0,
+  "warnings": [
+    "Pipeline: No RuntimePipelineConfig asset found (Project Settings > Pipeline > Runtime). Pipeline will be disabled in Player builds.",
+    "Shader warning in 'Shader Graphs/S_Rock': pow(f, e) will not work for negative f, use abs(f) or conditionally handle negative values if you expect them at Assets/SoStylized/Environment/Rocks/Shaders/S_Rock.shadergraph(576) (on d3d11)",
+    "Shader warning in 'Shader Graphs/S_Rock': pow(f, e) will not work for negative f, use abs(f) or conditionally handle negative values if you expect them at Assets/SoStylized/Environment/Rocks/Shaders/S_Rock.shadergraph(4107) (on d3d11)",
+    "Shader warning in 'Shader Graphs/S_Rock': pow(f, e) will not work for negative f, use abs(f) or conditionally handle negative values if you expect them at Assets/SoStylized/Environment/Rocks/Shaders/S_Rock.shadergraph(6321) (on d3d11)",
+    "Shader warning in 'Shader Graphs/S_Rock': pow(f, e) will not work for negative f, use abs(f) or conditionally handle negative values if you expect them at Assets/SoStylized/Environment/Rocks/Shaders/S_Rock.shadergraph(7179) (on d3d11)",
+    "Shader warning in 'Polytope Studio/PT_Vegetation_Opaque_Shader': _FORWARD_PLUS shader keyword has been deprecated. Please update your shaders to use _CLUSTER_LIGHT_LOOP shader keyword instead, otherwise shader compilation times may be negatively affected. at /Users/trs13/OneDrive/Dokumente/Cultivation Games/Unity/No AI Cultivation/Library/PackageCache/com.unity.render-pipelines.universal@a6e30d1f59f5/ShaderLibrary/ForwardPlusKeyword.deprecated.hlsl(12)",
+    "Shader warning in 'Polytope Studio/PT_Vegetation_Opaque_Shader': \"UnityGBuffer.hlsl\" is deprecated in 6.1! Please upgrade your shaders to include \"GBufferOutput.hlsl\" or \"GBufferInput.hlsl\" instead!",
+    "Shader warning in 'Polytope Studio/PT_Vegetation_Foliage_Shader': _FORWARD_PLUS shader keyword has been deprecated. Please update your shaders to use _CLUSTER_LIGHT_LOOP shader keyword instead, otherwise shader compilation times may be negatively affected. at /Users/trs13/OneDrive/Dokumente/Cultivation Games/Unity/No AI Cultivation/Library/PackageCache/com.unity.render-pipelines.universal@a6e30d1f59f5/ShaderLibrary/ForwardPlusKeyword.deprecated.hlsl(12)",
+    "Shader warning in 'Hidden/Hidden/Terrain/Terrain Simple_BaseMapGen': implicit truncation of vector type at Simple.shadergraph(809) (on d3d11)",
+    "Shader warning in 'Hidden/Hidden/Terrain/Terrain Simple_BaseMapGen': implicit truncation of vector type at Simple.shadergraph(1624) (on d3d11)",
+    "Shader warning in 'Polytope Studio/PT_Rock_Shader': _FORWARD_PLUS shader keyword has been deprecated. Please update your shaders to use _CLUSTER_LIGHT_LOOP shader keyword instead, otherwise shader compilation times may be negatively affected. at /Users/trs13/OneDrive/Dokumente/Cultivation Games/Unity/No AI Cultivation/Library/PackageCache/com.unity.render-pipelines.universal@a6e30d1f59f5/ShaderLibrary/ForwardPlusKeyword.deprecated.hlsl(12)",
+    "Shader warning in 'Polytope Studio/PT_Rock_Shader': \"UnityGBuffer.hlsl\" is deprecated in 6.1! Please upgrade your shaders to include \"GBufferOutput.hlsl\" or \"GBufferInput.hlsl\" instead!"
+  ]
+}

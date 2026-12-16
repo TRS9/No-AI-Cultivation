@@ -1,0 +1,24 @@
+{
+    "name": "Game.Presentation",
+    "rootNamespace": "CultivationGame.UI",
+    "references": [
+        "Game.Core",
+        "Game.Data",
+        "Game.Simulation",
+        "Game.Gameplay",
+        "Game.Persistence",
+        "Unity.InputSystem",
+        "Unity.Properties",
+        "Unity.ugui",
+        "Unity.RenderPipelines.Core.Runtime"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

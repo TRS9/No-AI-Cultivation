@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a2473de51614a5aa641fe17791a8324, type: 3}
+  m_Name: DeepIronNode
+  m_EditorClassIdentifier: Game.Data::CultivationGame.Data.OreVeinData
+  veinName: Deep Iron Node
+  description: An iron seam that runs deeper than any pick can follow. Slow to work,
+    but it will never run dry.
+  icon: {fileID: 0}
+  veinColor: {r: 0.55, g: 0.58, b: 0.62, a: 1}
+  resource: {fileID: 11400000, guid: 98407529277e04a42886f1dc6beb7720, type: 2}
+  kind: 1
+  totalYield: 0
+  yieldPerExtraction: 1
+  canRespawn: 0
+  respawnTimeSeconds: 600
+  prefab: {fileID: 5408596954486789598, guid: 3180ddbc10c4eb24c8f67629877a4020, type: 3}
+  requiredRealm: {fileID: 0}

@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 249dc837571f2914c87bd740b5bb575c, type: 3}
+  m_Name: RefineIronMarrowPill
+  m_EditorClassIdentifier: 
+  recipeId: d5912e8c16b646f6ad0ec7985b351e89
+  recipeName: Refine Iron Marrow Pill
+  description: 'Cultivation production: Refine Iron Marrow Pill. Feed this stage
+    from storage or an upstream machine.'
+  hideFromPlayerMenu: 0
+  inputs:
+  - item: {fileID: 11400000, guid: 82d1bc56afc746ecac9946bd85a39065, type: 2}
+    amount: 3
+  - item: {fileID: 11400000, guid: 24387b31d928e3b4999891665b716bb4, type: 2}
+    amount: 2
+  outputs:
+  - item: {fileID: 11400000, guid: 31e6f939e6674ecba55ea1392465740b, type: 2}
+    amount: 1
+  craftingDuration: 35
+  requiredMachine: 0
+  requiredRealm: {fileID: 11400000, guid: 1cef270aa9c5fe449b6d27945d285364, type: 2}
+  isAlternate: 0
+  _category: 0
+  successRate: 1
+  qiCost: 5

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 478acae477139eb409927ed146851227, type: 3}
+  m_Name: IronDust
+  m_EditorClassIdentifier: 
+  itemId: iron_dust
+  stackSize: 100
+  description: Coarse iron powder from the crusher. Smelts cleanly.
+  qiValue: 12
+  icon: {fileID: 21300000, guid: 374e36cc9223eb64d95edfcf204b921f, type: 3}
+  collectionEffect: {fileID: 0}
+  itemType: 2
+  materialName: Iron Powder
+  materialColor: {r: 0.42, g: 0.42, b: 0.45, a: 1}

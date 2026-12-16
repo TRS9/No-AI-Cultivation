@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 249dc837571f2914c87bd740b5bb575c, type: 3}
+  m_Name: DistillIronEssence
+  m_EditorClassIdentifier: Game.Data::CultivationGame.Data.RecipeData
+  recipeId: c81987110e66ff749bd0a447a7193869
+  recipeName: Distill Iron Essence
+  description: Cook iron dust until its spirit separates out.
+  hideFromPlayerMenu: 0
+  inputs:
+  - item: {fileID: 11400000, guid: 549b25deba484c239fc5a299b58eed1c, type: 2}
+    amount: 4
+  outputs:
+  - item: {fileID: 11400000, guid: 6432a538d364a26b5135f270f7f2baea, type: 2}
+    amount: 1
+  craftingDuration: 20
+  requiredMachine: 4
+  requiredRealm: {fileID: 11400000, guid: 1cef270aa9c5fe449b6d27945d285364, type: 2}
+  isAlternate: 0
+  _category: 0
+  successRate: 1
+  qiCost: 0

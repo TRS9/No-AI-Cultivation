@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aec5fee4d888ffc4dad11632e7687ac7, type: 3}
+  m_Name: Ascension_Initial
+  m_EditorClassIdentifier: Game.Data::CultivationGame.Data.RealmDefinition
+  realmName: Ascension Initial
+  realmIndex: 21
+  majorRealm: 6
+  description: Reach the limits of the prison realm.
+  qiThreshold: 960000
+  qiCeiling: 0
+  baseQiRate: 9600
+  meridianCap: 0
+  bathRequirements: []
+  spiritSenseRange: 82
+  subStage: 1
+  baseDamage: 135
+  baseDefense: 52
+  staminaBonus: 104
+  grantsQiLeap: 1
+  unlockText: 
+  nextRealm: {fileID: 11400000, guid: 1b9800a2683eb274da1fbce308899dee, type: 2}

@@ -12,9 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 478acae477139eb409927ed146851227, type: 3}
   m_Name: JadeFragment
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.RawMaterialData
+  itemId: ee8df79f2359db829a32eb03a8c510f9
+  stackSize: 100
   description: A smooth fragment of spirit jade, prized by cultivators.
   qiValue: 20
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 405fbee2339caa84a80f29a2e6a1de84, type: 3}
   collectionEffect: {fileID: 0}
   itemType: 2
   materialName: Jade Fragment

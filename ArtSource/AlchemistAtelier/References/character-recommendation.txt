@@ -1,0 +1,155 @@
+Looking at your current in-engine screenshot next to your reference and the target anime look, the gap isn't just about textures—it comes down to anime proportions, stylized hair clumps, silhouette layering, and NPR (Non-Photorealistic Rendering) shading in Unity.   
+JPG
++ 2
+
+Phase 1: Proportions & Base Mesh (Blender)
+Your current character has a very cylindrical torso, high shoulders, and a flat, narrow head. The Genshin aesthetic relies on stylized, slightly heroic anime proportions.   
+JPG
+
+Head & Neck:
+
+Widen the cranium and taper the jaw down to a soft, rounded V-shape.   
+JPG
+
+Make the neck thinner and slightly longer than realistic human anatomy; anime head meshes connect cleanly behind the jawline rather than sloping sharply into traps.
+
+Torso & Silhouette:
+
+Taper the ribcage into a narrower waist. The wide belt/sash must cinch the silhouette inward so the tunic flares outward below the hips.   
+JPG
+
+Angle the clavicle naturally down into relaxed shoulders (A-pose) instead of straight horizontal bars.
+
+Facial Geometry for Cel-Shading:
+
+Keep the front of the face relatively flat. In anime models, cheeks and the bridge of the nose are kept flush; the nose is typically modeled as a tiny protruding triangle or even just a painted normal/shadow to prevent standard 3D lights from casting ugly, diagonal nose shadows across the cheeks.   
+JPG
+
+Phase 2: Hair as Stylized Clumps (Not Flat Planes)
+Genshin hair is made of chunky, sculpted polygon volumes with tapered tips, not thin cards or simple blocky extrusions.   
+JPG
+
+Curve-to-Mesh Modeling:
+
+Add a Bezier curve (Shift + A > Curve > Bezier).
+
+In the Curve settings, set the Geometry > Bevel Object to a secondary closed Bezier circle or a diamond profile shape (Curve Profile).
+
+Use Alt + S on individual curve vertices to taper the tips and fatten the middle of each lock.
+
+Layering the Hairstyle:
+
+Bangs & Frame: Build 4–6 distinct locks framing the forehead and temples.   
+JPG
+
+Top Bun: Model the traditional topknot/hair-stick element as a separate dense mesh pinned into the skull.   
+JPG
++ 1
+
+Flowing Back Hair: Drop large, twisting ribbon locks down behind the shoulders.   
+JPG
++ 1
+
+Smooth Shading Normals:
+
+Hair clumps get jagged dark edges if left with raw vertex normals. Add a simple sphere engulfing the head, add a Data Transfer Modifier to the hair, and project the sphere’s normals onto the hair (Face Corner Data > Custom Normal). This gives the entire hair mass soft, volumetric light pooling.
+
+Phase 3: Clothing & Prop Depth
+Your current model has the apron and tunic visually merging with the legs. In the reference, this is a distinct multi-layered apothecary outfit.   
+JPG
++ 1
+
+Outer Vest & Under-Robe:
+
+Model the dark green under-robe, the deep blue vest crossover, and the outer leather utility apron as three distinct mesh layers.   
+JPG
++ 1
+
+Extrude borders (Alt + E along normals) so each hemline has visible physical thickness and casts a drop shadow onto the layer beneath it.
+
+Accessory Placement:
+
+Vials & Bottles: Model low-poly cylindrical glass vials with cork stoppers hanging on the right side of the utility belt. Set their material in Unity to an unlit alpha-blend shader with high specular rim light.   
+JPG
++ 1
+
+Mortar/Pestle & Pouches: Place the small bowl and leather pouches on the diagonal shoulder strap and waistline to break up the flat vertical lines of the body.   
+JPG
++ 1
+
+Herb Bunches: Model dried herb bundles using 2–3 intersecting crossed quads with an alpha-cutout texture attached under the apron trim.   
+JPG
++ 1
+
+Phase 4: Texturing & Hand-Painted UVs
+Genshin models use mostly unlit diffuse textures with subtle hand-painted gradients, relying on shaders rather than heavy PBR maps.
+
+Soft Vertical Gradients:
+
+Apply a subtle top-to-bottom ambient gradient on fabrics (darker toward the lower hem, brighter toward the shoulders and chest). This gives depth without relying on scene lighting.   
+JPG
+
+Trim & Gold Embellishments:
+
+Paint clean gold lining along the edges of the navy vest and green skirt cuffs using crisp vectors or high-res texture painting.   
+JPG
+
+Face & Eyes:
+
+The eyes are the focal point of the style. Paint large, detailed irises with a gradient (dark teal top to bright cyan/yellow bottom) and sharp white specular dots.   
+JPG
+
+Keep the mouth and eyebrows as clean line-art texture elements or separate floating 2D mesh strips placed 0.5 mm in front of the face to avoid texture blurring.
+
+Phase 5: Unity Shading & Outlines (The Crucial Step)
+The reason your model currently looks flat and clay-like is Unity’s default Standard/Lit shader. Anime characters require a dedicated Toon/Cel shader.   
+JPG
+
+Use Unity Toon Shader (UTS) or Flat Kit:
+
+In URP, install the official Unity Toon Shader package (com.unity.toonshader) or download an open-source Genshin URP Shader.
+
+Step Shading (Ramp):
+
+Replace smooth Lambertian falloff with a 2-step color ramp: Light Color → Shadow Color.
+
+Tint the shadow zone with a cool, desaturated tone (cool navy/slate for clothing, soft peach/coral for skin) rather than letting Unity default to muddy black.   
+JPG
+
+Inverted Hull Outlines:
+
+To get the crisp black line-art outline seen in Genshin:   
+JPG
+
+In your shader, add a second pass: Cull Front, extrude vertex positions along their normals by a tiny fraction (e.g., 0.002), and output a solid dark color (dark brown for skin, dark navy for clothes).
+
+Crucial Fix: Ensure your mesh has smoothed normals; split hard edges will cause the outline to crack open at seams.
+
+Face Shadow Map (SDF):
+
+To prevent ugly nose shadows when rotating the character relative to the sun, anime shaders use a Light-Direction check against a pre-baked LightMap/SDF of the face to reveal shadows symmetrically across the cheeks.
+
+Summary Checklist to Transform the Character
+Step	Action in Blender	Action in Unity
+Silhouette	
+Narrow waist, widen upper chest, taper jaw to anime V-shape. 
+JPG
+
+Check silhouette against background lighting.
+Hair	
+Replace flat polygons with tapered 3D curve strands and a topknot. 
+JPG
+
+Apply hair normal smoothing to avoid facet shadows.
+Gear	
+Model separate 3D meshes for pouches, bottles, and herb sprigs. 
+JPG
++ 1
+
+Setup dynamic/spring bones on tassels and potions.
+Materials	
+Hand-paint clean line borders, gold trim, and ambient gradients. 
+JPG
+
+Switch material from Standard Lit to Toon/Cel Shader.
+Inking	Ensure watertight mesh with smoothed vertex normals.	Enable Inverted Hull Outline pass.

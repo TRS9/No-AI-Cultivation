@@ -1,0 +1,49 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Template name="InspectSlot" src="InspectSlot.uxml"/>
+    <Style src="../Global.uss"/>
+    <Style src="MachineInspect.uss"/>
+    <ui:VisualElement name="MachineInspectPanel" class="overlay-scrim" style="display: none;">
+        <ui:VisualElement class="panel-card inspect-card">
+            <ui:VisualElement class="panel-header">
+                <ui:Label text="Machine" name="InspectMachineName" class="panel-title inspect-name"/>
+                <ui:Button text="✕" name="InspectCloseButton" class="close-btn"/>
+            </ui:VisualElement>
+
+            <ui:ScrollView name="InspectScroll" class="inspect-scroll">
+            <ui:Label text="Status: Ready" name="InspectStatus" class="inspect-status"/>
+            <ui:Label text="Power: --" name="InspectPower" class="inspect-power"/>
+
+            <ui:ProgressBar value="0" title="Idle" name="InspectProgress" class="inspect-progress"/>
+            <ui:Label text="Time: --" name="InspectTime" class="inspect-time"/>
+
+            <ui:Label text="Recipe: none selected" name="InspectRecipe"/>
+            <ui:DropdownField label="Recipe" name="InspectRecipeDropdown"/>
+
+            <ui:VisualElement name="InspectPipeControls" class="pipe-filter-controls">
+                <ui:Label text="PIPE ROUTING" class="inspect-heading"/>
+                <ui:Label name="InspectPipeRoute" class="pipe-filter-hint"/>
+                <ui:Label text="Choose one cargo type, or Any item. Existing cargo stays safe; use Take all to clear a blocked buffer." name="InspectPipeHint" class="pipe-filter-hint"/>
+                <ui:DropdownField label="Filter" name="InspectPipeFilterDropdown"/>
+                <ui:Button text="Clear filter" name="InspectPipeClearButton" class="action-btn action-btn--secondary"/>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="inspect-columns">
+                <ui:VisualElement class="inspect-column">
+                    <ui:Label text="INPUT" name="InspectInputHeading" class="inspect-heading"/>
+                    <ui:VisualElement name="InspectInputSlots" class="slot-container"/>
+                </ui:VisualElement>
+                <ui:VisualElement name="InspectOutputColumn" class="inspect-column inspect-column--right">
+                    <ui:Label text="OUTPUT" class="inspect-heading"/>
+                    <ui:VisualElement name="InspectOutputSlots" class="slot-container"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            </ui:ScrollView>
+            <ui:VisualElement class="inspect-actions">
+                <ui:Button text="Standby" name="InspectStandby" class="action-btn"/>
+                <ui:Button text="+  Insert inputs" name="InspectTransferIn" class="action-btn"/>
+                <ui:Button text="Take all" name="InspectEmptyButton" class="action-btn"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 249dc837571f2914c87bd740b5bb575c, type: 3}
+  m_Name: DistillWaterEssence
+  m_EditorClassIdentifier: Game.Data::CultivationGame.Data.RecipeData
+  recipeId: 5b7de093ff76f3e48b346d9859bc29ba
+  recipeName: Distill Water Essence
+  description: A crystal shard sweats its stored moisture under slow heat.
+  hideFromPlayerMenu: 0
+  inputs:
+  - item: {fileID: 11400000, guid: df17d67ba526ec27d44d0c72728cffe9, type: 2}
+    amount: 1
+  - item: {fileID: 11400000, guid: 549b25deba484c239fc5a299b58eed1c, type: 2}
+    amount: 2
+  outputs:
+  - item: {fileID: 11400000, guid: 558be4ec4d7bf1c4282d6f255adfb60c, type: 2}
+    amount: 1
+  craftingDuration: 25
+  requiredMachine: 4
+  requiredRealm: {fileID: 11400000, guid: 3725f5944c9cbb84cb438b87cea13f1b, type: 2}
+  isAlternate: 0
+  _category: 0
+  successRate: 1
+  qiCost: 0

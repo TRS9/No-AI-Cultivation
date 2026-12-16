@@ -8,7 +8,6 @@ namespace CultivationGame.Core
     public static class CultivationBuffs
     {
         public static float MeditationRateMultiplier { get; set; } = 1f;
-        public static float BreakthroughBonus { get; set; } = 0f;
 
         // Combat Buffs (Phase 8) — multiplier base is 1, pills add/remove deltas
         public static float DamageMultiplier { get; set; } = 1f;
@@ -19,7 +18,6 @@ namespace CultivationGame.Core
         public static void ResetAll()
         {
             MeditationRateMultiplier = 1f;
-            BreakthroughBonus = 0f;
             DamageMultiplier = 1f;
             DefenseMultiplier = 1f;
             SpeedMultiplier = 1f;

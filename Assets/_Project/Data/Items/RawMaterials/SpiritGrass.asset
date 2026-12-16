@@ -12,9 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 478acae477139eb409927ed146851227, type: 3}
   m_Name: SpiritGrass
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.RawMaterialData
+  itemId: 5ed67cec301d0554dacf72c0a381cc3f
+  stackSize: 100
   description: SpiritGrass
   qiValue: 0
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 46b05476a87555b42be45a155627d2ec, type: 3}
   collectionEffect: {fileID: 0}
   itemType: 2
   materialName: SpiritGrass

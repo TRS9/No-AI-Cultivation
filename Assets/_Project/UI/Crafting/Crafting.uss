@@ -1,0 +1,157 @@
+/* =============================================================================
+   Alchemy / crafting panel.
+   ========================================================================== */
+
+#CraftingPanel {
+    width: 780px;
+    height: 520px;
+    max-width: 95%;
+    max-height: 90%;
+    background-color: var(--ink-800);
+}
+
+#CraftingLeft { flex-shrink: 0; }
+#CraftingRight { min-width: 0; padding-right: var(--sp-2); }
+
+/* ===== Recipe list ===== */
+.recipe-slot {
+    padding: var(--sp-2) var(--sp-3);
+    border-bottom-width: 1px;
+    border-bottom-color: var(--gold-line);
+    color: var(--text-soft);
+    font-size: var(--fs-md);
+    transition-property: background-color, color;
+    transition-duration: 0.12s;
+}
+
+.recipe-slot:hover {
+    background-color: var(--gold-wash);
+    color: var(--gold);
+}
+
+.recipe-slot--selected {
+    background-color: var(--gold-wash-strong);
+}
+
+/* Unaffordable recipes stay legible — dimmed, never hidden, so the player can
+   still read what they are working toward. */
+.recipe-slot--disabled {
+    color: var(--text-muted);
+}
+
+#RecipeList .unity-collection-view__item--selected {
+    background-color: var(--gold-wash-strong);
+}
+
+#RecipeList .unity-collection-view__item--selected .recipe-slot {
+    color: var(--gold-bright);
+}
+
+/* ===== Recipe detail ===== */
+#RecipeName {
+    font-size: var(--fs-xl);
+    -unity-font-style: bold;
+    color: var(--gold);
+    letter-spacing: var(--track-label);
+    padding-right: 38px;
+    white-space: normal;
+    margin-bottom: var(--sp-2);
+}
+
+#RecipeDesc {
+    font-size: var(--fs-md);
+    color: var(--text-soft);
+    white-space: normal;
+    margin-bottom: var(--sp-3);
+}
+
+#RecipeInputs, #RecipeOutputs {
+    font-size: var(--fs-md);
+    color: var(--text);
+    white-space: normal;
+    margin-bottom: var(--sp-3);
+}
+
+/* Duration · Qi · success rate. */
+.craft-facts {
+    font-size: var(--fs-sm);
+    color: var(--gold-dim);
+    letter-spacing: 0.5px;
+    margin-bottom: var(--sp-3);
+    white-space: normal;
+}
+
+/* Why you cannot craft this yet. Warn-coloured so it reads as a blocker. */
+.craft-requirements {
+    font-size: var(--fs-sm);
+    color: var(--warn);
+    margin-bottom: var(--sp-3);
+    white-space: normal;
+}
+
+.craft-section-title {
+    font-size: var(--fs-sm);
+    -unity-font-style: bold;
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin-bottom: var(--sp-1);
+}
+
+/* ===== Craft button ===== */
+.craft-btn {
+    padding: var(--sp-2) var(--sp-5);
+    font-size: var(--fs-lg);
+    -unity-font-style: bold;
+    letter-spacing: var(--track-label);
+    background-color: var(--gold);
+    color: var(--text-ink);
+    border-radius: var(--r-md);
+    border-width: 1px;
+    border-color: var(--gold-bright);
+    align-self: flex-start;
+    transition-property: background-color, scale;
+    transition-duration: 0.15s;
+}
+
+.craft-btn:hover {
+    background-color: var(--gold-bright);
+    scale: 1.02;
+}
+
+.craft-btn:disabled {
+    background-color: var(--ink-700);
+    color: var(--text-muted);
+    border-color: var(--jade-line);
+}
+
+/* ===== Craft progress ===== */
+#CraftProgress {
+    height: 20px;
+    margin-top: var(--sp-2);
+}
+
+#CraftProgress .unity-progress-bar__progress {
+    background-color: var(--jade);
+}
+
+#CraftProgress .unity-progress-bar__background {
+    background-color: var(--well);
+}
+
+/* ===== Recipe search ===== */
+.recipe-search {
+    margin-bottom: var(--sp-2);
+}
+
+.recipe-search > .unity-text-field__input {
+    background-color: var(--well);
+    border-color: var(--jade-line);
+    border-width: 1px;
+    border-radius: var(--r-sm);
+    color: var(--text);
+    padding: var(--sp-1) var(--sp-2);
+}
+
+.recipe-search:focus > .unity-text-field__input {
+    border-color: var(--gold-line-strong);
+}

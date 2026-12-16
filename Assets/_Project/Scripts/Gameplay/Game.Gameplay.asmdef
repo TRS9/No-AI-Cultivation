@@ -1,0 +1,22 @@
+{
+    "name": "Game.Gameplay",
+    "rootNamespace": "CultivationGame.Player",
+    "references": [
+        "Game.Core",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Game.Data",
+        "Game.Simulation",
+        "Unity.InputSystem",
+        "Unity.Cinemachine",
+        "Unity.AI.Navigation"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

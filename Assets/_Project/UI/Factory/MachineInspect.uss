@@ -1,0 +1,200 @@
+/* =============================================================================
+   Machine inspect panel.
+   `.close-btn` and `.action-btn` used to be redefined here — as a solid red
+   square and a lilac pill — so the same class looked different depending on
+   which stylesheet won. Both now come from Global.uss; this file only carries
+   what is genuinely specific to inspecting a machine.
+   ========================================================================== */
+
+/* Chrome comes from .panel-card; only the width is specific to this panel. */
+.inspect-card {
+    width: 600px;
+    max-height: 90%;
+}
+
+.inspect-scroll { min-height: 0; flex-shrink: 1; }
+.inspect-scroll .unity-scroll-view__content-container { padding-right: 6px; }
+.inspect-scroll .unity-scroll-view__content-container > * { flex-shrink: 0; }
+.inspect-card > .panel-header, .inspect-actions { flex-shrink: 0; }
+
+.inspect-progress .unity-progress-bar__title { color: var(--text); -unity-font-style: bold; }
+#InspectRecipeDropdown .unity-base-popup-field__arrow { -unity-background-image-tint-color: var(--text-soft); }
+
+/* The machine's name is a panel title, not a bespoke 18px gold label. */
+.inspect-name {
+    letter-spacing: var(--track-label);
+}
+
+.inspect-status {
+    font-size: var(--fs-md);
+    -unity-font-style: bold;
+    color: var(--text);
+    margin-bottom: var(--sp-1);
+}
+
+.inspect-power {
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+    margin-bottom: var(--sp-2);
+}
+
+.inspect-progress {
+    height: 20px;
+    margin-bottom: var(--sp-1);
+}
+
+.inspect-progress .unity-progress-bar__progress {
+    background-color: var(--jade);
+}
+
+.inspect-time {
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+    margin-bottom: var(--sp-3);
+}
+
+.inspect-columns {
+    flex-direction: row;
+    justify-content: space-between;
+    margin-top: var(--sp-3);
+}
+
+.inspect-column {
+    flex: 1;
+    min-width: 0;
+    margin-right: var(--sp-2);
+}
+
+/* UI Toolkit has no :last-child, so the right-hand column is tagged. */
+.inspect-column--right {
+    margin-right: 0;
+    margin-left: var(--sp-2);
+}
+
+.inspect-actions {
+    flex-direction: row;
+    justify-content: space-between;
+    margin-top: var(--sp-3);
+    padding-top: var(--sp-3);
+    border-top-width: 1px;
+    border-top-color: var(--gold-line);
+}
+
+#InspectRecipeDropdown {
+    margin-bottom: var(--sp-3);
+}
+
+.slot-container {
+    min-height: 40px;
+    background-color: var(--well);
+    border-radius: var(--r-md);
+    padding: var(--sp-1);
+}
+
+.inspect-slot {
+    flex-direction: row;
+    align-items: center;
+    padding: var(--sp-1);
+    margin-bottom: 2px;
+    background-color: var(--ink-700);
+    border-width: 1px;
+    border-color: var(--jade-line);
+    border-radius: var(--r-sm);
+}
+
+.inspect-slot__icon {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    margin-right: var(--sp-2);
+}
+
+.inspect-slot__label {
+    flex-shrink: 1;
+    min-width: 0;
+    white-space: normal;
+    font-size: var(--fs-md);
+    color: var(--text);
+}
+
+/* Two classes, so this beats .inspect-slot__label's colour. A bare .is-bad would
+   lose: both are single-class selectors and this stylesheet loads after Global. */
+.inspect-slot__label.is-bad {
+    color: var(--bad);
+}
+
+.inspect-slot__empty {
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+    -unity-text-align: middle-center;
+    padding: var(--sp-2);
+}
+
+/* Section heading above the input / output wells. */
+.inspect-heading {
+    font-size: var(--fs-sm);
+    -unity-font-style: bold;
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin-bottom: var(--sp-1);
+}
+
+#InspectRecipe { white-space: normal; color: var(--text-soft); }
+#InspectStatus, #InspectPower { white-space: normal; }
+
+#InspectRecipeDropdown { min-width: 0; max-width: 100%; }
+#InspectRecipeDropdown .unity-base-field__label {
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+    min-width: 70px;
+    width: 70px;
+}
+#InspectRecipeDropdown .unity-base-field__input {
+    min-width: 0;
+    flex-grow: 1;
+    flex-shrink: 1;
+    width: 0;
+    background-color: var(--well);
+    border-color: var(--jade-line);
+    border-width: 1px;
+    border-radius: var(--r-sm);
+    color: var(--text);
+}
+#InspectRecipeDropdown .unity-base-field__input:hover {
+    border-color: var(--gold-line-strong);
+}
+
+.pipe-filter-controls {
+    margin-top: var(--sp-2);
+    padding: var(--sp-2);
+    background-color: var(--well);
+    border-left-width: 2px;
+    border-left-color: var(--jade);
+    border-radius: var(--r-sm);
+}
+
+.pipe-filter-hint {
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+    white-space: normal;
+    margin-bottom: var(--sp-2);
+}
+
+#InspectPipeFilterDropdown { margin-bottom: var(--sp-1); }
+#InspectPipeFilterDropdown .unity-base-field__label {
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+    min-width: 70px;
+    width: 70px;
+}
+#InspectPipeFilterDropdown .unity-base-field__input {
+    min-width: 0;
+    flex-grow: 1;
+    flex-shrink: 1;
+    width: 0;
+    background-color: var(--ink-700);
+    border-color: var(--jade-line);
+    border-width: 1px;
+    border-radius: var(--r-sm);
+    color: var(--text);
+}

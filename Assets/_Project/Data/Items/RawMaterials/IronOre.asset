@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: IronOre
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.RawMaterialData
   itemId: iron_ore
+  stackSize: 100
   description: A dense grey mineral found in stone veins.
   qiValue: 10
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: f4e8f05e20d4f91428088d411e397802, type: 3}
   collectionEffect: {fileID: 0}
   itemType: 2
   materialName: Iron

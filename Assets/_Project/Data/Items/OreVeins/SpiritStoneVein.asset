@@ -16,10 +16,11 @@ MonoBehaviour:
   description: A glittering cluster of spirit stones.
   icon: {fileID: 0}
   veinColor: {r: 0.53333336, g: 0.6666667, b: 1, a: 1}
-  resource: {fileID: 11400000, guid: 193ebf2b768b7f449bd8bc2e55dc5d2c, type: 2}
+  resource: {fileID: 11400000, guid: d8df639c3447c24e517c6e03bb69f3f5, type: 2}
+  kind: 0
   totalYield: 50
   yieldPerExtraction: 1
   canRespawn: 1
   respawnTimeSeconds: 1800
-  prefab: {fileID: 0}
+  prefab: {fileID: 5408596954486789598, guid: 3180ddbc10c4eb24c8f67629877a4020, type: 3}
   requiredRealm: {fileID: 0}

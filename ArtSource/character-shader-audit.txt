@@ -1,0 +1,43 @@
+MATERIAL Assets/_Project/Characters/PrisonAlchemist/Materials/AlchemistPalette.mat | Cultivation/Painterly Surface
+MATERIAL Assets/_Project/Materials/Slice/CourseStone.mat | Cultivation/Painterly Surface
+MATERIAL Assets/_Project/Materials/Slice/MachineStone.mat | Cultivation/Painterly Surface
+MATERIAL Assets/_Project/Materials/Slice/MachineWood.mat | Cultivation/Painterly Surface
+MATERIAL Assets/_Project/Materials/Slice/TerraceStone.mat | Cultivation/Painterly Surface
+MATERIAL Assets/_Project/Resources/JadeWorkshop/Bronze.mat | Cultivation/Workshop/WorkshopSurface
+MATERIAL Assets/_Project/Resources/JadeWorkshop/Ember.mat | Cultivation/Workshop/WorkshopQi
+MATERIAL Assets/_Project/Resources/JadeWorkshop/Iron.mat | Cultivation/Workshop/WorkshopSurface
+MATERIAL Assets/_Project/Resources/JadeWorkshop/Ivory.mat | Cultivation/Workshop/WorkshopSurface
+MATERIAL Assets/_Project/Resources/JadeWorkshop/Porcelain.mat | Cultivation/Workshop/WorkshopSurface
+MATERIAL Assets/_Project/Resources/JadeWorkshop/Qi.mat | Cultivation/Workshop/WorkshopQi
+MATERIAL Assets/_Project/Resources/JadeWorkshop/Stone.mat | Cultivation/Workshop/WorkshopSurface
+MATERIAL Assets/_Project/Resources/JadeWorkshop/Wood.mat | Cultivation/Workshop/WorkshopSurface
+MATERIAL Assets/_Project/Resources/RealmVisuals/GateMist.mat | Cultivation/Realm Gate
+MATERIAL Assets/_Project/Resources/RealmVisuals/JadeWater.mat | Cultivation/Realm Water
+MATERIAL Assets/_Project/Resources/RealmVisuals/Meadow.mat | Cultivation/Meadow
+MATERIAL Assets/_Project/Resources/RealmVisuals/OutcropLichen.mat | Cultivation/Painterly Surface
+MATERIAL Assets/_Project/Resources/RealmVisuals/OutcropSlate.mat | Cultivation/Painterly Surface
+MATERIAL Assets/_Project/Resources/RealmVisuals/RealmSky.mat | Cultivation/Realm Sky
+MATERIAL Assets/_Project/Resources/RealmVisuals/ScholarBark.mat | Cultivation/Painterly Surface
+MATERIAL Assets/_Project/Resources/RealmVisuals/ScholarLeaves.mat | Cultivation/Painterly Surface
+MATERIAL Assets/_Project/Resources/RealmVisuals/Waystone.mat | Cultivation/Painterly Surface
+MATERIAL Assets/_Project/Shaders/Workshop/WorkshopQi.shadergraph | Cultivation/Workshop/WorkshopQi
+MATERIAL Assets/_Project/Shaders/Workshop/WorkshopSurface.shadergraph | Cultivation/Workshop/WorkshopSurface
+ACTOR PREFAB Assets/_Project/Prefab/World/PrisonGuard.prefab
+{"MonoBehaviour":{"m_Enabled":true,"m_EditorHideFlags":0,"m_Name":"","m_EditorClassIdentifier":"Game.Systems::CultivationGame.Systems.EnemyAI","enemyData":{"instanceID":0},"healthSystem":{"fileID":2401868540834431878,"guid":"40fb8343c11d5b3449a986cb4169fb6a","type":3},"alertRadius":12.0}}
+  PrisonGuard pos=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00) components=Transform,CapsuleCollider,NavMeshAgent,HealthSystem,EnemyAI,EnemyLoot,EnemyVisual,EnemyHealthBarUI
+  Body pos=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00) components=Transform
+  Torso pos=(0.00, 1.00, 0.00) scale=(0.70, 0.55, 0.55) components=Transform,MeshFilter,CapsuleCollider,MeshRenderer
+  Chestplate pos=(0.00, 1.15, 0.12) scale=(0.62, 0.50, 0.35) components=Transform,MeshFilter,BoxCollider,MeshRenderer
+  Head pos=(0.00, 1.75, 0.00) scale=(0.42, 0.42, 0.42) components=Transform,MeshFilter,SphereCollider,MeshRenderer
+  Helm pos=(0.00, 1.90, 0.00) scale=(0.48, 0.20, 0.48) components=Transform,MeshFilter,BoxCollider,MeshRenderer
+  EyeL pos=(-0.09, 1.78, 0.19) scale=(0.07, 0.07, 0.07) components=Transform,MeshFilter,SphereCollider,MeshRenderer
+  EyeR pos=(0.09, 1.78, 0.19) scale=(0.07, 0.07, 0.07) components=Transform,MeshFilter,SphereCollider,MeshRenderer
+  LegL pos=(-0.16, 0.40, 0.00) scale=(0.22, 0.40, 0.22) components=Transform,MeshFilter,CapsuleCollider,MeshRenderer
+  LegR pos=(0.16, 0.40, 0.00) scale=(0.22, 0.40, 0.22) components=Transform,MeshFilter,CapsuleCollider,MeshRenderer
+  WeaponArm pos=(0.42, 1.30, 0.00) scale=(1.00, 1.00, 1.00) components=Transform
+  Arm pos=(-0.42, -1.55, 0.00) scale=(0.18, 0.28, 0.18) components=Transform,MeshFilter,CapsuleCollider,MeshRenderer
+  Club pos=(-0.42, -1.85, 0.35) scale=(0.12, 0.12, 0.90) components=Transform,MeshFilter,BoxCollider,MeshRenderer
+  HealthBar pos=(0.00, 2.30, 0.00) scale=(1.00, 1.00, 1.00) components=Transform
+  Background pos=(0.00, 0.00, 0.00) scale=(1.10, 0.14, 1.00) components=Transform,MeshFilter,MeshRenderer
+  FillPivot pos=(-0.52, 0.00, -0.01) scale=(1.00, 1.00, 1.00) components=Transform
+  Fill pos=(0.52, 0.00, 0.00) scale=(1.04, 0.10, 1.00) components=Transform,MeshFilter,MeshRenderer

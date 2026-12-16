@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5aa2034f99f144428a7e8852f3324579, type: 3}
+  m_Name: ShenKey
+  m_EditorClassIdentifier: Game.Data::CultivationGame.Data.DialogueNode
+  dialogueText: There were five of us. Each left a mark along the old roads. Open
+    your map with M. Read what we left behind. The guards think the roads lead nowhere.
+  choices:
+  - choiceText: I have another question.
+    nextNode: {fileID: 11400000, guid: 2d1cfcab235aa2942bda057d4fafcb53, type: 2}
+  - choiceText: Farewell.
+    nextNode: {fileID: 0}
+  offersValleyOath: 0
+  completedText: 
+  waitingText: 

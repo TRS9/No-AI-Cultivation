@@ -1,0 +1,14 @@
+# factory-300-machines
+
+Offscreen game camera: 1920x1080; vSync off; uncapped; Development build.
+CPU: AMD Ryzen 5 3600 6-Core Processor
+GPU: NVIDIA GeForce RTX 3070
+Samples: 1213
+Frame time ms: median=11,98, p95=15,38
+Main thread ms: median=11,96, p95=15,37
+GC allocated bytes/frame: median=256,00, p95=628,00
+Batches/frame: median=5616,00, p95=5656,00
+Factory ms/frame: median=0,00, p95=0,49
+Factory ms/tick frame: median=0,42, p95=1,22
+Used memory MiB: 1410,1
+Machines: 300; currently processing: 150; powered: 300

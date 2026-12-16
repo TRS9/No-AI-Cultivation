@@ -7,5 +7,8 @@ namespace CultivationGame.Data
     {
         public string essenceName;
         public Color essenceColor = Color.white;
+
+        public override string DisplayName =>
+            string.IsNullOrEmpty(essenceName) ? base.DisplayName : essenceName;
     }
 }

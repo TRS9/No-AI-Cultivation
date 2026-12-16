@@ -1,0 +1,177 @@
+/* =============================================================================
+   Storage / chest screen.
+   Was the furthest off-theme screen in the game: a purple-navy card with blue
+   column headings and lilac buttons, while every other panel is jade and gold.
+   Now built from the Global.uss tokens like everything else.
+   ========================================================================== */
+
+.storage-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--scrim);
+}
+
+/* Chrome comes from .panel-card; only the width is specific to the chest. */
+.storage-card {
+    width: 760px;
+}
+
+.storage-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--sp-3);
+    padding-bottom: var(--sp-3);
+    border-bottom-width: 1px;
+    border-bottom-color: var(--gold-line);
+}
+
+.storage-titles {
+    flex-direction: column;
+}
+
+.storage-title {
+    font-size: var(--fs-xl);
+    color: var(--gold);
+    -unity-font-style: bold;
+    letter-spacing: var(--track-title);
+}
+
+.storage-subtitle {
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.storage-columns {
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.storage-column {
+    flex: 1;
+    min-width: 0;
+    margin-right: var(--sp-2);
+}
+
+/* UI Toolkit has no :last-child, so the right-hand column is tagged explicitly. */
+.storage-column--right {
+    margin-right: 0;
+    margin-left: var(--sp-2);
+}
+
+.storage-column-title {
+    font-size: var(--fs-sm);
+    color: var(--gold);
+    -unity-font-style: bold;
+    letter-spacing: 2px;
+    margin-bottom: var(--sp-2);
+}
+
+.storage-grid {
+    height: 260px;
+    background-color: var(--well);
+    border-radius: var(--r-md);
+    padding: var(--sp-2);
+}
+
+/* The ScrollView's content holder is what actually needs to wrap. */
+.storage-grid .unity-scroll-view__content-container {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: flex-start;
+}
+
+.storage-slot {
+    width: 58px;
+    height: 58px;
+    margin: 3px;
+    background-color: var(--slot-bg);
+    border-width: 1px;
+    border-color: var(--jade-line);
+    border-radius: var(--r-sm);
+    justify-content: flex-end;
+    align-items: flex-end;
+    overflow: hidden;
+    transition-property: background-color, border-color;
+    transition-duration: 0.12s;
+}
+
+/* An occupied slot reads as gold-rimmed; an empty one stays quiet. */
+.storage-slot--filled {
+    background-color: var(--gold-wash);
+    border-color: var(--gold-line-strong);
+}
+
+.storage-slot--filled:hover {
+    background-color: var(--gold-wash-strong);
+    border-color: var(--gold);
+}
+
+.storage-slot__icon {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 48px;
+    height: 48px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+/* Fallback when an item has no icon: its initials, centred. */
+.storage-slot__initials {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    -unity-text-align: middle-center;
+    font-size: var(--fs-xs);
+    color: var(--text-soft);
+    white-space: normal;
+}
+
+.storage-slot__count {
+    font-size: var(--fs-xs);
+    color: var(--gold);
+    -unity-font-style: bold;
+    background-color: var(--slot-badge-bg);
+    padding-left: 3px;
+    padding-right: 3px;
+    border-radius: var(--r-sm);
+    margin-right: 2px;
+    margin-bottom: 2px;
+}
+
+.storage-hint {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    margin-top: var(--sp-3);
+    -unity-text-align: middle-center;
+}
+
+.storage-item-info {
+    min-height: 24px;
+    margin-top: var(--sp-2);
+    font-size: var(--fs-md);
+    color: var(--text);
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+.storage-actions {
+    flex-direction: row;
+    justify-content: space-between;
+    margin-top: var(--sp-3);
+    padding-top: var(--sp-3);
+    border-top-width: 1px;
+    border-top-color: var(--gold-line);
+}
+
+.storage-empty-note {
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+    margin: var(--sp-2);
+}

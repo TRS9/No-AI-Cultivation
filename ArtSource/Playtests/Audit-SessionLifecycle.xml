@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-09-11 16:06:37Z" end-time="2026-09-11 16:06:44Z" duration="7,3450255">
+  <test-suite type="TestSuite" id="1031" name="No AI Cultivation" fullname="No AI Cultivation" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-09-11 16:06:37Z" end-time="2026-09-11 16:06:44Z" duration="7.345026" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1025" name="Game.Movement.Tests.dll" fullname="C:/Users/trs13/OneDrive/Dokumente/Cultivation Games/Unity/No AI Cultivation/Library/ScriptAssemblies/Game.Movement.Tests.dll" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-09-11 16:06:37Z" end-time="2026-09-11 16:06:44Z" duration="7.272759" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="18592" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1026" name="CultivationGame" fullname="CultivationGame" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-09-11 16:06:37Z" end-time="2026-09-11 16:06:44Z" duration="7.266155" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1027" name="Tests" fullname="CultivationGame.Tests" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-09-11 16:06:37Z" end-time="2026-09-11 16:06:44Z" duration="7.261333" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1015" name="SessionLifecycleTests" fullname="CultivationGame.Tests.SessionLifecycleTests" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-09-11 16:06:37Z" end-time="2026-09-11 16:06:44Z" duration="7.255268" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1016" name="NewGameButton_Twice_ResetsPlayerTutorialAndLiveUI" fullname="CultivationGame.Tests.SessionLifecycleTests.NewGameButton_Twice_ResetsPlayerTutorialAndLiveUI" methodname="NewGameButton_Twice_ResetsPlayerTutorialAndLiveUI" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="1690467999" result="Passed" start-time="2026-09-11 16:06:37Z" end-time="2026-09-11 16:06:44Z" duration="7.207005" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+Cannot find matching control scheme for Player (all control schemes are already paired to matching devices)
+Saving results to: C:\Users\trs13\OneDrive\Dokumente\Cultivation Games\Unity\No AI Cultivation\ArtSource\Playtests\Tests-PlayMode.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

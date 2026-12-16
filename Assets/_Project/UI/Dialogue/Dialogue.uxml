@@ -1,0 +1,19 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="../Global.uss"/>
+    <Style src="Dialogue.uss"/>
+    <ui:VisualElement name="DialogueOverlay" class="dialogue-overlay" style="display: none;">
+        <ui:VisualElement name="DialoguePanel" class="dialogue-panel">
+            <!-- Speaker -->
+            <ui:VisualElement class="dialogue-speaker">
+                <ui:VisualElement name="DialoguePortrait" class="dialogue-portrait"/>
+                <ui:Label text="NPC Name" name="DialogueSpeakerName" class="dialogue-name"/>
+            </ui:VisualElement>
+
+            <ui:Label text="" name="DialogueText" class="dialogue-text"/>
+
+            <ui:VisualElement name="DialogueChoices" class="dialogue-choices"/>
+
+            <ui:Label text="Space / E   Skip text      1–4   Choose      Esc   Leave" name="DialogueContinueHint" class="dialogue-hint"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,11 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/Global.uss?fileID=7433441132597879392&amp;guid=66663ddfe2286c0489fa5da53cc122c8&amp;type=3#Global"/>
+    <Style src="project://database/Assets/_Project/UI/Factory/FactoryDashboard.uss?fileID=7433441132597879392&amp;guid=bc60f341119b76d439bbffda53caa180&amp;type=3#FactoryDashboard"/>
+
+    <!--
+      The controller fills this element while preserving this template parent,
+      which owns the dashboard stylesheet. Moving it to the document root loses
+      all panel styles in a runtime build.
+    -->
+    <ui:VisualElement name="FactoryDashboardPanel" style="display: none;"/>
+</ui:UXML>

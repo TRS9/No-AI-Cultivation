@@ -13,18 +13,21 @@ MonoBehaviour:
   m_Name: WarriorPill
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.PillData
   itemId: warrior_pill
+  stackSize: 100
   description: Temporarily boosts combat ability.
   qiValue: 50
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: eb60b5dd17412dd429d0d600e668bb51, type: 3}
   collectionEffect: {fileID: 0}
   itemType: 1
   pillName: Warrior Pill
   pillColor: {r: 1, g: 0.4, b: 0.13333334, a: 1}
   grade: 1
+  kind: 0
   pillTier: 2
-  qiBoost: 0
+  qiAmount: 0
+  qiCap: 0
+  regenAmount: 0
   cultivationSpeedMultiplier: 1
-  breakthroughBonus: 0
   buffDuration: 90
   damageBoost: 0.2
   defenseBoost: 0.1

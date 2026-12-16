@@ -1,0 +1,27 @@
+{
+  "success": true,
+  "command": "command run_script",
+  "data": {
+    "command": "run_script",
+    "parameters": {
+      "file": "AgentScripts/BeautyReview.cs",
+      "entry": "BeautyReview.RestoreFocus"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 737,
+      "executeMs": 0,
+      "assemblyName": "PipelineRunScript_BeautyReview_387ae14763c446918443600dcf386172",
+      "success": true,
+      "result": "Previous editor input preferences restored."
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "C:\\Users\\trs13\\OneDrive\\Dokumente\\Cultivation Games\\Unity\\No AI Cultivation"
+    },
+    "success": true
+  },
+  "errors": [],
+  "warnings": []
+}

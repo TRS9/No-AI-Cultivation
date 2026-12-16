@@ -1,0 +1,187 @@
+/* =============================================================================
+   Build mode — hotbar + machine catalogue.
+   The slot shape here is the same one the inventory and storage use, so a slot
+   reads as the same kind of object wherever the player meets it.
+   ========================================================================== */
+
+/* ===== Hotbar (bottom-centre) ===== */
+.hotbar-panel {
+    width: 730px;
+    max-width: 96%;
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    translate: -50% 0;
+    flex-direction: row;
+    padding: var(--sp-2);
+    background-color: var(--glass);
+    border-width: 1px;
+    border-color: var(--gold-line-strong);
+    border-radius: var(--r-lg);
+}
+
+.hotbar-slot {
+    width: 64px;
+    min-width: 0;
+    flex-shrink: 1;
+    flex-grow: 1;
+    height: 64px;
+    margin: 3px;
+    background-color: var(--slot-bg);
+    border-width: 1px;
+    border-color: var(--jade-line);
+    border-radius: var(--r-sm);
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition-property: background-color, border-color;
+    transition-duration: 0.12s;
+}
+
+.hotbar-slot:hover {
+    background-color: var(--gold-wash);
+    border-color: var(--gold-line-strong);
+}
+
+.hotbar-slot--selected {
+    border-color: var(--gold);
+    border-width: 2px;
+    background-color: var(--gold-wash);
+}
+
+.hotbar-slot--filled { }
+
+.hotbar-slot--empty { opacity: 0.45; }
+
+.hotbar-slot--drag-over {
+    border-color: var(--gold-bright);
+    border-width: 2px;
+    background-color: var(--gold-wash-strong);
+}
+
+.hotbar-slot__icon {
+    width: 40px;
+    max-width: 95%;
+    height: 40px;
+}
+
+/* The 1-0 key number, pinned bottom-right. */
+.hotbar-slot__label {
+    position: absolute;
+    bottom: 2px;
+    right: var(--sp-1);
+    font-size: var(--fs-xs);
+    color: var(--gold-dim);
+    -unity-font-style: bold;
+}
+
+.hotbar-hint {
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    translate: -50% 0;
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+}
+
+/* ===== Catalogue ===== */
+.catalogue-panel {
+    width: 520px;
+    height: 440px;
+}
+
+.catalogue-title {
+    letter-spacing: var(--track-title);
+}
+
+.catalogue-grid {
+    flex-grow: 1;
+    background-color: var(--well);
+    border-radius: var(--r-md);
+    padding: var(--sp-1);
+}
+
+.catalogue-grid .unity-scroll-view__content-container {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: flex-start;
+}
+
+/* Three cards fill the well's width. Content starts at the top with room kept above the
+   shelf line, so a two-line cost ("8 Iron Ingot, 2 Copper Ingot") no longer runs into it. */
+.catalogue-slot {
+    width: 132px;
+    height: 144px;
+    margin: 6px;
+    padding: 10px 6px 18px 6px;
+    background-color: var(--slot-bg);
+    border-width: 1px;
+    border-color: var(--jade-line);
+    border-radius: var(--r-sm);
+    align-items: center;
+    justify-content: flex-start;
+    overflow: hidden;
+    transition-property: background-color, border-color;
+    transition-duration: 0.12s;
+}
+
+.catalogue-slot:hover {
+    background-color: var(--gold-wash);
+    border-color: var(--gold-line-strong);
+}
+
+/* Locked entries stay readable — the player should be able to see what the
+   next tier unlocks, not just that something is there. */
+.catalogue-slot--locked {
+    opacity: 0.45;
+}
+
+.catalogue-slot__icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: var(--sp-1);
+}
+
+.catalogue-slot__label {
+    font-size: var(--fs-xs);
+    -unity-font-style: bold;
+    color: var(--gold);
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+.catalogue-slot__platform {
+    position: absolute;
+    bottom: var(--sp-2);
+    left: 10%;
+    width: 80%;
+    height: 4px;
+    background-color: var(--shelf);
+    border-width: 1px;
+    border-color: var(--jade-line);
+    border-radius: 2px;
+}
+
+.catalogue-slot__cost {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    -unity-text-align: middle-center;
+    white-space: normal;
+    margin-top: 1px;
+}
+
+/* Can't afford it — same red the rest of the game uses for "blocked". */
+.catalogue-slot__cost--missing {
+    color: var(--bad);
+}
+
+.catalogue-drag-ghost {
+    width: 48px;
+    height: 48px;
+    opacity: 0.85;
+    border-width: 1px;
+    border-color: var(--gold);
+    border-radius: var(--r-sm);
+    background-color: var(--glass);
+}

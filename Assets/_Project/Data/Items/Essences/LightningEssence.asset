@@ -12,9 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5aab8049ae9030e468fc871036b001fe, type: 3}
   m_Name: LightningEssence
   m_EditorClassIdentifier: Assembly-CSharp::EssenceData
-  essenceName: Lightning Essence
+  itemId: 8e20201c989e6114fb810ec78fa1e69f
+  stackSize: 100
   description: Hot
   qiValue: 100
-  essenceColor: {r: 0.47487593, g: 0, b: 1, a: 1}
-  icon: {fileID: 21300000, guid: a779d125eadd53c44afc5389a025161a, type: 3}
+  icon: {fileID: 21300000, guid: eb500323c17e7b240abb2ad21fd694d1, type: 3}
   collectionEffect: {fileID: 0}
+  itemType: 0
+  essenceName: Lightning Essence
+  essenceColor: {r: 0.47487593, g: 0, b: 1, a: 1}

@@ -1,0 +1,137 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 432ecbef4c3561342b1e6f543765a9c3, type: 3}
+  m_Name: Biome_StoneMountain
+  m_EditorClassIdentifier: Game.Data::CultivationGame.Data.MinorRealmConfig
+  biome: 5
+  displayName: Stone Mountain
+  requiredRealm: {fileID: 11400000, guid: efb29ca98e5dd554e9c07598585fd7a4, type: 2}
+  shapeProfile:
+    octaves:
+    - frequency: 2
+      amplitude: 0.45
+    - frequency: 5
+      amplitude: 0.3
+    - frequency: 11
+      amplitude: 0.17
+    - frequency: 22
+      amplitude: 0.08
+    ridgeWeight: 0.6
+    terraceSteps: 3
+    terraceSharpness: 0.6
+    heightContrast: 2
+    heightFloor: 0.03
+    heightCeiling: 1
+  terrainLayers:
+  - {fileID: 8574412962073106934, guid: 1a38d4c34dd5372459e0f0d2252ce1d4, type: 2}
+  maxHeight: 120
+  water:
+    enabled: 1
+    waterPrefab: {fileID: 802339559495243202, guid: 623ff708cff91794fb1a71aa999d1476, type: 3}
+    waterLevel: 0.08
+    beachBandWidth: 0.04
+    beachFlattenStrength: 0.5
+    lakeCount: 2
+    lakeRadius: 0.105
+    lakeDepth: 0.065
+  caves:
+    cavePrefabs: []
+    caveCount: 0
+    minSlopeDegrees: 0
+    maxSlopeDegrees: 0
+    minHeight: 0
+    maxHeight: 0
+  multiBiome:
+    allowMultiBiome: 1
+    multiBiomeChance: 1
+    secondaryBiomes: 0500000002000000
+    voronoiCellCount: 4
+    blendRadius: 28
+  decorationPrefabs:
+  - {fileID: 2573445445072067727, guid: acead32fcfe7e974b8fbcb40b4f505d5, type: 3}
+  - {fileID: 6518611050403170986, guid: b661e577669129a45b34186c9e954b25, type: 3}
+  - {fileID: 2983586817687365363, guid: cea5085bdf45c0f48aa9316dea64bd9a, type: 3}
+  - {fileID: 2436193297682959628, guid: b6bf76dceb432c14484fcf726ca37bf3, type: 3}
+  - {fileID: 2154158957462258968, guid: 81b3a5bc38ffe9d469083fcecd1142d7, type: 3}
+  - {fileID: 1624944681054040190, guid: 8d8b05723e88109418dfb0906bc883fe, type: 3}
+  decorationGroups: []
+  decorationCount: 170
+  minDecorSpacing: 4
+  waterDecorationPrefabs: []
+  waterDecorationCount: 10
+  poiCount: 3
+  poiSpacing: 30
+  poiRingCount: 3
+  clusterSize: 2
+  clusterSpread: 2
+  essencePrefabs: []
+  essenceCount: 5
+  cacheCount: 5
+  cacheLoot:
+  - item: {fileID: 11400000, guid: 2a797f48754822a43b3ef93f00d025f7, type: 2}
+    minAmount: 1
+    maxAmount: 3
+    dropChance: 0.6
+  - item: {fileID: 11400000, guid: 254ad0d0d6863d947811b92b1f45d481, type: 2}
+    minAmount: 1
+    maxAmount: 2
+    dropChance: 0.4
+  - item: {fileID: 11400000, guid: 31097c43eea7d564697b0869037a6a49, type: 2}
+    minAmount: 1
+    maxAmount: 1
+    dropChance: 0.3
+  - item: {fileID: 11400000, guid: 82d1bc56afc746ecac9946bd85a39065, type: 2}
+    minAmount: 4
+    maxAmount: 8
+    dropChance: 0.5
+  - item: {fileID: 11400000, guid: df17d67ba526ec27d44d0c72728cffe9, type: 2}
+    minAmount: 2
+    maxAmount: 5
+    dropChance: 0.6
+  - item: {fileID: 11400000, guid: ee8df79f2359db829a32eb03a8c510f9, type: 2}
+    minAmount: 1
+    maxAmount: 3
+    dropChance: 0.4
+  - item: {fileID: 11400000, guid: d8df639c3447c24e517c6e03bb69f3f5, type: 2}
+    minAmount: 3
+    maxAmount: 6
+    dropChance: 0.5
+  alternateRecipes:
+  - {fileID: 11400000, guid: 244ea106a48084849a65c7aa2443c186, type: 2}
+  cachePrefab: {fileID: 778524169248216296, guid: e98d5e27f6f9f8a44b648e9af2f6f481, type: 3}
+  availableEnemies:
+  - enemyData: {fileID: 11400000, guid: 90ab96954ba93ed41806cec5c35df7ca, type: 2}
+    prefabOverride: {fileID: 4507884116570376267, guid: 40fb8343c11d5b3449a986cb4169fb6a, type: 3}
+    minCount: 3
+    maxCount: 5
+    respawnSeconds: 45
+  - enemyData: {fileID: 11400000, guid: f81a1bba50aa85521c2c0a3a68306509, type: 2}
+    prefabOverride: {fileID: 4507884116570376267, guid: 40fb8343c11d5b3449a986cb4169fb6a, type: 3}
+    minCount: 1
+    maxCount: 3
+    respawnSeconds: 60
+  enemySpawnClearance: 35
+  minEnemySpacing: 18
+  minCacheSpacing: 5
+  maxCacheSlopeDegrees: 30
+  smoothingIterations: 3
+  postTerraceSmoothIterations: 1
+  slopeTextureThreshold: 25
+  slopeBlendRange: 18
+  cliffTerrainLayer: {fileID: 8574412962073106934, guid: 8397cc83d1c34f045a945297604eb031, type: 2}
+  trailTerrainLayer: {fileID: 8574412962073106934, guid: a82cb10cb5e447e4daf25964b71b2398, type: 2}
+  waterMaterial: {fileID: 2100000, guid: 721897d6d4396de4b884ce10f2f5a98c, type: 2}
+  skyboxMaterial: {fileID: 2100000, guid: 733572329bc2016488bebcb8f390ce52, type: 2}
+  edgeFalloffWidth: 0.25
+  fogColor: {r: 0.6, g: 0.7, b: 0.84, a: 1}
+  fogDensity: 0.0019
+  ambientLight: {r: 0.88, g: 0.92, b: 1, a: 1}

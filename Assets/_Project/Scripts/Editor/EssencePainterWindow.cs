@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEditor;
 using CultivationGame.Data;
 using CultivationGame.Systems;
+using CultivationGame.Gameplay.Interaction;
 
 namespace CultivationGame.Editor
 {
@@ -116,7 +117,7 @@ namespace CultivationGame.Editor
             if (spiritEssence != null)
             {
                 var so = new SerializedObject(spiritEssence);
-                var essenceProp = so.FindProperty("essenceData");
+                var essenceProp = so.FindProperty("_essenceData");
                 var idProp      = so.FindProperty("uniqueId");
                 if (essenceProp != null) essenceProp.objectReferenceValue = selectedEssence;
                 // Always assign a fresh GUID — instances would otherwise inherit the prefab's

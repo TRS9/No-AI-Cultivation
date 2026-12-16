@@ -16,5 +16,8 @@ namespace CultivationGame.Data
         public string dialogueText;
 
         public DialogueChoice[] choices;
+        public bool offersValleyOath;
+        public string completedText;
+        public string waitingText;
     }
 }

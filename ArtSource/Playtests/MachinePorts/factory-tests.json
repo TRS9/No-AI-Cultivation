@@ -1,0 +1,167 @@
+{
+  "status": "completed",
+  "duration": 21.7,
+  "summary": {
+    "total": 22,
+    "passed": 22,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Chain_ExtractorCrusherFurnaceStorage_ProducesIngotsWhenPowered",
+      "Status": "Passed",
+      "Duration": 6.8252101,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Chest_SaveLoadPreservesSlotPositionsAndDoesNotDuplicateSharedBuffer",
+      "Status": "Passed",
+      "Duration": 0.4354564,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Conduit_ReportsLinkAndPowerCoverage",
+      "Status": "Passed",
+      "Duration": 0.086502,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Dashboard_ReportsActualBatchBlockedOutputAndQiSupply",
+      "Status": "Passed",
+      "Duration": 1.0080345,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Extractor_MayCoverItsVeinAndNeedsOne",
+      "Status": "Passed",
+      "Duration": 0.1286447,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Extractor_SnapsToNonGridVeinCenterAndCannotMineBesideIt",
+      "Status": "Passed",
+      "Duration": 0.9704907,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Grid_EvenFootprintsAreCentredOnTheirCells",
+      "Status": "Passed",
+      "Duration": 0.0799407,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.LimitedVein_StillDepletesAndReportsRemaining",
+      "Status": "Passed",
+      "Duration": 0.0771124,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.MachineFeedback_UsesCombinedIngredientsAndDetectsFullOutputBeforeStarting",
+      "Status": "Passed",
+      "Duration": 0.0952656,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.MeditationHealing_OnlyChargesForMissingHealth",
+      "Status": "Passed",
+      "Duration": 0.312307,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.PassiveQi_SustainsAffordableMachines_AndExcessDemandDrainsReserve",
+      "Status": "Passed",
+      "Duration": 2.5924776,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Pipe_MixedChestSkipsBlockedItemAndFillsExistingStack",
+      "Status": "Passed",
+      "Duration": 0.6502735,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Pipes_ChargePerLengthRejectDuplicatesAndRefund",
+      "Status": "Passed",
+      "Duration": 1.1441146,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Pipes_FitRotatedSocketsFollowMovedMachinesAndKeepCurvedUVs",
+      "Status": "Passed",
+      "Duration": 0.3824815,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Pipes_SharedSocketFittingSurvivesDismantlingFirstRun",
+      "Status": "Passed",
+      "Duration": 0.4654265,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Placement_RejectsObstructionSlopeRangeAndMissingResources",
+      "Status": "Passed",
+      "Duration": 0.1345582,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.PlacementTool_GhostFollowsAimAndConfirmPlaces_ThenPipeToolPicksSource",
+      "Status": "Passed",
+      "Duration": 0.9989216,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.RecipeRealmRequirement_PreservesInputsAndUnlocksWithoutInteraction",
+      "Status": "Passed",
+      "Duration": 1.7167091,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.SaveLoad_RestoresEveryMachinePipeAndBuffer",
+      "Status": "Passed",
+      "Duration": 0.1017103,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Standby_PreservesPaidBatchAcrossSaveAndStopsQiDrain",
+      "Status": "Passed",
+      "Duration": 2.4837061,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.UnlimitedVein_NeverDepletesAndAlwaysFillsTheRequest",
+      "Status": "Passed",
+      "Duration": 0.0451291,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.VeinLoad_ReplacesPendingRespawnTimer",
+      "Status": "Passed",
+      "Duration": 0.8553369,
+      "Message": null,
+      "StackTrace": null
+    }
+  ]
+}

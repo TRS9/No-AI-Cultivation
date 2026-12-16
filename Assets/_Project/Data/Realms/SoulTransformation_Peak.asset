@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aec5fee4d888ffc4dad11632e7687ac7, type: 3}
+  m_Name: SoulTransformation_Peak
+  m_EditorClassIdentifier: Game.Data::CultivationGame.Data.RealmDefinition
+  realmName: Soul Transformation Peak
+  realmIndex: 20
+  majorRealm: 5
+  description: Refine the spirit beyond the body.
+  qiThreshold: 780000
+  qiCeiling: 960000
+  baseQiRate: 7800
+  meridianCap: 3900
+  bathRequirements:
+  - item: {fileID: 11400000, guid: 3142e490217392243a2a546530bfb945, type: 2}
+    amount: 100
+  - item: {fileID: 11400000, guid: 221c3619d5d3e7844b9868eb4e850a2e, type: 2}
+    amount: 60
+  - item: {fileID: 11400000, guid: 8e20201c989e6114fb810ec78fa1e69f, type: 2}
+    amount: 80
+  spiritSenseRange: 80
+  subStage: 4
+  baseDamage: 130
+  baseDefense: 50
+  staminaBonus: 100
+  grantsQiLeap: 1
+  unlockText: 
+  nextRealm: {fileID: 11400000, guid: d3b68c8b1cbc5a64aae1e6fb9750b9de, type: 2}

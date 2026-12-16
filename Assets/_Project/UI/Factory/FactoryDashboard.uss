@@ -1,0 +1,144 @@
+/* =============================================================================
+   Factory dashboard (Spirit Sense overlay).
+   This panel used to be styled entirely from C# with inline Color literals on a
+   blue-grey ground, which is why it never matched the rest of the game. The
+   markup is still built in code, but every visual decision now lives here.
+   ========================================================================== */
+
+/* Opaque, not glass. This panel floats over open terrain in Spirit Sense — a
+   translucent ground let bright sky and snow through and washed the text out.
+   It is a readable data panel first and an atmospheric overlay second. */
+.dashboard-panel {
+    position: absolute;
+    top: 180px;
+    right: 24px;
+    width: 340px;
+    max-width: 44%;
+    max-height: 62%;
+    padding: var(--sp-3) var(--sp-4);
+    background-color: var(--ink-900);
+    border-width: 1px;
+    border-color: var(--gold);
+    border-radius: var(--r-lg);
+    min-height: 0;
+}
+
+.dashboard-header { flex-direction: row; justify-content: space-between; align-items: center; flex-shrink: 0; }
+.dashboard-details { min-height: 0; flex-shrink: 1; }
+.dashboard-tabs { flex-direction: row; flex-shrink: 0; margin-top: 8px; margin-bottom: 8px; }
+.dashboard-tab { flex-grow: 1; min-width: 0; font-size: var(--fs-sm); padding: 6px 2px; margin: 0 2px; background-color: var(--ink-700); color: var(--text-soft); border-color: var(--gold-line); }
+.dashboard-tab--selected { background-color: var(--gold-wash-strong); color: var(--gold-bright); border-bottom-color: var(--gold); }
+.dashboard-toggle { font-size: var(--fs-sm); color: var(--text); background-color: var(--ink-700); border-color: var(--gold-line); padding: 4px 8px; }
+.dashboard-toggle:hover, .dashboard-tab:hover { background-color: var(--gold-wash); }
+.dashboard-page { flex-shrink: 0; padding-right: 6px; }
+#FactoryDashboardScroll { min-height: 0; flex-shrink: 1; }
+#FactoryMachineStatus { font-size: var(--fs-sm); margin-bottom: 0; }
+
+.dashboard-title {
+    font-size: var(--fs-xl);
+    -unity-font-style: bold;
+    color: var(--gold);
+    letter-spacing: var(--track-title);
+    margin-bottom: var(--sp-2);
+}
+
+.dashboard-section {
+    font-size: var(--fs-sm);
+    -unity-font-style: bold;
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin-top: var(--sp-1);
+    margin-bottom: var(--sp-1);
+}
+
+/* Fine print under a heading — present, but never competing with the data.
+   --text-muted is 60% alpha, which is too faint at 11px on this panel; the
+   explicit soft colour keeps it quiet without making it hard to read. */
+.dashboard-note {
+    font-size: var(--fs-xs);
+    color: var(--text-soft);
+    white-space: normal;
+    margin-bottom: var(--sp-2);
+}
+
+.dashboard-line {
+    font-size: var(--fs-md);
+    color: var(--text);
+    white-space: normal;
+    margin-bottom: var(--sp-1);
+}
+
+/* The Qi balance block: the numbers the player actually reads, so it gets the
+   brightest text and a dark well to sit in. */
+.dashboard-readout {
+    font-size: var(--fs-md);
+    color: var(--text);
+    white-space: normal;
+    background-color: var(--well-solid);
+    border-left-width: 2px;
+    border-left-color: var(--gold);
+    border-radius: var(--r-sm);
+    padding: var(--sp-2) var(--sp-3);
+    margin-bottom: var(--sp-2);
+}
+
+.dashboard-rate {
+    font-size: var(--fs-md);
+    -unity-font-style: bold;
+    color: var(--ok);
+    white-space: normal;
+    margin-bottom: 2px;
+}
+
+/* A machine that needs the player: warn by default, bad when unpowered. */
+.dashboard-bottleneck {
+    font-size: var(--fs-sm);
+    -unity-font-style: bold;
+    color: var(--warn);
+    white-space: normal;
+    background-color: var(--ink-700);
+    border-left-width: 3px;
+    border-left-color: var(--warn);
+    border-radius: var(--r-sm);
+    padding: var(--sp-2);
+    margin-bottom: var(--sp-1);
+}
+
+.dashboard-bottleneck--unpowered {
+    color: var(--bad);
+    border-left-color: var(--bad);
+}
+
+.dashboard-machine-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--sp-1) var(--sp-2);
+    margin-bottom: 2px;
+    background-color: var(--ink-700);
+    border-left-width: 2px;
+    border-left-color: var(--jade-line);
+    border-radius: var(--r-sm);
+}
+
+.dashboard-machine-name {
+    font-size: var(--fs-sm);
+    color: var(--text);
+    flex: 1;
+}
+
+.dashboard-machine-status {
+    font-size: var(--fs-xs);
+    -unity-font-style: bold;
+    color: var(--text-muted);
+    width: 88px;
+    -unity-text-align: middle-right;
+    letter-spacing: 0.5px;
+}
+
+/* Status colours come from the shared tokens, so "running" is the same green
+   the toasts, placement feedback and machine lamps use. */
+.dashboard-machine-status--active { color: var(--ok); }
+.dashboard-machine-status--idle { color: var(--warn); }
+.dashboard-machine-status--unpowered { color: var(--bad); }
+.dashboard-bottleneck--interactive:hover, .dashboard-bottleneck--interactive:focus { background-color: var(--gold-wash); color: var(--gold-bright); }

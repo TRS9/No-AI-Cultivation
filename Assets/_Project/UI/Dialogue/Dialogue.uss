@@ -1,0 +1,110 @@
+/* =============================================================================
+   Dialogue box. Was a purple panel with lilac choice buttons and a lone German
+   continue hint; now jade-and-gold like every other surface, and the layout
+   lives here instead of in twelve inline style attributes.
+   ========================================================================== */
+
+.dialogue-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.dialogue-panel {
+    width: 70%;
+    max-width: 800px;
+    margin-bottom: 60px;
+    padding: var(--sp-5);
+    background-color: var(--glass);
+    border-radius: var(--r-lg);
+    border-width: 1px;
+    border-color: var(--gold-line-strong);
+}
+
+/* DialogueUI builds its box in code and anchors it itself, rather than using the
+   centred layout the .uxml describes. */
+.dialogue-panel--anchored {
+    position: absolute;
+    bottom: 32px;
+    left: 10%;
+    right: 10%;
+    width: auto;
+    max-width: none;
+    margin-bottom: 0;
+    padding: var(--sp-3) var(--sp-4);
+}
+
+.dialogue-speaker {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: var(--sp-3);
+    padding-bottom: var(--sp-2);
+    border-bottom-width: 1px;
+    border-bottom-color: var(--gold-line);
+}
+
+/* Sized for actual portrait art rather than a round avatar chip — the code-built
+   box passes a contain-fitted background image into this same element. */
+.dialogue-portrait {
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
+    border-radius: var(--r-md);
+    margin-right: var(--sp-3);
+    background-color: var(--ink-600);
+    border-width: 2px;
+    border-color: var(--gold-line-strong);
+}
+
+.dialogue-name {
+    font-size: var(--fs-lg);
+    color: var(--gold);
+    -unity-font-style: bold;
+    letter-spacing: var(--track-label);
+}
+
+/* Dialogue is the longest-running text in the game, so it gets the primary
+   reading colour and room to breathe rather than the dim grey it had. */
+.dialogue-text {
+    font-size: var(--fs-md);
+    color: var(--text);
+    white-space: normal;
+    margin-bottom: var(--sp-4);
+    min-height: 60px;
+}
+
+.dialogue-choices {
+    flex-direction: column;
+    padding-top: var(--sp-2);
+}
+
+.dialogue-choice-btn {
+    height: 32px;
+    margin-bottom: var(--sp-1);
+    background-color: var(--ink-600);
+    color: var(--text-soft);
+    border-width: 1px;
+    border-color: var(--jade-line);
+    border-radius: var(--r-sm);
+    font-size: var(--fs-md);
+    -unity-text-align: middle-left;
+    padding-left: var(--sp-3);
+    transition-property: background-color, border-color, color;
+    transition-duration: 0.15s;
+}
+
+.dialogue-choice-btn:hover {
+    background-color: var(--gold-wash);
+    border-color: var(--gold-line-strong);
+    color: var(--gold);
+}
+
+.dialogue-hint {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    -unity-text-align: middle-center;
+    letter-spacing: var(--track-label);
+    margin-top: var(--sp-2);
+}

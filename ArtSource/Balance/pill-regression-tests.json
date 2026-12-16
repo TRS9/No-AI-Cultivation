@@ -1,0 +1,41 @@
+{
+  "status": "completed",
+  "duration": 11.78,
+  "summary": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.CultivationEconomy_AllNewNectarAndPillBatchesProcessOnRealMachines",
+      "Status": "Passed",
+      "Duration": 5.5704462,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.CultivationEconomy_PillsRemainPotentAndProgressSurvivesSaveLoad",
+      "Status": "Passed",
+      "Duration": 0.9820603,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.PillEffectsAndToleranceSurviveGrottoPortalRoundTripAndLoad",
+      "Status": "Passed",
+      "Duration": 4.0679323,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.PillHUD_GroupsTwoDosesAndClearsOnReset",
+      "Status": "Passed",
+      "Duration": 1.1060845,
+      "Message": null,
+      "StackTrace": null
+    }
+  ]
+}

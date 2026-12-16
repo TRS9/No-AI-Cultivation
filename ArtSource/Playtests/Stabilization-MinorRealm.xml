@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-09-11 16:52:32Z" end-time="2026-09-11 16:52:41Z" duration="9,1636284">
+  <test-suite type="TestSuite" id="1039" name="No AI Cultivation" fullname="No AI Cultivation" runstate="Runnable" testcasecount="28" result="Passed" start-time="2026-09-11 16:52:32Z" end-time="2026-09-11 16:52:41Z" duration="9.163628" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1033" name="Game.Movement.Tests.dll" fullname="C:/Users/trs13/OneDrive/Dokumente/Cultivation Games/Unity/No AI Cultivation/Library/ScriptAssemblies/Game.Movement.Tests.dll" runstate="Runnable" testcasecount="28" result="Passed" start-time="2026-09-11 16:52:32Z" end-time="2026-09-11 16:52:41Z" duration="9.073038" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="18592" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1034" name="CultivationGame" fullname="CultivationGame" runstate="Runnable" testcasecount="28" result="Passed" start-time="2026-09-11 16:52:32Z" end-time="2026-09-11 16:52:41Z" duration="9.067141" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1035" name="Tests" fullname="CultivationGame.Tests" runstate="Runnable" testcasecount="28" result="Passed" start-time="2026-09-11 16:52:32Z" end-time="2026-09-11 16:52:41Z" duration="9.062083" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1017" name="SessionLifecycleTests" fullname="CultivationGame.Tests.SessionLifecycleTests" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-09-11 16:52:32Z" end-time="2026-09-11 16:52:41Z" duration="9.054045" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1024" name="MinorRealm_SaveAndPortalReturnPreserveInventoryAndSeed" fullname="CultivationGame.Tests.SessionLifecycleTests.MinorRealm_SaveAndPortalReturnPreserveInventoryAndSeed" methodname="MinorRealm_SaveAndPortalReturnPreserveInventoryAndSeed" classname="CultivationGame.Tests.SessionLifecycleTests" runstate="Runnable" seed="51904632" result="Passed" start-time="2026-09-11 16:52:32Z" end-time="2026-09-11 16:52:41Z" duration="8.997575" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+The tree P_RockClassic1 couldn't be instanced because bounds could not be determined.
+TerrainCollider: MeshCollider is not supported on terrain at the moment.
+Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+[MinorRealmGenerator] Biome DeepVoid is not configured; using BarrenWastes.
+Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+Spiel gespeichert unter: C:/Users/trs13/AppData/LocalLow/DefaultCompany/No AI Cultivation\cultivator_save.json
+The tree P_RockClassic1 couldn't be instanced because bounds could not be determined.
+TerrainCollider: MeshCollider is not supported on terrain at the moment.
+Saving results to: C:\Users\trs13\OneDrive\Dokumente\Cultivation Games\Unity\No AI Cultivation\ArtSource\Playtests\Tests-PlayMode.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

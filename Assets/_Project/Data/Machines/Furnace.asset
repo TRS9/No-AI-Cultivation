@@ -12,16 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 12b62cd31f2c4ed3a97ec43a420e2e59, type: 3}
   m_Name: Furnace
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.MachineData
+  machineId: 9c4d0c8e21364c9c86e37a6fd50fd627
+  _previousMachineIds:
+  - 7f66a4a5601d68443957884e113e263d
   machineName: Furnace
-  description: 
-  icon: {fileID: 0}
+  description: Smelts powder and ore into ingots. Draws 0.8 Qi/s while working.
+  icon: {fileID: 21300000, guid: 5af25beb2e254804ba155409960c2d53, type: 3}
   machineType: 1
-  prefab: {fileID: 763647330657135830, guid: d2170969d4a4b134a883a93e17be5976, type: 3}
-  ghostPrefab: {fileID: 5113866121212887693, guid: 1272555552051f047b718b4af6a35f34, type: 3}
+  prefab: {fileID: 8097266258488926734, guid: 3471ca225f032694387ee78daefafb79, type: 3}
   gridSize: {x: 2, y: 2}
-  buildCost: []
-  requiredCultivationRealm: {fileID: 11400000, guid: 1cef270aa9c5fe449b6d27945d285364, type: 2}
+  buildCost:
+  - item: {fileID: 11400000, guid: 98407529277e04a42886f1dc6beb7720, type: 2}
+    amount: 8
+  requiredCultivationRealm: {fileID: 0}
   processingSpeed: 1
   inputSlots: 2
   outputSlots: 1
-  qiConsumptionRate: 5
+  defaultRecipe: {fileID: 11400000, guid: b68ba715d4e808b47a7d995f00693514, type: 2}
+  qiConsumptionRate: 0.8

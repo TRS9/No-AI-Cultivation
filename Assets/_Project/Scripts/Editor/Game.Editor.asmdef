@@ -4,10 +4,19 @@
     "references": [
         "Game.Core",
         "Game.Data",
-        "Game.Systems",
-        "Game.Player",
-        "Game.UI",
-        "Unity.InputSystem"
+        "Game.Simulation",
+        "Game.Gameplay",
+        "Game.Persistence",
+        "Game.Presentation",
+        "Game.Dev",
+        "Game.Tests.Fixtures",
+        "Unity.InputSystem",
+        "UnityEditor.TestRunner",
+        "UnityEngine.TestRunner",
+        "Unity.AI.Navigation",
+        "Unity.Cinemachine",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.RenderPipelines.Core.Runtime"
     ],
     "includePlatforms": [
         "Editor"

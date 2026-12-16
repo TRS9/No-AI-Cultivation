@@ -1,0 +1,152 @@
+/* =============================================================================
+   Breakthrough confirmation — the game's biggest single decision, so it gets
+   the only 2xl type in the UI and a full-screen scrim.
+   ========================================================================== */
+
+.breakthrough-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--scrim);
+    align-items: center;
+    justify-content: center;
+}
+
+.breakthrough-panel {
+    width: 400px;
+    max-width: 92%;
+    height: auto;
+    align-items: stretch;
+    position: relative;
+    top: 0;
+    left: 0;
+    translate: 0 0;
+}
+
+.breakthrough-title {
+    letter-spacing: 5px;
+    -unity-text-align: upper-center;
+}
+
+.breakthrough-description {
+    font-size: var(--fs-md);
+    color: var(--text-soft);
+    -unity-text-align: upper-center;
+    margin-top: var(--sp-3);
+    margin-bottom: var(--sp-5);
+    white-space: normal;
+}
+
+/* The odds line — the number the player is actually gambling on. */
+.breakthrough-odds {
+    font-size: var(--fs-lg);
+    -unity-font-style: bold;
+    color: var(--gold);
+    -unity-text-align: middle-center;
+    letter-spacing: var(--track-label);
+    margin-bottom: var(--sp-3);
+}
+
+.breakthrough-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: var(--sp-2);
+}
+
+.breakthrough-confirm-btn {
+    flex-shrink: 1;
+    white-space: normal;
+    padding: var(--sp-3) var(--sp-5);
+    font-size: var(--fs-md);
+    -unity-font-style: bold;
+    letter-spacing: 1.5px;
+    background-color: var(--gold);
+    color: var(--text-ink);
+    border-radius: var(--r-sm);
+    border-width: 1px;
+    border-color: var(--gold-bright);
+    margin-right: var(--sp-3);
+    transition-property: background-color, scale;
+    transition-duration: 0.15s;
+}
+
+.breakthrough-confirm-btn:hover {
+    background-color: var(--gold-bright);
+    scale: 1.03;
+}
+
+.breakthrough-cancel-btn {
+    flex-shrink: 1;
+    padding: var(--sp-3) var(--sp-5);
+    font-size: var(--fs-md);
+    -unity-font-style: bold;
+    letter-spacing: 1.5px;
+    background-color: transparent;
+    color: var(--text-soft);
+    border-radius: var(--r-sm);
+    border-width: 1px;
+    border-color: var(--jade-line);
+    transition-property: background-color, border-color, color;
+    transition-duration: 0.15s;
+}
+
+.breakthrough-cancel-btn:hover {
+    background-color: var(--gold-wash);
+    border-color: var(--gold-line-strong);
+    color: var(--gold);
+}
+
+/* ===== Result ===== */
+.breakthrough-result {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    translate: -50% -50%;
+    width: 600px;
+    max-width: 92%;
+    white-space: normal;
+    -unity-text-align: middle-center;
+    font-size: var(--fs-2xl);
+    -unity-font-style: bold;
+    opacity: 0;
+    letter-spacing: 3px;
+    transition-property: opacity;
+    transition-duration: 0.8s;
+    transition-timing-function: ease-in;
+}
+
+.breakthrough-result--success { color: var(--ok); }
+.breakthrough-result--failure { color: var(--bad); }
+
+/* ===== Medicine bath requirement list ===== */
+.bath-requirements {
+    margin-top: var(--sp-2);
+    margin-bottom: var(--sp-2);
+}
+
+.bath-row {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 3px var(--sp-2);
+    border-bottom-width: 1px;
+    border-color: var(--gold-line);
+}
+
+.bath-row__name {
+    color: var(--text-soft);
+    font-size: var(--fs-sm);
+}
+
+.bath-row__count {
+    color: var(--text-soft);
+    font-size: var(--fs-sm);
+    -unity-font-style: bold;
+}
+
+.bath-row--done .bath-row__name,
+.bath-row--done .bath-row__count {
+    color: var(--gold);
+}

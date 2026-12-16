@@ -19,6 +19,16 @@ MonoBehaviour:
   damage: 12
   attackCooldown: 1.5
   moveSpeed: 3
+  windupTime: 0.55
+  strikeTime: 0.12
+  recoverTime: 0.6
+  attackArc: 100
+  hitStagger: 0.25
+  archetype: 0
+  preferredRange: 9
+  projectileSpeed: 16
+  projectileLifetime: 3
+  projectileColor: {r: 0.7, g: 0.45, b: 1, a: 1}
   detectionRange: 10
   attackRange: 2
   patrolRadius: 5
@@ -33,4 +43,5 @@ MonoBehaviour:
     minAmount: 1
     maxAmount: 2
     dropChance: 0.4
+  qiReward: 16
   prefab: {fileID: 0}

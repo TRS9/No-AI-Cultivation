@@ -1,0 +1,34 @@
+{
+  "status": "completed",
+  "duration": 1.09,
+  "summary": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "CultivationGame.Tests.CultivationEconomyTests.EveryTierHasAnUnlockedAcyclicProductionChainAndUsableMachine",
+      "Status": "Passed",
+      "Duration": 0.7501437,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.CultivationEconomyTests.QiDrainCannotEraseCultivationAndOverflowIsBounded",
+      "Status": "Passed",
+      "Duration": 0.0163376,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.CultivationEconomyTests.TenMinutesMeditationCannotAdvanceEvenTheFirstRealm",
+      "Status": "Passed",
+      "Duration": 0.0089279,
+      "Message": null,
+      "StackTrace": null
+    }
+  ]
+}

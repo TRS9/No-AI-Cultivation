@@ -1,7 +1,9 @@
 {
     "name": "Game.Core",
     "rootNamespace": "CultivationGame.Core",
-    "references": [],
+    "references": [
+        "Unity.InputSystem"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

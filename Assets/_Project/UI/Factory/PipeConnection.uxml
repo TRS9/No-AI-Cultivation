@@ -1,0 +1,14 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="../Global.uss"/>
+    <Style src="PipeConnection.uss"/>
+    <ui:VisualElement name="PipeConnectionPanel" class="pipe-panel" style="display: none;">
+        <ui:Label text="CONNECT PIPE" name="PipeConnectionTitle" class="pipe-title"/>
+        <ui:Label text="Click a machine to connect" name="PipeConnectionHint" class="pipe-hint"/>
+        <ui:VisualElement class="pipe-route">
+            <ui:Label text="Source: ---" name="PipeSourceLabel" class="pipe-endpoint pipe-endpoint--source"/>
+            <ui:Label text="→" class="pipe-arrow"/>
+            <ui:Label text="Target: ---" name="PipeDestLabel" class="pipe-endpoint pipe-endpoint--target"/>
+        </ui:VisualElement>
+        <ui:Button text="Cancel  [Esc]" name="PipeCancelButton" class="btn btn--ghost btn--danger pipe-cancel"/>
+    </ui:VisualElement>
+</ui:UXML>

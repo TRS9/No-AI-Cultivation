@@ -1,0 +1,587 @@
+/* =============================================================================
+   HUD — everything the player reads while actually playing.
+   Priority order it has to respect: health/stamina, realm, objective, toasts,
+   then everything else. Each piece of furniture sits on the same translucent
+   lacquer backing so the overlay reads as one interface over the world.
+   ========================================================================== */
+
+/* ===== Vitals ===== */
+.bars-row {
+    flex-direction: column;
+    align-items: flex-start;
+    background-color: var(--glass);
+    border-width: 1px;
+    border-color: var(--gold-line);
+    border-radius: var(--r-md);
+    padding: var(--sp-2) var(--sp-3);
+    align-self: flex-start;
+}
+
+.bar-group {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 2px;
+    margin-bottom: 2px;
+}
+
+.bar-label {
+    width: 66px;
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    letter-spacing: var(--track-label);
+    margin-right: var(--sp-2);
+    -unity-font-style: bold;
+}
+
+.bar-label--health { color: rgb(236, 128, 112); }
+.bar-label--stamina { color: rgb(150, 214, 120); }
+
+.bar-value-label {
+    font-size: var(--fs-sm);
+    color: var(--text);
+    -unity-font-style: bold;
+    margin-left: var(--sp-2);
+    text-shadow: 0px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* VitalBar paints itself (see VitalBar.cs); the ProgressBar's own parts stay hidden. */
+.hud-bar {
+    height: 14px;
+    width: 168px;
+    margin: 0;
+}
+
+.vital-bar .unity-progress-bar__container {
+    display: none;
+}
+
+/* The Qi orb paints its own vessel, liquid and gold ring (see LiquidCircle.cs). */
+.liquid-circle {
+    background-color: transparent;
+}
+
+.qi-circle {
+    height: 90px;
+    width: 90px;
+    margin-left: 0;
+}
+
+.qi-circle__label {
+    position: absolute;
+    top: 0; left: 0; bottom: 0; right: 0;
+    -unity-text-align: middle-center;
+    -unity-font-style: bold;
+    color: rgb(255, 240, 200);
+    font-size: var(--fs-sm);
+    letter-spacing: 0.5px;
+    text-shadow: 0px 1px 3px rgba(0, 0, 0, 0.95);
+}
+
+/* ===== Realm ===== */
+.realm-summary {
+    align-self: flex-start;
+    background-color: var(--glass);
+    border-width: 1px;
+    border-color: var(--gold-line);
+    border-radius: var(--r-md);
+    padding: var(--sp-2) var(--sp-3);
+}
+
+.realm-name {
+    font-size: var(--fs-xl);
+    -unity-font-style: bold;
+    color: var(--gold);
+    letter-spacing: 3px;
+}
+
+.realm-sub {
+    font-size: var(--fs-sm);
+    color: var(--text-soft);
+    letter-spacing: var(--track-label);
+}
+
+.qi-goal-label {
+    font-size: 12px;
+    color: var(--text-soft);
+    margin-top: 3px;
+    white-space: normal;
+    max-width: 250px;
+}
+
+/* Regeneration against the factory's draw. Warm when the factory drains the pool,
+   red while the breaker is tripped. */
+.power-label {
+    font-size: 12px;
+    color: var(--text-soft);
+    margin-top: 2px;
+    white-space: normal;
+    max-width: 250px;
+}
+
+.power-label--draining {
+    color: var(--warn);
+}
+
+.power-label--tripped {
+    color: var(--bad);
+    -unity-font-style: bold;
+}
+
+.hud-divider {
+    height: 1px;
+    background-color: var(--gold-line);
+    margin-top: var(--sp-3);
+    margin-bottom: var(--sp-1);
+}
+
+/* ===== Combat momentum ===== */
+/* Kill-streak damage bonus. Hidden at zero stacks so it never adds clutter to a
+   quiet HUD, and it grows warmer as the streak climbs. */
+.momentum-chip {
+    align-self: flex-start;
+    margin-top: var(--sp-2);
+    padding: 3px var(--sp-3);
+    background-color: var(--glass);
+    border-width: 1px;
+    border-color: var(--warn-line);
+    border-radius: var(--r-sm);
+    font-size: var(--fs-xs);
+    -unity-font-style: bold;
+    color: var(--warn);
+    letter-spacing: var(--track-label);
+    opacity: 0;
+    scale: 0.9;
+    transition-property: opacity, scale;
+    transition-duration: 0.18s;
+    transition-timing-function: ease-out-back;
+}
+
+.momentum-chip--visible {
+    opacity: 1;
+    scale: 1;
+}
+
+/* ===== Breakthrough call to action ===== */
+.breakthrough-btn {
+    background-color: var(--glass);
+    color: var(--gold);
+    font-size: var(--fs-md);
+    -unity-font-style: bold;
+    letter-spacing: var(--track-label);
+    border-radius: var(--r-sm);
+    border-width: 1px;
+    border-color: var(--gold-line-strong);
+    padding: var(--sp-2) 18px;
+    align-self: flex-start;
+    opacity: 0;
+    visibility: hidden;
+    scale: 0.8;
+    transition-property: opacity, scale, visibility, background-color, border-color;
+    transition-duration: 0.3s;
+    transition-timing-function: ease-out-back;
+}
+
+.breakthrough-btn--ready {
+    opacity: 1;
+    visibility: visible;
+    scale: 1;
+}
+
+.breakthrough-btn--ready.breakthrough-blink-on {
+    border-color: var(--gold-bright);
+    color: var(--gold-bright);
+    scale: 1.03;
+}
+
+.breakthrough-btn--ready:hover {
+    scale: 1.05;
+    background-color: var(--gold-wash);
+    border-color: var(--gold);
+}
+
+.meditation-bonus {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    font-size: var(--fs-2xl);
+    -unity-font-style: bold;
+    color: var(--jade-bright);
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.8s;
+    transition-timing-function: ease-in;
+}
+
+/* ===== Interaction prompt ===== */
+.interact-prompt {
+    position: absolute;
+    bottom: 132px;
+    left: 50%;
+    translate: -50% 0;
+    width: auto;
+    max-width: 90%;
+    white-space: normal;
+    font-size: var(--fs-sm);
+    -unity-text-align: middle-center;
+    -unity-font-style: bold;
+    color: var(--text);
+    background-color: var(--glass);
+    padding: 6px 10px;
+    border-radius: var(--r-sm);
+    border-width: 1px;
+    border-color: var(--gold-line);
+    letter-spacing: var(--track-label);
+    transition-property: opacity;
+    transition-duration: 0.15s;
+}
+
+/* ===== Active buffs ===== */
+.buff-container {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: var(--sp-3);
+    margin-left: 30px;
+}
+
+.buff-icon {
+    flex-direction: column;
+    align-items: center;
+    margin-right: var(--sp-2);
+    margin-bottom: var(--sp-1);
+    padding: var(--sp-1) var(--sp-2);
+    background-color: var(--ink-600);
+    border-radius: var(--r-sm);
+    border-width: 1px;
+    border-color: var(--gold-line);
+    transition-property: opacity;
+    transition-duration: 0.3s;
+}
+
+.buff-icon__name {
+    font-size: var(--fs-sm);
+    color: var(--gold);
+    -unity-font-style: bold;
+    letter-spacing: 0.5px;
+}
+
+.buff-icon__timer {
+    font-size: var(--fs-xs);
+    color: var(--text-soft);
+    margin-top: 2px;
+}
+
+.buff-icon__effects {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    white-space: normal;
+}
+
+/* ===== Pickup ticker ===== */
+.resource-pickup-container {
+    position: absolute;
+    right: 40px;
+    top: 50%;
+    translate: 0 -50%;
+    flex-direction: column;
+    align-items: flex-end;
+    width: 200px;
+}
+
+.resource-pickup {
+    font-size: var(--fs-md);
+    -unity-font-style: bold;
+    color: var(--ok);
+    background-color: var(--glass-soft);
+    padding: var(--sp-1) var(--sp-3);
+    border-radius: var(--r-sm);
+    border-width: 1px;
+    border-color: var(--ok-line);
+    margin-bottom: var(--sp-1);
+    opacity: 0;
+    translate: 10px 0;
+    transition-property: opacity, translate;
+    transition-duration: 0.3s;
+    transition-timing-function: ease-out;
+}
+
+.resource-pickup--visible {
+    opacity: 1;
+    translate: 0 0;
+}
+
+/* ===== Crosshair ===== */
+.crosshair {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    width: 16px;
+    height: 16px;
+    align-items: center;
+    justify-content: center;
+}
+
+.crosshair__h {
+    position: absolute;
+    width: 16px;
+    height: 2px;
+    background-color: var(--crosshair);
+}
+
+.crosshair__v {
+    position: absolute;
+    width: 2px;
+    height: 16px;
+    background-color: var(--crosshair);
+}
+
+/* ===== Toasts ===== */
+.notification-container {
+    position: absolute;
+    top: 70px;
+    left: 50%;
+    translate: -50% 0;
+    flex-direction: column;
+    align-items: center;
+    width: 520px;
+}
+
+.toast {
+    font-size: var(--fs-md);
+    -unity-font-style: bold;
+    color: var(--text);
+    background-color: var(--glass);
+    padding: 7px 18px;
+    border-radius: var(--r-sm);
+    border-width: 1px;
+    border-left-width: 3px;
+    border-color: var(--gold-line);
+    border-left-color: var(--gold-line);
+    margin-bottom: var(--sp-2);
+    white-space: normal;
+    -unity-text-align: middle-center;
+    opacity: 0;
+    translate: 0 -8px;
+    transition-property: opacity, translate;
+    transition-duration: 0.25s;
+    transition-timing-function: ease-out;
+}
+
+.toast--visible { opacity: 1; translate: 0 0; }
+
+/* The left edge carries the severity, so a glance is enough to tell a warning
+   from a confirmation without reading the words. */
+.toast--warning { color: var(--warn); border-left-color: var(--warn); }
+.toast--success { color: var(--ok); border-left-color: var(--ok); }
+.toast--info { color: var(--info); border-left-color: var(--info); }
+
+/* ===== Placement feedback ===== */
+.placement-feedback {
+    position: absolute;
+    bottom: 120px;
+    left: 50%;
+    translate: -50% 0;
+    width: 300px;
+    max-width: 96%;
+    align-items: stretch;
+    background-color: var(--glass);
+    padding: var(--sp-2) var(--sp-3);
+    border-radius: var(--r-sm);
+    border-width: 1px;
+    border-color: var(--gold-line);
+}
+
+.placement-feedback__machine {
+    white-space: normal;
+    -unity-text-align: middle-center;
+    font-size: var(--fs-sm);
+    -unity-font-style: bold;
+    color: var(--gold);
+    letter-spacing: 0.5px;
+}
+
+.placement-feedback__reason {
+    white-space: normal;
+    -unity-text-align: middle-center;
+    font-size: var(--fs-sm);
+    -unity-font-style: bold;
+    margin-top: 2px;
+}
+
+.placement-feedback__reason--good { color: var(--ok); }
+.placement-feedback__reason--bad { color: var(--bad); }
+.placement-feedback__reason--warn { color: var(--warn); }
+
+.placement-feedback__controls {
+    white-space: normal;
+    -unity-text-align: middle-center;
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    margin-top: 3px;
+    letter-spacing: 0.5px;
+}
+
+/* ===== Objective card ===== */
+.heavy-attack-charge { position: absolute; bottom: 190px; left: 50%; translate: -50% 0; width: 340px; max-width: 80%; height: 28px; }
+.heavy-attack-charge .unity-progress-bar__background { background-color: var(--glass); border-width: 1px; border-color: var(--gold-line); border-radius: var(--r-sm); }
+.heavy-attack-charge .unity-progress-bar__progress { background-color: var(--shelf); }
+.heavy-attack-charge .unity-progress-bar__title { color: var(--text); font-size: var(--fs-sm); -unity-font-style: bold; }
+.heavy-attack-charge--tired .unity-progress-bar__progress { background-color: var(--bad-wash); }
+.return-guidance { position: absolute; left: 24px; bottom: 24px; width: 275px; max-width: 40%; padding: 10px 12px; background-color: var(--glass); border-width: 1px; border-color: var(--gold-line); border-radius: var(--r-md); }
+.return-guidance__title { color: var(--gold); font-size: var(--fs-sm); -unity-font-style: bold; white-space: normal; }
+.return-guidance__hint { color: var(--text); font-size: var(--fs-xs); white-space: normal; margin-top: 4px; }
+.objective-panel {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    width: 340px;
+    padding: var(--sp-3);
+    background-color: var(--glass);
+    border-radius: var(--r-md);
+    border-width: 1px;
+    border-left-width: 3px;
+    border-color: var(--gold-line);
+    border-left-color: var(--gold);
+    transition-property: border-color, background-color;
+    transition-duration: 0.4s;
+}
+
+.objective-panel--flash {
+    border-color: var(--gold-bright);
+    border-left-color: var(--gold-bright);
+    background-color: var(--gold-wash-strong);
+}
+
+.objective-panel__counter {
+    font-size: var(--fs-xs);
+    letter-spacing: 2px;
+    color: var(--gold-dim);
+    -unity-font-style: bold;
+}
+
+.objective-panel__title {
+    font-size: var(--fs-lg);
+    -unity-font-style: bold;
+    color: var(--text);
+    white-space: normal;
+    margin-top: 2px;
+}
+
+.objective-panel__hint {
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+    white-space: normal;
+    margin-top: var(--sp-1);
+}
+
+/* ===== Controls overlay ===== */
+/* Deliberately unscrimmed: this card is dismissed by moving, so the player is
+   live underneath it and dimming the world would fight the thing it teaches. */
+.controls-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    align-items: center;
+    justify-content: center;
+}
+
+.controls-card {
+    width: 560px;
+    max-width: 94%;
+    max-height: 88%;
+    padding: var(--sp-5) 26px;
+    background-color: var(--ink-800);
+    border-radius: var(--r-lg);
+    border-width: 1px;
+    border-color: var(--gold-line-strong);
+}
+
+.controls-scroll { min-height: 0; flex-shrink: 1; }
+.controls-scroll .unity-scroll-view__content-container { padding-right: 8px; }
+.controls-scroll .controls-row { flex-shrink: 0; }
+
+.controls-card__title {
+    flex-shrink: 0;
+    white-space: normal;
+    font-size: var(--fs-xl);
+    -unity-font-style: bold;
+    letter-spacing: var(--track-title);
+    color: var(--gold);
+    margin-bottom: var(--sp-2);
+    padding-bottom: var(--sp-2);
+    border-bottom-width: 1px;
+    border-bottom-color: var(--gold-line);
+}
+
+.controls-card__intro {
+    flex-shrink: 0;
+    font-size: var(--fs-sm);
+    color: var(--text-soft);
+    white-space: normal;
+    margin-bottom: var(--sp-3);
+}
+
+.controls-row {
+    flex-direction: row;
+    align-items: flex-start;
+    margin-bottom: var(--sp-1);
+}
+
+/* Key caps read as keys: monospaced width, gold, boxed. */
+.controls-row__key {
+    width: 96px;
+    flex-shrink: 0;
+    font-size: var(--fs-xs);
+    -unity-font-style: bold;
+    color: var(--gold);
+    letter-spacing: var(--track-label);
+    background-color: var(--well);
+    border-width: 1px;
+    border-color: var(--gold-line);
+    border-radius: var(--r-sm);
+    padding: 2px var(--sp-2);
+    margin-right: var(--sp-3);
+    -unity-text-align: middle-center;
+}
+
+.controls-row__what {
+    font-size: var(--fs-sm);
+    color: var(--text);
+    white-space: normal;
+    flex-shrink: 1;
+    padding-top: 2px;
+}
+
+.controls-card__footer {
+    flex-shrink: 0;
+    white-space: normal;
+    margin-top: var(--sp-3);
+    padding-top: var(--sp-2);
+    border-top-width: 1px;
+    border-top-color: var(--gold-line);
+    font-size: var(--fs-xs);
+    color: var(--gold-dim);
+    -unity-text-align: middle-center;
+}
+
+.controls-card__close {
+    align-self: center;
+    flex-shrink: 0;
+    min-width: 120px;
+    margin-top: var(--sp-3);
+    padding: var(--sp-2) var(--sp-4);
+    background-color: transparent;
+    border-width: 1px;
+    border-color: var(--gold-line);
+    border-radius: var(--r-sm);
+    color: var(--gold);
+    -unity-font-style: bold;
+}
+
+.controls-card__close:hover {
+    background-color: var(--gold-wash);
+    border-color: var(--gold-line-strong);
+}
+
+.step-track { height: 3px; margin-top: 10px; background-color: var(--gold-line); }
+#StepProgress { height: 3px; background-color: var(--jade-bright); transition-property: width; transition-duration: 0.28s; }

@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 249dc837571f2914c87bd740b5bb575c, type: 3}
+  m_Name: RefineSpiritPill
+  m_EditorClassIdentifier: Game.Data::CultivationGame.Data.RecipeData
+  recipeId: 61f5032f560871c4588e730b4e7b49c0
+  recipeName: Refine Spirit Pill
+  description: 'Cultivation production: Refine Spirit Pill. Feed this stage from
+    storage or an upstream machine.'
+  hideFromPlayerMenu: 0
+  inputs:
+  - item: {fileID: 11400000, guid: 5ed67cec301d0554dacf72c0a381cc3f, type: 2}
+    amount: 2
+  - item: {fileID: 11400000, guid: 24387b31d928e3b4999891665b716bb4, type: 2}
+    amount: 2
+  outputs:
+  - item: {fileID: 11400000, guid: 2a797f48754822a43b3ef93f00d025f7, type: 2}
+    amount: 1
+  craftingDuration: 12
+  requiredMachine: 0
+  requiredRealm: {fileID: 11400000, guid: 1cef270aa9c5fe449b6d27945d285364, type: 2}
+  isAlternate: 0
+  _category: 0
+  successRate: 1
+  qiCost: 0

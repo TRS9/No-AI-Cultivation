@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c43b63715e8d6844dac35b05deadc19d, type: 3}
+  m_Name: FourAxisPill
+  m_EditorClassIdentifier: Game.Data::CultivationGame.Data.PillData
+  itemId: d68ca5dc0e041e0439e93014a823af75
+  stackSize: 100
+  description: A four axis elixir formed from purified nectar. Refine the preceding
+    nectar, add earth essence, then press with spirit powder and essence. Designed
+    for repeated cultivation doses.
+  qiValue: 0
+  icon: {fileID: 21300000, guid: 7d9c065e1a59502468bbfab5792b781d, type: 3}
+  collectionEffect: {fileID: 0}
+  itemType: 1
+  pillName: Four Axis Pill
+  pillColor: {r: 0.42749998, g: 0.76816994, b: 0.95, a: 1}
+  grade: 2
+  kind: 1
+  pillTier: 6
+  qiAmount: 36000
+  qiCap: 600000
+  regenAmount: 0
+  cultivationSpeedMultiplier: 1
+  buffDuration: 0
+  damageBoost: 0
+  defenseBoost: 0
+  speedBoost: 0
+  maxDailyUses: 0
+  sideEffects: 

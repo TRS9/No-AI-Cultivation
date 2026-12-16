@@ -1,0 +1,282 @@
+/* =============================================================================
+   Inventory ("archive") panel — shelf grid plus a parchment detail scroll.
+   The parchment is the one deliberate light surface in the game: information
+   *about* a thing looks like a document, wherever it appears.
+   ========================================================================== */
+
+.inventory-layout { position: absolute; top: 0; bottom: 0; left: 0; right: 0; align-items: center; justify-content: center; }
+
+.inventory-panel {
+    position: relative;
+    top: auto;
+    left: auto;
+    translate: 0 0;
+    flex-shrink: 0;
+    width: 800px;
+    height: 480px;
+    max-width: 95%;
+    max-height: 90%;
+}
+
+.inventory-title {
+    letter-spacing: var(--track-title);
+}
+
+/* ===== Player stats page ===== */
+.player-stats-page { flex-grow: 1; min-width: 0; }
+
+.player-stat-heading {
+    color: var(--gold);
+    font-size: var(--fs-lg);
+    -unity-font-style: bold;
+    letter-spacing: var(--track-label);
+    margin-top: var(--sp-3);
+    margin-bottom: var(--sp-2);
+}
+
+.player-stat-row {
+    flex-direction: row;
+    justify-content: space-between;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    border-bottom-width: 1px;
+    border-bottom-color: var(--jade-line);
+}
+
+.player-stat-key {
+    color: var(--text-muted);
+    font-size: var(--fs-md);
+    width: 47%;
+    white-space: normal;
+}
+
+.player-stat-value {
+    color: var(--text);
+    -unity-font-style: bold;
+    font-size: var(--fs-md);
+    width: 50%;
+    white-space: normal;
+    -unity-text-align: middle-right;
+}
+
+.player-stat-note {
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+    white-space: normal;
+    margin-top: var(--sp-3);
+    margin-bottom: var(--sp-3);
+}
+
+/* ===== Category tabs ===== */
+.archive-tabs {
+    flex-direction: row;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+    margin-bottom: var(--sp-3);
+}
+
+.archive-tab {
+    padding: var(--sp-2) var(--sp-3);
+    font-size: var(--fs-sm);
+    -unity-font-style: bold;
+    background-color: var(--ink-600);
+    border-width: 1px;
+    border-color: var(--gold-line);
+    color: var(--text-muted);
+    border-radius: var(--r-sm);
+    letter-spacing: var(--track-label);
+    margin-right: var(--sp-2);
+    transition-property: background-color, border-color, color;
+    transition-duration: 0.15s;
+}
+
+.archive-tab:hover {
+    background-color: var(--gold-wash);
+    color: var(--gold);
+}
+
+/* The selected tab is the brightest thing in the row — an unmistakable
+   "you are here" rather than the faint tint it used to get. */
+.archive-tab--active {
+    background-color: var(--gold-wash-strong);
+    border-color: var(--gold);
+    color: var(--gold-bright);
+}
+
+/* ===== Content: grid + detail ===== */
+.inventory-content {
+    flex-direction: row;
+    flex-grow: 1;
+    min-height: 0;
+}
+
+.inventory-grid {
+    flex-grow: 1;
+    min-width: 120px;
+    background-color: var(--well);
+    border-radius: var(--r-md);
+    padding: var(--sp-1);
+}
+
+.inventory-grid .unity-scroll-view__content-container {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: flex-start;
+}
+
+/* ===== Shelf slot ===== */
+.shelf-slot {
+    width: 100px;
+    height: 100px;
+    margin: var(--sp-2);
+    background-color: var(--slot-bg);
+    border-width: 1px;
+    border-color: var(--jade-line);
+    border-radius: var(--r-sm);
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition-property: background-color, border-color;
+    transition-duration: 0.12s;
+}
+
+.shelf-slot:hover {
+    background-color: var(--gold-wash);
+    border-color: var(--gold-line-strong);
+}
+
+.shelf-slot--selected {
+    border-color: var(--gold);
+    background-color: var(--gold-wash);
+}
+
+.shelf-slot__icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    margin-bottom: 2px;
+}
+
+.shelf-slot__name {
+    font-size: var(--fs-xs);
+    color: var(--text);
+    white-space: normal;
+    -unity-text-align: middle-center;
+    width: 92%;
+    max-height: 34px;
+    overflow: hidden;
+}
+
+.shelf-slot__qty {
+    position: absolute;
+    top: var(--sp-1);
+    right: var(--sp-1);
+    background-color: var(--slot-badge-bg);
+    border-width: 1px;
+    border-color: var(--gold-line);
+    border-radius: var(--r-sm);
+    padding: 1px 4px;
+    font-size: var(--fs-xs);
+    color: var(--gold);
+    -unity-font-style: bold;
+}
+
+/* The little shelf the item stands on — sells the "archive" fiction. */
+.shelf-slot__platform {
+    position: absolute;
+    bottom: var(--sp-2);
+    left: 10%;
+    width: 80%;
+    height: 4px;
+    background-color: var(--shelf);
+    border-width: 1px;
+    border-color: var(--jade-line);
+    border-radius: 2px;
+}
+
+/* Shown in place of the grid when there is nothing to show. */
+.inventory-empty-state {
+    font-size: var(--fs-md);
+    color: var(--text-muted);
+    white-space: normal;
+    margin-top: 20px;
+    margin-left: var(--sp-2);
+    -unity-font-style: italic;
+}
+
+/* ===== Item detail: the parchment scroll ===== */
+.item-detail-panel {
+    width: 240px;
+    max-width: 48%;
+    flex-shrink: 0;
+    margin-left: var(--sp-4);
+    padding: var(--sp-4);
+    background-color: var(--parch);
+    border-width: 1px;
+    border-color: var(--parch-line);
+    border-radius: var(--r-sm);
+}
+
+.detail-title {
+    white-space: normal;
+    font-size: var(--fs-lg);
+    -unity-font-style: bold;
+    -unity-text-align: upper-center;
+    color: var(--parch-ink);
+    letter-spacing: var(--track-label);
+    margin-bottom: var(--sp-2);
+    padding-bottom: var(--sp-2);
+    border-bottom-width: 1px;
+    border-bottom-color: var(--parch-line);
+}
+
+.detail-divider {
+    height: 1px;
+    background-color: var(--parch-line);
+    margin-bottom: var(--sp-2);
+}
+
+.detail-field {
+    flex-direction: row;
+    margin-bottom: var(--sp-1);
+}
+
+.detail-label {
+    width: 80px;
+    font-size: var(--fs-sm);
+    -unity-font-style: bold;
+    color: var(--parch-ink-soft);
+    letter-spacing: 0.5px;
+}
+
+.detail-value {
+    flex-grow: 1;
+    font-size: var(--fs-sm);
+    color: var(--parch-ink);
+}
+
+.detail-description {
+    font-size: var(--fs-sm);
+    color: var(--parch-ink);
+    margin-top: var(--sp-2);
+    white-space: normal;
+}
+
+.detail-use-btn {
+    margin-top: var(--sp-3);
+    padding: var(--sp-2);
+    background-color: var(--parch-line);
+    border-width: 1px;
+    border-color: var(--parch-ink-soft);
+    border-radius: var(--r-sm);
+    color: var(--parch-ink);
+    font-size: var(--fs-md);
+    -unity-font-style: bold;
+    letter-spacing: var(--track-label);
+    transition-property: background-color;
+    transition-duration: 0.15s;
+}
+
+.detail-use-btn:hover {
+    background-color: var(--parch-raised);
+}

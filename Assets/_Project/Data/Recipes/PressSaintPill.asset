@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 249dc837571f2914c87bd740b5bb575c, type: 3}
+  m_Name: PressSaintPill
+  m_EditorClassIdentifier: Game.Data::CultivationGame.Data.RecipeData
+  recipeId: 5be9f0174658e184fa87dfb3fe2357ba
+  recipeName: Press Saint Pill
+  description: 'Cultivation production: Press Saint Pill. Feed this stage from storage
+    or an upstream machine.'
+  hideFromPlayerMenu: 0
+  inputs:
+  - item: {fileID: 11400000, guid: 86c5140c94d0782468ec00694377d3be, type: 2}
+    amount: 2
+  - item: {fileID: 11400000, guid: b5af48bc23a5c0645b3c5d35b76a29a4, type: 2}
+    amount: 3
+  - item: {fileID: 11400000, guid: da9e791fb6be681469e1ea815aff1af3, type: 2}
+    amount: 2
+  outputs:
+  - item: {fileID: 11400000, guid: 3142e490217392243a2a546530bfb945, type: 2}
+    amount: 1
+  craftingDuration: 60
+  requiredMachine: 6
+  requiredRealm: {fileID: 11400000, guid: ee83eab7de05841458d52ec7c4804696, type: 2}
+  isAlternate: 0
+  _category: 0
+  successRate: 1
+  qiCost: 0

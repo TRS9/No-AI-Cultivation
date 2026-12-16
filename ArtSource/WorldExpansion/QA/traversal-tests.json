@@ -1,0 +1,83 @@
+{
+  "status": "completed",
+  "duration": 103.4,
+  "summary": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "CultivationGame.Tests.TraversalCourseTests.Beam_NarrowPathWithGap_IsCrossedWithOneJump",
+      "Status": "Passed",
+      "Duration": 10.0637604,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.TraversalCourseTests.Downhill30_StaysGroundedWithoutFallFlicker",
+      "Status": "Passed",
+      "Duration": 1.4180098,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.TraversalCourseTests.Jump_WorksWhileStandingOnAPlacedMachine",
+      "Status": "Passed",
+      "Duration": 1.1000438,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.TraversalCourseTests.Ledges_DropsLandSafely_And_TowerDropIsHardLanding",
+      "Status": "Passed",
+      "Duration": 12.5866214,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.TraversalCourseTests.Slopes_UpTo40Degrees_AreClimbed_And50DegreesIsNot",
+      "Status": "Passed",
+      "Duration": 20.7776178,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.TraversalCourseTests.Stairs_EveryClimbableStepHeight_IsClimbedWhileSprinting",
+      "Status": "Passed",
+      "Duration": 15.0984352,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.TraversalCourseTests.Stairs_EveryStepHeight_IsClimbedAndDescendedWithoutJumping",
+      "Status": "Passed",
+      "Duration": 22.6592437,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.TraversalCourseTests.StandingStill_OnStairsAndSlope_DoesNotSlide",
+      "Status": "Passed",
+      "Duration": 13.7491756,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.TraversalCourseTests.TurnInPlace_ReversesFacingQuicklyWithoutDrift",
+      "Status": "Passed",
+      "Duration": 0.9279903,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CultivationGame.Tests.TraversalCourseTests.Walls_HalfMetreWallBlocksWalking_AndIsJumpedOver",
+      "Status": "Passed",
+      "Duration": 4.938639,
+      "Message": null,
+      "StackTrace": null
+    }
+  ]
+}

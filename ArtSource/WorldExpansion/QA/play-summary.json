@@ -1,0 +1,443 @@
+{
+  "Description": "Final unique case results across the focused full run, traversal rerun, and final movement/water rerun. Original reports are preserved.",
+  "Total": 87,
+  "Passed": 87,
+  "Failed": 0,
+  "Results": [
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Chest_SaveLoadPreservesSlotPositionsAndDoesNotDuplicateSharedBuffer",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.SprintRelease_BrakesWithinPointThreeFiveMetres",
+      "Status": "Passed",
+      "SourceReport": "movement-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.StatsPage_ShowsLiveRealmRates_AndTableGeometryMatchesStation",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.TraversalCourseTests.Walls_HalfMetreWallBlocksWalking_AndIsJumpedOver",
+      "Status": "Passed",
+      "SourceReport": "traversal-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.PillEffectsAndToleranceSurviveGrottoPortalRoundTripAndLoad",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Chain_ExtractorCrusherFurnaceStorage_ProducesIngotsWhenPowered",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.PillHUD_GroupsTwoDosesAndClearsOnReset",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.RangedBolt_ReachesAnElevatedTargetAndStopsAtCover",
+      "Status": "Passed",
+      "SourceReport": "movement-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.GeneratedRealms_HaveDryConnectedTrailsWaterAndWorkingEnemies",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.BuildUi_BreakthroughIsCenteredExclusiveAndCancelsOldResultTimers",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.EffectsPolish_FullBodyActionsSuppressUpperBodyOverride",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.TraversalCourseTests.Downhill30_StaysGroundedWithoutFallFlicker",
+      "Status": "Passed",
+      "SourceReport": "traversal-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.RecipeBook_OnePagePerProductTracesChainsAndOpensFromInventory",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.QiLeap_WithoutQi_DoesNotFireAndLeavesTheFallIntact",
+      "Status": "Passed",
+      "SourceReport": "movement-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.TraversalCourseTests.Jump_WorksWhileStandingOnAPlacedMachine",
+      "Status": "Passed",
+      "SourceReport": "traversal-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.StyleCast_PlayerUsesOwnSkeletonAndDialogueClosesCleanly",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.HardLanding_PlantsFeetDespiteHeldForwardInput",
+      "Status": "Passed",
+      "SourceReport": "movement-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.RealmPortalEntry_CompletesObjectiveAcrossReturn",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Conduit_ReportsLinkAndPowerCoverage",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.TraversalCourseTests.Stairs_EveryClimbableStepHeight_IsClimbedWhileSprinting",
+      "Status": "Passed",
+      "SourceReport": "traversal-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.CultivationEconomy_PillsRemainPotentAndProgressSurvivesSaveLoad",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.CultivationEconomy_ProgressSurvivesReloadAndNewGameResetsIt",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.Workshop_CommissionSurvivesTravelAndRewardsOnlyOnce",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.RoutingJunctions_LegacyMergerOutputIsRestoredWithoutLoss",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Extractor_SnapsToNonGridVeinCenterAndCannotMineBesideIt",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.TraversalCourseTests.StandingStill_OnStairsAndSlope_DoesNotSlide",
+      "Status": "Passed",
+      "SourceReport": "traversal-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.RepeatPlacementKeepsPreviewAndRechecksOccupiedCellsAndCosts",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.FactoryOverview_KeepsStylesFitsBelowObjectiveAndTabsStayInteractive",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.QiLeap_PersistsAboveFirstStage_AndAllowsOnlyOneAirJump",
+      "Status": "Passed",
+      "SourceReport": "movement-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.CultivationEconomy_FullQiDoesNotUnlockBreakthroughAndSuccessPreservesOverflow",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.TutorialCompletion_HidesAndDoesNotReappearUntilNewTutorial",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.GrottoExit_RecoversMissingReturnTicket",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.SaveLoad_RestoresEveryMachinePipeAndBuffer",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.FloatingBody_SettlesAndFallsWhenWaterIsRemoved",
+      "Status": "Passed",
+      "SourceReport": "movement-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.DeepWater_FloatsMovesAndRespectsMeditationBlocking",
+      "Status": "Passed",
+      "SourceReport": "movement-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.RoutingJunctions_SplitterAlternatesAndSkipsBlockedOrFilteredBranches",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.EffectsPolish_RuneFollowsSlopeFadesAndReleasesMesh",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Pipes_SharedSocketFittingSurvivesDismantlingFirstRun",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.MountainArrival_AvoidsCliffEdge",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.Grotto_PreservesCameraGroundPauseExitAndNewGame",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.Inventory_FirstOpenAndReopenShowAllItemsWithoutTabClick",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Pipe_MixedChestSkipsBlockedItemAndFillsExistingStack",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.ColdLoad_GrottoBootstrapsRigAndRetainsReturnTicket",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.PipeChain_DismantlingARunLeavesTheFeedOpenAndRefundsWhatItCarried",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.StorageScreen_DepositAndTakeAllConserveItems",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Dashboard_ReportsActualBatchBlockedOutputAndQiSupply",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.CultivationEconomy_AllNewNectarAndPillBatchesProcessOnRealMachines",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.RoutingJunctions_WorkWithNormalPlacementAndRoundTripSharedBuffers",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.RoutingJunctions_MergesTwoInputsAndReturnsARejectedDelivery",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.TraversalCourseTests.Beam_NarrowPathWithGap_IsCrossedWithOneJump",
+      "Status": "Passed",
+      "SourceReport": "traversal-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.BuildUi_KeepsHotbarCenteredAndPlacementStatusCompact",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.VeinValidation_DefersParticleCreationAndRefreshesOnlyOnce",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.PipeChain_CarriesItemsPastOneRun_OneWayOnly_AndSurvivesSaveLoad",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.MeditationHealing_OnlyChargesForMissingHealth",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.NewGameButton_Twice_ResetsPlayerTutorialAndLiveUI",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.TraversalCourseTests.TurnInPlace_ReversesFacingQuicklyWithoutDrift",
+      "Status": "Passed",
+      "SourceReport": "traversal-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.TraversalCourseTests.Ledges_DropsLandSafely_And_TowerDropIsHardLanding",
+      "Status": "Passed",
+      "SourceReport": "traversal-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.MachineInspector_ContainsRowsAndHidesDashboard",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.MeditationAndDeath_BlockMovementAndJump_UntilBothAreCleared",
+      "Status": "Passed",
+      "SourceReport": "movement-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.HeavyAttack_BlockedInputCancelsChargeAndAReleasedChargePaysOnce",
+      "Status": "Passed",
+      "SourceReport": "movement-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.Alchemy_ButtonReenablesAfterCraftAndRefreshesQiAndReopening",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Extractor_MayCoverItsVeinAndNeedsOne",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.TraversalCourseTests.Stairs_EveryStepHeight_IsClimbedAndDescendedWithoutJumping",
+      "Status": "Passed",
+      "SourceReport": "traversal-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.UnlimitedVein_NeverDepletesAndAlwaysFillsTheRequest",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.Tutorial_OutOfOrderEvidenceAndPartialProgressSurviveLoad",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.MeditationMovement_RealmHoverPreservesPhysicsAndCancels",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.MinorRealm_SaveAndPortalReturnPreserveInventoryAndSeed",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Pipes_ChargePerLengthRejectDuplicatesAndRefund",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.StyleCast_EnemyVariantsKeepMaterialColoursAndCombatLifecycle",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.PerfectDodge_OnlyRefundsOnceAndOnlyInsideItsInvulnerabilityWindow",
+      "Status": "Passed",
+      "SourceReport": "movement-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.ShallowWater_WadesOnTheFloorWithoutTreatingWaterAsGround",
+      "Status": "Passed",
+      "SourceReport": "movement-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Placement_RejectsObstructionSlopeRangeAndMissingResources",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.LimitedVein_StillDepletesAndReportsRemaining",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.Jump_HasBoundedHeight_AndSettlesWithoutHorizontalDrift",
+      "Status": "Passed",
+      "SourceReport": "movement-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.Load_RestoresGatheredPickupAndClosesPreviouslyOpenedGate",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.MachineFeedback_UsesCombinedIngredientsAndDetectsFullOutputBeforeStarting",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.TraversalCourseTests.Slopes_UpTo40Degrees_AreClimbed_And50DegreesIsNot",
+      "Status": "Passed",
+      "SourceReport": "traversal-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Pipes_FitRotatedSocketsFollowMovedMachinesAndKeepCurvedUVs",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.PlacementTool_GhostFollowsAimAndConfirmPlaces_ThenPipeToolPicksSource",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.UphillSprint_StaysGrounded",
+      "Status": "Passed",
+      "SourceReport": "movement-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Standby_PreservesPaidBatchAcrossSaveAndStopsQiDrain",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.Grid_EvenFootprintsAreCentredOnTheirCells",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.SessionLifecycleTests.BuildUi_MachineHoverUsesGraphRespectsOcclusionAndClears",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.PassiveQi_SustainsAffordableMachines_AndExcessDemandDrainsReserve",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.VeinLoad_ReplacesPendingRespawnTimer",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.PlayerMovementTests.Backstab_RequiresPositionBehindTargetAndImpactCannotRepeat",
+      "Status": "Passed",
+      "SourceReport": "movement-tests.json"
+    },
+    {
+      "FullName": "CultivationGame.Tests.FactoryChainTests.RecipeRealmRequirement_PreservesInputsAndUnlocksWithoutInteraction",
+      "Status": "Passed",
+      "SourceReport": "play-tests-focused-full.json"
+    }
+  ]
+}

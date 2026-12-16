@@ -1,0 +1,55 @@
+A game model uses a High-Poly to Low-Poly pipeline. The high-poly model captures anatomical micro-details, seams, and folds, while the low-poly model handles gameplay rendering and deformation.
+- Blockout & Sculpting (High-Poly):
+  - Start with primitive blockouts or a base mesh in an A-pose (arms angled 45° down). The A-pose minimizes shoulder distortion and texture stretching compared to a classic T-pose.   
+    Yelzkizi
+    
+  - Use Blender’s Multiresolution Modifier or Dyntopo to sculpt primary anatomical masses first, secondary shapes next, and fine tertiary details (pores, fabric weave) last.
+- Retopology (Low-Poly):
+  - Use Blender's snapping tools (Face Project + Shrinkwrap) or add-ons like RetopoFlow.
+  - Edge Flow for Deformations:
+    - Joints (Elbows, Knees, Shoulders): Use span loops (3 parallel edge loops across the joint) to prevent volume collapse during flexion.   
+      codernunk.com
+      
+    - Facial Loops: Run concentric loops around the eyes (orbicularis oculi) and mouth (orbicularis oris), with a loop running down the nasolabial fold into the chin.
+    - Silhouette priority: Spend polygon budget on the exterior silhouette and deforming zones, reducing density in flat or rigid areas (thighs, shin, torso).
+Particle strand systems used in film do not translate directly to standard game engines without specialized strand solvers (like Unreal Groom). The industry standard for performance and visual fidelity remains Hair Cards.   
+Yelzkizi
+
+- Authoring Hair Textures:
+  - Model 4–6 variations of hair clumps (dense base chunks, mid-level flow chunks, and fine flyaways/breakup strands).
+  - Bake these clumps onto a flat texture sheet containing Albedo (Color), Alpha (Opacity), Normal/Height, Flow/Tangent Map (for anisotropic hair highlights), and Root-to-Tip/ID gradient.
+- Placement Strategy:
+  - Build the hairstyle in three hierarchical layers:
+    1. Base Cap / Occlusion Layer: Dense, broad polygons flush against the scalp to prevent bald spots and ground shadows.
+    2. Volume / Main Silhouette Layer: Curved polygon strips defining the major flow, parting, and silhouette of the hairstyle.
+    3. Breakup / Flyaway Layer: Thin cards placed irregularly across the silhouette to break digital smoothness and add realism.
+- Vertex Normals Trick: To avoid messy self-shadowing and black artifacts on alpha cards, transfer vertex normals from a simplified dome/sphere mesh over the hair head using the Data Transfer Modifier (Face Corner Data > Custom Normal). This creates smooth, volumetric shading across all cards.
+Creating clothing inside Blender generally balances two approaches: Direct Modeling for tight/fitted gear and Cloth Simulation for loose folds.
+- Pattern & Sculpt Pipeline:
+  - Duplicate underlying body polygons, separate them (P), and scale slightly outward using Alt + S (Shrink/Fatten) to eliminate clipping.
+  - For loose clothing (skirts, capes, jackets), use Blender's Cloth Simulation with internal sewing springs to drape the garment over the body, then bake or apply the simulation.   
+    Marvelous Designer
+    
+  - Refine deep compression folds using Blender’s Cloth Brush in Sculpt Mode (Deformation: Drag or Pinch).
+- Low-Poly Game Asset Preparation:
+  - Delete occluded geometry: Any character skin permanently covered by tight boots or shirts should be deleted or isolated to save poly budget and prevent mesh clipping during animations.
+  - Keep clothing topology aligned with underlying joint lines so clothing deforms in sync with the body mesh.
+Game rigs must be clean, hierarchical, and compatible with game engine bone limits (typically max 4 weights per vertex for mobile, up to 8 on modern PC/console engines).
+- Skeleton & Controls:
+  - Use Rigify (Add > Armature > Human (Meta-Rig)). Align the metarig joints precisely to the pivot centers of your mesh’s joints (e.g., knee joints slightly forward, elbow joints slightly back to ensure IK solvers bend in the correct plane).   
+    codernunk.com
+    
+  - When exporting to Unity or Unreal Engine, export only the deforming bones (DEF-*), excluding internal control widgets and pole targets.
+- Secondary Motion (Jiggle / Physics):
+  - Add auxiliary bone chains for hair, capes, straps, and pouches. Rather than baking rigid animations for these in Blender, set up spring/dynamic bone components inside the game engine (e.g., Unity Spring Bones, Unreal KawaiiPhysics/Anim Dynamics) to react dynamically to character velocity.
+- Animation Fundamentals for Games:
+  - Root Motion vs. In-Place: Decide early if locomotion (walk, run, roll) moves the root bone forward in space (Root Motion) or stays locked at (0,0,0) (In-Place).
+  - Snappy Timing: Unlike cinematics, gameplay animations must prioritize player input. Attacks need fast anticipation (2–4 frames), an explosive contact frame, and longer recovery windows that can be canceled by player input.
+A character model often falls flat due to unnatural material uniformity or muddy bakes.
+- PBR Texturing Rules:
+  - Roughness is King: Realistic materials derive 80% of their character from roughness variance (scratches on leather, skin pore micro-gloss, oil on T-zone of the face, fabric sheen).
+  - Subsurface Scattering (SSS): Skin looks like plastic without SSS. Paint a thickness/scatter map: thin areas (ears, nostrils, eyelids) need strong reddish translucency.
+- Ambient Occlusion & Curvature Baking:
+  - Bake a clean AO map and cavity map to subtly multiply into crevices, clothing seams, and where accessories rest against the body.
+- Eyes:
+  - Avoid flat eye meshes. Construct eyes in two parts: a concave, textured iris/cornea base, and an outer glassy sphere representing the lens/moisture layer with high specular reflection. Add an ambient occlusion shadow ring under the upper eyelid to keep the character from looking wide-eyed and synthetic.

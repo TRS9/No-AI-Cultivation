@@ -6,6 +6,12 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/_Project/Scenes/Boot.unity
+    guid: a0c3d4690ac0ae349958cba24b243025
+  - enabled: 1
+    path: Assets/_Project/Scenes/TitleScreen.unity
+    guid: fc86fe6d2f7e4c144ac9ec19cd1adcd8
+  - enabled: 1
     path: Assets/_Project/Scenes/Universe.unity
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
@@ -14,6 +20,21 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/MinorRealm.unity
     guid: a6a350d1cd5ae4248b204967048de7fb
+  - enabled: 1
+    path: Assets/_Project/Scenes/Universe_Terrain.unity
+    guid: 597f54e5473e2094fa6dd635fee59cec
+  - enabled: 1
+    path: Assets/_Project/Scenes/Universe_Workshop.unity
+    guid: 4df97c2d883a6a34f94238a3e0bd2f76
+  - enabled: 1
+    path: Assets/_Project/Scenes/Universe_Outpost.unity
+    guid: 13243c531b2471e4cbd0355975ae8195
+  - enabled: 1
+    path: Assets/_Project/Scenes/Universe_Decoration.unity
+    guid: 8c1cdb61ad7448248b2b5254a8f3ad40
+  - enabled: 1
+    path: Assets/_Project/Scenes/Universe_Gameplay.unity
+    guid: b0e33d188eb810746b2c7298ff3908f6
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

@@ -12,15 +12,12 @@ namespace CultivationGame.Data
 
         public List<RecipeData> GetRecipesForMachine(MachineType machine)
         {
-            return allRecipes?.FindAll(r => r.requiredMachine == machine) ?? new List<RecipeData>();
+            return allRecipes?.FindAll(r => r != null && r.requiredMachine == machine) ?? new List<RecipeData>();
         }
 
         public List<RecipeData> GetUnlockedRecipes(RealmDefinition currentRealm)
         {
-            return allRecipes?.FindAll(r =>
-                r.requiredRealm == null ||
-                currentRealm == null ||
-                r.requiredRealm.realmIndex <= currentRealm.realmIndex)
+            return allRecipes?.FindAll(r => r != null && r.IsUnlockedAt(currentRealm))
                 ?? new List<RecipeData>();
         }
 
@@ -42,7 +39,7 @@ namespace CultivationGame.Data
                 return null;
 
             return allRecipes.FirstOrDefault(r =>
-                r.requiredMachine == machineType &&
+                r != null && r.requiredMachine == machineType &&
                 r.inputs != null &&
                 r.inputs.Count == inputs.Count &&
                 r.inputs.All(ri => inputs.Any(i =>

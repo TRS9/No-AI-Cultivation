@@ -6,6 +6,7 @@ namespace CultivationGame.Data
     public class NPCData : ScriptableObject
     {
         public string npcName;
+        public bool offersSeals;
         public Sprite portrait;
         public DialogueNode startNode;
     }

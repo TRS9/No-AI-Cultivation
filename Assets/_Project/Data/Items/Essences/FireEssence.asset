@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: FireEssence
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.EssenceData
   itemId: fire_essence
+  stackSize: 100
   description: Distilled essence of flame energy.
   qiValue: 30
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 283a9d1d8b96ee342bacf5a087712adf, type: 3}
   collectionEffect: {fileID: 0}
   itemType: 0
   essenceName: Fire Essence

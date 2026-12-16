@@ -1,11 +1,5 @@
 namespace CultivationGame.Core
 {
-    public enum GameState
-    {
-        Playing,
-        Paused
-    }
-
     public enum BiomeType
     {
         DeepVoid,
@@ -32,7 +26,19 @@ namespace CultivationGame.Core
         ResourceExtractor,
         Splitter,
         Merger,
-        QiConduit
+        QiConduit,
+        // Append only. These are serialized by ordinal in every MachineData asset, so
+        // inserting above would silently repoint existing assets at the wrong machine.
+        ItemBarrel,
+        // The major-realm breakthrough: filled by pipe like the Space Elevator, then stepped into.
+        MedicineBath
+    }
+
+    /// <summary>How an enemy fights. Append only — serialized on EnemyData assets.</summary>
+    public enum EnemyArchetype
+    {
+        Melee,
+        Ranged
     }
 
     public enum EnemyState
@@ -43,5 +49,29 @@ namespace CultivationGame.Core
         Attack,
         Return,
         Dead
+    }
+
+    public enum NotificationKind
+    {
+        Info,
+        Warning,
+        Success
+    }
+
+    /// <summary>Why a machine cannot be placed at the current ghost position.</summary>
+    public enum PlacementBlock {
+        None,
+        NoTerrain,
+        Occupied,
+        Obstructed,
+        TooSteep,
+        TooFar,
+        TooClose,
+        MissingResources,
+        RealmTooLow,
+        NoVein,     // extractor without an ore vein in reach
+        TooLong,    // pipe run longer than allowed
+        Warning,    // buildable, but the machine will have no Qi there
+        NoBuildZone // minor realms are crash sites: nothing can be built there
     }
 }

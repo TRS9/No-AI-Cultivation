@@ -1,0 +1,78 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="../Global.uss"/>
+    <Style src="TitleScreen.uss"/>
+    <ui:VisualElement name="TitleRoot" class="title-root">
+        <!-- Backdrop, scrim and motes are inserted here by TitleScreenController. -->
+        <ui:VisualElement name="Backdrop" class="title-backdrop" picking-mode="Ignore"/>
+
+        <ui:VisualElement name="Column" class="title-column">
+            <ui:VisualElement class="title-mark">
+                <ui:Label name="GameTitle" text="NO AI CULTIVATION" class="title-name"/>
+                <ui:VisualElement class="title-rule"/>
+                <ui:Label text="Refine qi · build the workshop · climb the realms" class="title-tagline"/>
+            </ui:VisualElement>
+
+            <ui:VisualElement name="MainMenu" class="title-menu">
+                <ui:Button name="ContinueBtn" class="title-btn title-btn--primary">
+                    <ui:Label text="CONTINUE" class="title-btn__label"/>
+                    <ui:Label name="ContinueDetail" text="" class="title-btn__detail"/>
+                </ui:Button>
+                <ui:Button name="NewGameBtn" class="title-btn"><ui:Label text="NEW GAME" class="title-btn__label"/></ui:Button>
+                <ui:Button name="LoadBtn" class="title-btn"><ui:Label text="LOAD GAME" class="title-btn__label"/></ui:Button>
+                <ui:Button name="OptionsBtn" class="title-btn"><ui:Label text="OPTIONS" class="title-btn__label"/></ui:Button>
+                <ui:Button name="QuitBtn" class="title-btn title-btn--quiet"><ui:Label text="QUIT" class="title-btn__label"/></ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Slot picker, shared by Load Game and New Game. -->
+        <ui:VisualElement name="SlotsPanel" class="title-panel" style="display: none;">
+            <ui:Label name="SlotsTitle" text="LOAD GAME" class="title-panel__title"/>
+            <ui:Label name="SlotsHint" text="" class="title-panel__hint"/>
+            <ui:VisualElement name="SlotList" class="slot-list"/>
+            <ui:Button name="SlotsBackBtn" text="BACK" class="title-back"/>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="OptionsPanel" class="title-panel" style="display: none;">
+            <ui:Label text="OPTIONS" class="title-panel__title"/>
+            <ui:Label text="AUDIO" class="options-heading"/>
+            <ui:VisualElement class="volume-row">
+                <ui:Label text="Master" class="volume-label"/>
+                <ui:Slider name="MasterVolumeSlider" low-value="0" high-value="1" value="1" class="volume-slider"/>
+                <ui:Label name="MasterValue" text="100" class="volume-value"/>
+            </ui:VisualElement>
+            <ui:VisualElement class="volume-row">
+                <ui:Label text="Effects" class="volume-label"/>
+                <ui:Slider name="SFXVolumeSlider" low-value="0" high-value="1" value="1" class="volume-slider"/>
+                <ui:Label name="SFXValue" text="100" class="volume-value"/>
+            </ui:VisualElement>
+            <ui:VisualElement class="volume-row">
+                <ui:Label text="Music" class="volume-label"/>
+                <ui:Slider name="MusicVolumeSlider" low-value="0" high-value="1" value="1" class="volume-slider"/>
+                <ui:Label name="MusicValue" text="100" class="volume-value"/>
+            </ui:VisualElement>
+            <ui:Label text="GAMEPLAY" class="options-heading"/>
+            <ui:Toggle name="SprintToggle" label="Toggle sprint (tap Shift)" class="option-toggle"/>
+            <ui:Toggle name="FirstPersonToggle" label="First-person camera" class="option-toggle"/>
+            <ui:Toggle name="ControlsStartupToggle" label="Show controls on startup" class="option-toggle"/>
+            <ui:Label text="DISPLAY" class="options-heading"/>
+            <ui:Toggle name="FullscreenToggle" label="Fullscreen" class="option-toggle"/>
+            <ui:Button name="OptionsBackBtn" text="BACK" class="title-back"/>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="ConfirmScrim" class="confirm-scrim" style="display: none;">
+            <ui:VisualElement class="confirm-box">
+                <ui:Label name="ConfirmTitle" text="" class="confirm-title"/>
+                <ui:Label name="ConfirmText" text="" class="confirm-text"/>
+                <ui:VisualElement class="confirm-buttons">
+                    <ui:Button name="ConfirmCancelBtn" text="CANCEL" class="title-back"/>
+                    <ui:Button name="ConfirmOkBtn" text="CONFIRM" class="confirm-ok"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:Label name="VersionLabel" text="" class="title-version" picking-mode="Ignore"/>
+        <ui:VisualElement name="Fade" class="title-fade" picking-mode="Ignore">
+            <ui:Label name="FadeText" text="" class="title-fade__text"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

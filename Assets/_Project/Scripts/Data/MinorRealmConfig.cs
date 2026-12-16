@@ -25,7 +25,8 @@ namespace CultivationGame.Data
         [Tooltip("How sharp terrace edges are. 0 = smooth ramps, 1 = hard cliff steps.")]
         [Range(0f, 1f)] public float terraceSharpness;
 
-        [Tooltip("Amplifies height variation around midpoint. >1 = deeper valleys + taller peaks. <1 = flatter, more uniform. 0 = treated as 1.")]
+        [Tooltip("Amplifies height variation around midpoint. >1 = deeper valleys + taller peaks. " +
+            "<1 = flatter, more uniform. 0 = treated as 1.")]
         [Range(0.2f, 4f)] public float heightContrast;
 
         [Tooltip("Normalized height floor. Everything below is clamped up.")]
@@ -109,20 +110,28 @@ namespace CultivationGame.Data
         [Range(0f, 1f)] public float maxHeight;
     }
 
+    /// <summary>
+    /// A kind of hostile that inhabits this biome. Without these a realm is a risk-free
+    /// resource field: the Qi absorbed from a kill is the main reason to leave the hub,
+    /// and it could not be earned out here at all.
+    /// </summary>
     [System.Serializable]
-    public struct ResourceSpawnEntry
+    public struct EnemySpawnEntry
     {
-        [Tooltip("OreVein data asset defining the resource, yield, and prefab.")]
-        public OreVeinData oreVeinData;
+        [Tooltip("Enemy data asset defining stats, loot and Qi reward.")]
+        public EnemyData enemyData;
 
-        [Tooltip("Minimum number of veins to spawn.")]
+        [Tooltip("Prefab to spawn. Falls back to the prefab on the enemy data when empty.")]
+        public GameObject prefabOverride;
+
+        [Tooltip("Minimum number of spawn points for this enemy.")]
         public int minCount;
 
-        [Tooltip("Maximum number of veins to spawn.")]
+        [Tooltip("Maximum number of spawn points for this enemy.")]
         public int maxCount;
 
-        [Tooltip("Relative spawn weight — higher values make this entry more likely in weighted selection.")]
-        [Min(0.01f)] public float spawnWeight;
+        [Tooltip("Seconds before a cleared spawn point repopulates.")]
+        [Min(5f)] public float respawnSeconds;
     }
 
     [CreateAssetMenu(fileName = "NewRealmConfig", menuName = "Cultivation/Minor Realm Config")]
@@ -130,6 +139,20 @@ namespace CultivationGame.Data
     {
         [Header("Identity")]
         public BiomeType biome;
+
+        [Tooltip("Player-facing name for this realm, shown when choosing where to travel. Falls back to the biome name.")]
+        public string displayName;
+
+        [Tooltip("Cultivation realm needed before this biome can be entered. Empty = open from the start. " +
+                 "Gives the ladder somewhere to lead: deeper biomes hold richer veins and deadlier inhabitants.")]
+        public RealmDefinition requiredRealm;
+
+        /// <summary>Name to show the player.</summary>
+        public string DisplayName => string.IsNullOrEmpty(displayName) ? biome.ToString() : displayName;
+
+        /// <summary>Whether a cultivator at this realm index may enter.</summary>
+        public bool IsUnlockedAt(int realmIndex)
+            => requiredRealm == null || realmIndex >= requiredRealm.realmIndex;
 
         [Header("Terrain Shape")]
         public TerrainShapeProfile shapeProfile;
@@ -172,15 +195,34 @@ namespace CultivationGame.Data
         public GameObject[] essencePrefabs;
         public int essenceCount = 5;
 
-        [Header("Ore Veins")]
-        [Tooltip("Resource entries defining which ore veins can spawn and how many.")]
-        public ResourceSpawnEntry[] availableResources;
+        [Header("Crash Site Caches")]
+        [Tooltip("Wreckage caches scattered through the realm. Minor realms have no ore veins and allow " +
+                 "no building; these caches (pills, ingredient bundles, recipe manuals) are why you come.")]
+        [Min(0)] public int cacheCount = 5;
+        [Tooltip("Rolled once per cache from the realm seed.")]
+        public LootDrop[] cacheLoot;
+        [Tooltip("Alternate recipes this realm's caches can hold, one manual per cache, in order.")]
+        public RecipeData[] alternateRecipes;
+        [Tooltip("Optional cache model. Without one a plain crate is built.")]
+        public GameObject cachePrefab;
 
-        [Tooltip("Minimum world-space distance between any two ore veins.")]
-        [Min(1f)] public float minVeinSpacing = 5f;
+        [Header("Hostiles")]
+        [Tooltip("Which enemies inhabit this biome, and how many spawn points each gets.")]
+        public EnemySpawnEntry[] availableEnemies;
 
-        [Tooltip("Maximum terrain slope (degrees) on which an ore vein can spawn.")]
-        [Range(0f, 60f)] public float maxVeinSlopeDegrees = 30f;
+        [Tooltip("Enemies never spawn closer than this to the arrival point, so you are not ambushed on entry.")]
+        [Min(10f)] public float enemySpawnClearance = 35f;
+
+        [Tooltip("Minimum distance between two enemy spawn points.")]
+        [Min(2f)] public float minEnemySpacing = 18f;
+
+        [Tooltip("Minimum world-space distance between any two caches.")]
+        [UnityEngine.Serialization.FormerlySerializedAs("minVeinSpacing")]
+        [Min(1f)] public float minCacheSpacing = 5f;
+
+        [Tooltip("Maximum terrain slope (degrees) on which a cache can sit.")]
+        [UnityEngine.Serialization.FormerlySerializedAs("maxVeinSlopeDegrees")]
+        [Range(0f, 60f)] public float maxCacheSlopeDegrees = 30f;
 
         [Header("Heightmap Smoothing")]
         [Tooltip("Box-blur iterations on the final heightmap. Higher = smoother terrain.")]
@@ -198,6 +240,13 @@ namespace CultivationGame.Data
 
         [Tooltip("TerrainLayer used on steep slopes. Assign TL_Rock or similar.")]
         public TerrainLayer cliffTerrainLayer;
+
+        [Tooltip("Soft earth texture painted along generated exploration trails.")]
+        public TerrainLayer trailTerrainLayer;
+
+        [Header("Realm Rendering")]
+        public Material waterMaterial;
+        public Material skyboxMaterial;
 
         [Header("Edge Falloff")]
         [Tooltip("Width of the edge falloff border as fraction of terrain (0-0.5). Larger = more gradual boundaries.")]

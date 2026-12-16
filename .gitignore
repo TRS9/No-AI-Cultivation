@@ -75,6 +75,8 @@ bld/
 *.snupkg
 **/[Pp]ackages/*
 !**/[Pp]ackages/build/
+!/Packages/manifest.json
+!/Packages/packages-lock.json
 *.nuget.props
 *.nuget.targets
 
@@ -86,5 +88,7 @@ __pycache__/
 *.pyc
 
 # Misc
+*.blend[0-9]*
+*.log
 mono_crash.*
 *.binlog

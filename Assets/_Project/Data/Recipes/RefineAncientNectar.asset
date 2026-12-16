@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 249dc837571f2914c87bd740b5bb575c, type: 3}
+  m_Name: RefineAncientNectar
+  m_EditorClassIdentifier: Game.Data::CultivationGame.Data.RecipeData
+  recipeId: 0cc7460a59cd7d443a57eeaa4338404e
+  recipeName: Refine Ancient Nectar
+  description: 'Cultivation production: Refine Ancient Nectar. Feed this stage from
+    storage or an upstream machine.'
+  hideFromPlayerMenu: 0
+  inputs:
+  - item: {fileID: 11400000, guid: 862599a886d293344bc500fbac5da601, type: 2}
+    amount: 2
+  - item: {fileID: 11400000, guid: da9e791fb6be681469e1ea815aff1af3, type: 2}
+    amount: 2
+  outputs:
+  - item: {fileID: 11400000, guid: f39a2e2672ee78c48beae8b696fbc64c, type: 2}
+    amount: 2
+  craftingDuration: 70
+  requiredMachine: 5
+  requiredRealm: {fileID: 11400000, guid: d15393eaf793ceb40834df123b3e53ab, type: 2}
+  isAlternate: 0
+  _category: 0
+  successRate: 1
+  qiCost: 0

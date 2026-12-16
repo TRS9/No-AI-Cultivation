@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: CopperOre
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.RawMaterialData
   itemId: copper_ore
+  stackSize: 100
   description: A reddish ore with a warm glow.
   qiValue: 15
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 6157d1774f4556f449397fd97cb46462, type: 3}
   collectionEffect: {fileID: 0}
   itemType: 2
   materialName: Copper

@@ -1,0 +1,25 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="../Global.uss"/>
+    <Style src="Crafting.uss"/>
+    <ui:VisualElement name="CraftingPanel" class="panel" style="display: none; flex-direction: row;">
+        <ui:VisualElement name="CraftingLeft" style="width: 220px; margin-right: 16px;">
+            <ui:Label text="ALCHEMY" class="panel-title" style="margin-bottom: 8px;"/>
+            <ui:TextField name="RecipeSearch" class="recipe-search"/>
+            <ui:ListView name="RecipeList" fixed-item-height="36" style="flex-grow: 1;"/>
+            <ui:Button text="Open recipe book (J)" name="OpenRecipeBookBtn" class="btn btn--ghost" style="margin-top: 8px;"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="CraftingRight" style="flex-grow: 1;">
+            <ui:Button text="✕" name="CloseCraftingBtn" class="close-btn" style="position: absolute; top: 0; right: 0;"/>
+            <ui:Label text="" name="RecipeName"/>
+            <ui:Label text="" name="RecipeDesc"/>
+            <ui:Label name="CraftFacts" class="craft-facts"/>
+            <ui:Label text="INGREDIENTS — HAVE / NEED" class="craft-section-title"/>
+            <ui:Label text="" name="RecipeInputs"/>
+            <ui:Label text="YIELD" class="craft-section-title"/>
+            <ui:Label text="" name="RecipeOutputs"/>
+            <ui:Label name="CraftRequirements" class="craft-requirements"/>
+            <ui:Button text="Refine" name="CraftBtn" class="craft-btn"/>
+            <ui:ProgressBar value="0" title="" name="CraftProgress" style="display: none;"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

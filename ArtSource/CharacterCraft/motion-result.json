@@ -1,0 +1,85 @@
+{
+  "success": true,
+  "command": "command run_script",
+  "data": {
+    "command": "run_script",
+    "parameters": {
+      "file": "AgentScripts/CharacterCraftReview.cs",
+      "entry": "CharacterCraftReview.Motion",
+      "timeout_ms": "60000"
+    },
+    "result": {
+      "diagnostics": [
+        {
+          "severity": "warning",
+          "message": "Assuming assembly reference 'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' used by 'Unity.Plastic.Newtonsoft.Json' matches identity 'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' of 'mscorlib', you may need to supply runtime policy",
+          "line": 0,
+          "column": 0,
+          "id": "CS1701"
+        },
+        {
+          "severity": "warning",
+          "message": "Assuming assembly reference 'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' used by 'Unity.Plastic.Newtonsoft.Json' matches identity 'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' of 'mscorlib', you may need to supply runtime policy",
+          "line": 0,
+          "column": 0,
+          "id": "CS1701"
+        },
+        {
+          "severity": "warning",
+          "message": "Assuming assembly reference 'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' used by 'Unity.Plastic.Newtonsoft.Json' matches identity 'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' of 'mscorlib', you may need to supply runtime policy",
+          "line": 0,
+          "column": 0,
+          "id": "CS1701"
+        },
+        {
+          "severity": "warning",
+          "message": "Assuming assembly reference 'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' used by 'Unity.Plastic.Newtonsoft.Json' matches identity 'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' of 'mscorlib', you may need to supply runtime policy",
+          "line": 0,
+          "column": 0,
+          "id": "CS1701"
+        },
+        {
+          "severity": "warning",
+          "message": "Assuming assembly reference 'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' used by 'Unity.Plastic.Newtonsoft.Json' matches identity 'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' of 'mscorlib', you may need to supply runtime policy",
+          "line": 0,
+          "column": 0,
+          "id": "CS1701"
+        },
+        {
+          "severity": "warning",
+          "message": "Assuming assembly reference 'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' used by 'Unity.Plastic.Newtonsoft.Json' matches identity 'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' of 'mscorlib', you may need to supply runtime policy",
+          "line": 0,
+          "column": 0,
+          "id": "CS1701"
+        },
+        {
+          "severity": "warning",
+          "message": "Assuming assembly reference 'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' used by 'Unity.Plastic.Newtonsoft.Json' matches identity 'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' of 'mscorlib', you may need to supply runtime policy",
+          "line": 0,
+          "column": 0,
+          "id": "CS1701"
+        },
+        {
+          "severity": "warning",
+          "message": "Assuming assembly reference 'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' used by 'Unity.Plastic.Newtonsoft.Json' matches identity 'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089' of 'mscorlib', you may need to supply runtime policy",
+          "line": 0,
+          "column": 0,
+          "id": "CS1701"
+        }
+      ],
+      "compileMs": 3278,
+      "executeMs": 11333,
+      "assemblyName": "PipelineRunScript_CharacterCraftReview_3b2a6b097cb0499c9621f1d8f46f6e9f",
+      "success": true,
+      "result": "Live walk and sprint reviewed: 23 walking frames, 27 sprinting frames, 24 moving cloth/hair joints; maximum deflection 36,0 degrees."
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "C:\\Users\\trs13\\OneDrive\\Dokumente\\Cultivation Games\\Unity\\No AI Cultivation"
+    },
+    "success": true
+  },
+  "errors": [],
+  "warnings": []
+}

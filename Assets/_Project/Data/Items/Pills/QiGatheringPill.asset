@@ -13,21 +13,25 @@ MonoBehaviour:
   m_Name: QiGatheringPill
   m_EditorClassIdentifier: Game.Data::CultivationGame.Data.PillData
   itemId: qi_gathering_pill
-  description: A basic pill that aids Qi accumulation.
+  stackSize: 100
+  description: Distilled iron essence bound in spirit powder. An efficient cultivation
+    pill for the middle stages of Qi Refinement.
   qiValue: 20
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: f8a89599bc4928742aa25903f36151ae, type: 3}
   collectionEffect: {fileID: 0}
   itemType: 1
   pillName: Qi Gathering Pill
   pillColor: {r: 0.53333336, g: 1, b: 0.6666667, a: 1}
   grade: 0
+  kind: 1
   pillTier: 1
-  qiBoost: 50
+  qiAmount: 130
+  qiCap: 3000
+  regenAmount: 0
   cultivationSpeedMultiplier: 1.5
-  breakthroughBonus: 0
   buffDuration: 60
   damageBoost: 0
   defenseBoost: 0
   speedBoost: 0
-  maxDailyUses: 3
+  maxDailyUses: 0
   sideEffects: May cause mild dizziness.

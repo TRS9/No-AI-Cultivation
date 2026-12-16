@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 478acae477139eb409927ed146851227, type: 3}
+  m_Name: EmperorNectar
+  m_EditorClassIdentifier: Game.Data::CultivationGame.Data.RawMaterialData
+  itemId: 862599a886d293344bc500fbac5da601
+  stackSize: 100
+  description: Purified cultivation medium for Emperor Pills. Preserve part of the
+    output to feed the next refining tier.
+  qiValue: 0
+  icon: {fileID: 21300000, guid: 4ef5c7356fbe3ef499f4f1cbe0e852aa, type: 3}
+  collectionEffect: {fileID: 0}
+  itemType: 2
+  materialName: Emperor Nectar
+  materialColor: {r: 1, g: 1, b: 1, a: 1}

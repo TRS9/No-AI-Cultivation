@@ -1,0 +1,89 @@
+Scene: Assets/_Project/Scenes/Universe.unity
+Directional Light @ (0.00, 3.00, 0.00) children=0 active=True
+Global Volume @ (0.00, 0.00, 0.00) children=0 active=True
+Player @ (339.00, 1.00, 270.00) children=1 active=True
+Terrain @ (0.00, 0.00, 0.00) children=0 active=True
+EventSystem @ (0.00, 0.00, 0.00) children=0 active=True
+SaveManager @ (338.80, 123.99, 270.46) children=0 active=True
+--- Essences --- @ (0.00, 0.00, 0.00) children=546 active=True
+Portal @ (347.00, 3.00, 332.00) children=0 active=True
+LevelManager @ (408.43, 0.00, 411.15) children=0 active=True
+CraftingSystem @ (346.00, 0.00, 266.00) children=0 active=True
+UIDocument @ (0.00, 0.00, 0.00) children=0 active=True
+GameStateManager @ (342.20, 122.03, 269.99) children=0 active=True
+CameraSystem @ (341.82, 0.00, 269.52) children=0 active=True
+SpiritSenseCamera @ (341.82, 0.00, 269.52) children=0 active=True
+Main Camera @ (339.00, 3.60, 265.40) children=0 active=True
+FreeLook Camera @ (339.00, 3.60, 265.40) children=0 active=True
+PillBuffSystem @ (337.77, 0.00, 268.43) children=0 active=True
+SoundEventTrigger @ (337.77, 0.00, 268.43) children=0 active=True
+BreakthroughSystem @ (337.77, 0.00, 268.43) children=0 active=True
+PlacementController @ (0.00, 0.00, 0.00) children=0 active=True
+ObjectiveSystem @ (0.00, 0.00, 0.00) children=0 active=True
+NavMeshSurface @ (0.00, 0.00, 0.00) children=0 active=True
+TraversalCourse @ (356.00, 0.00, 246.00) children=6 active=False
+  Stairs @ (356.00, 0.00, 248.00) scale=(1.00, 1.00, 1.00)
+  Slopes @ (356.00, 0.00, 256.00) scale=(1.00, 1.00, 1.00)
+  Ledges @ (356.00, 0.00, 264.00) scale=(1.00, 1.00, 1.00)
+  Beam @ (356.00, 0.00, 272.00) scale=(1.00, 1.00, 1.00)
+  Obstacles @ (356.00, 0.00, 280.00) scale=(1.00, 1.00, 1.00)
+  Gauntlet @ (356.00, 0.00, 288.00) scale=(1.00, 1.00, 1.00)
+VerticalSliceHub @ (0.00, 0.00, 0.00) children=36 active=True
+  Alchemy Table @ (346.00, 0.00, 266.00) scale=(1.00, 1.00, 1.00)
+  QiNetwork @ (0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+  Iron Ore Vein (slice) @ (325.00, 0.18, 273.00) scale=(100.00, 100.00, 100.00)
+  Iron Ore Vein (slice) @ (327.00, 0.18, 282.00) scale=(100.00, 100.00, 100.00)
+  Iron Ore Vein (slice) @ (323.00, 0.18, 264.00) scale=(100.00, 100.00, 100.00)
+  SpiritHerb_0 @ (333.00, 0.35, 280.00) scale=(1.00, 1.00, 1.00)
+  SpiritHerb_1 @ (342.00, 0.35, 284.00) scale=(1.00, 1.00, 1.00)
+  SpiritHerb_2 @ (351.00, 0.35, 276.00) scale=(1.00, 1.00, 1.00)
+  SpiritHerb_3 @ (330.00, 0.35, 261.00) scale=(1.00, 1.00, 1.00)
+  SpiritHerb_4 @ (353.00, 0.35, 258.00) scale=(1.00, 1.00, 1.00)
+  SpiritHerb_5 @ (337.00, 0.35, 256.00) scale=(1.00, 1.00, 1.00)
+  SpiritHerb_6 @ (359.00, 0.35, 284.00) scale=(1.00, 1.00, 1.00)
+  SpiritHerb_7 @ (319.00, 0.35, 286.00) scale=(1.00, 1.00, 1.00)
+  GateWall_W @ (323.00, 2.20, 310.00) scale=(26.00, 4.40, 1.20)
+  GateWall_E @ (355.00, 2.20, 310.00) scale=(26.00, 4.40, 1.20)
+  GatePillar_W @ (335.60, 3.00, 310.00) scale=(1.00, 6.00, 1.60)
+  GatePillar_E @ (342.40, 3.00, 310.00) scale=(1.00, 6.00, 1.60)
+  GateLintel @ (339.00, 5.60, 310.00) scale=(7.80, 0.80, 1.60)
+  GateOrb @ (339.00, 6.40, 310.00) scale=(0.90, 0.90, 0.90)
+  Spirit Gate @ (339.00, 0.00, 310.00) scale=(1.00, 1.00, 1.00)
+  Terrace @ (339.00, 1.60, 334.00) scale=(30.00, 3.20, 18.00)
+  TerraceLip @ (339.00, 3.30, 325.00) scale=(30.00, 0.20, 0.60)
+  TerraceStep @ (339.00, 0.60, 323.60) scale=(10.00, 1.20, 3.00)
+  TerraceRamp @ (355.00, 1.55, 326.20) scale=(0.40, 4.60, 3.00)
+  JadeTerraceTrigger @ (339.00, 4.50, 333.00) scale=(1.00, 1.00, 1.00)
+  Copper Vein @ (331.00, 3.38, 336.00) scale=(100.00, 100.00, 100.00)
+  Copper Vein @ (335.00, 3.38, 340.00) scale=(100.00, 100.00, 100.00)
+  Spirit Stone Vein @ (345.00, 3.38, 338.00) scale=(100.00, 100.00, 100.00)
+  Signpost @ (339.00, 4.10, 330.00) scale=(0.12, 0.90, 0.12)
+  GuardSpawn_West @ (331.00, 0.00, 300.00) scale=(1.00, 1.00, 1.00)
+  GuardSpawn_East @ (348.00, 0.00, 303.00) scale=(1.00, 1.00, 1.00)
+  Signpost @ (333.00, 0.90, 270.00) scale=(0.12, 0.90, 0.12)
+  Signpost @ (343.00, 0.90, 269.00) scale=(0.12, 0.90, 0.12)
+  Signpost @ (339.00, 0.90, 292.00) scale=(0.12, 0.90, 0.12)
+  Signpost @ (354.00, 0.90, 250.00) scale=(0.12, 0.90, 0.12)
+  Elder Shen @ (342.50, 0.00, 267.50) scale=(1.00, 1.00, 1.00)
+Realm Portal @ (353.00, 0.00, 272.00) children=4 active=True
+SoundManager @ (0.00, 0.00, 0.00) children=0 active=True
+WorldDressing @ (0.00, 0.00, 0.00) children=5 active=True
+  GateRocks @ (0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+  TerraceRocks @ (0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+  HubTrees @ (0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+  HubRocks @ (0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+  HubPlants @ (0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+JadeOutpost @ (0.00, 0.00, 0.00) children=60 active=True
+Terrain Terrain (0.00, 0.00, 0.00) size=(1000.00, 600.00, 1000.00) asset=Assets/_Project/World/JadeOutpost/OutpostTerrain.asset
+EnemySpawner GuardSpawn_West @ (331.00, 0.00, 300.00)
+EnemySpawner GuardSpawn_East @ (348.00, 0.00, 303.00)
+OreVein Iron Ore Vein (slice) @ (327.00, 0.18, 282.00)
+OreVein Spirit Stone Vein @ (345.00, 3.38, 338.00)
+CraftingStation Alchemy Table @ (346.00, 0.00, 266.00)
+OreVein Iron Ore Vein (slice) @ (323.00, 0.18, 264.00)
+RealmGate Spirit Gate @ (339.00, 0.00, 310.00)
+Portal Portal @ (347.00, 3.00, 332.00)
+OreVein Copper Vein @ (335.00, 3.38, 340.00)
+RealmPortal Realm Portal @ (353.00, 0.00, 272.00)
+OreVein Iron Ore Vein (slice) @ (325.00, 0.18, 273.00)
+OreVein Copper Vein @ (331.00, 3.38, 336.00)

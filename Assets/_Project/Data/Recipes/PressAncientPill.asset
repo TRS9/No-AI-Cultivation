@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 249dc837571f2914c87bd740b5bb575c, type: 3}
+  m_Name: PressAncientPill
+  m_EditorClassIdentifier: Game.Data::CultivationGame.Data.RecipeData
+  recipeId: d8bb382efcca9c34bb0a5198e7b7e0a0
+  recipeName: Press Ancient Pill
+  description: 'Cultivation production: Press Ancient Pill. Feed this stage from
+    storage or an upstream machine.'
+  hideFromPlayerMenu: 0
+  inputs:
+  - item: {fileID: 11400000, guid: f39a2e2672ee78c48beae8b696fbc64c, type: 2}
+    amount: 2
+  - item: {fileID: 11400000, guid: b5af48bc23a5c0645b3c5d35b76a29a4, type: 2}
+    amount: 4
+  - item: {fileID: 11400000, guid: 6432a538d364a26b5135f270f7f2baea, type: 2}
+    amount: 3
+  outputs:
+  - item: {fileID: 11400000, guid: 5c515b32b3c8e454eb04bc7bb1934620, type: 2}
+    amount: 1
+  craftingDuration: 75
+  requiredMachine: 6
+  requiredRealm: {fileID: 11400000, guid: d15393eaf793ceb40834df123b3e53ab, type: 2}
+  isAlternate: 0
+  _category: 0
+  successRate: 1
+  qiCost: 0

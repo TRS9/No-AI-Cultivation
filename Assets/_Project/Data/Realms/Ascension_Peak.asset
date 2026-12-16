@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aec5fee4d888ffc4dad11632e7687ac7, type: 3}
+  m_Name: Ascension_Peak
+  m_EditorClassIdentifier: Game.Data::CultivationGame.Data.RealmDefinition
+  realmName: Ascension Peak
+  realmIndex: 24
+  majorRealm: 6
+  description: Reach the limits of the prison realm.
+  qiThreshold: 3120000
+  qiCeiling: 3840000
+  baseQiRate: 31200
+  meridianCap: 15600
+  bathRequirements: []
+  spiritSenseRange: 88
+  subStage: 4
+  baseDamage: 150
+  baseDefense: 58
+  staminaBonus: 116
+  grantsQiLeap: 1
+  unlockText: 
+  nextRealm: {fileID: 0}
